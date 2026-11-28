@@ -102,7 +102,8 @@ export default async function Home() {
         </aside>
       </div>
 
-      <div className="shell timeline flow">
+      <div className="shell">
+      <div className="timeline flow">
       <section className="event" id="commits" aria-labelledby="commits-heading">
         <div className="avatar" aria-hidden><GitCommit weight="bold" /></div>
         <div>
@@ -200,6 +201,7 @@ export default async function Home() {
             </div>
           </div>
       </section>
+      </div>
       </div>
 
       <section className="shell closing" aria-labelledby="closing-heading">
