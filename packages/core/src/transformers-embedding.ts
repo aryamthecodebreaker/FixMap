@@ -89,7 +89,16 @@ function validateRuntime(candidate: unknown): TransformersRuntime {
 }
 
 async function validateModelRoot(path: string): Promise<string> {
-  const root = await realpath(resolve(path));
+  let root: string;
+  try {
+    root = await realpath(resolve(path));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    throw new Error(
+      `Semantic model folder not found: ${resolve(path)}. --semantic-model needs a local embedding model folder ` +
+      "(for example all-MiniLM-L6-v2 with config.json and an ONNX file); FixMap never downloads one."
+    );
+  }
   const stats = await lstat(root);
   if (!stats.isDirectory()) throw new Error(`Local embedding model is not a directory: ${root}`);
   return root;
