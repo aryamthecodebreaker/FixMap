@@ -11260,7 +11260,11 @@ function routeReviewers(repo, input) {
     paths: [...value.paths].sort(),
     evidence: value.evidence.sort(evidenceOrder),
     availabilityInferred: false
-  })).sort((a, b) => confidenceOrder(a.confidence) - confidenceOrder(b.confidence) || a.reviewer.localeCompare(b.reviewer));
+  })).sort((a, b) => {
+    const left = accumulated.get(a.reviewer);
+    const right = accumulated.get(b.reviewer);
+    return confidenceOrder(a.confidence) - confidenceOrder(b.confidence) || left.tier - right.tier || right.weight - left.weight || right.latest - left.latest || a.reviewer.localeCompare(b.reviewer);
+  });
   return { reviewRoutingVersion: 1, changedPaths, suggestions, diagnostics };
 }
 function addCodeOwners(repo, paths, accumulated, diagnostics) {
@@ -11392,15 +11396,51 @@ function addHistory(repo, paths, accumulated, diagnostics) {
         sourceFingerprint: `git:${evidence.hash}`,
         path,
         detail: `${author} authored ${evidence.count} bounded non-merge commit${evidence.count === 1 ? "" : "s"} touching ${path}; current availability or employment is not inferred.`
-      });
+      }, { tier: 0, weight: evidence.count, latest: evidence.latest });
     }
   }
+  const commits = (repo.history?.commits ?? []).slice(0, MAX_HISTORY_COMMITS2);
+  const anchor = paths[0];
+  if (accumulated.size >= 3 || commits.length === 0 || anchor === void 0)
+    return;
+  const folders = [...new Set(paths.map((path) => path.split("/").slice(0, -1).join("/")))].filter(Boolean);
+  const widen = (tier, matches, describe) => {
+    const counts = /* @__PURE__ */ new Map();
+    for (const commit of commits) {
+      if (!commit.author || !commit.files.some(matches))
+        continue;
+      const previous = counts.get(commit.author);
+      counts.set(commit.author, {
+        count: (previous?.count ?? 0) + 1,
+        latest: Math.max(previous?.latest ?? 0, commit.committedAt),
+        hash: previous && previous.latest > commit.committedAt ? previous.hash : commit.hash
+      });
+    }
+    const ranked = [...counts].filter(([author]) => !accumulated.has(author.trim())).sort((a, b) => b[1].count - a[1].count || b[1].latest - a[1].latest || a[0].localeCompare(b[0]));
+    for (const [author, evidence] of ranked.slice(0, Math.max(0, 3 - accumulated.size))) {
+      add(accumulated, author, "low", anchor, {
+        kind: "git-history",
+        sourceFingerprint: `git:${evidence.hash}`,
+        path: anchor,
+        detail: `${describe(author, evidence.count)}; nobody with more direct history was found, and current availability or employment is not inferred.`
+      }, { tier, weight: evidence.count, latest: evidence.latest });
+    }
+  };
+  if (folders.length > 0) {
+    widen(1, (file) => folders.some((folder) => file.startsWith(`${folder}/`)), (author, count3) => `${author} authored ${count3} bounded non-merge commit${count3 === 1 ? "" : "s"} in ${folders.join(", ")}`);
+  }
+  if (accumulated.size < 3) {
+    widen(2, () => true, (author, count3) => `${author} authored ${count3} of the newest ${commits.length.toLocaleString()} non-merge commits in this repository`);
+  }
 }
-function add(accumulated, reviewer, confidence, path, evidence) {
+function add(accumulated, reviewer, confidence, path, evidence, rank = { tier: 0, weight: 0, latest: 0 }) {
   const identity = reviewer.trim();
   if (!identity || identity.length > 200 || /[\0-\x1f\x7f]/.test(identity))
     return;
-  const existing = accumulated.get(identity) ?? { confidence, paths: /* @__PURE__ */ new Set(), evidence: [] };
+  const existing = accumulated.get(identity) ?? { confidence, paths: /* @__PURE__ */ new Set(), evidence: [], tier: rank.tier, weight: 0, latest: 0 };
+  existing.tier = Math.min(existing.tier, rank.tier);
+  existing.weight += rank.weight;
+  existing.latest = Math.max(existing.latest, rank.latest);
   if (confidenceOrder(confidence) < confidenceOrder(existing.confidence))
     existing.confidence = confidence;
   existing.paths.add(path);
@@ -11450,6 +11490,7 @@ function reviewRoutingWithoutMentions(result) {
 var MAX_ANCHORS = 64;
 var MAX_DEPTH2 = 8;
 var MAX_NODES = 2e3;
+var MIN_CO_CHANGE_OCCURRENCES2 = 2;
 function buildChangeScope(repo, input) {
   if (!Number.isFinite(Date.parse(input.asOf)))
     throw new Error("Change scope requires a valid asOf timestamp.");
@@ -11532,6 +11573,44 @@ function buildChangeScope(repo, input) {
       queue.push({ path: neighbor.path, distance });
     }
   }
+  const coChangeOccurrences = /* @__PURE__ */ new Map();
+  if (repo.history && traversal.direction === "both" && traversal.maxDepth > 0) {
+    for (const seed of selectedPaths.keys()) {
+      const seedCommits = repo.history.commits.filter((commit) => commit.files.includes(seed));
+      const counts = /* @__PURE__ */ new Map();
+      for (const commit of seedCommits) {
+        for (const path of commit.files) {
+          if (path !== seed && fileByPath.has(path) && !selectedPaths.has(path))
+            counts.set(path, (counts.get(path) ?? 0) + 1);
+        }
+      }
+      for (const [path, occurrences] of [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
+        if (occurrences < MIN_CO_CHANGE_OCCURRENCES2)
+          continue;
+        const evidence = {
+          kind: "co-change",
+          from: seed,
+          to: path,
+          reason: `${path} changed alongside ${seed} in ${occurrences} of its ${seedCommits.length} scanned commits.`,
+          occurrences
+        };
+        coChangeOccurrences.set(path, Math.max(coChangeOccurrences.get(path) ?? 0, occurrences));
+        const existing = affected.get(path);
+        if (existing) {
+          if (!existing.evidence.some((entry2) => evidenceKey2(entry2) === evidenceKey2(evidence)))
+            existing.evidence.push(evidence);
+          existing.distance = Math.min(existing.distance, 1);
+          continue;
+        }
+        if (visited.size >= traversal.maxNodes) {
+          omitted.add(path);
+          continue;
+        }
+        visited.add(path);
+        affected.set(path, { distance: 1, evidence: [evidence] });
+      }
+    }
+  }
   if (omitted.size > 0) {
     diagnostics.push({
       code: "scope-bounded",
@@ -11541,7 +11620,7 @@ function buildChangeScope(repo, input) {
     });
   }
   const selected = [...selectedPaths].map(([path, evidence]) => scopePath(repositoryIdentity, fileByPath.get(path), path, "selected", 0, evidence, input)).sort(pathOrder);
-  const affectedPaths = [...affected].map(([path, entry2]) => scopePath(repositoryIdentity, fileByPath.get(path), path, "affected", entry2.distance, entry2.evidence, input)).sort(pathOrder);
+  const affectedPaths = [...affected].map(([path, entry2]) => scopePath(repositoryIdentity, fileByPath.get(path), path, "affected", entry2.distance, entry2.evidence, input)).sort((left, right) => left.distance - right.distance || (coChangeOccurrences.get(right.path) ?? 0) - (coChangeOccurrences.get(left.path) ?? 0) || left.path.localeCompare(right.path));
   const allPaths = [...selected.map((entry2) => entry2.path), ...affectedPaths.map((entry2) => entry2.path)];
   const pathSet = new Set(allPaths);
   const scopeRepo = { ...repo, changedFiles: allPaths };
