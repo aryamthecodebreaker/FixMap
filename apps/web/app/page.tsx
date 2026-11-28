@@ -16,15 +16,16 @@ import { Mark } from "./_components/logo";
 import { PrTabs } from "./_components/pr-tabs";
 import { actionWorkflow, repoUrl, siteStats } from "./_lib/site-data";
 import { loadUsageStats, USAGE_REFRESH_SECONDS } from "./_lib/usage-stats";
+import { checkCounts, checkStatus, checkSummary, fixmapHits, keywordHits, type CheckStatus } from "./_lib/checks";
 import { Review } from "./demo";
 
 export const revalidate = 300;
 
 const fresh = siteStats.languages;
-const count = (rate: number, cases: number) => Math.round(rate * cases);
-const fixmapHits = count(fresh.fixmapTop5, fresh.cases);
-const keywordHits = count(fresh.bm25Top5, fresh.cases);
 const adversarial = siteStats.adversarial;
+const statusIcon = (status: CheckStatus) =>
+  status === "pass" ? <CheckCircle weight="fill" aria-hidden /> :
+    status === "neutral" ? <MinusCircle weight="fill" aria-hidden /> : <CircleDashed weight="bold" aria-hidden />;
 
 export default async function Home() {
   const usage = await loadUsageStats().catch(() => null);
@@ -63,9 +64,9 @@ export default async function Home() {
           <div className="side-block">
             <h2>Checks</h2>
             <a className="side-checks" href="#checks">
-              <span><CheckCircle className="pass" weight="fill" aria-hidden /> 2 passed</span>
-              <span><MinusCircle className="neutral" weight="fill" aria-hidden /> 1 about even</span>
-              <span><CircleDashed className="skip" weight="bold" aria-hidden /> 1 not run yet</span>
+              {checkCounts.pass ? <span><CheckCircle className="pass" weight="fill" aria-hidden /> {checkCounts.pass} passed</span> : null}
+              {checkCounts.neutral ? <span><MinusCircle className="neutral" weight="fill" aria-hidden /> {checkCounts.neutral} about even</span> : null}
+              {checkCounts.skip ? <span><CircleDashed className="skip" weight="bold" aria-hidden /> {checkCounts.skip} not run yet</span> : null}
             </a>
           </div>
           <div className="side-block">
@@ -137,30 +138,37 @@ export default async function Home() {
         </div>
         <div className="checks">
           <div className="checks-head">
-            <strong>4 checks</strong>
-            <span>2 passed · 1 about even · 1 not run yet</span>
+            <strong>{checkCounts.total} checks</strong>
+            <span>{checkSummary()}</span>
           </div>
-          <div className="check pass">
-            <CheckCircle weight="fill" aria-hidden />
+          <div className={`check ${checkStatus.languages}`}>
+            {statusIcon(checkStatus.languages)}
             <div>
               <strong>Finds the file a real fix changed</strong>
               <p>In its top 5 for {fixmapHits} of {fresh.cases} fixes from never-seen projects in Python, Java, Go, Rust, Ruby, PHP and C#.</p>
             </div>
             <span className="result">{fixmapHits}/{fresh.cases}</span>
           </div>
-          <div className="check neutral">
-            <MinusCircle weight="fill" aria-hidden />
+          <div className={`check ${checkStatus.keyword}`}>
+            {statusIcon(checkStatus.keyword)}
             <div>
               <strong>Beats plain keyword search</strong>
-              <p>About even: {fixmapHits} against {keywordHits} in the top 5, not a significant difference (p = {fresh.top5PValue}). We say so instead of claiming a win.</p>
+              <p>
+                {checkStatus.keyword === "pass"
+                  ? <>Yes: {fixmapHits} against {keywordHits} in the top 5, a significant difference (p = {fresh.top5PValue}).</>
+                  : <>About even: {fixmapHits} against {keywordHits} in the top 5, not a significant difference (p = {fresh.top5PValue}). We say so instead of claiming a win.</>}
+              </p>
             </div>
             <span className="result">{fixmapHits} vs {keywordHits}</span>
           </div>
-          <div className="check pass">
-            <CheckCircle weight="fill" aria-hidden />
+          <div className={`check ${checkStatus.unsure}`}>
+            {statusIcon(checkStatus.unsure)}
             <div>
               <strong>Says when it is not sure</strong>
-              <p>On {adversarial.cases} tasks built to fool it, with made-up names or no clues, it stayed low-confidence every time instead of inventing an answer.</p>
+              <p>
+                On {adversarial.cases} tasks built to fool it, with made-up names or no clues, it stayed low-confidence
+                {adversarial.passed === adversarial.cases ? " every time" : ` in ${adversarial.passed} of them`} instead of inventing an answer.
+              </p>
             </div>
             <span className="result">{adversarial.passed}/{adversarial.cases}</span>
           </div>
@@ -182,8 +190,8 @@ export default async function Home() {
           <div className="merge-box">
             <div className="merge-status">
               <div className="status-row">
-                <MinusCircle className="neutral" weight="fill" aria-hidden />
-                <div><strong>2 checks passed, 1 about even, 1 not run yet</strong><p>Measured on real fixes it had never seen. <a href="#checks">See the checks</a></p></div>
+                {checkCounts.pass === checkCounts.total ? <CheckCircle className="pass" weight="fill" aria-hidden /> : <MinusCircle className="neutral" weight="fill" aria-hidden />}
+                <div><strong>{checkSummary(", ").replace(" passed", ` check${checkCounts.pass === 1 ? "" : "s"} passed`)}</strong><p>Measured on real fixes it had never seen. <a href="#checks">See the checks</a></p></div>
               </div>
               <div className="status-row">
                 <CheckCircle className="pass" weight="fill" aria-hidden />

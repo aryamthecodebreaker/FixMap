@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CheckCircle, CircleDashed, Hash, MinusCircle, XCircle } from "@phosphor-icons/react/ssr";
+import { checkStatus, comparison } from "../_lib/checks";
 import { repoUrl, siteStats } from "../_lib/site-data";
 
 export const metadata: Metadata = {
@@ -27,8 +28,8 @@ const icon = (status: Status) =>
 
 const summary: Array<{ id: string; status: Status; title: string; result: string }> = [
   { id: "languages", status: "pass", title: "Finds the file a real fix changed, in 7 languages", result: `${count(fresh.fixmapTop5, fresh.cases)}/${fresh.cases} in top 5` },
-  { id: "keyword", status: "neutral", title: "Beats plain keyword search", result: `about even (p = ${fresh.top5PValue})` },
-  { id: "unsure", status: "pass", title: "Says when it is not sure", result: `${siteStats.adversarial.passed}/${siteStats.adversarial.cases}` },
+  { id: "keyword", status: checkStatus.keyword, title: "Beats plain keyword search", result: `${checkStatus.keyword === "pass" ? "ahead" : "about even"} (p = ${fresh.top5PValue})` },
+  { id: "unsure", status: checkStatus.unsure, title: "Says when it is not sure", result: `${siteStats.adversarial.passed}/${siteStats.adversarial.cases}` },
   { id: "features", status: featureStatus, title: "Features beat simple baselines", result: `${[bench.verify, bench.changeScope, bench.reviewers, bench.historicalPlans].filter((bar) => bar.meetsBar).length} of 4 bars met` },
   { id: "labels", status: "neutral", title: "Confidence labels match accuracy", result: "small sample" },
   { id: "agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "not run yet" }
@@ -79,9 +80,11 @@ export default function EvidencePage() {
             <h2 id="keyword">Against plain keyword search</h2>
             <p>
               The comparison is BM25 over code files, a standard keyword search, run on exactly the same files. On the {fresh.cases} fresh cases above,
-              FixMap is ahead in the top 5 ({rate(fresh.fixmapTop5)} against {rate(fresh.bm25Top5)}) and slightly behind at the very first result
-              ({rate(fresh.fixmapTop1)} against {rate(fresh.bm25Top1)}). Neither difference is significant (paired McNemar exact test, p = {fresh.top5PValue}).
-              We set the bar for a win before the run, and FixMap did not meet it. <strong>So: about as good as keyword search, not clearly better.</strong>
+              FixMap is {comparison(fresh.fixmapTop5, fresh.bm25Top5)} keyword search in the top 5 ({rate(fresh.fixmapTop5)} against {rate(fresh.bm25Top5)}) and
+              {" "}{comparison(fresh.fixmapTop1, fresh.bm25Top1)} it at the very first result ({rate(fresh.fixmapTop1)} against {rate(fresh.bm25Top1)}).
+              {checkStatus.keyword === "pass"
+                ? <> The top-5 difference is significant (paired McNemar exact test, p = {fresh.top5PValue}), which met the bar set before the run.</>
+                : <> Neither difference is significant (paired McNemar exact test, p = {fresh.top5PValue}). We set the bar for a win before the run, and FixMap did not meet it. <strong>So: about as good as keyword search, not clearly better.</strong></>}
             </p>
             <p>The earlier JavaScript and TypeScript set says the same. On the {unmentioned.cases} tasks that did not name the file:</p>
             <div className="table-wrap">
