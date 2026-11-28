@@ -251,6 +251,11 @@ p { margin: 0; text-wrap: pretty; }
 .flow { padding-top: 56px; gap: 64px; }
 .flow .avatar svg { width: 20px; height: 20px; }
 .flow > .event { scroll-margin-top: 120px; }
+/* Desktop only: join the demo line to the lower one. Below 1060px the sidebar sits between them. */
+@media (min-width: 1061px) {
+  #conversation .timeline::before { bottom: 0; }
+  .flow::before { top: -24px; }
+}
 .section-head { display: grid; gap: 10px; margin-bottom: 22px; }
 .section-head h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; font-stretch: 86%; max-width: 24ch; }
 .section-head p { max-width: 64ch; color: var(--text-soft); font-size: 17px; }
