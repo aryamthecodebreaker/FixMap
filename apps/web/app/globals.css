@@ -162,7 +162,11 @@ p { margin: 0; text-wrap: pretty; }
 /* Task editing */
 .task-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px 12px; padding: 10px 12px 10px 16px; }
 .task-bar label { padding-top: 7px; font-size: 14px; font-weight: 600; color: var(--text); }
-.task-bar textarea { display: block; width: 100%; min-height: 38px; resize: none; overflow: hidden; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--canvas); color: var(--text); font-size: 16px; line-height: 1.45; }
+/* Auto-growing task box: a hidden copy of the text in the same grid cell sets the height. */
+.grow { display: grid; min-width: 0; }
+.grow::after { content: attr(data-value) " "; visibility: hidden; white-space: pre-wrap; }
+.grow > textarea, .grow::after { grid-area: 1 / 1 / 2 / 2; min-height: 38px; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 6px; font: inherit; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.task-bar textarea { display: block; width: 100%; resize: none; overflow: hidden; background: var(--canvas); color: var(--text); }
 .task-bar textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-wash); }
 .task-bar .presets { grid-column: 2; }
 .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowsClockwise, ChatCircleText, CheckCircle, Flask, Question, Warning } from "@phosphor-icons/react";
-import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Mark } from "./_components/logo";
 import { buildHomepageReport, homepageDefaultTask, homepagePresets, selectHomepageEvidence } from "./_lib/homepage-demo";
 import { sampleRepo } from "./sample-repo";
@@ -62,13 +62,6 @@ function startHere(reasons: string[]): string {
 /** Website demo where visitors describe an issue and inspect the top-ranked file. */
 export function Review() {
   const [task, setTask] = useState<string>(homepageDefaultTask);
-  const taskBox = useRef<HTMLTextAreaElement>(null);
-  useLayoutEffect(() => {
-    const box = taskBox.current;
-    if (!box) return;
-    box.style.height = "auto";
-    box.style.height = `${box.scrollHeight}px`;
-  }, [task]);
   const deferredTask = useDeferredValue(task);
   const report = useMemo(() => buildHomepageReport(deferredTask), [deferredTask]);
   const evidence = useMemo(() => selectHomepageEvidence(report), [report]);
@@ -90,7 +83,7 @@ export function Review() {
         <div className="avatar" aria-hidden>Y</div>
         <div className="comment task-bar">
           <label id="task-heading" htmlFor="task">You</label>
-          <textarea id="task" ref={taskBox} rows={1} value={task} onChange={(event) => setTask(event.target.value)} spellCheck={false} aria-describedby="task-hint" />
+          <div className="grow" data-value={task}><textarea id="task" rows={1} value={task} onChange={(event) => setTask(event.target.value)} spellCheck={false} aria-describedby="task-hint" /></div>
           <div className="presets" role="group" aria-label="Example tasks">
             <span id="task-hint">Describe a bug, or try:</span>
             {homepagePresets.map((preset) => (
