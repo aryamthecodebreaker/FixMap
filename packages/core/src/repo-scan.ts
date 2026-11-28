@@ -1644,11 +1644,11 @@ async function readTextSample(
     if (bytes.includes(0)) {
       return { text: "", complete: false, skipReason: "not-text" };
     }
-    const text = bytes.toString("utf8");
+    const text = decodeText(bytes);
     if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES) return { text, complete: true };
     const searchBytes = await readDistributedWindows(path, sizeBytes);
     if (searchBytes.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
-    return { text, searchText: searchBytes.toString("utf8"), complete: false, skipReason: "too-large" };
+    return { text, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
   } catch {
     return { text: "", complete: false, skipReason: "unreadable" };
   }
@@ -1700,7 +1700,7 @@ function sampleFromBytes(
 ): { text: string; searchText?: string; complete: boolean; skipReason?: RepoFile["textSampleSkipReason"] } {
   const head = sizeBytes <= MAX_TEXT_SAMPLE_BYTES ? bytes : bytes.subarray(0, MAX_TEXT_SAMPLE_BYTES);
   if (head.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
-  const text = head.toString("utf8");
+  const text = decodeText(head);
   if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES) return { text, complete: true };
   const windowBytes = Math.floor(MAX_TEXT_SAMPLE_BYTES / 4);
   const maximumStart = Math.max(0, sizeBytes - windowBytes);
@@ -1708,7 +1708,16 @@ function sampleFromBytes(
   const windows = starts.map((position) => bytes.subarray(position, position + windowBytes));
   const searchBytes = Buffer.concat(windows.flatMap((window, index) => index === 0 ? [window] : [Buffer.from("\n"), window]));
   if (searchBytes.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
-  return { text, searchText: searchBytes.toString("utf8"), complete: false, skipReason: "too-large" };
+  return { text, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
+}
+
+/**
+ * Decodes a sample with CRLF folded to LF. Git on Windows (core.autocrlf) checks text out with
+ * CRLF while the committed objects a historical scan reads hold LF, so without this a checkout
+ * and a plan at the same commit scored different text.
+ */
+function decodeText(bytes: Buffer): string {
+  return bytes.toString("utf8").replace(/\r\n/g, "\n");
 }
 
 async function readFileWindow(path: string, position: number, length: number): Promise<Buffer> {
