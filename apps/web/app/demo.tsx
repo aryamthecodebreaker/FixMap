@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowsClockwise, ChatCircleText, CheckCircle, Flask, Question, Warning } from "@phosphor-icons/react";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Mark } from "./_components/logo";
 import { buildHomepageReport, homepageDefaultTask, homepagePresets, selectHomepageEvidence } from "./_lib/homepage-demo";
 import { sampleRepo } from "./sample-repo";
@@ -62,6 +62,13 @@ function startHere(reasons: string[]): string {
 /** Website demo where visitors describe an issue and inspect the top-ranked file. */
 export function Review() {
   const [task, setTask] = useState<string>(homepageDefaultTask);
+  const taskBox = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
+    const box = taskBox.current;
+    if (!box) return;
+    box.style.height = "auto";
+    box.style.height = `${box.scrollHeight}px`;
+  }, [task]);
   const deferredTask = useDeferredValue(task);
   const report = useMemo(() => buildHomepageReport(deferredTask), [deferredTask]);
   const evidence = useMemo(() => selectHomepageEvidence(report), [report]);
@@ -69,8 +76,8 @@ export function Review() {
   const file = top ? sampleRepo.files.find((entry) => entry.path === top.path) : undefined;
   const lines = file ? file.textSample.replace(/\n$/, "").split("\n") : [];
   const hit = top && file ? hitLine(lines, top.reasons, deferredTask) : 0;
-  const start = Math.max(0, hit - 4);
-  const excerpt = lines.slice(start, Math.min(lines.length, hit + 5));
+  const start = Math.max(0, hit - 2);
+  const excerpt = lines.slice(start, Math.min(lines.length, hit + 3));
   const test = evidence.testRoute;
   const nearestTest = test?.relatedFiles?.[0];
   const impact = evidence.impactFile;
@@ -81,22 +88,16 @@ export function Review() {
     <div className="timeline">
       <article className="event" aria-labelledby="task-heading">
         <div className="avatar" aria-hidden>Y</div>
-        <div className="comment">
-          <div className="comment-head">
-            <strong id="task-heading">You</strong>
-            <span>describe what is broken</span>
-            <span className="badge">sample project</span>
-          </div>
-          <div className="comment-body task-form">
-            <label htmlFor="task">Task for FixMap</label>
-            <textarea id="task" value={task} onChange={(event) => setTask(event.target.value)} spellCheck={false} />
-            <div className="presets" role="group" aria-label="Example tasks">
-              {homepagePresets.map((preset) => (
-                <button key={preset.label} type="button" className="preset" aria-pressed={task === preset.task} onClick={() => setTask(preset.task)}>
-                  {preset.label}
-                </button>
-              ))}
-            </div>
+        <div className="comment task-bar">
+          <label id="task-heading" htmlFor="task">You</label>
+          <textarea id="task" ref={taskBox} rows={1} value={task} onChange={(event) => setTask(event.target.value)} spellCheck={false} aria-describedby="task-hint" />
+          <div className="presets" role="group" aria-label="Example tasks">
+            <span id="task-hint">Describe a bug, or try:</span>
+            {homepagePresets.map((preset) => (
+              <button key={preset.label} type="button" className="preset" aria-pressed={task === preset.task} onClick={() => setTask(preset.task)}>
+                {preset.label}
+              </button>
+            ))}
           </div>
         </div>
       </article>
