@@ -32,11 +32,11 @@ FixMap can run in a terminal, inside supported AI coding tools through `/fixmap`
 
 ## Brand Commitments
 
-Keep the FixMap name, logo, existing navy-and-mint identity, and direct evidence-led tone. Public-facing copy should use plain language, short sentences, and familiar examples. Prefer “AI coding tool” over unexplained insider terms on first-contact surfaces.
+Keep the FixMap name and the route mark (a path through three nodes: hollow start, small step, solid end). The identity is a pull-request review: green on near-black by default, with a light theme, Archivo for text and Fragment Mono only for code and paths. Keep the direct, evidence-led tone. Public-facing copy should use plain language, short sentences, and familiar examples. Prefer “AI coding tool” over unexplained insider terms on first-contact surfaces.
 
 ## Evidence on Hand
 
-The repository contains checked-in baseline, held-out, adversarial, and performance records, plus a real browser demo and a 31-second workflow video. Repository retrieval has measured results. No completed controlled-agent runs, customer testimonials, or downstream-efficiency evidence exist.
+The repository contains checked-in baseline, held-out, adversarial, and performance records, plus a real browser demo that runs the engine on a sample project, and a 10-second muted loop of a task turning into a pinned review comment. Repository retrieval has measured results. No completed controlled-agent runs, customer testimonials, or downstream-efficiency evidence exist.
 
 ## Product Principles
 

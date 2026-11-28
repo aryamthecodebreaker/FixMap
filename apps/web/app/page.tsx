@@ -7,6 +7,7 @@ import {
   GitCommit,
   GitMerge,
   GitPullRequest,
+  ListChecks,
   MinusCircle
 } from "@phosphor-icons/react/ssr";
 import { Install } from "./_components/install";
@@ -43,11 +44,10 @@ export default async function Home() {
         </div>
         <div className="pr-meta">
           <span className="state"><GitPullRequest size={16} weight="bold" aria-hidden /> Ready to review</span>
-          <span>Free, open source, and private: it runs on your computer.</span>
+          <span>Free and open source. Runs on your computer: no account, no API key, no AI model.</span>
         </div>
         <p className="pr-lede">
-          Describe what is broken. FixMap checks the code and tells <strong>Claude Code, Codex, Cursor</strong> or any AI coding tool
-          which files to open, which test to run and what else to look at. No account, no API key, no AI model.
+          Describe the bug. FixMap tells <strong>Claude Code, Codex, Cursor</strong> or any AI coding tool which files to open, which test to run and what else to check.
         </p>
       </div>
 
@@ -59,6 +59,14 @@ export default async function Home() {
           <div className="side-block">
             <h2>Reviewer</h2>
             <div className="reviewer"><Mark className="mark" /> FixMap <CheckCircle className="ok" weight="fill" aria-label="approved" /></div>
+          </div>
+          <div className="side-block">
+            <h2>Checks</h2>
+            <a className="side-checks" href="#checks">
+              <span><CheckCircle className="pass" weight="fill" aria-hidden /> 2 passed</span>
+              <span><MinusCircle className="neutral" weight="fill" aria-hidden /> 1 about even</span>
+              <span><CircleDashed className="skip" weight="bold" aria-hidden /> 1 not run yet</span>
+            </a>
           </div>
           <div className="side-block">
             <h2>Works with</h2>
@@ -94,7 +102,11 @@ export default async function Home() {
         </aside>
       </div>
 
-      <section className="shell section" id="commits" aria-labelledby="commits-heading">
+      <div className="shell">
+      <div className="timeline flow">
+      <section className="event" id="commits" aria-labelledby="commits-heading">
+        <div className="avatar" aria-hidden><GitCommit weight="bold" /></div>
+        <div>
         <div className="section-head">
           <h2 id="commits-heading">How FixMap builds the list</h2>
           <p>No AI model. Every item comes with the evidence behind it, from your own project.</p>
@@ -103,22 +115,22 @@ export default async function Home() {
           <div className="commit">
             <FileCode aria-hidden />
             <div><strong>Matches the task to names in the code</strong><p>Function names, constants, file paths and error text from your task, found where they are defined.</p></div>
-            <span className="sha">names</span>
           </div>
           <div className="commit">
             <GitCommit aria-hidden />
             <div><strong>Follows imports and finds the nearest tests</strong><p>What the file uses, what uses it, and which test command checks it.</p></div>
-            <span className="sha">imports</span>
           </div>
           <div className="commit">
             <GitMerge aria-hidden />
             <div><strong>Checks which files change together</strong><p>Recent Git history shows code that usually moves with the file, so it is worth a look too.</p></div>
-            <span className="sha">history</span>
           </div>
+        </div>
         </div>
       </section>
 
-      <section className="shell section" id="checks" aria-labelledby="checks-heading">
+      <section className="event" id="checks" aria-labelledby="checks-heading">
+        <div className="avatar" aria-hidden><ListChecks weight="bold" /></div>
+        <div>
         <div className="section-head">
           <h2 id="checks-heading">Checks, including the ones that did not pass</h2>
           <p>Measured on real bugs from open-source projects FixMap had never seen, with the pass bar written down before each run.</p>
@@ -162,15 +174,25 @@ export default async function Home() {
           </div>
           <div className="checks-foot"><Link href="/evidence">See every result and test case <ArrowRight size={14} weight="bold" aria-hidden style={{ display: "inline", verticalAlign: "-2px" }} /></Link></div>
         </div>
+        </div>
       </section>
 
-      <section className="shell section" id="merge" aria-labelledby="merge-heading">
-        <div className="merge">
+      <section className="event merge" id="merge" aria-labelledby="merge-heading">
           <div className="avatar" aria-hidden><GitMerge weight="bold" /></div>
           <div className="merge-box">
+            <div className="merge-status">
+              <div className="status-row">
+                <MinusCircle className="neutral" weight="fill" aria-hidden />
+                <div><strong>2 checks passed, 1 about even, 1 not run yet</strong><p>Measured on real fixes it had never seen. <a href="#checks">See the checks</a></p></div>
+              </div>
+              <div className="status-row">
+                <CheckCircle className="pass" weight="fill" aria-hidden />
+                <div><strong>Nothing leaves your computer</strong><p>No account, no API key, no AI model.</p></div>
+              </div>
+            </div>
             <div className="merge-top">
               <h2 id="merge-heading">Ready to use on your own project</h2>
-              <p>Free and open source. Pick where you want the starting list to show up.</p>
+              <p>Pick where you want the starting list to show up.</p>
             </div>
             <Install workflow={actionWorkflow} />
             <div className="merge-actions">
@@ -178,8 +200,9 @@ export default async function Home() {
               <a className="btn btn-quiet" href={repoUrl}>View the source</a>
             </div>
           </div>
-        </div>
       </section>
+      </div>
+      </div>
 
       <section className="shell closing" aria-labelledby="closing-heading">
         <div>
