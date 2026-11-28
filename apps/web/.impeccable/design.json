@@ -1,130 +1,438 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-20T20:23:55.4435764+05:30",
+  "generatedAt": "2026-11-28T17:15:38.718Z",
   "title": "Design System: FixMap",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "role": "neutral",
-        "displayName": "Warm Paper",
-        "canonical": "#f7f4ec",
-        "tonalRamp": ["#0d1117", "#111821", "#161d26", "#405064", "#736e66", "#d9d3c6", "#eee9dc", "#fffdf8"]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Navy Ink",
-        "canonical": "#0a213b",
-        "tonalRamp": ["#071523", "#071d35", "#0a213b", "#405064", "#656e79", "#aab5bf", "#c4ced6", "#edf3f7"]
-      },
-      "navy": {
-        "role": "secondary",
-        "displayName": "Evidence Navy",
-        "canonical": "#071d35",
-        "tonalRamp": ["#071523", "#071d35", "#0a213b", "#23394d", "#405064", "#74818c", "#aab5bf", "#edf3f7"]
-      },
       "green": {
         "role": "primary",
-        "displayName": "Repository Green",
-        "canonical": "#0a5a43",
-        "tonalRamp": ["#04261d", "#074433", "#0a5a43", "#2f805d", "#589774", "#75c99a", "#9bddb7", "#dff2e7"]
+        "displayName": "Approval Green",
+        "canonical": "#4cc38a",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
       },
-      "mint": {
+      "green-strong": {
+        "role": "primary",
+        "displayName": "Strong Green",
+        "canonical": "#6fdba4",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
+      },
+      "green-fill": {
+        "role": "primary",
+        "displayName": "Merge Fill Green",
+        "canonical": "#1b7f4b",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
+      },
+      "green-fill-hover": {
+        "role": "primary",
+        "displayName": "Merge Fill Green Hover",
+        "canonical": "#23935a",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
+      },
+      "green-wash": {
+        "role": "primary",
+        "displayName": "Green Wash",
+        "canonical": "rgba(76, 195, 138, 0.12)",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
+      },
+      "green-line": {
+        "role": "primary",
+        "displayName": "Green Line",
+        "canonical": "rgba(76, 195, 138, 0.42)",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Even Amber",
+        "canonical": "#e2ac46",
+        "tonalRamp": [
+          "#3d2a05",
+          "#5e420a",
+          "#8a5b00",
+          "#b07a12",
+          "#e2ac46",
+          "#ecc173",
+          "#f4d9a6",
+          "#fbf0da"
+        ]
+      },
+      "blue": {
         "role": "tertiary",
-        "displayName": "Signal Mint",
-        "canonical": "#75c99a",
-        "tonalRamp": ["#074433", "#0a5a43", "#2f805d", "#589774", "#75c99a", "#9bddb7", "#dff2e7", "#f0f3e8"]
+        "displayName": "Link Blue",
+        "canonical": "#74b4ff",
+        "tonalRamp": [
+          "#082a52",
+          "#0b4386",
+          "#0b63c9",
+          "#3d8be6",
+          "#74b4ff",
+          "#9ecbff",
+          "#c9e1ff",
+          "#ebf4ff"
+        ]
+      },
+      "mark-node": {
+        "role": "tertiary",
+        "displayName": "Route Node Mint",
+        "canonical": "#8fe0b4",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#0b0e12",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#10151b",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "#151b23",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Surface Top",
+        "canonical": "#1b2330",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "Code Ground",
+        "canonical": "#0d1217",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
       },
       "line": {
         "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "#d9d3c6",
-        "tonalRamp": ["#161d26", "#394651", "#656e79", "#736e66", "#aab5bf", "#d9d3c6", "#eee9dc", "#fffdf8"]
+        "displayName": "Hairline",
+        "canonical": "#222b36",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
       },
-      "warning": {
-        "role": "tertiary",
-        "displayName": "Review Amber",
-        "canonical": "#9b521b",
-        "tonalRamp": ["#2f1708", "#5b2d0d", "#794014", "#9b521b", "#bd7138", "#db9562", "#ffc184", "#ffe8d1"]
-      },
-      "dark-paper": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Night Paper",
-        "canonical": "#0d1117",
-        "tonalRamp": ["#071523", "#0d1117", "#111821", "#161d26", "#394651", "#74818c", "#c4ced6", "#edf3f7"]
+        "displayName": "Strong Hairline",
+        "canonical": "#364353",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#e8edf3",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Soft Text",
+        "canonical": "#a9b5c3",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "text-faint": {
+        "role": "neutral",
+        "displayName": "Faint Text",
+        "canonical": "#8492a3",
+        "tonalRamp": [
+          "#0b0e12",
+          "#0d1217",
+          "#10151b",
+          "#151b23",
+          "#1b2330",
+          "#364353",
+          "#8492a3",
+          "#e8edf3"
+        ]
+      },
+      "light-canvas": {
+        "role": "neutral",
+        "displayName": "Light Canvas",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#16202a",
+          "#47525e",
+          "#5f6b77",
+          "#b5bfc9",
+          "#d8dee4",
+          "#e4e9ee",
+          "#f6f8fa",
+          "#ffffff"
+        ]
+      },
+      "light-surface": {
+        "role": "neutral",
+        "displayName": "Light Surface",
+        "canonical": "#f6f8fa",
+        "tonalRamp": [
+          "#16202a",
+          "#47525e",
+          "#5f6b77",
+          "#b5bfc9",
+          "#d8dee4",
+          "#e4e9ee",
+          "#f6f8fa",
+          "#ffffff"
+        ]
+      },
+      "light-text": {
+        "role": "neutral",
+        "displayName": "Light Text",
+        "canonical": "#16202a",
+        "tonalRamp": [
+          "#16202a",
+          "#47525e",
+          "#5f6b77",
+          "#b5bfc9",
+          "#d8dee4",
+          "#e4e9ee",
+          "#f6f8fa",
+          "#ffffff"
+        ]
+      },
+      "light-green": {
+        "role": "primary",
+        "displayName": "Light Approval Green",
+        "canonical": "#137a46",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
+      },
+      "light-green-fill": {
+        "role": "primary",
+        "displayName": "Light Merge Fill Green",
+        "canonical": "#157a46",
+        "tonalRamp": [
+          "#0a3320",
+          "#11512f",
+          "#1b7f4b",
+          "#23935a",
+          "#4cc38a",
+          "#6fdba4",
+          "#a8ecc8",
+          "#e3f8ed"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Plain-language homepage and subpage statements."
+        "purpose": "Homepage PR title, read-page heads and the closing band; Archivo narrowed to wdth 84%."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section claims and featured use-case headings."
+        "purpose": "Timeline section heads, each followed by one sentence."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Merge box, release card and prose h2 headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The line under a page title."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Explanations and supporting prose."
+        "purpose": "Base text; descriptions cap at 70ch."
       },
       "label": {
-        "displayName": "Evidence Label",
-        "purpose": "Compact capability, step, and proof labels."
+        "displayName": "Label",
+        "purpose": "Nav, tabs, buttons, row titles, comment heads."
       },
-      "technical": {
-        "displayName": "Technical Evidence",
-        "purpose": "Paths, commands, ranks, and report metadata."
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Sidebar block headings and table headers, sentence case."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code, paths, commands, version tags and numeric results only."
       }
     },
-    "shadows": [
-      {
-        "name": "ambient-panel",
-        "value": "0 14px 38px rgba(10, 33, 59, 0.08)",
-        "purpose": "Dropdowns and established raised containers."
-      },
-      {
-        "name": "live-report",
-        "value": "0 18px 50px rgba(10, 33, 59, 0.08)",
-        "purpose": "The homepage interactive sample report only."
-      },
-      {
-        "name": "dark-ambient-panel",
-        "value": "0 20px 55px rgba(0, 0, 0, 0.36)",
-        "purpose": "Theme-equivalent lift on dark surfaces."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
-        "name": "state-standard",
-        "value": "180ms ease",
-        "purpose": "Color and border changes on buttons, links, and compact controls."
+        "name": "state-transition",
+        "value": "160ms ease",
+        "purpose": "Button background and border changes."
       },
       {
-        "name": "progress-reveal",
-        "value": "450ms cubic-bezier(0.2, 0.75, 0.25, 1)",
-        "purpose": "A short directional reveal for report progress only."
+        "name": "thread-in",
+        "value": "520ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The pinned line thread rises 6px and clip-reveals when the review updates."
       },
       {
         "name": "reduced-motion",
-        "value": "0.01ms",
-        "purpose": "Near-instant fallback for animations and transitions when reduced motion is requested."
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Global rule flattens animations and transitions to 0.01ms; the loop film pauses."
       }
     ],
     "breakpoints": [
       {
-        "name": "phone",
-        "value": "620px"
+        "name": "sidebar-stack",
+        "value": "1060px"
       },
       {
-        "name": "compact-editorial",
-        "value": "820px"
+        "name": "closing-stack",
+        "value": "960px"
       },
       {
-        "name": "mobile-navigation",
-        "value": "900px"
+        "name": "tablet",
+        "value": "860px"
       },
       {
-        "name": "stacked-feature",
-        "value": "1120px"
+        "name": "mobile",
+        "value": "640px"
       }
     ]
   },
@@ -133,111 +441,123 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The single strongest action in a section.",
-      "html": "<button class=\"ds-btn-primary\">Try the sample</button>",
-      "css": ".ds-btn-primary { min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 6px; background: var(--green); color: var(--paper-light); font: 620 14px/1 var(--font-body), Arial, sans-serif; cursor: pointer; transition: background 180ms ease, border-color 180ms ease; } .ds-btn-primary:hover { background: var(--green-dark); } .ds-btn-primary:active { background: var(--ink); } .ds-btn-primary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }"
+      "description": "The one green action in a cluster.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Install FixMap</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--green-fill, #1b7f4b) 70%, #000); background: var(--green-fill, #1b7f4b); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease; } .ds-btn-primary:hover { background: var(--green-fill-hover, #23935a); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus, #8fe0b4); outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Button",
+      "name": "Quiet Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "A bounded alternative action that remains visually subordinate.",
-      "html": "<button class=\"ds-btn-secondary\">Use it on my project</button>",
-      "css": ".ds-btn-secondary { min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 6px; background: transparent; color: var(--ink); font: 620 14px/1 var(--font-body), Arial, sans-serif; cursor: pointer; transition: background 180ms ease, color 180ms ease; } .ds-btn-secondary:hover, .ds-btn-secondary:active { background: var(--ink); color: var(--paper-light); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }"
+      "refersTo": "button-quiet",
+      "description": "Secondary action beside the primary.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Try it</a>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--line-strong, #364353); background: var(--surface-2, #151b23); color: var(--text, #e8edf3); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease; } .ds-btn-quiet:hover { background: var(--surface-3, #1b2330); border-color: var(--text-faint, #8492a3); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--focus, #8fe0b4); outline-offset: 3px; }"
     },
     {
-      "name": "Task Input",
+      "name": "Task Box",
       "kind": "input",
       "refersTo": "task-input",
-      "description": "A readable task-description field for the interactive report.",
-      "html": "<label class=\"ds-task-field\"><span>Describe the problem</span><textarea rows=\"3\">TOKEN_TTL_MINUTES is ignored.</textarea><small>Change the text, then run FixMap.</small></label>",
-      "css": ".ds-task-field { display: grid; gap: 6px; color: var(--ink-soft); font: 680 11px/1.4 var(--font-body), Arial, sans-serif; } .ds-task-field textarea { min-height: 82px; padding: 11px 12px; resize: vertical; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); color: var(--ink); font: 600 16px/1.38 var(--font-body), Arial, sans-serif; } .ds-task-field small { color: var(--ink-faint); font-size: 10.5px; font-weight: 400; } .ds-task-field textarea:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-color: var(--green); }"
+      "description": "Auto-growing textarea; a hidden ::after copy of data-value in the same grid cell sets the height.",
+      "html": "<div class=\"ds-grow\" data-value=\"TOKEN_TTL_MINUTES is ignored, reset links expire immediately\"><textarea rows=\"1\" aria-label=\"Task\">TOKEN_TTL_MINUTES is ignored, reset links expire immediately</textarea></div>",
+      "css": ".ds-grow { display: grid; min-width: 0; } .ds-grow::after { content: attr(data-value) \" \"; visibility: hidden; white-space: pre-wrap; } .ds-grow > textarea, .ds-grow::after { grid-area: 1 / 1 / 2 / 2; min-height: 38px; padding: 7px 10px; border: 1px solid var(--line-strong, #364353); border-radius: 6px; font: inherit; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; } .ds-grow > textarea { display: block; width: 100%; resize: none; overflow: hidden; background: var(--canvas, #0b0e12); color: var(--text, #e8edf3); } .ds-grow > textarea:focus { outline: none; border-color: var(--green, #4cc38a); box-shadow: 0 0 0 3px var(--green-wash, rgba(76, 195, 138, 0.12)); }"
     },
     {
-      "name": "Preset Chip",
+      "name": "Labels",
       "kind": "chip",
-      "refersTo": "preset-chip",
-      "description": "A compact example-task selector with an explicit pressed state.",
-      "html": "<button class=\"ds-preset-chip\" aria-pressed=\"true\">Password reset</button>",
-      "css": ".ds-preset-chip { min-height: 31px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--ink-soft); font: 620 10.5px/1.3 var(--font-body), Arial, sans-serif; cursor: pointer; } .ds-preset-chip:hover, .ds-preset-chip[aria-pressed=\"true\"] { border-color: var(--green); background: var(--mint-soft); color: var(--green-dark); } .ds-preset-chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }"
+      "refersTo": "label-chip",
+      "description": "Sidebar pills; the green variant marks Runs facts.",
+      "html": "<span class=\"ds-label\">Claude Code</span> <span class=\"ds-label ds-label-g\">no API key</span>",
+      "css": ".ds-label { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line-strong, #364353); color: var(--text, #e8edf3); background: var(--surface-2, #151b23); } .ds-label-g { border-color: var(--green-line, rgba(76, 195, 138, 0.42)); color: var(--green-strong, #6fdba4); background: var(--green-wash, rgba(76, 195, 138, 0.12)); }"
     },
     {
-      "name": "Primary Navigation",
+      "name": "PR Tabs",
       "kind": "nav",
-      "description": "Compact text navigation with green interaction states.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Primary navigation\"><a href=\"#\">Product</a><a href=\"#\" aria-current=\"page\">Use cases</a><a href=\"#\">Evidence</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 26px; color: var(--ink); font: 560 13px/1.4 var(--font-body), Arial, sans-serif; } .ds-nav a { color: inherit; text-decoration: none; transition: color 180ms ease; } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { color: var(--green); } .ds-nav a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }"
+      "refersTo": "nav-link",
+      "description": "Sticky tab strip with count pills; the current tab has a green underline.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"true\">Try it</a><a href=\"#\">How it works <span class=\"ds-count\">3</span></a><a href=\"#\">Checks <span class=\"ds-count\">4</span></a></nav>",
+      "css": ".ds-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line, #222b36); } .ds-tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px 11px; color: var(--text-soft, #a9b5c3); font-size: 14.5px; font-weight: 500; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; } .ds-tabs a:hover { color: var(--text, #e8edf3); border-bottom-color: var(--line-strong, #364353); } .ds-tabs a[aria-current=\"true\"] { color: var(--text, #e8edf3); border-bottom-color: var(--green, #4cc38a); font-weight: 600; } .ds-tabs a:focus-visible { outline: 2px solid var(--focus, #8fe0b4); outline-offset: 3px; border-radius: 6px; } .ds-count { min-width: 22px; padding: 0 7px; border-radius: 999px; background: var(--surface-3, #1b2330); color: var(--text-soft, #a9b5c3); font-size: 12px; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }"
     },
     {
-      "name": "Live Report",
+      "name": "Checks List",
       "kind": "custom",
-      "description": "The signature task-to-evidence product preview.",
-      "html": "<section class=\"ds-live-report\"><header>Try FixMap on a sample project</header><div><span>3. FIXMAP SHOWS</span><strong>Where to start</strong><dl><div><dt>File to check first</dt><dd><code>src/auth/reset.ts</code><small>Defines the task identifier.</small></dd></div><div><dt>Test to run</dt><dd><code>npm test -- reset</code></dd></div></dl></div><footer>Nothing you type is uploaded.</footer></section>",
-      "css": ".ds-live-report { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper-light); color: var(--ink); box-shadow: 0 18px 50px rgba(10, 33, 59, 0.08); font-family: var(--font-body), Arial, sans-serif; } .ds-live-report header, .ds-live-report footer { padding: 12px 16px; background: var(--paper-deep); color: var(--ink-faint); font-size: 11px; } .ds-live-report > div { padding: 24px 26px; } .ds-live-report > div > span { color: var(--green-dark); font: 650 10px/1.3 var(--font-mono), monospace; letter-spacing: 0.08em; } .ds-live-report strong { display: block; margin-top: 4px; font-size: 18px; } .ds-live-report dl { margin: 18px 0 0; border-top: 1px solid var(--line); } .ds-live-report dl > div { padding: 15px 0; display: grid; grid-template-columns: 124px 1fr; gap: 16px; border-bottom: 1px solid var(--line); } .ds-live-report dt { color: var(--green-dark); font-size: 12px; font-weight: 720; } .ds-live-report dd { margin: 0; } .ds-live-report code { color: var(--ink); font: 680 12.5px/1.4 var(--font-mono), monospace; } .ds-live-report small { display: block; margin-top: 3px; color: var(--ink-faint); font-size: 10.5px; } .ds-live-report:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 3px; }"
+      "refersTo": "comment",
+      "description": "Flat verdict rows inside one container, with mono results; unrun studies stay in the list.",
+      "html": "<div class=\"ds-checks\"><div class=\"ds-checks-head\"><strong>4 checks</strong><span>2 passed · 1 about even · 1 not run yet</span></div><div class=\"ds-check\"><svg viewBox=\"0 0 20 20\" class=\"ds-pass\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"currentColor\"/><path d=\"M6 10.5l2.6 2.5L14 7.5\" stroke=\"#0b0e12\" stroke-width=\"2\" fill=\"none\"/></svg><div><strong>Finds the file a real fix changed</strong><p>In its top 5 on projects it had never seen.</p></div><span class=\"ds-result\">n/40</span></div><div class=\"ds-check\"><svg viewBox=\"0 0 20 20\" class=\"ds-skip\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/></svg><div><strong>Saves your AI tool time, tokens or money</strong><p>Not measured yet, so no claim.</p></div><span class=\"ds-result ds-muted\">not run</span></div></div>",
+      "css": ".ds-checks { border: 1px solid var(--line-strong, #364353); border-radius: 8px; overflow: hidden; background: var(--surface, #10151b); color: var(--text, #e8edf3); } .ds-checks-head { display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 14px 18px; border-bottom: 1px solid var(--line, #222b36); background: var(--surface-2, #151b23); } .ds-checks-head span { color: var(--text-soft, #a9b5c3); font-size: 14.5px; } .ds-check { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 15px 18px; } .ds-check + .ds-check { border-top: 1px solid var(--line, #222b36); } .ds-check svg { width: 20px; height: 20px; margin-top: 2px; } .ds-pass { color: var(--green, #4cc38a); } .ds-skip { color: var(--text-faint, #8492a3); } .ds-check strong { display: block; font-weight: 600; } .ds-check p { margin: 2px 0 0; color: var(--text-soft, #a9b5c3); font-size: 15px; } .ds-result { font-family: var(--font-mono), ui-monospace, monospace; font-size: 13.5px; white-space: nowrap; padding-top: 2px; } .ds-muted { color: var(--text-soft, #a9b5c3); }"
     },
     {
-      "name": "Use-Case Output Panel",
+      "name": "Copy Command",
       "kind": "custom",
-      "description": "A dark proof panel for genuine sample output.",
-      "html": "<section class=\"ds-use-case-output\"><p>Real output from the sample project</p><dl><div><dt>File to check first</dt><dd><code>src/auth/reset.ts</code></dd></div><div><dt>Test to run</dt><dd><code>npm test -- reset</code></dd></div></dl><small>This is genuine FixMap output.</small></section>",
-      "css": ".ds-use-case-output { padding: 28px 30px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--navy); color: var(--on-dark); font-family: var(--font-body), Arial, sans-serif; } .ds-use-case-output > p { margin: 0 0 18px; color: var(--mint); font-size: 13px; font-weight: 700; } .ds-use-case-output dl { margin: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); } .ds-use-case-output dl > div { padding: 14px 0; display: grid; grid-template-columns: 180px 1fr; gap: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); } .ds-use-case-output dt { color: var(--mint); font-size: 12px; font-weight: 680; } .ds-use-case-output dd { margin: 0; } .ds-use-case-output code { color: var(--on-dark); font: 600 13px/1.45 var(--font-mono), monospace; } .ds-use-case-output small { display: block; margin-top: 17px; color: #adbac5; font-size: 11px; line-height: 1.5; }"
+      "refersTo": "copy-command",
+      "description": "Mono command with a divided copy button.",
+      "html": "<div class=\"ds-copy\"><code>npx -y @aryam/fixmap@latest plan</code><button type=\"button\">Copy</button></div>",
+      "css": ".ds-copy { display: flex; align-items: stretch; border: 1px solid var(--line-strong, #364353); border-radius: 6px; background: var(--code-bg, #0d1217); overflow: hidden; } .ds-copy code { flex: 1; min-width: 0; padding: 11px 14px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 14px; color: var(--text, #e8edf3); white-space: pre; overflow-x: auto; } .ds-copy button { display: inline-flex; align-items: center; padding: 0 14px; border: 0; border-left: 1px solid var(--line-strong, #364353); background: var(--surface-2, #151b23); color: var(--text-soft, #a9b5c3); font-size: 13.5px; font-weight: 600; cursor: pointer; } .ds-copy button:hover { color: var(--text, #e8edf3); background: var(--surface-3, #1b2330); } .ds-copy button:focus-visible { outline: 2px solid var(--focus, #8fe0b4); outline-offset: -2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Evidence Ledger",
-    "overview": "FixMap feels like a clear technical record, not an abstract AI promise. Warm paper surfaces, dark navy proof bands, disciplined rules, and compact report artifacts make the product approachable while keeping its repository-grounded character visible.\n\nThe visual system is restrained, legible, and evidence-first. Large plain-language headings establish the story; genuine files, tests, commands, and uncertainty appear in denser mono-set structures. Decoration stays subordinate to comprehension, and every expressive treatment should strengthen trust in what FixMap can actually show.",
+    "northStar": "The Code Review",
+    "overview": "The site is a pull request under review. The homepage title is the PR title (with the release number in faint type where a PR number would sit), a green \"Ready to review\" state pill sits under it, a sticky tab strip (Try it / How it works / Checks / Use it) stands in for the PR tabs, and everything below is one review conversation: the visitor's task, then FixMap's review comment with a thread pinned under the matching line of code, then How it works, Checks and Merge as further events on the same timeline. A right sidebar carries the reviewer, check summary, labels and live npm activity, the way a PR sidebar does. The read pages (Docs, Evidence, Changelog) stay in the same world as files and releases: a mono file-view header over prose, release tags beside release cards.\n\nThe material is a code host's: near-black canvas (dark is the default; a light theme remaps the same roles), hairline borders, flat stepped surfaces, one green for approval and action, amber for \"about even\" and caution, faint grey for \"not run\". Density is a developer tool's, not a marketing page's: 14 to 16px working text, tight rows, numbers in tabular figures. Display type is Archivo pulled narrow on its width axis, so headlines read condensed and firm without a second display family.\n\nThe honesty of a review is part of the look. Checks show the about-even result and the unrun study in the same list as the passes, at the same weight, and the status icons carry the verdict rather than decoration.",
     "keyCharacteristics": [
-      "Warm paper foundation with a navy-and-mint identity.",
-      "Editorial hierarchy paired with compact technical evidence.",
-      "Rules and tonal bands organize content more often than floating cards.",
-      "Real product output is the signature visual proof.",
-      "Light and dark themes preserve the same semantic roles and contrast hierarchy."
+      "One continuous review timeline with avatars on a 2px rail.",
+      "Flat rows separated by hairlines inside a single bordered container; no cards nested in cards.",
+      "Green means approved or primary action; amber means about even or careful; faint grey means not run.",
+      "Archivo on the wdth axis (84% to 100%) for all text; Fragment Mono only for code, paths and numeric results.",
+      "Dark default with a full light remap on `data-theme=\"light\"`."
     ],
     "rules": [
       {
-        "name": "The Proof Band Rule",
-        "body": "Use navy as a deliberate evidence surface, not as a general decorative background.",
+        "name": "The Verdict Color Rule",
+        "body": "Green, amber and faint grey are check verdicts (pass, about even, not run). Use them for state, not decoration, and never paint an unrun or uncertain result red.",
         "section": "colors"
       },
       {
-        "name": "The Mint Signal Rule",
-        "body": "Mint marks confirmed structure, progress, or action; it does not become a broad page wash.",
+        "name": "The White-On-Fill Rule",
+        "body": "Anything filled with `green-fill` carries white text and a border mixed 70% toward black. Tinted green surfaces use `green-wash` with `green-strong` text instead.",
         "section": "colors"
       },
       {
-        "name": "The Two-Voice Rule",
-        "body": "Use Geist for the explanation and Geist Mono for the evidence; do not set long explanatory paragraphs in mono.",
+        "name": "The Mono Means Code Rule",
+        "body": "Fragment Mono appears only on code, file paths, commands, version tags and numeric results (such as a check's `n/40`). Sidebar numbers, counts in prose and the title's release number stay in Archivo with tabular figures.",
         "section": "typography"
       },
       {
-        "name": "The Explanation-Then-Evidence Rule",
-        "body": "Lead with the plain-language claim, then place the denser report or proof beside it on wide screens and immediately after it on narrow screens.",
+        "name": "The Narrow-Up Rule",
+        "body": "Width tightens as size grows: display 84%, headline 86%, titles 88% to 92%, small labels 100%. Small labels are never uppercased or letter-spaced to pass as headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Timeline Rule",
+        "body": "Above 1060px the demo rail runs to the bottom of its block and the lower rail starts 24px above its own top, so they read as one line from the task to the merge. At 1060px and below the sidebar stacks between them (two columns, one column at 640px) and the line breaks around it on purpose. Do not \"fix\" that gap on narrow screens.",
         "section": "layout"
       },
       {
-        "name": "The Flat-By-Default Rule",
-        "body": "A new section begins with rules, spacing, and tonal contrast; add shadow only when the surface is interactive, transient, or meaningfully raised.",
+        "name": "The Flat Review Rule",
+        "body": "Surfaces never lift. Emphasis is a green border or a green wash, not a shadow.",
         "section": "elevation"
       },
       {
-        "name": "The Bounded Utility Rule",
-        "body": "Rounded shapes identify controls and discrete evidence surfaces; editorial rows remain mostly open and are separated by rules.",
+        "name": "The Flat Rows Rule",
+        "body": "A container is one 8px bordered box and its contents are rows split by 1px `line` hairlines. Commits, checks, status rows, review items and sidebar blocks all follow this. The only nested boxes are the diff file inside the review comment and the thread inside the diff, because that is what a code review shows.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do explain the product in plain Geist copy before introducing compact mono-set evidence.",
-      "Do use genuine paths, tests, commands, and uncertainty as the primary visual proof.",
-      "Do use ruled editorial lists for repeated workflows and use cases.",
-      "Do preserve visible focus, reduced-motion behavior, semantic headings, and a no-overflow layout at a 390px viewport.",
-      "Do keep light and dark themes semantically aligned: paper, ink, green action, mint signal, and structural rules."
+      "Do add new homepage content as a timeline event (avatar plus one container) on the existing rail.",
+      "Do separate rows with 1px `line` hairlines inside one 8px `line-strong` container.",
+      "Do show about-even and unrun checks in the same list as passes, labeled plainly.",
+      "Do define every new color as a role in both `:root[data-theme=\"dark\"]` and `[data-theme=\"light\"]`.",
+      "Do use Fragment Mono for code, paths, commands, version tags and numeric results, and tabular figures for numbers in Archivo.",
+      "Do keep motion short and functional (160ms state transitions, the 520ms thread reveal) and let the global `prefers-reduced-motion` rule flatten it.",
+      "Do space the shell with `padding-inline` and give vertical spacing to the section itself."
     ],
     "donts": [
-      "Don't turn every section into a floating card or add shadow to static editorial content.",
-      "Don't use navy or mint as unbounded decoration; both colors carry specific proof and signal roles.",
-      "Don't present unmeasured outcomes, invented customers, or generic AI imagery as product evidence.",
-      "Don't let technical vocabulary or mono typography precede the plain-language explanation on first-contact surfaces.",
-      "Don't replace honest empty or uncertain states with fabricated confident output."
+      "Don't claim token, time or cost savings, or show invented customers, testimonials or success rates in any check, label or stat; an unmeasured study stays \"not run\".",
+      "Don't add drop shadows or hover lift; the build has none.",
+      "Don't nest bordered cards inside bordered cards beyond the diff-in-comment and thread-in-diff pattern.",
+      "Don't set headings, labels, buttons or prose in mono.",
+      "Don't put uppercase tracked kicker labels above headings; a section head is a heading and one sentence.",
+      "Don't use red for \"not run\" or \"about even\", or blue for anything but inline links.",
+      "Don't join the two timeline rails below 1060px."
     ]
   }
 }
