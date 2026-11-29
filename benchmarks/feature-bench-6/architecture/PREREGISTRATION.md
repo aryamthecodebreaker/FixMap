@@ -17,7 +17,7 @@ is added, removed or edited after `cases.json` is committed.
 
 Pinned, run only in the Linux workflow (`.github/workflows/heldout-eval.yml`):
 
-- Go: `go list -e -json ./...` for each go.mod (GOOS linux, darwin and windows unioned; Imports,
+- Go: `go list -e -json ./...` for each go.mod (linux, darwin, windows, js/wasm and wasip1/wasm unioned; Imports,
   TestImports and XTestImports), at package-folder level, since a Go import names a package.
 - Python: grimp 3.19 over the top-level packages that hold an `__init__.py` (root or `src/`), file
   level, `TYPE_CHECKING` imports included.

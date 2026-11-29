@@ -99,6 +99,21 @@ describe("buildImportGraph", () => {
     expect(graph.importedBy.get("unrelated/tokens.py")).toBeUndefined();
   });
 
+  it("links `from pkg import submodule` to the submodule, and to pkg/__init__.py only for package names", () => {
+    const graph = buildImportGraph([
+      codeFile("agent/backends/cloak.py", "from agent.runtime import state, tools\nfrom agent.runtime.result import Error\n"),
+      codeFile("agent/backends/other.py", "from agent.runtime import state, VERSION\nfrom agent.runtime import *\n"),
+      codeFile("agent/runtime/__init__.py", "VERSION = 1\n"),
+      codeFile("agent/runtime/state.py", "x = 1\n"),
+      codeFile("agent/runtime/tools.py", "x = 1\n"),
+      codeFile("agent/runtime/result.py", "class Error(Exception): pass\n")
+    ]);
+    expect([...(graph.imports.get("agent/backends/cloak.py") ?? [])].sort())
+      .toEqual(["agent/runtime/result.py", "agent/runtime/state.py", "agent/runtime/tools.py"]);
+    expect([...(graph.imports.get("agent/backends/other.py") ?? [])].sort())
+      .toEqual(["agent/runtime/__init__.py", "agent/runtime/state.py"]);
+  });
+
   it("resolves Python relative, package, and imported-module relationships", () => {
     const files = [
       codeFile("services/auth/app/api/reset.py", [

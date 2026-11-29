@@ -287,13 +287,21 @@ function resolvePythonImport(fromPath: string, imported: LanguageImport, resolve
     roots = [modulePath, `src/${modulePath}`];
   }
 
-  const memberRoots = imported.importedNames
-    .filter((name) => name !== "*")
-    .flatMap((name) => roots.map((root) => root ? `${root}/${name}` : name));
+  // `from pkg import a, b` depends on the submodules pkg/a and pkg/b when they exist. It depends on
+  // pkg/__init__.py only when some name is not a submodule (a star import, or a name the package
+  // itself defines), which is how import-graph tools such as grimp record it.
   const targets = new Set<string>();
-  for (const root of [...memberRoots, ...roots]) {
-    for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch)) {
-      targets.add(candidate);
+  let needsPackage = imported.importedNames.length === 0;
+  for (const name of imported.importedNames) {
+    const memberTargets = name === "*"
+      ? []
+      : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, !relativeMatch));
+    if (memberTargets.length === 0) needsPackage = true;
+    for (const candidate of memberTargets) targets.add(candidate);
+  }
+  if (needsPackage) {
+    for (const root of roots) {
+      for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch)) targets.add(candidate);
     }
   }
   return [...targets].sort((a, b) => a.localeCompare(b));

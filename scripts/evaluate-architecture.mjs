@@ -2,8 +2,8 @@
 // Feature bench 6, architecture drift: compares `fixmap history --from <parent> --to <commit>` with
 // the drift between two import graphs built by independent tools at the same two commits.
 //
-//   Go:                 `go list -e -json ./...` for every go.mod (GOOS linux, darwin and windows
-//                       unioned; Imports, TestImports and XTestImports), compared at package-folder
+//   Go:                 `go list -e -json ./...` for every go.mod (linux, darwin, windows, js/wasm
+//                       and wasip1/wasm unioned; Imports, TestImports and XTestImports), compared at package-folder
 //                       level because Go imports name packages, not files. Same-folder edges drop.
 //   Python:             grimp 3.19 (scripts/architecture-reference/python-graph.py), file level.
 //   TypeScript and JS:  dependency-cruiser 18.7.2 with TypeScript 5.9.3, file level, type-only
@@ -35,7 +35,8 @@ const set = option("--set", "architecture");
 const limit = Number(option("--limit", "0"));
 const benchDir = resolve(`benchmarks/feature-bench-6/${set}`);
 const frozen = JSON.parse(readFileSync(join(benchDir, "cases.json"), "utf8"));
-const cases = frozen.cases.filter((entry) => split === "all" || entry.split === split).slice(0, limit > 0 ? limit : undefined);
+const kinds = option("--kinds", "go,python,typescript,javascript").split(",");
+const cases = frozen.cases.filter((entry) => (split === "all" || entry.split === split) && kinds.includes(entry.kind)).slice(0, limit > 0 ? limit : undefined);
 const CLI = resolve("packages/cli/dist/cli.js");
 const TOOLS = resolve(process.env.ARCH_TOOLS ?? join(tmpdir(), "fixmap-arch-tools"));
 const PYTHON = process.env.PYTHON ?? "python3";
@@ -46,6 +47,10 @@ const excludedPath = (path) => path.split("/").slice(0, -1).some((segment) => EX
 const DEPCRUISE_EXCLUDE = `(^|/)(${[...EXCLUDED].map((name) => name.replace(/\./g, "\\.")).join("|")})/`;
 const JS_SOURCE = /\.(?:[cm]?[jt]sx?|vue|svelte)$/;
 
+function failure(result) {
+  const lines = `${result.stderr || ""}\n${result.stdout || ""}`.split("\n").map((line) => line.trim()).filter(Boolean);
+  return (lines.find((line) => /error/i.test(line)) ?? lines[0] ?? `exit ${result.status}`).slice(0, 300);
+}
 function run(command, commandArgs, options = {}) {
   const result = spawnSync(command, commandArgs, { encoding: "utf8", maxBuffer: 1024 * 1024 * 1024, timeout: 900_000, ...options });
   if (result.error) throw result.error;
@@ -68,10 +73,10 @@ function goReference(dir) {
   const dirOf = new Map();
   const imports = new Map();
   for (const moduleDir of modules) {
-    for (const goos of ["linux", "darwin", "windows"]) {
+    for (const [goos, goarch] of [["linux", "amd64"], ["darwin", "arm64"], ["windows", "amd64"], ["js", "wasm"], ["wasip1", "wasm"]]) {
       const result = run("go", ["list", "-e", "-json", "./..."], {
         cwd: moduleDir,
-        env: { ...process.env, GOOS: goos, GOFLAGS: "-mod=mod", GOWORK: "off", CGO_ENABLED: "0" }
+        env: { ...process.env, GOOS: goos, GOARCH: goarch, GOFLAGS: "-mod=mod", GOWORK: "off", CGO_ENABLED: "0" }
       });
       for (const pkg of parseConcatenatedJson(result.stdout)) {
         if (!pkg.ImportPath || !pkg.Dir) continue;
@@ -115,7 +120,7 @@ function parseConcatenatedJson(text) {
 
 function pythonReference(dir) {
   const result = run(PYTHON, [PY_GRAPH, dir]);
-  if (result.status !== 0) throw new Error(`grimp failed: ${(result.stderr || "").trim().split("\n").slice(-1)[0]}`);
+  if (result.status !== 0) throw new Error(`grimp failed: ${failure(result)}`);
   const parsed = JSON.parse(result.stdout);
   if (parsed.scope.length === 0) throw new Error("no Python packages with __init__.py");
   return { scope: new Set(parsed.scope), edges: new Set(parsed.edges.map(([from, to]) => `${from}\t${to}`)) };
@@ -126,7 +131,7 @@ function jsReference(dir) {
   const tsconfig = existsSync(join(dir, "tsconfig.json")) ? ["--ts-config", "tsconfig.json"] : [];
   const result = run(process.execPath, [bin, "--no-config", "--output-type", "json", "--ts-pre-compilation-deps",
     "--exclude", DEPCRUISE_EXCLUDE, "--do-not-follow", "node_modules", ...tsconfig, "."], { cwd: dir });
-  if (!result.stdout.trim().startsWith("{")) throw new Error(`dependency-cruiser failed: ${(result.stderr || "").trim().split("\n").slice(-1)[0]}`);
+  if (!result.stdout.trim().startsWith("{")) throw new Error(`dependency-cruiser failed: ${failure(result)}`);
   const parsed = JSON.parse(result.stdout);
   const scope = new Set();
   const edges = new Set();
@@ -224,7 +229,7 @@ for (const [repo, entries] of byRepo) {
         }
         const history = run(process.execPath, [CLI, "history", "--repo", dir, "--from", entry.before, "--to", entry.after,
           "--format", "json", "--no-policy", "--no-cache"]);
-        if (history.status !== 0) throw new Error(`fixmap history failed: ${(history.stderr || "").trim().split("\n")[0]}`);
+        if (history.status !== 0) throw new Error(`fixmap history failed: ${failure(history)}`);
         const report = JSON.parse(history.stdout);
         const byRoot = {
           before: splitByRoot(fixmapEdges(entry.kind, report.from.snapshot.edges, reference.before.scope), roots.before, entry.kind),
