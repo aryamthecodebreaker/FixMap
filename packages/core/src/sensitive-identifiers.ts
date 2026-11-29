@@ -85,7 +85,9 @@ export function taintedNames(text: string): Set<string> {
   });
   for (let pass = 0; pass < 2 && tainted.size < MAX_TAINTED; pass += 1) {
     for (const { names, value } of assignments) {
-      if (!argumentsCarrySecret(value, tainted) && !argumentsLogWholeObject(value)) continue;
+      // Only carriers that almost always hold credentials taint a name; config/options/req appear in
+      // so many assignments that following them doubled the flagged share on development run 8.
+      if (!argumentsCarrySecret(value, tainted) && !carriesCredentialObject(value)) continue;
       for (const name of names) if (tainted.size < MAX_TAINTED) tainted.add(name);
     }
   }
@@ -112,4 +114,14 @@ export function argumentsLogWholeObject(argumentsText: string): boolean {
   if (passedWhole) return true;
   // A dump format applied to a carrier: "%+v" with cfg, JSON.stringify(options), repr(settings).
   return WHOLE_DUMP.test(argumentsText) && (code.match(/[A-Za-z_$][\w$]*/g) ?? []).some((name) => CREDENTIAL_CARRIERS.has(name.toLowerCase()));
+}
+
+const CREDENTIAL_OBJECTS = new Set(["headers", "header", "environ", "env", "session", "auth", "credentials", "creds", "secrets"]);
+
+/** A value that is, or is a member of, an object that almost always holds credentials (resp.headers, os.environ). */
+function carriesCredentialObject(value: string): boolean {
+  if (ENVIRONMENT_DUMP.test(value)) return true;
+  const code = value.replace(STRING_LITERAL, " ");
+  return (code.match(/[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*/g) ?? [])
+    .some((expression) => CREDENTIAL_OBJECTS.has(expression.split(".").pop()!.toLowerCase()));
 }

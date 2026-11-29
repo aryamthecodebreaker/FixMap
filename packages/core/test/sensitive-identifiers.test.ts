@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { argumentsCarrySecret, argumentsLogWholeObject, isSensitiveIdentifier } from "../src/sensitive-identifiers.js";
+import { argumentsCarrySecret, argumentsLogWholeObject, isSensitiveIdentifier, taintedNames } from "../src/sensitive-identifiers.js";
 
 // Head-noun rule after ClueFinder (Nan et al., NDSS 2018) and the veto idea of CodeQL's
 // SensitiveDataHeuristics: a secret word counts only as the last word of a name, and names that
@@ -55,4 +55,14 @@ describe("whole-object logging", () => {
 
   it.each(['"listening on %s", addr)', 'user.id)', '"request failed: %v", err)', 'JSON.stringify(result))'])(
     "does not count %s", (text) => expect(argumentsLogWholeObject(text)).toBe(false));
+});
+
+describe("tainted names", () => {
+  it("follows a credential object through two assignments", () => {
+    expect([...taintedNames("msg_args = (resp, resp.text, resp.headers)\nfinal = msg_args")]).toEqual(["msg_args", "final"]);
+  });
+
+  it("does not taint names assigned from ordinary configuration", () => {
+    expect([...taintedNames("cfg = load_config()\nopts = { verbose: true }\nport = options.port")]).toEqual([]);
+  });
 });
