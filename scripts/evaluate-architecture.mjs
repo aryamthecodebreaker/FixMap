@@ -7,8 +7,8 @@
 //                       level because Go imports name packages, not files. Same-folder edges drop.
 //   Python:             grimp 3.19 (scripts/architecture-reference/python-graph.py), file level.
 //   TypeScript and JS:  dependency-cruiser 18.7.2 with TypeScript 5.9.3, file level, type-only
-//                       imports included (--ts-pre-compilation-deps), the repository's root
-//                       tsconfig.json when present.
+//                       imports included (--ts-pre-compilation-deps), run from the root and from
+//                       every folder with its own tsconfig.json (aliases), edges unioned.
 //
 // Scope: an edge counts only when both ends are units the reference tool analysed at that commit
 // (FixMap edges into files the reference never saw are left out, and so are reference edges into
@@ -20,7 +20,7 @@
 // so cross-root edges are counted separately as a diagnostic, never scored.
 // A case is unavailable when a reference tool or FixMap fails at either commit.
 //
-// Usage: node scripts/evaluate-architecture.mjs --split development|held-out|all [--set architecture] [--limit N]
+// Usage: node scripts/evaluate-architecture.mjs --split development|held-out|all [--set architecture] [--kinds go,...] [--limit N]
 // Needs: ARCH_TOOLS=<dir with node_modules/dependency-cruiser>, PYTHON=<python with grimp>, go.
 // Bench tooling only (the Linux held-out workflow); it adds nothing to the FixMap product.
 import { execFileSync, spawnSync } from "node:child_process";
@@ -126,26 +126,49 @@ function pythonReference(dir) {
   return { scope: new Set(parsed.scope), edges: new Set(parsed.edges.map(([from, to]) => `${from}\t${to}`)) };
 }
 
+// dependency-cruiser takes one tsconfig per run, and path aliases (`@/components/...`) live in the
+// tsconfig of each app in a monorepo. So it runs once from the repository root (with the root
+// tsconfig when there is one) and once more from every other folder holding a tsconfig.json (at
+// most 25, shallowest first), each with its own; edges are unioned. A tsconfig dependency-cruiser
+// cannot use (for example a solution file whose "files" list is empty) is retried without it.
+const MAX_NESTED_TSCONFIGS = 25;
 function jsReference(dir) {
   const bin = join(TOOLS, "node_modules", "dependency-cruiser", "bin", "dependency-cruiser.mjs");
-  const tsconfig = existsSync(join(dir, "tsconfig.json")) ? ["--ts-config", "tsconfig.json"] : [];
-  const result = run(process.execPath, [bin, "--no-config", "--output-type", "json", "--ts-pre-compilation-deps",
-    "--exclude", DEPCRUISE_EXCLUDE, "--do-not-follow", "node_modules", ...tsconfig, "."], { cwd: dir });
-  if (!result.stdout.trim().startsWith("{")) throw new Error(`dependency-cruiser failed: ${failure(result)}`);
-  const parsed = JSON.parse(result.stdout);
+  const nested = git(dir, "ls-files").split("\n")
+    .filter((path) => posix.basename(path) === "tsconfig.json" && path !== "tsconfig.json" && !excludedPath(path))
+    .map((path) => posix.dirname(path))
+    .sort((a, b) => a.split("/").length - b.split("/").length || a.localeCompare(b))
+    .slice(0, MAX_NESTED_TSCONFIGS);
   const scope = new Set();
   const edges = new Set();
   const inRepo = (path) => typeof path === "string" && !path.startsWith("..") && !posix.isAbsolute(path) &&
     JS_SOURCE.test(path) && !excludedPath(path) && existsSync(join(dir, path));
-  for (const module of parsed.modules ?? []) {
-    if (!inRepo(module.source)) continue;
-    scope.add(module.source);
-  }
-  for (const module of parsed.modules ?? []) {
-    if (!scope.has(module.source)) continue;
-    for (const dependency of module.dependencies ?? []) {
-      if (dependency.couldNotResolve || dependency.coreModule || !scope.has(dependency.resolved) || dependency.resolved === module.source) continue;
-      edges.add(`${module.source}\t${dependency.resolved}`);
+  const cruise = (folder) => {
+    const cwd = folder === "." ? dir : join(dir, folder);
+    const attempts = existsSync(join(cwd, "tsconfig.json")) ? [["--ts-config", "tsconfig.json"], []] : [[]];
+    let result;
+    for (const tsconfig of attempts) {
+      result = run(process.execPath, [bin, "--no-config", "--output-type", "json", "--ts-pre-compilation-deps",
+        "--exclude", DEPCRUISE_EXCLUDE, "--do-not-follow", "node_modules", ...tsconfig, "."], { cwd });
+      if (result.stdout.trim().startsWith("{")) return JSON.parse(result.stdout);
+    }
+    if (folder === ".") throw new Error(`dependency-cruiser failed: ${failure(result)}`);
+    return undefined;
+  };
+  for (const folder of [".", ...nested]) {
+    const parsed = cruise(folder);
+    if (!parsed) continue;
+    const fromRoot = (path) => typeof path === "string" ? posix.normalize(folder === "." ? path : posix.join(folder, path)) : path;
+    const modules = (parsed.modules ?? []).map((module) => ({ ...module, source: fromRoot(module.source) }));
+    for (const module of modules) if (inRepo(module.source)) scope.add(module.source);
+    for (const module of modules) {
+      if (!scope.has(module.source)) continue;
+      for (const dependency of module.dependencies ?? []) {
+        const resolved = fromRoot(dependency.resolved);
+        if (dependency.couldNotResolve || dependency.coreModule || !inRepo(resolved) || resolved === module.source) continue;
+        scope.add(resolved);
+        edges.add(`${module.source}\t${resolved}`);
+      }
     }
   }
   if (scope.size === 0) throw new Error("dependency-cruiser found no modules");

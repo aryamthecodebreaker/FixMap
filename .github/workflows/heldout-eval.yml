@@ -6,7 +6,8 @@ name: Held-out evaluation
 # eval/feature-bench-2 for the second real-world feature bench, or eval/contracts-development and
 # eval/contracts-held-out for feature bench 3's API-contract cases, or eval/sensitive-development and
 # eval/sensitive-held-out for its sensitive-data cases, or eval/architecture-development and
-# eval/architecture-held-out for feature bench 6's architecture-drift cases.
+# eval/architecture-held-out for feature bench 6's architecture-drift cases (eval/architecture-all
+# reruns every case of the first set as development; eval/architecture-<n> runs a later set once).
 on:
   push:
     branches: ["eval/**"]
@@ -31,7 +32,7 @@ jobs:
             echo "kind=contracts" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" == "sensitive-development" || "$suite" == "sensitive-held-out" ]]; then
             echo "kind=sensitive" >> "$GITHUB_OUTPUT"
-          elif [[ "$suite" == "architecture-development" || "$suite" == "architecture-held-out" ]]; then
+          elif [[ "$suite" =~ ^architecture-(development|held-out|all|[0-9]+)$ ]]; then
             echo "kind=architecture" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^feature-bench(-[0-9]+)?$ ]] && [[ -f "benchmarks/feature-bench/PREREGISTRATION${suite#feature-bench}.md" ]]; then
             echo "kind=features" >> "$GITHUB_OUTPUT"
@@ -76,7 +77,12 @@ jobs:
               node scripts/evaluate-contracts.mjs --split "${suite#contracts-}" 2>&1 | tee evaluation.log
             fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "architecture" ]]; then
-            node scripts/evaluate-architecture.mjs --split "${GITHUB_REF_NAME#eval/architecture-}" 2>&1 | tee evaluation.log
+            suite="${GITHUB_REF_NAME#eval/}"
+            if [[ "$suite" =~ ^architecture-[0-9]+$ ]]; then
+              node scripts/evaluate-architecture.mjs --set "$suite" --split all 2>&1 | tee evaluation.log
+            else
+              node scripts/evaluate-architecture.mjs --split "${suite#architecture-}" 2>&1 | tee evaluation.log
+            fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "sensitive" ]]; then
             node scripts/evaluate-sensitive.mjs --split "${GITHUB_REF_NAME#eval/sensitive-}" 2>&1 | tee evaluation.log
           elif [[ "${{ steps.suite.outputs.kind }}" == "features" ]]; then

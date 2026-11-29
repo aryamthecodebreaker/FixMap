@@ -2,7 +2,7 @@
 
 Usage: python python-graph.py <checkout-dir>
 Prints JSON: {"scope": [file, ...], "edges": [[from_file, to_file], ...]} with repository-relative
-POSIX paths. Packages are the top-level folders (at the root or under src/) that hold an
+POSIX paths. Packages are the top-level folders (at any depth, e.g. packages/x/src/x) that hold an
 __init__.py, outside the excluded folders. Every module grimp finds in them is in scope; an edge is
 a direct import between two of those modules, including imports under `if TYPE_CHECKING:`.
 Bench tooling only: it is not part of FixMap.
@@ -19,15 +19,22 @@ EXCLUDED = {".cache", ".git", ".venv", "node_modules", ".idea", ".netlify", ".ne
 
 def main() -> None:
     root = os.path.abspath(sys.argv[1])
-    packages: dict[str, str] = {}
-    for base in (root, os.path.join(root, "src")):
-        if not os.path.isdir(base):
+    # A top-level package is any folder holding an __init__.py whose parent does not, at any depth
+    # outside the excluded and hidden folders (packages/x/src/x counts). Two packages with the same
+    # name cannot both be imported, so the shallowest path wins (then the lexicographically first).
+    found: list[tuple[int, str, str]] = []
+    for current, folders, files in os.walk(root):
+        folders[:] = sorted(name for name in folders if name not in EXCLUDED and not name.startswith("."))
+        if current == root or "__init__.py" not in files:
             continue
-        for name in sorted(os.listdir(base)):
-            path = os.path.join(base, name)
-            if (name.isidentifier() and name not in EXCLUDED and name not in packages
-                    and os.path.isfile(os.path.join(path, "__init__.py"))):
-                packages[name] = base
+        parent = os.path.dirname(current)
+        name = os.path.basename(current)
+        if name.isidentifier() and not os.path.isfile(os.path.join(parent, "__init__.py")):
+            found.append((os.path.relpath(current, root).count(os.sep), current, name))
+            folders[:] = []
+    packages: dict[str, str] = {}
+    for _depth, path, name in sorted(found):
+        packages.setdefault(name, os.path.dirname(path))
     if not packages:
         print(json.dumps({"scope": [], "edges": [], "packages": []}))
         return

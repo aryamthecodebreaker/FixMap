@@ -26,7 +26,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const args = process.argv.slice(2);
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : "benchmarks/feature-bench-6/architecture/cases.json";
@@ -85,7 +85,7 @@ function usedRepositories() {
     for (const name of readdirSync(dir)) {
       const path = join(dir, name);
       if (statSync(path).isDirectory()) walk(path);
-      else if (name.endsWith(".json") && !path.replaceAll("\\", "/").includes("feature-bench-6/")) {
+      else if (name.endsWith(".json") && resolve(path) !== resolve(out)) {
         try { visit(JSON.parse(readFileSync(path, "utf8"))); } catch { /* not a benchmark file */ }
       }
     }
@@ -160,7 +160,7 @@ for (const [kind, rule] of Object.entries(KINDS)) {
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, `${JSON.stringify({
-  benchmark: "feature-bench-6/architecture",
+  benchmark: dirname(out).replaceAll("\\", "/").replace(/^.*benchmarks\//, ""),
   frozenAt: new Date().toISOString(),
   rules: "scripts/build-architecture-cases.mjs header",
   excludedRepositoryCount: used.size,
