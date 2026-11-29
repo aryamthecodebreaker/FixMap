@@ -252,10 +252,25 @@ function compareSurface(before: ContractSurface, after: ContractSurface, changes
   }
   for (const [key, entry] of afterEntries) {
     if (beforeEntries.has(key)) continue;
-    const compatibility = additionCompatibility(entry);
+    // Required inputs of an operation or type that is itself new break no existing client.
+    const parent = parentKey(entry);
+    const compatibility = parent && !beforeEntries.has(parent) ? "compatible" : additionCompatibility(entry);
     changes.push(contractChange(before, after, "entry-added", compatibility,
       additionReason(entry), entry));
   }
+}
+
+/** The operation an argument belongs to, or the type a field belongs to (OpenAPI/AsyncAPI/JSON Schema keys). */
+function parentKey(entry: ContractEntry): string | undefined {
+  if (entry.role === "argument") {
+    const match = /^argument:(.+):[^:]+:[^:]+$/.exec(entry.key);
+    return match ? `operation:${match[1]}` : undefined;
+  }
+  if (entry.role === "required-field" || entry.role === "field") {
+    const match = /^field:([^.#]+)\./.exec(entry.key);
+    return match ? `type:${match[1]}` : undefined;
+  }
+  return undefined;
 }
 
 function contractChange(
@@ -433,6 +448,7 @@ function parseOpenApiJson(root: Record<string, unknown>): { name?: string; entri
         const signature = scalarSignature(recordValue(parameter.schema));
         entries.push(entry(`argument:${operation}:${location}:${parameter.name}`, "argument", signature, parameter.required === true));
       }
+      appendRequestBodyEntries(entries, operation, recordValue(recordValue(operationValue).requestBody));
       // Success responses only: removing one breaks clients (oasdiff: response-success-status-removed);
       // error responses are not something clients rely on succeeding.
       for (const status of Object.keys(recordValue(recordValue(operationValue).responses))) {
@@ -443,6 +459,26 @@ function parseOpenApiJson(root: Record<string, unknown>): { name?: string; entri
   const schemas = recordValue(recordValue(root.components).schemas);
   appendSchemaEntries(entries, schemas);
   return { ...titleFromRoot(root), entries };
+}
+
+/**
+ * The request body as arguments of its operation: whether it is required, and the top-level
+ * properties of an inline JSON object schema (a `$ref` schema is covered by its component's fields).
+ * Making the body required, adding a required property, removing one or changing its type breaks
+ * existing callers.
+ */
+function appendRequestBodyEntries(entries: ContractEntry[], operation: string, requestBody: Record<string, unknown>): void {
+  if (Object.keys(requestBody).length === 0) return;
+  entries.push(entry(`argument:${operation}:body:(body)`, "argument", "request body", requestBody.required === true));
+  const content = recordValue(requestBody.content);
+  const mediaType = Object.keys(content).sort().find((type) => /json/i.test(type));
+  if (!mediaType) return;
+  const schema = recordValue(recordValue(content[mediaType]).schema);
+  if (typeof schema.$ref === "string") return;
+  const required = new Set(Array.isArray(schema.required) ? schema.required.filter((value): value is string => typeof value === "string") : []);
+  for (const [property, value] of Object.entries(recordValue(schema.properties))) {
+    entries.push(entry(`argument:${operation}:body:${property}`, "argument", scalarSignature(recordValue(value)), required.has(property)));
+  }
 }
 
 function parseAsyncApiJson(root: Record<string, unknown>): { name?: string; entries: ContractEntry[] } {

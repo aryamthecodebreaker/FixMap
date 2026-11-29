@@ -25,3 +25,17 @@ describe("flow collections that open on their own line", () => {
     expect(() => parseYamlSubset(["example:", "  {", '    "id": 1', "next: 2"].join("\n"))).toThrow(/unterminated flow collection/);
   });
 });
+
+// Contract re-test (MarquezProject/marquez, lissy93/dashy; now development cases): two more valid
+// flow forms that failed with "unterminated flow collection".
+describe("more flow collection forms", () => {
+  it("accepts a closing bracket at the key's own indent", () => {
+    const yaml = ["fields: [", "  {'name': 'a'},", "  {'name': 'b'}", "]", "next: 1"].join("\n");
+    expect(parseYamlSubset(yaml)).toEqual({ fields: [{ name: "a" }, { name: "b" }], next: 1 });
+  });
+
+  it("reads an apostrophe inside a plain scalar as text, not a quote", () => {
+    const yaml = "path: { type: string, description: File name of the page's config }\nnext: 1";
+    expect(parseYamlSubset(yaml)).toEqual({ path: { type: "string", description: "File name of the page's config" }, next: 1 });
+  });
+});

@@ -177,10 +177,12 @@ function parseInlineValue(line: Line, value: string, state: State, parentIndent:
   if (/^[|>]/.test(value)) return parseBlockScalar(line, value, state, parentIndent);
   if (value.startsWith("{") || value.startsWith("[")) {
     let text = value;
-    // A flow collection may wrap onto more-indented lines.
+    // A flow collection may wrap onto more-indented lines; its closing bracket may sit at the
+    // parent's own indent (`fields: [` ... `]`).
     while (!flowBalanced(text)) {
       const next = current(state);
-      if (!next || next.indent <= parentIndent) fail(line, "unterminated flow collection");
+      const closes = next !== undefined && next.indent === parentIndent && /^[\]}]/.test(next.text);
+      if (!next || (next.indent <= parentIndent && !closes)) fail(line, "unterminated flow collection");
       text += ` ${next.text}`;
       state.index += 1;
     }
@@ -295,14 +297,22 @@ type FlowParser = { text: string; index: number; line: Line };
 function flowBalanced(text: string): boolean {
   let depth = 0;
   let quote: string | undefined;
+  // A quote opens a string only where a value starts, as parseFlowValue reads it; an apostrophe
+  // inside a plain scalar ("the page's config") is text.
+  let valueStart = true;
   for (let index = 0; index < text.length; index += 1) {
     const char = text[index]!;
     if (quote) {
       if (quote === "\"" && char === "\\") index += 1;
-      else if (char === quote) quote = undefined;
-    } else if (char === "\"" || char === "'") quote = char;
-    else if (char === "{" || char === "[") depth += 1;
-    else if (char === "}" || char === "]") depth -= 1;
+      else if (char === quote) { quote = undefined; valueStart = false; }
+      continue;
+    }
+    if ((char === "\"" || char === "'") && valueStart) quote = char;
+    else if (char === "{" || char === "[") { depth += 1; valueStart = true; }
+    else if (char === "}" || char === "]") { depth -= 1; valueStart = false; }
+    else if (char === ",") valueStart = true;
+    else if (char === ":" && /[\s,\]}]/.test(text[index + 1] ?? " ")) valueStart = true;
+    else if (!/\s/.test(char)) valueStart = false;
   }
   return depth <= 0 && !quote;
 }

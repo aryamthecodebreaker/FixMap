@@ -11,10 +11,10 @@ import { pathToFileURL } from "node:url";
 
 const show = process.argv.includes("--show-disagreements");
 const core = await import(pathToFileURL(join(process.cwd(), "packages/core/dist/index.js")).href);
-const dir = "benchmarks/feature-bench-3/contracts";
-const recorded = ["development", "held-out"].flatMap((split) => {
-  try { return JSON.parse(readFileSync(`${dir}/results-${split}.json`, "utf8")).results; } catch { return []; }
-}).filter((entry) => entry.status === "ok");
+const sets = ["contracts", "contracts-2"];
+const recorded = sets.flatMap((set) => ["development", "held-out", "all"].flatMap((split) => {
+  try { return JSON.parse(readFileSync(`benchmarks/feature-bench-3/${set}/results-${split}.json`, "utf8")).results.map((entry) => ({ ...entry, set })); } catch { return []; }
+})).filter((entry) => entry.status === "ok");
 
 const raw = async (repo, sha, path) => (await fetch(`https://raw.githubusercontent.com/${repo}/${sha}/${path.split("/").map(encodeURIComponent).join("/")}`)).text();
 const verdictOf = (before, after, entry) => {
@@ -22,7 +22,8 @@ const verdictOf = (before, after, entry) => {
   const comparison = core.compareContractInventories(core.inventoryContracts([source(before, entry.before)]), core.inventoryContracts([source(after, entry.after)]));
   const breaking = comparison.changes.filter((change) => change.compatibility === "breaking");
   const unreadable = comparison.diagnostics.some((diagnostic) => diagnostic.code === "contract-parse-failed");
-  return { verdict: breaking.length ? "breaking" : comparison.changes.some((change) => change.compatibility === "unknown") || unreadable ? "unknown" : "compatible", breaking: breaking.map((change) => change.reason).slice(0, 3) };
+  const parse = comparison.diagnostics.find((diagnostic) => diagnostic.code === "contract-parse-failed")?.message;
+  return { parse, verdict: breaking.length ? "breaking" : comparison.changes.some((change) => change.compatibility === "unknown") || unreadable ? "unknown" : "compatible", breaking: breaking.map((change) => change.reason).slice(0, 3) };
 };
 
 const rows = [];
@@ -46,5 +47,5 @@ const tally = (kind) => {
 };
 console.log(JSON.stringify({ all: tally("all"), openapi: tally("openapi"), protobuf: tally("protobuf") }, null, 2));
 if (show) for (const row of rows.filter((entry) => entry.now.verdict !== entry.checker.verdict)) {
-  console.log(`${row.kind} ${row.repo} ${row.after.slice(0, 8)} checker=${row.checker.verdict} fixmap=${row.now.verdict} ${row.now.breaking.join(" | ").slice(0, 140)}`);
+  console.log(`[${row.set}] ${row.kind} ${row.repo} ${row.after.slice(0, 8)} checker=${row.checker.verdict} fixmap=${row.now.verdict} ${row.now.breaking.join(" | ").slice(0, 140)}${row.now.parse ? ` PARSE: ${row.now.parse.slice(0, 120)}` : ""}`);
 }
