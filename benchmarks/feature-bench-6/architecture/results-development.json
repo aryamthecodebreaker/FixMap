@@ -1,0 +1,1758 @@
+{
+  "benchmark": "feature-bench-6/architecture",
+  "split": "development",
+  "evaluatedAt": "2026-11-29T17:03:00.285Z",
+  "summary": {
+    "all": {
+      "cases": 43,
+      "scored": 43,
+      "unavailable": 0,
+      "casesWithReferenceDrift": 26,
+      "drift": {
+        "tp": 154,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "exactCases": 43,
+      "exactRate": 1,
+      "graph": {
+        "tp": 32218,
+        "fp": 28,
+        "fn": 8,
+        "precision": 0.999,
+        "recall": 1
+      }
+    },
+    "go": {
+      "cases": 13,
+      "scored": 13,
+      "unavailable": 0,
+      "casesWithReferenceDrift": 4,
+      "drift": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "exactCases": 13,
+      "exactRate": 1,
+      "graph": {
+        "tp": 1902,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "python": {
+      "cases": 7,
+      "scored": 7,
+      "unavailable": 0,
+      "casesWithReferenceDrift": 3,
+      "drift": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "exactCases": 7,
+      "exactRate": 1,
+      "graph": {
+        "tp": 2003,
+        "fp": 1,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "typescript": {
+      "cases": 9,
+      "scored": 9,
+      "unavailable": 0,
+      "casesWithReferenceDrift": 6,
+      "drift": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "exactCases": 9,
+      "exactRate": 1,
+      "graph": {
+        "tp": 20825,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "javascript": {
+      "cases": 14,
+      "scored": 14,
+      "unavailable": 0,
+      "casesWithReferenceDrift": 13,
+      "drift": {
+        "tp": 57,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "exactCases": 14,
+      "exactRate": 1,
+      "graph": {
+        "tp": 7488,
+        "fp": 27,
+        "fn": 8,
+        "precision": 0.996,
+        "recall": 0.999
+      }
+    }
+  },
+  "results": [
+    {
+      "repo": "JuliusBrussee/caveman",
+      "kind": "go",
+      "before": "ae14b32d580f9b995523ce118a489ccedaf87211",
+      "after": "35f88ea2138eba4b1b2dc453acade17a8c8a878e",
+      "status": "scored",
+      "scope": 67,
+      "referenceEdges": 228,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 228,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 27,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "JuliusBrussee/caveman",
+      "kind": "go",
+      "before": "a192894723a8f47e7f504c7b5041967ff1f18e55",
+      "after": "9de43acf33ccba036ee7d3ca11ff8fcf8417e756",
+      "status": "scored",
+      "scope": 66,
+      "referenceEdges": 225,
+      "referenceDrift": {
+        "added": 16,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 16,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 225,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 24,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "JuliusBrussee/caveman",
+      "kind": "go",
+      "before": "24ed1c1ff3248df1d97ed03c52a4fc75563f0663",
+      "after": "72152f953fa79183deac3cdb79f15a5b032fb2f2",
+      "status": "scored",
+      "scope": 65,
+      "referenceEdges": 209,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 209,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 23,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "caddyserver/caddy",
+      "kind": "go",
+      "before": "9fca4b8ab8f53f789352761204cf83ffb06a716c",
+      "after": "0c7629e52ba1578dce5eea6115217ee8c7700f7a",
+      "status": "scored",
+      "scope": 51,
+      "referenceEdges": 219,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 219,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 6,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "caddyserver/caddy",
+      "kind": "go",
+      "before": "13ae3457cfe6f88be48555e071b4f0a9553990f6",
+      "after": "9fca4b8ab8f53f789352761204cf83ffb06a716c",
+      "status": "scored",
+      "scope": 51,
+      "referenceEdges": 219,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 219,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 6,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "caddyserver/caddy",
+      "kind": "go",
+      "before": "7cc0460738961e706e54cff2c82f93c4b9b11703",
+      "after": "d52d097109eaa6f4417b94937681f4d5034e6c62",
+      "status": "scored",
+      "scope": 51,
+      "referenceEdges": 219,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 219,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 6,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "kind": "go",
+      "before": "f6379f71edba1e59dbc056e8f455df1f84396498",
+      "after": "404b058f4cef477ab061e1ae4250fea37701769f",
+      "status": "scored",
+      "scope": 39,
+      "referenceEdges": 131,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 131,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 12,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "kind": "go",
+      "before": "d0744d31b19d9fe97ffeff78dd8fb04e0be69312",
+      "after": "9285d1b8958ec709ac7db751b73e6d2153ef1a4c",
+      "status": "scored",
+      "scope": 39,
+      "referenceEdges": 131,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 131,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 12,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "alibaba/open-code-review",
+      "kind": "go",
+      "before": "3adfc5a3fe59523620cfca94a06fbeb32021fc8b",
+      "after": "2de8b4d9d5eb2939116cda628112e938d8a225a9",
+      "status": "scored",
+      "scope": 39,
+      "referenceEdges": 131,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 131,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 12,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "wagoodman/dive",
+      "kind": "go",
+      "before": "e97febbeb6956b11f679f6d823762752185e3fef",
+      "after": "06f9a64c72086b7b9ab3a1f93c96c2c2c7549086",
+      "status": "scored",
+      "scope": 27,
+      "referenceEdges": 94,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 94,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "wagoodman/dive",
+      "kind": "go",
+      "before": "925cdd86482edec42185794620a1e616b79bbee5",
+      "after": "e65b32c4d7c72b12e96783064aa3c224a5dd7aba",
+      "status": "scored",
+      "scope": 18,
+      "referenceEdges": 48,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "wagoodman/dive",
+      "kind": "go",
+      "before": "42925c1b058a3187ec1bbd63b3557517e1fe04da",
+      "after": "d5e8a9296882f113e3990daca5e6b16109f512b8",
+      "status": "scored",
+      "scope": 18,
+      "referenceEdges": 47,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 47,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "spf13/cobra",
+      "kind": "go",
+      "before": "09d5664f34e3f7571560e48ccb74c8904b671e87",
+      "after": "611e16c322e3b0413a9ba4e489fcd98ef904e406",
+      "status": "scored",
+      "scope": 2,
+      "referenceEdges": 1,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "sherlock-project/sherlock",
+      "kind": "python",
+      "before": "574aeb4ac527b80c432fd04dd4411eddf3b54471",
+      "after": "4656d95702e57e8a46d61b4445360e9043d52e93",
+      "status": "scored",
+      "scope": 6,
+      "referenceEdges": 5,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "sherlock_project/sherlock.py\tsherlock_project/__init__.py"
+      ]
+    },
+    {
+      "repo": "Panniantong/Agent-Reach",
+      "kind": "python",
+      "before": "a8ab1e9a2475957d759eac2dbedfe91b0a1e1021",
+      "after": "690c6c3f797724c573c534e63aeff1f4857302db",
+      "status": "scored",
+      "scope": 45,
+      "referenceEdges": 179,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 179,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Panniantong/Agent-Reach",
+      "kind": "python",
+      "before": "a64a47e3aa236c8124c34949c16aa13c73343dba",
+      "after": "6e9b8b3fb5b92318595d38f395b2e439903a06c3",
+      "status": "scored",
+      "scope": 45,
+      "referenceEdges": 179,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 179,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Panniantong/Agent-Reach",
+      "kind": "python",
+      "before": "47898829204ad27521d8a1719e3aeca3b8a3e0ca",
+      "after": "33149886a43dde4052c47308d99620fe02497388",
+      "status": "scored",
+      "scope": 45,
+      "referenceEdges": 178,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 178,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "D4Vinci/Scrapling",
+      "kind": "python",
+      "before": "c2bd467ad72a31ed11b2ef26af260486b20ab7cb",
+      "after": "fc6c7e62c765481793c5f0f82afe836d565c58c3",
+      "status": "scored",
+      "scope": 165,
+      "referenceEdges": 488,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 488,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "D4Vinci/Scrapling",
+      "kind": "python",
+      "before": "3eb3b31641e9772f49e98fd264546a6e990a08a7",
+      "after": "f35fa0b93c592e90facaf0b89e451b6ef6314d44",
+      "status": "scored",
+      "scope": 164,
+      "referenceEdges": 486,
+      "referenceDrift": {
+        "added": 4,
+        "removed": 6
+      },
+      "fixmapDrift": {
+        "added": 4,
+        "removed": 6
+      },
+      "drift": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 486,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "D4Vinci/Scrapling",
+      "kind": "python",
+      "before": "c476b73ce024b2f858f87935f263dbe7ed6bf283",
+      "after": "22318c34a60cb917eeb0e36674574ccd187b8029",
+      "status": "scored",
+      "scope": 164,
+      "referenceEdges": 488,
+      "referenceDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 488,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "anthropics/claude-code",
+      "kind": "typescript",
+      "before": "d167a94ed495db92ca98285af97107ae256a9bb9",
+      "after": "102fafb0953d90cff472b438e443485e7d131d36",
+      "status": "scored",
+      "scope": 3318,
+      "referenceEdges": 6227,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 6227,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 3,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "anthropics/claude-code",
+      "kind": "typescript",
+      "before": "a9d985236f211308b532878d50f1c5a6728430d9",
+      "after": "d167a94ed495db92ca98285af97107ae256a9bb9",
+      "status": "scored",
+      "scope": 3318,
+      "referenceEdges": 6227,
+      "referenceDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 6227,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 3,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "anthropics/claude-code",
+      "kind": "typescript",
+      "before": "c74a3f625756c7bccc0bef52f671df39664bd3bd",
+      "after": "e12b728ede45f3746ec612c0c403d6f15d74fb67",
+      "status": "scored",
+      "scope": 3318,
+      "referenceEdges": 6223,
+      "referenceDrift": {
+        "added": 47,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 47,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 47,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 6223,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 3,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Egonex-AI/Understand-Anything",
+      "kind": "typescript",
+      "before": "0cc0e1a150f46ce75eb7f9fb716a3e8c30174426",
+      "after": "787ec9dce73b0a124748958561a889a8bcc24d0d",
+      "status": "scored",
+      "scope": 317,
+      "referenceEdges": 552,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 552,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 7,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 16,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Egonex-AI/Understand-Anything",
+      "kind": "typescript",
+      "before": "8ddf5d9c6a5415634440e09b5926a4b860a0b35d",
+      "after": "7d1eec4ba910dceda649ca523c298eff609d301e",
+      "status": "scored",
+      "scope": 307,
+      "referenceEdges": 549,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 549,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 7,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 13,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Egonex-AI/Understand-Anything",
+      "kind": "typescript",
+      "before": "1d7418b8abfa543744ae029e63a482aee03f9022",
+      "after": "e3590a2e92fc60e291afb35c52cc7f9c4f2a1e41",
+      "status": "scored",
+      "scope": 304,
+      "referenceEdges": 546,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 546,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 7,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 13,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "coder/code-server",
+      "kind": "typescript",
+      "before": "568a58f9a0d082fbec94d9c3e08087f6f465188f",
+      "after": "bef3afff833005854fff0f9f8b62eac3cf16d4aa",
+      "status": "scored",
+      "scope": 88,
+      "referenceEdges": 167,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 167,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 48,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "coder/code-server",
+      "kind": "typescript",
+      "before": "e0a7057ff446f1694bdd8cd7bfd7fad7084a5e48",
+      "after": "c5875407213136fcebfccdfec73075c405fcf7ff",
+      "status": "scored",
+      "scope": 88,
+      "referenceEdges": 167,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 167,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 48,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "coder/code-server",
+      "kind": "typescript",
+      "before": "ee16a40e417919eeafe5c9ae427eab2a8ed881de",
+      "after": "79d2c29c491a2326280c3e744f94243f7aab98a5",
+      "status": "scored",
+      "scope": 88,
+      "referenceEdges": 167,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 167,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 48,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "kind": "javascript",
+      "before": "6bb32edff29312d0c574c1295a02f23bd5d59da6",
+      "after": "7563da8c1a673a8d30d24b86a347adc2688d2fac",
+      "status": "scored",
+      "scope": 361,
+      "referenceEdges": 352,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 352,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "kind": "javascript",
+      "before": "0ae5dd8becd841a780c4183cba416c2c8417a05b",
+      "after": "6bb32edff29312d0c574c1295a02f23bd5d59da6",
+      "status": "scored",
+      "scope": 361,
+      "referenceEdges": 352,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 352,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "trekhleb/javascript-algorithms",
+      "kind": "javascript",
+      "before": "ca3d16dcce7a493ae12c03ca20ede4fd7801f7a2",
+      "after": "ae869ef3faf4f7547e6b047a1d48f45927dd76a4",
+      "status": "scored",
+      "scope": 359,
+      "referenceEdges": 350,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 350,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "axios/axios",
+      "kind": "javascript",
+      "before": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+      "after": "530adb0aa507a927a8c7efc1e129c9561e546bf5",
+      "status": "scored",
+      "scope": 289,
+      "referenceEdges": 395,
+      "referenceDrift": {
+        "added": 7,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 7,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 395,
+        "fp": 7,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 61,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "docs/.vitepress/theme/BlogPostMeta.vue\tdocs/.vitepress/theme/formatPostDate.js",
+        "examples/network_enhanced.js\tindex.js",
+        "tests/smoke/deno/tests/cancel.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/error.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/fetch.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/headers.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/import.smoke.test.ts\tindex.js"
+      ]
+    },
+    {
+      "repo": "axios/axios",
+      "kind": "javascript",
+      "before": "83426bc8bc03be4cab5396d554d52c4863bd8eff",
+      "after": "4ee8d46fc463770b8f5da718d5449a5b027b2c08",
+      "status": "scored",
+      "scope": 288,
+      "referenceEdges": 389,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 389,
+        "fp": 7,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 61,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "docs/.vitepress/theme/BlogPostMeta.vue\tdocs/.vitepress/theme/formatPostDate.js",
+        "examples/network_enhanced.js\tindex.js",
+        "tests/smoke/deno/tests/cancel.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/error.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/fetch.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/headers.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/import.smoke.test.ts\tindex.js"
+      ]
+    },
+    {
+      "repo": "axios/axios",
+      "kind": "javascript",
+      "before": "b628e2fcc3d26408bf9148f04dfd57391c1ffd52",
+      "after": "bd3401f1c5f9a9922c68f1d42f7ebdc03a4b9533",
+      "status": "scored",
+      "scope": 286,
+      "referenceEdges": 387,
+      "referenceDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 387,
+        "fp": 7,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 61,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "docs/.vitepress/theme/BlogPostMeta.vue\tdocs/.vitepress/theme/formatPostDate.js",
+        "examples/network_enhanced.js\tindex.js",
+        "tests/smoke/deno/tests/cancel.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/error.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/fetch.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/headers.smoke.test.ts\tindex.js",
+        "tests/smoke/deno/tests/import.smoke.test.ts\tindex.js"
+      ]
+    },
+    {
+      "repo": "hakimel/reveal.js",
+      "kind": "javascript",
+      "before": "6b1e9437dabd56d43cd72615449dd3bd08117382",
+      "after": "580293bbe1313d1a221b419b2acc574fdac84f65",
+      "status": "scored",
+      "scope": 83,
+      "referenceEdges": 97,
+      "referenceDrift": {
+        "added": 16,
+        "removed": 4
+      },
+      "fixmapDrift": {
+        "added": 16,
+        "removed": 4
+      },
+      "drift": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 96,
+        "fp": 0,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "js/index.ts\tjs/reveal.d.ts"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "hakimel/reveal.js",
+      "kind": "javascript",
+      "before": "ac55c156584130f968e638cb3453db5abbacf4e1",
+      "after": "c707ad7428d6ad5d896604d072252bdd251feadb",
+      "status": "scored",
+      "scope": 62,
+      "referenceEdges": 61,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 10,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "js/index.ts\tjs/reveal.d.ts"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "jquery/jquery",
+      "kind": "javascript",
+      "before": "6dbe69f2aa24d1931af06bf86bdb901d9fc19d62",
+      "after": "a104324d7a9808250bed64e59ecafaaff8de35e4",
+      "status": "scored",
+      "scope": 222,
+      "referenceEdges": 447,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 2
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 2
+      },
+      "drift": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 447,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "jquery/jquery",
+      "kind": "javascript",
+      "before": "8ad1b91476f92cec628949c9a32262e9c639c040",
+      "after": "53a2bcf984ec5d1955d35ea9565e847cbeea0200",
+      "status": "scored",
+      "scope": 222,
+      "referenceEdges": 446,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 446,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "jquery/jquery",
+      "kind": "javascript",
+      "before": "74439453991ba9b8f9114a3d4735891e94330135",
+      "after": "d41cf7ddbdd1c48a0a4c577026f83731c451073e",
+      "status": "scored",
+      "scope": 222,
+      "referenceEdges": 447,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 447,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "moment/moment",
+      "kind": "javascript",
+      "before": "631cd81454ee001e1f508e21270eae0b6bb62974",
+      "after": "15b45d48a176312e8f34143c5a800090abf4787f",
+      "status": "scored",
+      "scope": 642,
+      "referenceEdges": 1260,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1258,
+        "fp": 2,
+        "fn": 2
+      },
+      "exact": true,
+      "truncated": {
+        "files": 7,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "typing-tests/legacy/package-resolution.ts\tmoment.js",
+        "typing-tests/modern/moment-tests.ts\tmoment.js"
+      ],
+      "graphExtra": [
+        "ender.js\tmoment.js",
+        "scripts/test-typescript-package.js\tmoment.js"
+      ]
+    },
+    {
+      "repo": "moment/moment",
+      "kind": "javascript",
+      "before": "710703b7eac93535ad125cbf4feb3d42afed6fb3",
+      "after": "6caff9e0d54e85a63a6eb97d7361f1da35bc58f4",
+      "status": "scored",
+      "scope": 640,
+      "referenceEdges": 1258,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1256,
+        "fp": 2,
+        "fn": 2
+      },
+      "exact": true,
+      "truncated": {
+        "files": 7,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "typing-tests/legacy/package-resolution.ts\tmoment.js",
+        "typing-tests/modern/moment-tests.ts\tmoment.js"
+      ],
+      "graphExtra": [
+        "ender.js\tmoment.js",
+        "scripts/test-typescript-package.js\tmoment.js"
+      ]
+    },
+    {
+      "repo": "moment/moment",
+      "kind": "javascript",
+      "before": "2c7abe1c42ee15445d30c2c5d536750a1e43a09a",
+      "after": "863ed940556e6e63c43de23981a4853036a003ac",
+      "status": "scored",
+      "scope": 639,
+      "referenceEdges": 1255,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1253,
+        "fp": 2,
+        "fn": 2
+      },
+      "exact": true,
+      "truncated": {
+        "files": 7,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "typing-tests/legacy/package-resolution.ts\tmoment.js",
+        "typing-tests/modern/moment-tests.ts\tmoment.js"
+      ],
+      "graphExtra": [
+        "ender.js\tmoment.js",
+        "scripts/test-typescript-package.js\tmoment.js"
+      ]
+    }
+  ]
+}

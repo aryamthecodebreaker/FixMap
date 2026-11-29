@@ -47,7 +47,38 @@ and do not count.
 
 ## Bars
 
-_To be set from the development cases and committed before the held-out run._
+Set after the development runs below and committed before the held-out run. Judged on all
+held-out scored cases together:
+
+1. Drift precision at least 0.95.
+2. Drift recall at least 0.95.
+3. At least 90% of cases exact.
+4. No kind (Go, Python, TypeScript, JavaScript) below 0.85 drift precision or 0.85 drift recall,
+   among kinds with at least 10 reference drift edges (a kind with fewer is reported, not judged).
+5. At most 15% of held-out cases unavailable.
+
+All five met: architecture drift leaves preview. Otherwise it keeps the preview label, and the
+missed cases become development cases for the next fresh set.
+
+## Development runs (informed the fixes and the bars; they cannot count)
+
+The first development run (43 cases) found four FixMap bugs, each fixed with a test before the
+bars were set:
+
+- Python `from pkg import submodule` also linked `pkg/__init__.py` (grimp links only the
+  submodule), inflating coupling and inventing cycles.
+- A dot in the last segment of a JavaScript specifier (`./vite.config`, `./app.module`,
+  `./theme.css` for `theme.css.ts`) was read as a file extension, so no extension was tried.
+- `./draw-window.jsx` did not map to `draw-window.tsx`, and declaration-only modules
+  (`api.d.ts`) did not resolve.
+- Commented-out JavaScript imports created edges.
+
+It also fixed the bench itself (the CLI build in the workflow, the dependency-cruiser entry path,
+cleanup, wasm build targets in the Go reference). `results-development.json` is the last
+development run: 43 of 43 scored, drift precision 1.0 and recall 1.0 (154 edges), 43 of 43 exact;
+full-graph precision 0.999 and recall 1.0. The remaining full-graph differences are package
+self-references (`import axios from "axios"` inside axios) that dependency-cruiser cannot resolve
+without installing, and one `.d.ts` beside a `.js` file.
 
 ## How it runs
 
