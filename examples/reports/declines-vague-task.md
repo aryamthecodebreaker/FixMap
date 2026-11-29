@@ -16,22 +16,7 @@ FixMap found 0 context files, 0 impact files, and generated 0 test routes.
 
 ## Impact Graph
 
-- None found
-
-Inspection order: None.
 History evidence: 1 eligible commit.
-
-## Test Routes
-
-- None found
-
-## Risk Map
-
-- None found
-
-## Changed Files
-
-- None found
 
 ## Analysis
 
