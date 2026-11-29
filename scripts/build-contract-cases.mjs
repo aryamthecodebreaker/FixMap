@@ -14,8 +14,11 @@
 //
 //   6. --exclude <cases.json> (repeatable) drops every repository already used by an earlier set,
 //      so a re-test runs on repositories no contract test has seen.
+//   7. --wide splits every query into file-size slices (SIZE_SLICES) and reads up to 10 pages of
+//      each, because code search returns at most 1,000 results per query and the plain queries are
+//      exhausted by the first set.
 //
-// Usage: node scripts/build-contract-cases.mjs [--out <path>] [--exclude <cases.json>]...
+// Usage: node scripts/build-contract-cases.mjs [--out <path>] [--exclude <cases.json>]... [--wide]
 // This uses public GitHub data during development only; it adds nothing to the FixMap product.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -24,6 +27,8 @@ import { dirname } from "node:path";
 
 const args = process.argv.slice(2);
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : "benchmarks/feature-bench-3/contracts/cases.json";
+const wide = args.includes("--wide");
+const SIZE_SLICES = ["size:<2000", "size:2000..8000", "size:8000..30000", "size:>30000"];
 const excluded = new Set(args.flatMap((arg, index) => arg === "--exclude" ? JSON.parse(readFileSync(args[index + 1], "utf8")).cases.map((entry) => entry.repo) : []));
 
 const KINDS = {
@@ -66,8 +71,9 @@ const isDevelopment = (repo) => createHash("sha256").update(repo).digest()[0] % 
 const cases = [];
 for (const [kind, rule] of Object.entries(KINDS)) {
   const fileByRepo = new Map();
-  for (const query of rule.queries) {
-    for (let page = 1; page <= 5; page++) {
+  const queries = wide ? rule.queries.flatMap((query) => SIZE_SLICES.map((slice) => `${query} ${slice}`)) : rule.queries;
+  for (const query of queries) {
+    for (let page = 1; page <= (wide ? 10 : 5); page++) {
       const result = gh("search/code", { q: query, per_page: 100, page });
       sleep(7_000); // code search allows about 10 requests a minute
       for (const item of result?.items ?? []) {
@@ -113,6 +119,7 @@ writeFileSync(out, `${JSON.stringify({
   frozenAt: new Date().toISOString(),
   rules: "scripts/build-contract-cases.mjs header",
   excludedRepositories: [...excluded].sort(),
+  wide,
   counts: Object.fromEntries(["openapi", "protobuf"].map((kind) => [kind, {
     development: cases.filter((entry) => entry.kind === kind && entry.split === "development").length,
     heldOut: cases.filter((entry) => entry.kind === kind && entry.split === "held-out").length
