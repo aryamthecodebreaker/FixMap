@@ -86,7 +86,9 @@ function parseNode(state: State, indent: number, depth: number): YamlValue {
   if (isSequenceItem(line.text)) return parseSequence(state, line.indent, depth);
   if (splitKey(line.text)) return parseMapping(state, line.indent, depth);
   state.index += 1;
-  return parseInlineValue(line, line.text, state, line.indent, depth);
+  // A value on its own line belongs to a parent indented less than it, so a flow collection that
+  // opens here may close at this same indent ("{" ... "}" aligned).
+  return parseInlineValue(line, line.text, state, line.indent - 1, depth);
 }
 
 function isSequenceItem(text: string): boolean {

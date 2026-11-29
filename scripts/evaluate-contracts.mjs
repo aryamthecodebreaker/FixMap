@@ -40,7 +40,9 @@ function fixmapVerdict(entry, before, after) {
   );
   const breaking = comparison.changes.filter((change) => change.compatibility === "breaking");
   const unknown = comparison.changes.filter((change) => change.compatibility === "unknown");
-  const verdict = breaking.length > 0 ? "breaking" : unknown.length > 0 ? "unknown" : "compatible";
+  // A contract FixMap could not read on either side yields no changes; that is "unknown", not "compatible".
+  const unreadable = comparison.diagnostics.some((diagnostic) => diagnostic.code === "contract-parse-failed");
+  const verdict = breaking.length > 0 ? "breaking" : unknown.length > 0 || unreadable ? "unknown" : "compatible";
   return { verdict, changes: comparison.changes.length, breaking: breaking.map((change) => change.reason).slice(0, 5) };
 }
 

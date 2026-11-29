@@ -165,11 +165,17 @@ export function compareContractInventories(
   const breaking = changes.filter((change) => change.compatibility === "breaking").length;
   const unknown = changes.filter((change) => change.compatibility === "unknown").length;
   const compatible = changes.length - breaking - unknown;
+  // Unreadable on both sides leaves no surface to compare; saying "nothing changed" would read as safe.
+  const surfacePaths = new Set([...previous.surfaces, ...current.surfaces].map((surface) => surface.path));
+  const unreadable = [...unavailableBefore].filter((path) => unavailableAfter.has(path) && !surfacePaths.has(path)).sort();
+  const unreadableNote = unreadable.length === 0 ? "" :
+    `Could not read ${unreadable.length} contract file${unreadable.length === 1 ? "" : "s"} on either side (${unreadable.slice(0, 3).join(", ")}${unreadable.length > 3 ? ", ..." : ""}), ` +
+    `so ${unreadable.length === 1 ? "its" : "their"} compatibility is unknown.`;
   return {
     comparisonVersion: 1,
     summary: changes.length === 0
-      ? "No supported contract surface changed."
-      : `${changes.length} contract change${changes.length === 1 ? "" : "s"}: ${breaking} breaking, ${unknown} unknown, ${compatible} compatible.`,
+      ? unreadableNote || "No supported contract surface changed."
+      : `${changes.length} contract change${changes.length === 1 ? "" : "s"}: ${breaking} breaking, ${unknown} unknown, ${compatible} compatible.${unreadableNote ? ` ${unreadableNote}` : ""}`,
     changes,
     diagnostics: deduplicateDiagnostics([...previous.diagnostics, ...current.diagnostics])
   };
