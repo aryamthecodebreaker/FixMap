@@ -43,6 +43,7 @@ import { renderDoctorReport, runDoctorChecks } from "./doctor.js";
 import { describeInputReadError, readDecodedTextFile } from "./decode-input.js";
 import { clarifyMissingPath } from "./explain-path.js";
 import { analyzeRepository, contextFromAnalysis } from "./analysis-source.js";
+import { graphFromSavedReport, readSavedReport, renderSavedReportGraph, type SavedReportGraph } from "./analysis-commands.js";
 import { renderAskMarkdown } from "./ask-command.js";
 import { parseMigrationInput, renderMigrationPlanMarkdown } from "./migration-command.js";
 import { parseReverseDocsInput, renderReverseDocsMarkdown } from "./reverse-docs-command.js";
@@ -271,11 +272,15 @@ const CONTEXT_TOOL = {
 const GRAPH_TOOL = {
   name: "fixmap_graph",
   title: "FixMap graph",
-  description: "Export FixMap's evidence-backed Impact Graph, including import direction, routed tests, and repeated co-change relationships, as Mermaid or JSON.",
+  description: "Export FixMap's evidence-backed Impact Graph, including import direction, routed tests, and repeated co-change relationships, as Mermaid or JSON. Pass report to render the graph stored in a saved plan without rescanning.",
   inputSchema: {
     type: "object" as const,
     properties: {
       ...PLAN_TOOL.inputSchema.properties,
+      report: {
+        type: ["object", "string"],
+        description: "A saved FixMap JSON plan, inline or as a local file path. Renders its stored graph without rescanning, with report and graph fingerprints; combine only with format."
+      },
       format: { type: "string", description: "Output format: mermaid (default) or json, case-insensitive" }
     },
     additionalProperties: false
@@ -310,7 +315,7 @@ const CHANGE_SCOPE_TOOL = {
   name: "fixmap_change_scope",
   title: "FixMap change scope",
   description:
-    "Preview (may change before v0.10.0): Expand explicit planned files/directories over bounded import and dependent evidence, then join tests, contracts, ADRs, owners, and architecture policy. " +
+    "Expand explicit planned files/directories over bounded import and dependent evidence, then join tests, contracts, ADRs, owners, and architecture policy. " +
     "The caller supplies every starting anchor; FixMap does not interpret product requirements, call an API or LLM, or require an account.",
   inputSchema: {
     type: "object" as const,
@@ -688,6 +693,9 @@ export function createFixMapMcpServer(
     if (request.params.name === DOSSIER_TOOL.name) return runDossierTool(request.params.arguments, defaultRepo);
     if (request.params.name === CONTEXT_TOOL.name || request.params.name === GRAPH_TOOL.name) {
       const kind = request.params.name === CONTEXT_TOOL.name ? "context" : "graph";
+      if (kind === "graph" && request.params.arguments?.report !== undefined) {
+        return runSavedReportGraphTool(request.params.arguments);
+      }
       const parsed = parseAnalysisToolArguments(request.params.arguments ?? {}, kind);
       if (!parsed.success) return { isError: true, content: [{ type: "text", text: `Invalid arguments: ${parsed.message}` }] };
       const args = parsed.value;
@@ -1705,6 +1713,33 @@ function loadReportInput(input: unknown, label: string): LoadedReport {
     return loaded.success ? { ...loaded, sourcePath: resolve(path) } : loaded;
   }
   return asFixMapReport(input, label);
+}
+
+/** fixmap_graph with `report`: the stored graph of a saved plan, never a rescan (#703). */
+function runSavedReportGraphTool(record: Record<string, unknown>) {
+  const fail = (message: string) => ({ isError: true, content: [{ type: "text" as const, text: `Invalid arguments: ${message}` }] });
+  const extra = Object.keys(record).filter((key) => key !== "report" && key !== "format");
+  if (extra.length > 0) {
+    return fail(`"report" renders the graph stored in a saved plan without scanning, so it cannot be combined with ${extra.join(", ")}.`);
+  }
+  const format = record.format === undefined ? "mermaid" : typeof record.format === "string" ? record.format.trim().toLowerCase() : "";
+  if (format !== "mermaid" && format !== "json") return fail('"format" must be "mermaid" or "json".');
+  let graph: SavedReportGraph;
+  if (typeof record.report === "string") {
+    const path = record.report.trim();
+    if (!path) return fail('"report" must be a FixMap report object or a path to a FixMap JSON report.');
+    const loaded = readSavedReport(path, '"report"');
+    if ("message" in loaded) return fail(loaded.message);
+    graph = graphFromSavedReport(loaded.report, loaded.text, resolve(path));
+  } else {
+    const loaded = asFixMapReport(record.report, '"report"');
+    if (!loaded.success) return fail(loaded.message);
+    graph = graphFromSavedReport(loaded.report, `${JSON.stringify(record.report, null, 2)}\n`);
+  }
+  return {
+    ...(graph.nodes.length === 0 ? { isError: true } : {}),
+    content: [{ type: "text" as const, text: renderSavedReportGraph(graph, format) }]
+  };
 }
 
 function asFixMapReport(candidate: unknown, label: string): LoadedReport {

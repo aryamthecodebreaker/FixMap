@@ -67,4 +67,10 @@ describe("createLocalTransformersEmbeddingProvider", () => {
       runtimeLoader: async () => ({ env: { allowRemoteModels: true }, pipeline: async () => async () => ({}) })
     })).rejects.toThrow("symbolic link");
   });
+
+  it("explains a missing model folder instead of surfacing ENOENT (#717)", async () => {
+    const missing = join(tmpdir(), "fixmap-no-such-model-folder");
+    await expect(createLocalTransformersEmbeddingProvider({ modelPath: missing }))
+      .rejects.toThrow(/Semantic model folder not found: .*fixmap-no-such-model-folder\. --semantic-model needs a local embedding model folder .*never downloads one/);
+  });
 });

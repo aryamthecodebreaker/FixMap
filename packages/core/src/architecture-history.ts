@@ -123,8 +123,10 @@ async function scanCommit(repoRoot: string, requestedRef: string, commit: string
       described.set(entry.path, describeFileFromBytes(entry.path, entry.size, bytes, `git:${entry.oid}`));
     }
   }
+  // Same order as a checkout scan, so near ties break the same way in both (git lists bytewise).
   const files = entries.map((entry): RepoFile =>
-    described.get(entry.path) ?? describeFileFromBytes(entry.path, entry.size, undefined, `git:${entry.oid}`));
+    described.get(entry.path) ?? describeFileFromBytes(entry.path, entry.size, undefined, `git:${entry.oid}`))
+    .sort((a, b) => a.path.localeCompare(b.path));
   const history = options.includeHistory
     ? await readRepositoryHistory(repoRoot, new Set(files.map((file) => file.path)), diagnostics, commit)
     : undefined;

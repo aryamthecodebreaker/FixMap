@@ -51,6 +51,12 @@ FixMap fetches a public task, infers its repository, scans a temporary isolated 
 
 ## Everyday workflow
 
+Start with the compact view: one edit candidate, the files to inspect, the tests to run, and open risks:
+
+```bash
+fixmap plan --issue "password reset emails fail" --format agent
+```
+
 Save a plan before editing:
 
 ```bash
@@ -87,12 +93,6 @@ Export the evidence graph for a pull request, issue, or design note:
 
 ```bash
 fixmap graph --issue "password reset emails fail" --format mermaid
-```
-
-Use compact headings in an agent context window:
-
-```bash
-fixmap plan --issue "password reset emails fail" --format agent
 ```
 
 Ask why an expected path is missing:
@@ -173,7 +173,7 @@ fixmap sandbox --request sandbox.json --execute-declared-command
 
 The request must name an absolute repository path, an already-present digest-pinned image, and an exact command included in `declaredCommands`. The request file cannot self-authorize execution. Network is off unless both the reviewed request enables it and the separate `--allow-sandbox-network` flag is supplied.
 
-Use `--working-tree` for staged and unstaged tracked edits, `--include-untracked` when new files should count as changes, `--exclude` or `.fixmapignore` to focus the map, and `--no-cache` to force a fresh scan. `--semantic-model <dir>` explicitly opts into local hybrid retrieval using a model already on disk. Add `--fail-on warning` to Verify when advisory findings must fail CI. Run `fixmap --help` for the complete command reference.
+Use `--working-tree` for staged and unstaged tracked edits, `--include-untracked` when new files should count as changes, `--exclude` or `.fixmapignore` to focus the map, and `--no-cache` to force a fresh scan. `--semantic-model <dir>` explicitly opts into local hybrid retrieval using a model already on disk. Add `--fail-on warning` to Verify when advisory findings must fail CI. Run `fixmap --help` for the core commands and `fixmap help --all` for the complete command reference.
 
 Map impact across local service repositories with a reviewed workspace config:
 
@@ -316,7 +316,7 @@ contract, decision, test-association, reviewer, and architecture evidence.
 - The budget counts source using the stable estimate `ceil(UTF-8 bytes / 4)`; metadata is excluded. This is a reproducible planning estimate, not a tokenizer-specific exact count.
 - Context may use FixMap's bounded scanner sample rather than an entire large file. `sourceTruncated` makes that boundary explicit in JSON and Markdown.
 - Snippet ranges are 1-based and inclusive. A terminating newline ends its source line; it does not add a phantom line. Genuine trailing blank lines are retained.
-- `fixmap graph` exports the same Impact Graph as Mermaid or versioned JSON, preserving imports, imported-by, test-route, and co-change direction and evidence.
+- `fixmap graph` exports the same Impact Graph as Mermaid or versioned JSON, preserving imports, imported-by, test-route, and co-change direction and evidence. `fixmap graph --report plan.json` (or the MCP `report` input) renders the graph a saved plan stored, without rescanning, labelled with the plan's report and graph SHA-256 fingerprints, so the diagram matches the report that was reviewed.
 - Direct imports between primary-ranked files are retained in the additive report field `impact.primaryImports` and exported even when there are no tests or additional impact files. These edges use observed import resolution, independently of the three-seed impact expansion limit. Older reports remain readable; regenerate an older plan to obtain relationships it did not store.
 
 ### Exclusion pattern syntax
@@ -430,7 +430,7 @@ Preview: agents sharing one checkout can coordinate. `fixmap intent record --age
 
 ## What the report contains
 
-- Ranked context files with scores, confidence, and evidence.
+- Ranked context files with scores, confidence, and evidence. The default Markdown shows each file's two leading reasons and leaves out sections with nothing to report; `--format json` keeps every reason.
 - Likely impact files with relationship-specific evidence, confidence, history coverage, and inspection order.
 - Test routes that correspond to commands the repository actually declares.
 - Six bounded risk areas: authentication, billing, automation, data, public API, and dependencies.
@@ -480,7 +480,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aryamthecodebreaker/FixMap@v0.9.15
+      - uses: aryamthecodebreaker/FixMap@v0.9.16
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```

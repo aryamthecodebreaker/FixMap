@@ -24,6 +24,7 @@ try {
   await assertPage("/changelog", "Changelog");
   // Retired pages redirect; fetch follows the redirect to the page that replaced them.
   await assertPage("/demo", "Tell your AI coding tool which files to check first");
+  await assertProseMatchesNumbers();
   console.log(`Web production smoke passed: /, /docs, /evidence, /changelog and the /demo redirect returned expected content from next start on ${origin}.`);
 } catch (error) {
   console.error(`${error instanceof Error ? error.message : String(error)}\n${output.join("").slice(-4_000)}`);
@@ -45,6 +46,32 @@ async function assertPage(path, expectedText) {
       `received HTTP ${response.status}.`
     );
   }
+}
+
+/** #694: comparison words and counts must agree with the numbers printed beside them. */
+async function assertProseMatchesNumbers() {
+  const text = async (path) => (await (await fetch(`${origin}${path}`)).text())
+    .replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|\s+/g, " ");
+  const evidence = await text("/evidence");
+  const problems = [];
+  for (const match of evidence.matchAll(/(ahead of|behind|level with) (?:keyword search |it )?(?:in the top 5|at the very first result) \((\d+)% against (\d+)%\)/g)) {
+    const [, word, fixmap, baseline] = match;
+    const expected = Number(fixmap) > Number(baseline) ? "ahead of" : Number(fixmap) < Number(baseline) ? "behind" : "level with";
+    if (word !== expected) problems.push(`evidence says "${word}" for ${fixmap}% against ${baseline}%`);
+  }
+  if (!/(ahead of|behind|level with) keyword search in the top 5/.test(evidence)) problems.push("evidence page lost its keyword-search comparison sentence");
+
+  const home = await text("/");
+  const summary = home.match(/(\d+) checks (?:(\d+) passed)?(?: · (\d+) about even)?(?: · (\d+) not run yet)?/);
+  if (!summary) problems.push("homepage checks summary not found");
+  else {
+    const [, total, ...parts] = summary;
+    const sum = parts.reduce((acc, part) => acc + Number(part ?? 0), 0);
+    if (sum !== Number(total)) problems.push(`homepage says ${total} checks but its summary adds up to ${sum}`);
+  }
+  const unsure = home.match(/stayed low-confidence (every time|in \d+ of them).*?(\d+)\/(\d+)/);
+  if (unsure && unsure[1] === "every time" && unsure[2] !== unsure[3]) problems.push(`homepage says "every time" but shows ${unsure[2]}/${unsure[3]}`);
+  if (problems.length) throw new Error(`Web prose contradicts its numbers:\n- ${problems.join("\n- ")}`);
 }
 
 async function waitForServer(url) {

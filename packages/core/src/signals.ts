@@ -189,7 +189,7 @@ export function extractTaskSignals(input: {
   const visibleIssueText = stripHtmlComments(issueText);
   const issueSignalText = stripHttpUrls(visibleIssueText);
   const diffSignalText = stripHttpUrls(redactSensitiveTaskText(extractDiffContentLines(input.diffText ?? "")));
-  const taskText = [issueSignalText, diffSignalText].join("\n");
+  const taskText = stripStringEscapes([issueSignalText, diffSignalText].join("\n"));
   const tokens = tokenizeText(taskText);
 
   return {
@@ -202,6 +202,15 @@ export function extractTaskSignals(input: {
     uncheckedChecklistLinesRemoved: prepared.removed,
     uncheckedChecklistLinesPreserved: prepared.preserved
   };
+}
+
+/**
+ * `"\tsupportsColor:"` in pasted code is a tab escape then a name, not the word `tsupportsColor`
+ * (#713). Only escapes right after a quote, whitespace or another escape count, so a Windows
+ * path such as `C:\temp\loadConfig.ts` keeps its letters.
+ */
+function stripStringEscapes(text: string): string {
+  return text.replace(/(?<=["'`\s]|\\[nrt])\\[nrt](?=[\p{L}_$\\])/gu, " ");
 }
 
 function prepareChecklistText(text: string): { text: string; removed: number; preserved: number } {

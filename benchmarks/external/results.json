@@ -336,8 +336,8 @@
       ],
       "top5Paths": [
         "source/vendor/supports-color/index.js",
-        "source/vendor/supports-color/browser.js",
         "source/vendor/supports-color/index.d.ts",
+        "source/vendor/supports-color/browser.js",
         "source/index.d.ts",
         "examples/rainbow.js"
       ],

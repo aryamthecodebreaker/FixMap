@@ -59,6 +59,13 @@ function startHere(reasons: string[]): string {
   return "Start here: this is the strongest match for your task.";
 }
 
+const GENERIC_PATH_PARTS = new Set(["src", "lib", "app", "test", "tests", "spec", "specs", "index", "ts", "tsx", "js", "jsx"]);
+const pathParts = (path: string) => path.toLowerCase().split(/[/._-]+/).filter((part) => part && !GENERIC_PATH_PARTS.has(part));
+function sharesArea(testPath: string, sourcePath: string): boolean {
+  const source = new Set(pathParts(sourcePath));
+  return pathParts(testPath).some((part) => source.has(part));
+}
+
 /** Website demo where visitors describe an issue and inspect the top-ranked file. */
 export function Review() {
   const [task, setTask] = useState<string>(homepageDefaultTask);
@@ -72,7 +79,9 @@ export function Review() {
   const start = Math.max(0, hit - 2);
   const excerpt = lines.slice(start, Math.min(lines.length, hit + 3));
   const test = evidence.testRoute;
-  const nearestTest = test?.relatedFiles?.[0];
+  // #693: a project-wide command lists every related test; only call one "closest" when it is
+  // about the file to open first (shares a folder or name with it).
+  const nearestTest = top ? test?.relatedFiles?.find((path) => sharesArea(path, top.path)) : undefined;
   const impact = evidence.impactFile;
   const risk = evidence.risk;
   const pending = deferredTask !== task;
@@ -147,7 +156,9 @@ export function Review() {
                       <Flask aria-hidden />
                       <div>
                         <strong>Run <code>{test.command}</code></strong>
-                        <p>{nearestTest ? <>Closest test: <code>{nearestTest}</code></> : test.reason}</p>
+                        <p>{nearestTest
+                          ? <>Closest test: <code>{nearestTest}</code></>
+                          : <>No test file in this sample covers <code>{top.path}</code>; this command runs the whole suite.</>}</p>
                       </div>
                     </div>
                   ) : null}

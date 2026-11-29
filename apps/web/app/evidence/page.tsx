@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CheckCircle, CircleDashed, Hash, MinusCircle, XCircle } from "@phosphor-icons/react/ssr";
+import { checkStatus, comparison } from "../_lib/checks";
 import { repoUrl, siteStats } from "../_lib/site-data";
 
 export const metadata: Metadata = {
@@ -27,8 +28,8 @@ const icon = (status: Status) =>
 
 const summary: Array<{ id: string; status: Status; title: string; result: string }> = [
   { id: "languages", status: "pass", title: "Finds the file a real fix changed, in 7 languages", result: `${count(fresh.fixmapTop5, fresh.cases)}/${fresh.cases} in top 5` },
-  { id: "keyword", status: "neutral", title: "Beats plain keyword search", result: `about even (p = ${fresh.top5PValue})` },
-  { id: "unsure", status: "pass", title: "Says when it is not sure", result: `${siteStats.adversarial.passed}/${siteStats.adversarial.cases}` },
+  { id: "keyword", status: checkStatus.keyword, title: "Beats plain keyword search", result: `${checkStatus.keyword === "pass" ? "ahead" : "about even"} (p = ${fresh.top5PValue})` },
+  { id: "unsure", status: checkStatus.unsure, title: "Says when it is not sure", result: `${siteStats.adversarial.passed}/${siteStats.adversarial.cases}` },
   { id: "features", status: featureStatus, title: "Features beat simple baselines", result: `${[bench.verify, bench.changeScope, bench.reviewers, bench.historicalPlans].filter((bar) => bar.meetsBar).length} of 4 bars met` },
   { id: "labels", status: "neutral", title: "Confidence labels match accuracy", result: "small sample" },
   { id: "agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "not run yet" }
@@ -79,9 +80,11 @@ export default function EvidencePage() {
             <h2 id="keyword">Against plain keyword search</h2>
             <p>
               The comparison is BM25 over code files, a standard keyword search, run on exactly the same files. On the {fresh.cases} fresh cases above,
-              FixMap is ahead in the top 5 ({rate(fresh.fixmapTop5)} against {rate(fresh.bm25Top5)}) and slightly behind at the very first result
-              ({rate(fresh.fixmapTop1)} against {rate(fresh.bm25Top1)}). Neither difference is significant (paired McNemar exact test, p = {fresh.top5PValue}).
-              We set the bar for a win before the run, and FixMap did not meet it. <strong>So: about as good as keyword search, not clearly better.</strong>
+              FixMap is {comparison(fresh.fixmapTop5, fresh.bm25Top5)} keyword search in the top 5 ({rate(fresh.fixmapTop5)} against {rate(fresh.bm25Top5)}) and
+              {" "}{comparison(fresh.fixmapTop1, fresh.bm25Top1)} it at the very first result ({rate(fresh.fixmapTop1)} against {rate(fresh.bm25Top1)}).
+              {checkStatus.keyword === "pass"
+                ? <> The top-5 difference is significant (paired McNemar exact test, p = {fresh.top5PValue}), which met the bar set before the run.</>
+                : <> Neither difference is significant (paired McNemar exact test, p = {fresh.top5PValue}). We set the bar for a win before the run, and FixMap did not meet it. <strong>So: about as good as keyword search, not clearly better.</strong></>}
             </p>
             <p>The earlier JavaScript and TypeScript set says the same. On the {unmentioned.cases} tasks that did not name the file:</p>
             <div className="table-wrap">
@@ -103,7 +106,11 @@ export default function EvidencePage() {
             </p>
 
             <h2 id="features">Features against simple baselines</h2>
-            <p>Measured on {siteStats.featureBench.available} real fixes with bars written before the run. A feature that misses keeps its preview label until a fresh test passes.</p>
+            <p>
+              Measured on {siteStats.featureBench.available} real fixes from seven languages that these features had never been tested on, with the bars written
+              down before the run (the second feature bench; the first one&apos;s cases are now practice cases). A feature that meets its bar leaves preview; one that
+              misses keeps its preview label until a fresh test passes.
+            </p>
             <div className="table-wrap">
               <table className="data-table">
                 <thead><tr><th>Feature</th><th className="num">FixMap</th><th>Bar</th><th>Result</th></tr></thead>
@@ -115,7 +122,12 @@ export default function EvidencePage() {
                 </tbody>
               </table>
             </div>
-            <p>Fixes for all four are in progress and will be judged again on fresh cases, not the ones above. <a href={`${repoUrl}/blob/main/benchmarks/feature-bench/PREREGISTRATION.md`}>Read the bars</a>.</p>
+            <p>
+              Every miss here traced to a specific bug, each now fixed with a test: plans at an older commit listed tied files in a different order, and one Verify
+              sentence ran past its length limit. Reviewer suggestions tied with the baseline instead of beating it. Because the cases above revealed these bugs,
+              they cannot also prove the fixes; the missed features stay in preview until a new fresh set passes.{" "}
+              <a href={`${repoUrl}/blob/main/benchmarks/feature-bench/PREREGISTRATION-2.md`}>Read the bars</a>.
+            </p>
 
             <h2 id="labels">Confidence labels</h2>
             <p>Labels are bands of evidence, not probabilities. In this small sample, high confidence is not reliably more accurate than medium.</p>

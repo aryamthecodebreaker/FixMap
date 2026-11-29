@@ -320,14 +320,14 @@ function buildVerifyNarrative(
   const narrative: VerifyNarrativeStatement[] = [];
   if (changed.length > 0) narrative.push({
     classification: "observation",
-    text: `${changed.length} file${changed.length === 1 ? "" : "s"} changed: ${changed.slice(0, 8).join(", ")}${changed.length > 8 ? ", ..." : ""}.`,
+    text: `${changed.length} file${changed.length === 1 ? "" : "s"} changed: ${listPathsWithin(changed, 120)}.`,
     evidence: changed.map((path) => ({ kind: "changed-file", path, detail: "Present in the resolved verification diff." }))
   });
   // Other checkouts that consume what changed come right after the change itself: the 16-statement cap must not drop them.
   narrative.push(...crossRepository);
   if (unmapped.length > 0) narrative.push({
     classification: "observation",
-    text: `The plan did not rank ${unmapped.slice(0, 8).join(", ")}${unmapped.length > 8 ? ", ..." : ""}, but the diff changes ${unmapped.length === 1 ? "it" : "them"}.`,
+    text: `The plan did not rank ${listPathsWithin(unmapped, 120)}, but the diff changes ${unmapped.length === 1 ? "it" : "them"}.`,
     evidence: unmapped.map((path) => ({ kind: "changed-file", path, detail: "Changed source file absent from the saved plan." }))
   });
   for (const finding of policy?.findings ?? []) {
@@ -488,6 +488,25 @@ export function renderVerifyMarkdown(result: VerifyResult): string {
 
 const NARRATIVE_LIMIT = 16;
 const STATEMENT_LIMIT = 800;
+
+/**
+ * Lists up to eight paths, stopping early so the statement stays inside STATEMENT_LIMIT; long
+ * paths (deep Java packages) made eight of them alone exceed it. `reserve` is the room the rest
+ * of the sentence needs.
+ */
+function listPathsWithin(paths: readonly string[], reserve: number): string {
+  const budget = STATEMENT_LIMIT - reserve;
+  const shown: string[] = [];
+  let length = 0;
+  for (const path of paths.slice(0, 8)) {
+    const added = (shown.length === 0 ? 0 : 2) + path.length;
+    if (shown.length > 0 && length + added > budget) break;
+    shown.push(path);
+    length += added;
+  }
+  const rest = paths.length - shown.length;
+  return rest > 0 ? `${shown.join(", ")} and ${rest} more` : shown.join(", ");
+}
 
 /**
  * Deterministic quality gate for Verify narration: every statement is classified, bounded, unique,

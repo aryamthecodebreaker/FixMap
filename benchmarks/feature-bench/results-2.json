@@ -1,0 +1,5742 @@
+{
+  "featureBenchVersion": 1,
+  "recordedAt": "2026-11-28",
+  "summary": {
+    "cases": 133,
+    "available": 132,
+    "unavailable": 1,
+    "bars": {
+      "verify": {
+        "passed": 131,
+        "of": 132,
+        "meetsBar": false
+      },
+      "changeScope": {
+        "cases": 55,
+        "fixmapRecall": 0.477,
+        "baselineRecall": 0.194,
+        "meetsBar": true
+      },
+      "reviewers": {
+        "cases": 75,
+        "excluded": 57,
+        "fixmapHitRate": 0.68,
+        "baselineHitRate": 0.68,
+        "meetsBar": false
+      },
+      "historicalPlans": {
+        "passed": 130,
+        "of": 132,
+        "meetsBar": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "slug": "huggingface/transformers",
+      "language": "python",
+      "pullRequest": 51144,
+      "status": "ok",
+      "head": "9abfcf387680acae4cbe68b28d5a31ac4668a184",
+      "mergeBase": "52bac5d0e0da56e26289c072f306877ff5870262",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/transformers/models/llama4/modeling_llama4.py",
+          "src/transformers/models/qwen3_vl_moe/modular_qwen3_vl_moe.py",
+          "src/transformers/models/ernie4_5_vl_moe/modular_ernie4_5_vl_moe.py",
+          "src/transformers/models/qwen3_5_moe/modular_qwen3_5_moe.py",
+          "src/transformers/models/glm_image/modular_glm_image.py"
+        ],
+        "atRef": [
+          "src/transformers/models/llama4/modeling_llama4.py",
+          "src/transformers/models/qwen3_vl_moe/modular_qwen3_vl_moe.py",
+          "src/transformers/models/ernie4_5_vl_moe/modular_ernie4_5_vl_moe.py",
+          "src/transformers/models/qwen3_5_moe/modular_qwen3_5_moe.py",
+          "src/transformers/models/glm_image/modular_glm_image.py"
+        ]
+      }
+    },
+    {
+      "slug": "AUTOMATIC1111/stable-diffusion-webui",
+      "language": "python",
+      "pullRequest": 11,
+      "status": "ok",
+      "head": "92138df5ccfe0340b7c2a32f150437e533900f91",
+      "mergeBase": "21bcbb945ead36cd9b969a1a957ce5ad754b6bad",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 4
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "webui.py"
+        ],
+        "atRef": [
+          "webui.py"
+        ]
+      }
+    },
+    {
+      "slug": "langgenius/dify",
+      "language": "python",
+      "pullRequest": 43081,
+      "status": "ok",
+      "head": "124809905aeb3fd05c49b859030d3f3305365106",
+      "mergeBase": "9ec48377420f37a3fb9528952152f92567cbfd2f",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "api/tasks/document_indexing_task.py",
+          "api/tasks/duplicate_document_indexing_task.py",
+          "api/schedule/check_upgradable_plugin_task.py",
+          "api/tasks/process_tenant_plugin_autoupgrade_check_task.py",
+          "api/tasks/retry_document_indexing_task.py"
+        ],
+        "atRef": [
+          "api/tasks/document_indexing_task.py",
+          "api/tasks/duplicate_document_indexing_task.py",
+          "api/schedule/check_upgradable_plugin_task.py",
+          "api/tasks/process_tenant_plugin_autoupgrade_check_task.py",
+          "api/tasks/retry_document_indexing_task.py"
+        ]
+      }
+    },
+    {
+      "slug": "langflow-ai/langflow",
+      "language": "python",
+      "pullRequest": 16500,
+      "status": "ok",
+      "head": "4baa77e8e0b4b718845056fc489e5ccfd082c256",
+      "mergeBase": "e979b32cc99bd717596d03f468658e7710fe8b23",
+      "changed": 6,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/lfx/src/lfx/components/models_and_agents/mcp_component.py",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/backend/base/langflow/api/v1/mcp.py",
+          "src/backend/base/langflow/api/v2/mcp.py",
+          "src/backend/base/langflow/api/v1/chat.py",
+          "src/backend/base/langflow/api/v1/mcp_utils.py",
+          "src/backend/base/langflow/helpers/flow.py"
+        ],
+        "atRef": [
+          "src/backend/base/langflow/api/v1/mcp.py",
+          "src/backend/base/langflow/api/v2/mcp.py",
+          "src/backend/base/langflow/api/v1/chat.py",
+          "src/backend/base/langflow/api/v1/mcp_utils.py",
+          "src/backend/base/langflow/helpers/flow.py"
+        ]
+      }
+    },
+    {
+      "slug": "TeamNewPipe/NewPipe",
+      "language": "java",
+      "pullRequest": 14066,
+      "status": "ok",
+      "head": "96a5506de8386f732a70f117b40d34d0e9f3cca7",
+      "mergeBase": "853917509100416d2179b9eb1f438436479afed4",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/src/main/java/org/schabi/newpipe/fragments/detail/VideoDetailFragment.java",
+          "app/src/main/java/org/schabi/newpipe/player/Player.java",
+          "app/src/main/java/org/schabi/newpipe/MainActivity.java",
+          "app/src/main/java/org/schabi/newpipe/player/ui/MainPlayerUi.java",
+          "app/src/main/java/org/schabi/newpipe/player/ui/VideoPlayerUi.java"
+        ],
+        "atRef": [
+          "app/src/main/java/org/schabi/newpipe/fragments/detail/VideoDetailFragment.java",
+          "app/src/main/java/org/schabi/newpipe/player/Player.java",
+          "app/src/main/java/org/schabi/newpipe/MainActivity.java",
+          "app/src/main/java/org/schabi/newpipe/player/ui/MainPlayerUi.java",
+          "app/src/main/java/org/schabi/newpipe/player/ui/VideoPlayerUi.java"
+        ]
+      }
+    },
+    {
+      "slug": "YunaiV/ruoyi-vue-pro",
+      "language": "java",
+      "pullRequest": 1262,
+      "status": "ok",
+      "head": "4192a931befc13c756cf2970e3c15b1fcb2b7525",
+      "mergeBase": "1697112f1164b206aeb031493980f5cb3a6e2cd5",
+      "changed": 2,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/service/device/IotDeviceModbusConfigServiceImpl.java",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/controller/admin/device/vo/modbus/IotDeviceModbusConfigSaveReqVO.java",
+          "yudao-module-iot/yudao-module-iot-gateway/src/main/java/cn/iocoder/yudao/module/iot/gateway/protocol/modbus/tcpclient/manager/IotModbusTcpClientConfigCacheService.java",
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/service/device/IotDeviceModbusConfigServiceImpl.java",
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/controller/admin/device/vo/modbus/IotDeviceModbusConfigRespVO.java",
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/dal/dataobject/device/IotDeviceModbusConfigDO.java"
+        ],
+        "atRef": [
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/controller/admin/device/vo/modbus/IotDeviceModbusConfigSaveReqVO.java",
+          "yudao-module-iot/yudao-module-iot-gateway/src/main/java/cn/iocoder/yudao/module/iot/gateway/protocol/modbus/tcpclient/manager/IotModbusTcpClientConfigCacheService.java",
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/service/device/IotDeviceModbusConfigServiceImpl.java",
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/controller/admin/device/vo/modbus/IotDeviceModbusConfigRespVO.java",
+          "yudao-module-iot/yudao-module-iot-biz/src/main/java/cn/iocoder/yudao/module/iot/dal/dataobject/device/IotDeviceModbusConfigDO.java"
+        ]
+      }
+    },
+    {
+      "slug": "halo-dev/halo",
+      "language": "java",
+      "pullRequest": 10502,
+      "status": "ok",
+      "head": "5d7164ef820fd5bc41798fdc3b9e21dfca8f1fb7",
+      "mergeBase": "d2046622838e068b03c8b5468485c6e793802b30",
+      "changed": 3,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "application/src/main/java/run/halo/app/theme/finders/impl/CommentFinderImpl.java",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "application/src/main/java/run/halo/app/core/endpoint/console/UserEndpoint.java",
+          "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+          "ui/src/formkit/inputs/list/index.ts",
+          "application/src/main/java/run/halo/app/theme/finders/impl/CommentFinderImpl.java",
+          "application/src/main/java/run/halo/app/theme/finders/CommentFinder.java"
+        ],
+        "atRef": [
+          "application/src/main/java/run/halo/app/core/endpoint/console/UserEndpoint.java",
+          "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+          "ui/src/formkit/inputs/list/index.ts",
+          "application/src/main/java/run/halo/app/theme/finders/impl/CommentFinderImpl.java",
+          "application/src/main/java/run/halo/app/theme/finders/CommentFinder.java"
+        ]
+      }
+    },
+    {
+      "slug": "keycloak/keycloak",
+      "language": "java",
+      "pullRequest": 55465,
+      "status": "ok",
+      "head": "ae7e7f0d1f7c7a9d5a818692b549b13a345562b8",
+      "mergeBase": "2e4728d98ce65592cefff24b5a0a666692406778",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "services/src/main/java/org/keycloak/services/resources/LoginActionsServiceChecks.java",
+          "services/src/main/java/org/keycloak/protocol/oidc/grants/ciba/endpoints/request/BackchannelAuthenticationEndpointSignedRequestParser.java",
+          "services/src/main/java/org/keycloak/protocol/oidc/grants/ciba/endpoints/BackchannelAuthenticationCallbackEndpoint.java",
+          "services/src/main/java/org/keycloak/services/clientpolicy/context/ImplicitHybridTokenResponse.java",
+          "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java"
+        ],
+        "atRef": [
+          "services/src/main/java/org/keycloak/services/resources/LoginActionsServiceChecks.java",
+          "services/src/main/java/org/keycloak/protocol/oidc/grants/ciba/endpoints/request/BackchannelAuthenticationEndpointSignedRequestParser.java",
+          "services/src/main/java/org/keycloak/protocol/oidc/grants/ciba/endpoints/BackchannelAuthenticationCallbackEndpoint.java",
+          "services/src/main/java/org/keycloak/services/clientpolicy/context/ImplicitHybridTokenResponse.java",
+          "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java"
+        ]
+      }
+    },
+    {
+      "slug": "fatedier/frp",
+      "language": "go",
+      "pullRequest": 5608,
+      "status": "ok",
+      "head": "018af7e4c672100fae91750c51308a88c708eda6",
+      "mergeBase": "d42812ae0eb68dddff3d75d58645ab545c543147",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "server/ports/ports.go",
+          "web/frpc/src/stores/proxy.ts",
+          "server/proxy/udp.go",
+          "server/proxy/tcp.go",
+          "web/frps/src/views/Proxies.vue"
+        ],
+        "atRef": [
+          "server/ports/ports.go",
+          "web/frpc/src/stores/proxy.ts",
+          "server/proxy/udp.go",
+          "server/proxy/tcp.go",
+          "web/frps/src/views/Proxies.vue"
+        ]
+      }
+    },
+    {
+      "slug": "infiniflow/ragflow",
+      "language": "go",
+      "pullRequest": 22717,
+      "status": "ok",
+      "head": "e00f165ec75c9cf70c7741f72e7b7863158d346e",
+      "mergeBase": "8109dbab58c78013fcec78a30a9402edb39e1ff9",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "web/src/components/compilation-template-group/components/add-field-modal.tsx",
+          "web/src/components/web-search-form-field.tsx",
+          "internal/common/metadata_utils.go",
+          "web/src/pages/next-search/searching.tsx",
+          "web/src/components/compilation-template-form-field.tsx"
+        ],
+        "atRef": [
+          "web/src/components/compilation-template-group/components/add-field-modal.tsx",
+          "web/src/components/web-search-form-field.tsx",
+          "internal/common/metadata_utils.go",
+          "web/src/pages/next-search/searching.tsx",
+          "web/src/components/compilation-template-form-field.tsx"
+        ]
+      }
+    },
+    {
+      "slug": "syncthing/syncthing",
+      "language": "go",
+      "pullRequest": 10241,
+      "status": "ok",
+      "head": "ea25bcdc3d9d8babf62703efc828d6c8da1b1e7e",
+      "mergeBase": "5d8033343fd31963286395b009fa7ff0b18ee461",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "cmd/syncthing/main.go",
+          "lib/model/model.go",
+          "gui/default/syncthing/app.js",
+          "lib/syncthing/syncthing.go",
+          "lib/config/wrapper.go"
+        ],
+        "atRef": [
+          "cmd/syncthing/main.go",
+          "lib/model/model.go",
+          "gui/default/syncthing/app.js",
+          "lib/syncthing/syncthing.go",
+          "lib/config/wrapper.go"
+        ]
+      }
+    },
+    {
+      "slug": "gohugoio/hugo",
+      "language": "go",
+      "pullRequest": 15640,
+      "status": "ok",
+      "head": "ddb104a6fa7a6aecb363aa9e22f00ece13338e38",
+      "mergeBase": "89d292190a73be1d79966451c13302d346d0151c",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "hugolib/page__content.go",
+          "hugolib/page__per_output.go",
+          "resources/page/page.go",
+          "resources/page/page_lazy_contentprovider.go",
+          "common/hugo/hugo.go"
+        ],
+        "atRef": [
+          "hugolib/page__content.go",
+          "hugolib/page__per_output.go",
+          "resources/page/page.go",
+          "resources/page/page_lazy_contentprovider.go",
+          "common/hugo/hugo.go"
+        ]
+      }
+    },
+    {
+      "slug": "tauri-apps/tauri",
+      "language": "rust",
+      "pullRequest": 16638,
+      "status": "ok",
+      "head": "300fe1dcb83682f8f9fc493790e458199894656c",
+      "mergeBase": "84af754a644920c333c365184d9aa31d688fd055",
+      "changed": 2,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "crates/tauri/src/manager/mod.rs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 1
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "crates/tauri/src/manager/mod.rs",
+          "crates/tauri/src/ipc/protocol.rs",
+          "crates/tauri/src/protocol/tauri.rs",
+          "crates/tauri/src/manager/webview.rs",
+          "crates/tauri/src/webview/mod.rs"
+        ],
+        "atRef": [
+          "crates/tauri/src/manager/mod.rs",
+          "crates/tauri/src/ipc/protocol.rs",
+          "crates/tauri/src/protocol/tauri.rs",
+          "crates/tauri/src/manager/webview.rs",
+          "crates/tauri/src/webview/mod.rs"
+        ]
+      }
+    },
+    {
+      "slug": "denoland/deno",
+      "language": "rust",
+      "pullRequest": 37128,
+      "status": "ok",
+      "head": "53cf966c0c0b77520680fac3457870519108e51e",
+      "mergeBase": "e7b39ebd55c85aaf6a29290c1f5a99e2e21e09dd",
+      "changed": 1,
+      "created": 6,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 2
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "cli/tools/pack/mod.rs",
+          "tools/lint.js",
+          "libs/cli_parser/src/flags.rs",
+          "tools/startup_order/generate_linux_function_orderfile.ts",
+          "cli/rt_desktop/build.rs"
+        ],
+        "atRef": [
+          "cli/tools/pack/mod.rs",
+          "tools/lint.js",
+          "libs/cli_parser/src/flags.rs",
+          "tools/startup_order/generate_linux_function_orderfile.ts",
+          "cli/rt_desktop/build.rs"
+        ]
+      }
+    },
+    {
+      "slug": "ruvnet/RuView",
+      "language": "rust",
+      "pullRequest": 2246,
+      "status": "ok",
+      "head": "9d863c3d22c22ce5caa603d040c9e60482b424e1",
+      "mergeBase": "1c435a0a79c6248057cf288c34401c2eb30da12c",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 16
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "v2/crates/wifi-densepose-cli/src/calibrate_api.rs",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "v2/crates/wifi-densepose-cli/src/calibrate_api.rs",
+          "v2/crates/wifi-densepose-signal/src/ruvsense/calibration.rs",
+          "v2/crates/wifi-densepose-vitals/src/breathing.rs",
+          "v2/crates/wifi-densepose-wasm-edge/src/ret_table_turnover.rs",
+          "v2/crates/wifi-densepose-wifiscan/src/pipeline/breathing_extractor.rs"
+        ],
+        "atRef": [
+          "v2/crates/wifi-densepose-cli/src/calibrate_api.rs",
+          "v2/crates/wifi-densepose-signal/src/ruvsense/calibration.rs",
+          "v2/crates/wifi-densepose-vitals/src/breathing.rs",
+          "v2/crates/wifi-densepose-wasm-edge/src/ret_table_turnover.rs",
+          "v2/crates/wifi-densepose-wifiscan/src/pipeline/breathing_extractor.rs"
+        ]
+      }
+    },
+    {
+      "slug": "oven-sh/bun",
+      "language": "rust",
+      "pullRequest": 49526,
+      "status": "ok",
+      "head": "79f2645ddb087d3bdadb76c7cebb145dbfaf904d",
+      "mergeBase": "64c9d096d14e3dcc36da6870be47325a8db0bd2a",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/runtime/valkey_jsc/js_valkey.rs",
+        "others": 1,
+        "k": 11,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": false,
+        "workingTree": [
+          "packages/bun-types/redis.d.ts",
+          "src/runtime/valkey_jsc/valkey.bind.ts",
+          "src/bun_core/Global.rs",
+          "src/bun_core/debug.rs",
+          "src/analytics/lib.rs"
+        ],
+        "atRef": [
+          "packages/bun-types/redis.d.ts",
+          "src/runtime/valkey_jsc/valkey.bind.ts",
+          "src/bun_core/debug.rs",
+          "src/bun_core/Global.rs",
+          "src/analytics/lib.rs"
+        ]
+      }
+    },
+    {
+      "slug": "fastlane/fastlane",
+      "language": "ruby",
+      "pullRequest": 30627,
+      "status": "ok",
+      "head": "93f7fed798b2ed79ace3b39c7be009ffcd7f7d9d",
+      "mergeBase": "105fd3c362ef7eb5cc1e36754cbc83115e5d78c0",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "fastlane_core/lib/fastlane_core/itunes_transporter.rb",
+          "fastlane/lib/fastlane/actions/upload_to_testflight.rb",
+          "fastlane/lib/fastlane/actions/upload_to_app_store.rb",
+          "fastlane/lib/fastlane/setup/setup_ios.rb",
+          "fastlane/lib/fastlane/actions/app_store_connect_api_key.rb"
+        ],
+        "atRef": [
+          "fastlane_core/lib/fastlane_core/itunes_transporter.rb",
+          "fastlane/lib/fastlane/actions/upload_to_testflight.rb",
+          "fastlane/lib/fastlane/actions/upload_to_app_store.rb",
+          "fastlane/lib/fastlane/setup/setup_ios.rb",
+          "fastlane/lib/fastlane/actions/app_store_connect_api_key.rb"
+        ]
+      }
+    },
+    {
+      "slug": "chatwoot/chatwoot",
+      "language": "ruby",
+      "pullRequest": 15908,
+      "status": "ok",
+      "head": "53be4f1106ae34cece61810618ca3661a49e39e7",
+      "mergeBase": "625d5964e3cb3f1d917b43c3b8332219e525a4b8",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/models/message.rb",
+          "app/builders/messages/message_builder.rb",
+          "app/listeners/webhook_listener.rb",
+          "app/listeners/hook_listener.rb",
+          "app/listeners/agent_bot_listener.rb"
+        ],
+        "atRef": [
+          "app/models/message.rb",
+          "app/builders/messages/message_builder.rb",
+          "app/listeners/webhook_listener.rb",
+          "app/listeners/hook_listener.rb",
+          "app/listeners/agent_bot_listener.rb"
+        ]
+      }
+    },
+    {
+      "slug": "rapid7/metasploit-framework",
+      "language": "ruby",
+      "pullRequest": 22050,
+      "status": "ok",
+      "head": "89d429e7730ed1bce187d3ab71bbd878a148b2d4",
+      "mergeBase": "a5d296132362ca43ec8e80f7893373b3f2d18693",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 8
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/msf/core/payload/adapter/fetch/ftp.rb",
+          "lib/msf/core/payload/adapter/fetch.rb",
+          "lib/msf/core/payload/adapter/fetch/server/ftp.rb",
+          "lib/msf/core/payload/adapter/fetch/pipe.rb",
+          "lib/msf/core/payload/adapter/fetch/linux_options.rb"
+        ],
+        "atRef": [
+          "lib/msf/core/payload/adapter/fetch/ftp.rb",
+          "lib/msf/core/payload/adapter/fetch.rb",
+          "lib/msf/core/payload/adapter/fetch/server/ftp.rb",
+          "lib/msf/core/payload/adapter/fetch/pipe.rb",
+          "lib/msf/core/payload/adapter/fetch/linux_options.rb"
+        ]
+      }
+    },
+    {
+      "slug": "hashicorp/vagrant",
+      "language": "ruby",
+      "pullRequest": 13804,
+      "status": "ok",
+      "head": "cf21f45432e7b4b7f432af413f94605daba672d8",
+      "mergeBase": "f9e2630d69a5e357963bba67dd2be8604ef2b82b",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/vagrant/action/builtin/box_add.rb",
+          "plugins/synced_folders/rsync/helper.rb",
+          "lib/vagrant/environment.rb",
+          "plugins/kernel_v2/config/vm.rb",
+          "lib/vagrant.rb"
+        ],
+        "atRef": [
+          "lib/vagrant/action/builtin/box_add.rb",
+          "plugins/synced_folders/rsync/helper.rb",
+          "lib/vagrant/environment.rb",
+          "plugins/kernel_v2/config/vm.rb",
+          "lib/vagrant.rb"
+        ]
+      }
+    },
+    {
+      "slug": "bagisto/bagisto",
+      "language": "php",
+      "pullRequest": 11548,
+      "status": "ok",
+      "head": "33f760374ba74f429400c58c561f9e3fa7bc4508",
+      "mergeBase": "c0599a7437c14a50d72abed312a5a7d70186649d",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "packages/Webkul/ImageCache/src/Http/Controllers/ImageCacheController.php",
+        "others": 1,
+        "k": 10,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "packages/Webkul/ImageCache/src/Providers/ImageCacheServiceProvider.php",
+          "packages/Webkul/Core/src/Exceptions/Handler.php",
+          "packages/Webkul/ImageCache/src/Http/Controllers/ImageCacheController.php",
+          "packages/Webkul/Admin/src/Http/Controllers/Settings/DataTransfer/ImportController.php",
+          "packages/Webkul/Shop/src/Http/Controllers/OnepageController.php"
+        ],
+        "atRef": [
+          "packages/Webkul/ImageCache/src/Providers/ImageCacheServiceProvider.php",
+          "packages/Webkul/Core/src/Exceptions/Handler.php",
+          "packages/Webkul/ImageCache/src/Http/Controllers/ImageCacheController.php",
+          "packages/Webkul/Admin/src/Http/Controllers/Settings/DataTransfer/ImportController.php",
+          "packages/Webkul/Shop/src/Http/Controllers/OnepageController.php"
+        ]
+      }
+    },
+    {
+      "slug": "monicahq/monica",
+      "language": "php",
+      "pullRequest": 7806,
+      "status": "ok",
+      "head": "d9ec7530f08416cb48edeeffbbe632bf02a05f54",
+      "mergeBase": "c01651a56bbe7cf64781d111db258424cbf4290d",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 12
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "CODE_OF_CONDUCT.md",
+          "app/Domains/Contact/ManageRelationships/Web/ViewHelpers/ModuleRelationshipViewHelper.php",
+          "app/Domains/Contact/ManageRelationships/Services/UnsetRelationship.php",
+          "app/Domains/Contact/ManageRelationships/Services/SetRelationship.php",
+          "app/Domains/Contact/DavClient/Services/Utils/Dav/DavClient.php"
+        ],
+        "atRef": [
+          "CODE_OF_CONDUCT.md",
+          "app/Domains/Contact/ManageRelationships/Web/ViewHelpers/ModuleRelationshipViewHelper.php",
+          "app/Domains/Contact/ManageRelationships/Services/UnsetRelationship.php",
+          "app/Domains/Contact/ManageRelationships/Services/SetRelationship.php",
+          "app/Domains/Contact/DavClient/Services/Utils/Dav/DavClient.php"
+        ]
+      }
+    },
+    {
+      "slug": "livewire/livewire",
+      "language": "php",
+      "pullRequest": 10750,
+      "status": "ok",
+      "head": "0acb25c2948c3cef208349e5dd188a93424b0ddd",
+      "mergeBase": "d0b4e22841d362dd213ee9602c399594d387b6ee",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Features/SupportLegacyModels/CannotBindToModelDataWithoutValidationRuleException.php",
+          "src/Features/SupportLegacyModels/EloquentModelSynth.php",
+          "src/Features/SupportLegacyModels/EloquentCollectionSynth.php",
+          "src/Features/SupportLegacyModels/SupportLegacyModels.php",
+          "src/Features/SupportValidation/BaseValidate.php"
+        ],
+        "atRef": [
+          "src/Features/SupportLegacyModels/CannotBindToModelDataWithoutValidationRuleException.php",
+          "src/Features/SupportLegacyModels/EloquentModelSynth.php",
+          "src/Features/SupportLegacyModels/EloquentCollectionSynth.php",
+          "src/Features/SupportLegacyModels/SupportLegacyModels.php",
+          "src/Features/SupportValidation/BaseValidate.php"
+        ]
+      }
+    },
+    {
+      "slug": "PHPMailer/PHPMailer",
+      "language": "php",
+      "pullRequest": 3362,
+      "status": "ok",
+      "head": "b1849ac763fd83ad943aa8be7a8f8783d3bf12e3",
+      "mergeBase": "50cd271fdf4e23673ded5455cdbaea007e05f619",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/SMTP.php",
+          "src/PHPMailer.php",
+          "src/POP3.php",
+          "get_oauth_token.php",
+          "src/DSNConfigurator.php"
+        ],
+        "atRef": [
+          "src/SMTP.php",
+          "src/PHPMailer.php",
+          "src/POP3.php",
+          "get_oauth_token.php",
+          "src/DSNConfigurator.php"
+        ]
+      }
+    },
+    {
+      "slug": "huiyadanli/RevokeMsgPatcher",
+      "language": "dotnet",
+      "pullRequest": 1209,
+      "status": "ok",
+      "head": "b7e8ecb4cdf7ec1a5458f19e6b130729104d3d2d",
+      "mergeBase": "11a71a9744b20a89727ec7744902d9e75b26c61a",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "RevokeMsgPatcher.Assistant/JsonData.cs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "RevokeMsgPatcher/FormMain.cs",
+          "RevokeMsgPatcher/Utils/HttpUtil.cs",
+          "RevokeMsgPatcher/Utils/GAHelper.cs",
+          "RevokeMsgPatcher/Model/LiteLoaderRowData.cs",
+          "RevokeMsgPatcher/Utils/ProxySpeedTester.cs"
+        ],
+        "atRef": [
+          "RevokeMsgPatcher/FormMain.cs",
+          "RevokeMsgPatcher/Utils/HttpUtil.cs",
+          "RevokeMsgPatcher/Utils/GAHelper.cs",
+          "RevokeMsgPatcher/Model/LiteLoaderRowData.cs",
+          "RevokeMsgPatcher/Utils/ProxySpeedTester.cs"
+        ]
+      }
+    },
+    {
+      "slug": "dotnet/aspnetcore",
+      "language": "dotnet",
+      "pullRequest": 67091,
+      "status": "ok",
+      "head": "909e276485ddb8cccc7a0246b80cbc531c9b2260",
+      "mergeBase": "d3483989953ae3cccd773aea5ea04cb0c7198531",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Components/Components/src/BindConverter.cs",
+          "src/Components/Web/src/Forms/InputNumber.cs",
+          "src/Shared/ParameterBindingMethodCache.cs",
+          "src/Mvc/Mvc.Core/src/ModelBinding/Binders/SimpleTypeModelBinder.cs",
+          "src/Components/Analyzers/src/ComponentsApi.cs"
+        ],
+        "atRef": [
+          "src/Components/Components/src/BindConverter.cs",
+          "src/Components/Web/src/Forms/InputNumber.cs",
+          "src/Shared/ParameterBindingMethodCache.cs",
+          "src/Mvc/Mvc.Core/src/ModelBinding/Binders/SimpleTypeModelBinder.cs",
+          "src/Components/Analyzers/src/ComponentsApi.cs"
+        ]
+      }
+    },
+    {
+      "slug": "iOfficeAI/OfficeCLI",
+      "language": "dotnet",
+      "pullRequest": 613,
+      "status": "ok",
+      "head": "d4f1ef836325e12f695e4a1f51000dd6eb6a6f09",
+      "mergeBase": "c56512c8c7b76fe284f09940e4cd492470099d3e",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 2
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/officecli/Handlers/Word/WordBatchEmitter.AuxParts.cs",
+          "src/officecli/Core/RawXmlHelper.cs",
+          "src/officecli/Handlers/Pptx/PptxBatchEmitter.AuxParts.cs",
+          "src/officecli/Handlers/Pptx/PowerPointHandler.Set.Media.cs",
+          "src/officecli/CommandBuilder.cs"
+        ],
+        "atRef": [
+          "src/officecli/Handlers/Word/WordBatchEmitter.AuxParts.cs",
+          "src/officecli/Core/RawXmlHelper.cs",
+          "src/officecli/Handlers/Pptx/PptxBatchEmitter.AuxParts.cs",
+          "src/officecli/Handlers/Pptx/PowerPointHandler.Set.Media.cs",
+          "src/officecli/CommandBuilder.cs"
+        ]
+      }
+    },
+    {
+      "slug": "DevToys-app/DevToys",
+      "language": "dotnet",
+      "pullRequest": 1643,
+      "status": "ok",
+      "head": "3f10b8420527f249a0e76f76bdf96f2fb45ebdcc",
+      "mergeBase": "bfeafa7f29267836d038d186d42647720fd82dd6",
+      "changed": 10,
+      "created": 3,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 12
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/app/dev/DevToys.Blazor/BuiltInTools/ExtensionsManager/ExtensionsManager.Designer.cs",
+        "others": 7,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0.429
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/app/dev/DevToys.Blazor/BuiltInTools/ExtensionsManager/ExtensionInstallationManager.cs",
+          "src/app/dev/platforms/desktop/DevToys.CLI/Core/FileStorage/FileStorage.cs",
+          "src/app/dev/DevToys.Core/Mef/RecursiveDirectoryCatalog.cs",
+          "src/app/dev/platforms/desktop/DevToys.Linux/Core/FileStorage.cs",
+          "src/app/dev/DevToys.Blazor/BuiltInTools/ExtensionsManager/ExtensionsManagerGuiTool.cs"
+        ],
+        "atRef": [
+          "src/app/dev/DevToys.Blazor/BuiltInTools/ExtensionsManager/ExtensionInstallationManager.cs",
+          "src/app/dev/platforms/desktop/DevToys.CLI/Core/FileStorage/FileStorage.cs",
+          "src/app/dev/DevToys.Core/Mef/RecursiveDirectoryCatalog.cs",
+          "src/app/dev/platforms/desktop/DevToys.Linux/Core/FileStorage.cs",
+          "src/app/dev/DevToys.Blazor/BuiltInTools/ExtensionsManager/ExtensionsManagerGuiTool.cs"
+        ]
+      }
+    },
+    {
+      "slug": "harry0703/MoneyPrinterTurbo",
+      "language": "python",
+      "pullRequest": 1839,
+      "status": "ok",
+      "head": "c531b48a7bf244130b099343c113f4afc01be5ba",
+      "mergeBase": "86e45a2233a72c41d83389ac5cb49bbf5f6a847d",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/services/video_project.py",
+          "app/services/video.py",
+          "app/controllers/v1/video.py",
+          "app/services/render_backend.py",
+          "app/services/material.py"
+        ],
+        "atRef": [
+          "app/services/video_project.py",
+          "app/services/video.py",
+          "app/controllers/v1/video.py",
+          "app/services/render_backend.py",
+          "app/services/material.py"
+        ]
+      }
+    },
+    {
+      "slug": "ytdl-org/youtube-dl",
+      "language": "python",
+      "pullRequest": 33293,
+      "status": "ok",
+      "head": "46dc46cf8fb74a278241923c6456309b7dc54ce4",
+      "mergeBase": "f40489ee7eeaf88547f1470b732fa610fbb7bf7e",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "youtube_dl/update.py",
+          "youtube_dl/extractor/common.py",
+          "youtube_dl/downloader/http.py",
+          "youtube_dl/downloader/common.py",
+          "youtube_dl/postprocessor/common.py"
+        ],
+        "atRef": [
+          "youtube_dl/update.py",
+          "youtube_dl/extractor/common.py",
+          "youtube_dl/downloader/http.py",
+          "youtube_dl/downloader/common.py",
+          "youtube_dl/postprocessor/common.py"
+        ]
+      }
+    },
+    {
+      "slug": "browser-use/browser-use",
+      "language": "python",
+      "pullRequest": 1482,
+      "status": "ok",
+      "head": "5171fa09e49bc7be02ef0ffbf9e852209cf09a68",
+      "mergeBase": "b50bb2216721b82d81e0fda8fb50a31266e09ce4",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "browser_use/browser/browser.py",
+        "others": 3,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0.333
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "browser_use/browser/browser.py",
+          "browser_use/agent/service.py",
+          "examples/features/custom_user_agent.py",
+          "examples/use-cases/google_sheets.py",
+          "browser_use/browser/chrome.py"
+        ],
+        "atRef": [
+          "browser_use/browser/browser.py",
+          "browser_use/agent/service.py",
+          "examples/features/custom_user_agent.py",
+          "examples/use-cases/google_sheets.py",
+          "browser_use/browser/chrome.py"
+        ]
+      }
+    },
+    {
+      "slug": "sherlock-project/sherlock",
+      "language": "python",
+      "pullRequest": 2267,
+      "status": "ok",
+      "head": "c6c1f3eef708407cde464a8bf0c00ff7dff29d4a",
+      "mergeBase": "47ab466d85d4d3e548bc2feba41648c27b21bd89",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "pyproject.toml",
+        "others": 3,
+        "k": 5,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "sherlock_project/sherlock.py",
+          "sherlock_project/sites.py",
+          "sherlock_project/notify.py",
+          "sherlock_project/__main__.py",
+          "sherlock_project/__init__.py"
+        ],
+        "atRef": [
+          "sherlock_project/sherlock.py",
+          "sherlock_project/sites.py",
+          "sherlock_project/notify.py",
+          "sherlock_project/__main__.py",
+          "sherlock_project/__init__.py"
+        ]
+      }
+    },
+    {
+      "slug": "Panniantong/Agent-Reach",
+      "language": "python",
+      "pullRequest": 851,
+      "status": "ok",
+      "head": "f50e0054d3aed7823efebd8d0cdde0dc66db356c",
+      "mergeBase": "8c187b63197576d4d56c652b1b48b85824433da6",
+      "changed": 7,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "agent_reach/runtime/manage.py",
+        "others": 5,
+        "k": 20,
+        "fixmapRecall": 0.6,
+        "baselineRecall": 0.4
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "agent_reach/runtime/manage.py",
+          "agent_reach/runtime/state.py",
+          "agent_reach/runtime/cli.py",
+          "agent_reach/runtime/result.py",
+          "agent_reach/runtime/browser.py"
+        ],
+        "atRef": [
+          "agent_reach/runtime/manage.py",
+          "agent_reach/runtime/state.py",
+          "agent_reach/runtime/cli.py",
+          "agent_reach/runtime/result.py",
+          "agent_reach/runtime/browser.py"
+        ]
+      }
+    },
+    {
+      "slug": "D4Vinci/Scrapling",
+      "language": "python",
+      "pullRequest": 493,
+      "status": "ok",
+      "head": "7ca7157901418080fae14ed988b6b3b8c16ff611",
+      "mergeBase": "bd90176c6602e6b613b119bbda76263acb38953a",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "scrapling/parser.py",
+          "scrapling/core/shell.py",
+          "scrapling/cli.py",
+          "scrapling/core/ai/server.py",
+          "scrapling/engines/toolbelt/custom.py"
+        ],
+        "atRef": [
+          "scrapling/parser.py",
+          "scrapling/core/shell.py",
+          "scrapling/cli.py",
+          "scrapling/core/ai/server.py",
+          "scrapling/engines/toolbelt/custom.py"
+        ]
+      }
+    },
+    {
+      "slug": "hacksider/Deep-Live-Cam",
+      "language": "python",
+      "pullRequest": 1751,
+      "status": "ok",
+      "head": "15a3f537a4a0dcc6828c4814bfa15e393bd70940",
+      "mergeBase": "8703d394d61356bfea5e9fc342a06a31c74976f6",
+      "changed": 1,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "modules/ui.py",
+          "modules/ui_tooltip.py",
+          "modules/video_capture.py",
+          "modules/gettext.py",
+          "modules/__init__.py"
+        ],
+        "atRef": [
+          "modules/ui.py",
+          "modules/ui_tooltip.py",
+          "modules/video_capture.py",
+          "modules/gettext.py",
+          "modules/__init__.py"
+        ]
+      }
+    },
+    {
+      "slug": "nvbn/thefuck",
+      "language": "python",
+      "pullRequest": 1307,
+      "status": "ok",
+      "head": "a981cfb429870a2e76812d74cd0dc72c6186912f",
+      "mergeBase": "d8ddf5a2be9d52ec4bc8c11e79fcc7b3c390b669",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "thefuck/shells/fish.py",
+          "thefuck/shells/bash.py",
+          "thefuck/logs.py",
+          "thefuck/shells/generic.py",
+          "thefuck/shells/__init__.py"
+        ],
+        "atRef": [
+          "thefuck/shells/fish.py",
+          "thefuck/shells/bash.py",
+          "thefuck/logs.py",
+          "thefuck/shells/generic.py",
+          "thefuck/shells/__init__.py"
+        ]
+      }
+    },
+    {
+      "slug": "vllm-project/vllm",
+      "language": "python",
+      "pullRequest": 69683,
+      "status": "ok",
+      "head": "853fc5c4ffc956c3ccee6698a6e311eea8c1653e",
+      "mergeBase": "ba4b266dfadbf231eb89b0b689e86b6854567bb8",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "docs/models/supported_models.md",
+        "others": 1,
+        "k": 7,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "vllm/model_executor/models/voxtral.py",
+          "vllm/models/muse_spark/common/omni.py",
+          "vllm/model_executor/models/qwen3_asr.py",
+          "vllm/model_executor/models/voxtral_realtime.py",
+          "vllm/model_executor/models/cohere_asr.py"
+        ],
+        "atRef": [
+          "vllm/model_executor/models/voxtral.py",
+          "vllm/models/muse_spark/common/omni.py",
+          "vllm/model_executor/models/qwen3_asr.py",
+          "vllm/model_executor/models/voxtral_realtime.py",
+          "vllm/model_executor/models/cohere_asr.py"
+        ]
+      }
+    },
+    {
+      "slug": "3b1b/manim",
+      "language": "python",
+      "pullRequest": 2501,
+      "status": "ok",
+      "head": "4eec5f2cf454bae094f26a3051b444fd8cdf3345",
+      "mergeBase": "2dae0a74b24d5028970c128814f5f14b7a8dd5dc",
+      "changed": 1,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "manimlib/scene/scene.py",
+          "manimlib/animation/fading.py",
+          "manimlib/mobject/vector_field.py",
+          "manimlib/extract_scene.py",
+          "manimlib/utils/space_ops.py"
+        ],
+        "atRef": [
+          "manimlib/scene/scene.py",
+          "manimlib/animation/fading.py",
+          "manimlib/mobject/vector_field.py",
+          "manimlib/extract_scene.py",
+          "manimlib/utils/space_ops.py"
+        ]
+      }
+    },
+    {
+      "slug": "odysseus-dev/odysseus",
+      "language": "python",
+      "pullRequest": 6708,
+      "status": "ok",
+      "head": "f0c3e7b2ae8f2d3bab8e73104328c760d1994407",
+      "mergeBase": "0cdef27d7250c240643e5fb0208875d2c5605190",
+      "changed": 2,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/host_docker_access.py",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "SECURITY.md",
+          "src/host_docker_access.py",
+          ".github/ISSUE_TEMPLATE/bug_report.yml",
+          "routes/model_routes.py",
+          ".github/scripts/check-pr-description.js"
+        ],
+        "atRef": [
+          "SECURITY.md",
+          "src/host_docker_access.py",
+          ".github/ISSUE_TEMPLATE/bug_report.yml",
+          "routes/model_routes.py",
+          ".github/scripts/check-pr-description.js"
+        ]
+      }
+    },
+    {
+      "slug": "PaddlePaddle/PaddleOCR",
+      "language": "python",
+      "pullRequest": 17686,
+      "status": "ok",
+      "head": "a9e365a361c96dc654331274e65ce5ca25da5ee3",
+      "mergeBase": "b6a561da6cc1af28bee9d1ea24be0d0a0686ae0c",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "paddleocr/_pipelines/ocr.py",
+          "paddleocr/_pipelines/pp_chatocrv4_doc.py",
+          "mcp_server/paddleocr_mcp/pipelines.py",
+          "paddleocr/_pipelines/doc_understanding.py",
+          "paddleocr/_models/doc_vlm.py"
+        ],
+        "atRef": [
+          "paddleocr/_pipelines/ocr.py",
+          "paddleocr/_pipelines/pp_chatocrv4_doc.py",
+          "mcp_server/paddleocr_mcp/pipelines.py",
+          "paddleocr/_pipelines/doc_understanding.py",
+          "paddleocr/_models/doc_vlm.py"
+        ]
+      }
+    },
+    {
+      "slug": "home-assistant/core",
+      "language": "python",
+      "pullRequest": 194318,
+      "status": "ok",
+      "head": "eadc545f3454fd7b9e1ca715cbf824f19c1d5a4a",
+      "mergeBase": "39842000c541b78604d301012590d1d70e8c8ebe",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "homeassistant/components/google/coordinator.py",
+          "homeassistant/components/caldav/coordinator.py",
+          "homeassistant/components/radarr/coordinator.py",
+          "homeassistant/components/icloud/coordinator.py",
+          "homeassistant/components/google/calendar.py"
+        ],
+        "atRef": [
+          "homeassistant/components/google/coordinator.py",
+          "homeassistant/components/caldav/coordinator.py",
+          "homeassistant/components/radarr/coordinator.py",
+          "homeassistant/components/icloud/coordinator.py",
+          "homeassistant/components/google/calendar.py"
+        ]
+      }
+    },
+    {
+      "slug": "datawhalechina/hello-agents",
+      "language": "python",
+      "pullRequest": 729,
+      "status": "ok",
+      "head": "2e433eb6639f3a7d23dad885776d508170cfadd4",
+      "mergeBase": "6c616938c521c89bc4b2bf001bf237d259f1726b",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 6
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "code/chapter15/Helloagents-AI-Town/backend/config.py",
+          "code/chapter14/helloagents-deepresearch/frontend/src/services/api.ts",
+          "code/chapter15/Helloagents-AI-Town/backend/agents.py",
+          "code/chapter14/helloagents-deepresearch/backend/src/config.py",
+          "code/chapter15/Helloagents-AI-Town/backend/batch_generator.py"
+        ],
+        "atRef": [
+          "code/chapter15/Helloagents-AI-Town/backend/config.py",
+          "code/chapter14/helloagents-deepresearch/frontend/src/services/api.ts",
+          "code/chapter15/Helloagents-AI-Town/backend/agents.py",
+          "code/chapter14/helloagents-deepresearch/backend/src/config.py",
+          "code/chapter15/Helloagents-AI-Town/backend/batch_generator.py"
+        ]
+      }
+    },
+    {
+      "slug": "666ghj/MiroFish",
+      "language": "python",
+      "pullRequest": 730,
+      "status": "ok",
+      "head": "7d6f6bb1354b119ca952be32bfe347314dd2ec7a",
+      "mergeBase": "53af276f4e47a94604e758eab2ab5353e103239c",
+      "changed": 1,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 5
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "backend/app/utils/zep_paging.py",
+          "backend/app/services/graph_builder.py",
+          "backend/app/services/zep_entity_reader.py",
+          "backend/app/services/zep_tools.py",
+          "backend/app/services/zep_graph_memory_updater.py"
+        ],
+        "atRef": [
+          "backend/app/utils/zep_paging.py",
+          "backend/app/services/graph_builder.py",
+          "backend/app/services/zep_entity_reader.py",
+          "backend/app/services/zep_tools.py",
+          "backend/app/services/zep_graph_memory_updater.py"
+        ]
+      }
+    },
+    {
+      "slug": "spring-projects/spring-boot",
+      "language": "java",
+      "pullRequest": 52826,
+      "status": "ok",
+      "head": "214c28534ec59e749f5fb50052ce40447e75278d",
+      "mergeBase": "15845e127061aeb72719ea9dbbd6680a8718c809",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/log4j2/Log4J2LoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackLoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/java/JavaLoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/LoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/web/servlet/support/SpringBootServletInitializer.java"
+        ],
+        "atRef": [
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/log4j2/Log4J2LoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackLoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/java/JavaLoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/logging/LoggingSystem.java",
+          "core/spring-boot/src/main/java/org/springframework/boot/web/servlet/support/SpringBootServletInitializer.java"
+        ]
+      }
+    },
+    {
+      "slug": "airbnb/lottie-android",
+      "language": "java",
+      "pullRequest": 2661,
+      "status": "ok",
+      "head": "0ea36b9e4c3f1435033f4a815102e33cb5da7baa",
+      "mergeBase": "387bf1b2e3ad2188502c9a89946a123c945f24c4",
+      "changed": 4,
+      "created": 2,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 12
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "lottie/src/main/java/com/airbnb/lottie/model/layer/BaseLayer.java",
+        "others": 3,
+        "k": 20,
+        "fixmapRecall": 0.333,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lottie/src/main/java/com/airbnb/lottie/LottieAnimationView.java",
+          "lottie/src/main/java/com/airbnb/lottie/LottieDrawable.java",
+          "lottie/src/main/java/com/airbnb/lottie/model/layer/BaseLayer.java",
+          "lottie/src/main/java/com/airbnb/lottie/LottieCompositionFactory.java",
+          "lottie/src/main/java/com/airbnb/lottie/utils/OffscreenLayer.java"
+        ],
+        "atRef": [
+          "lottie/src/main/java/com/airbnb/lottie/LottieAnimationView.java",
+          "lottie/src/main/java/com/airbnb/lottie/LottieDrawable.java",
+          "lottie/src/main/java/com/airbnb/lottie/model/layer/BaseLayer.java",
+          "lottie/src/main/java/com/airbnb/lottie/LottieCompositionFactory.java",
+          "lottie/src/main/java/com/airbnb/lottie/utils/OffscreenLayer.java"
+        ]
+      }
+    },
+    {
+      "slug": "bumptech/glide",
+      "language": "java",
+      "pullRequest": 5750,
+      "status": "ok",
+      "head": "5c9155976d7cd2295475d33ec5a0428b98081d66",
+      "mergeBase": "748d4f0a75ace52be734f4b9e1d4fd3bfaf03622",
+      "changed": 5,
+      "created": 2,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "library/src/main/java/com/bumptech/glide/load/resource/bitmap/Downsampler.java",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "library/src/main/java/com/bumptech/glide/load/DecodeFormat.java",
+          "library/src/main/java/com/bumptech/glide/load/engine/prefill/BitmapPreFiller.java",
+          "library/src/main/java/com/bumptech/glide/load/resource/bitmap/Downsampler.java",
+          "library/src/main/java/com/bumptech/glide/load/engine/bitmap_recycle/SizeConfigStrategy.java",
+          "library/src/main/java/com/bumptech/glide/load/resource/gif/ByteBufferGifDecoder.java"
+        ],
+        "atRef": [
+          "library/src/main/java/com/bumptech/glide/load/DecodeFormat.java",
+          "library/src/main/java/com/bumptech/glide/load/engine/prefill/BitmapPreFiller.java",
+          "library/src/main/java/com/bumptech/glide/load/resource/bitmap/Downsampler.java",
+          "library/src/main/java/com/bumptech/glide/load/engine/bitmap_recycle/SizeConfigStrategy.java",
+          "library/src/main/java/com/bumptech/glide/load/resource/gif/ByteBufferGifDecoder.java"
+        ]
+      }
+    },
+    {
+      "slug": "SeleniumHQ/selenium",
+      "language": "java",
+      "pullRequest": 18369,
+      "status": "ok",
+      "head": "4c7f719c611f786804a6e95444013805d123f99c",
+      "mergeBase": "cf3b4d7c4ed79d147bb4c45e3d28b8a691d64409",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 12
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "rb/lib/selenium/webdriver/common/driver.rb",
+          "java/src/org/openqa/selenium/WebDriver.java",
+          "rb/lib/selenium/webdriver/bidi/protocol/browser.rb",
+          "rb/lib/selenium/webdriver/bidi/protocol/session.rb",
+          "rb/lib/selenium/webdriver/remote/driver.rb"
+        ],
+        "atRef": [
+          "rb/lib/selenium/webdriver/common/driver.rb",
+          "java/src/org/openqa/selenium/WebDriver.java",
+          "rb/lib/selenium/webdriver/bidi/protocol/browser.rb",
+          "rb/lib/selenium/webdriver/bidi/protocol/session.rb",
+          "rb/lib/selenium/webdriver/remote/driver.rb"
+        ]
+      }
+    },
+    {
+      "slug": "zxing/zxing",
+      "language": "java",
+      "pullRequest": 2077,
+      "status": "ok",
+      "head": "c1ff3345388ec273242bbad5e038000b17c292da",
+      "mergeBase": "62a33ca7a328907dee602798043692ff1f83b0c0",
+      "changed": 2,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "core/src/main/java/com/google/zxing/common/CharacterSetECI.java",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "core/src/main/java/com/google/zxing/common/CharacterSetECI.java",
+          "core/src/main/java/com/google/zxing/qrcode/decoder/Mode.java",
+          "core/src/main/java/com/google/zxing/qrcode/decoder/DecodedBitStreamParser.java",
+          "core/src/main/java/com/google/zxing/aztec/encoder/HighLevelEncoder.java",
+          "core/src/main/java/com/google/zxing/qrcode/encoder/Encoder.java"
+        ],
+        "atRef": [
+          "core/src/main/java/com/google/zxing/common/CharacterSetECI.java",
+          "core/src/main/java/com/google/zxing/qrcode/decoder/Mode.java",
+          "core/src/main/java/com/google/zxing/qrcode/decoder/DecodedBitStreamParser.java",
+          "core/src/main/java/com/google/zxing/aztec/encoder/HighLevelEncoder.java",
+          "core/src/main/java/com/google/zxing/qrcode/encoder/Encoder.java"
+        ]
+      }
+    },
+    {
+      "slug": "alibaba/nacos",
+      "language": "java",
+      "pullRequest": 16086,
+      "status": "ok",
+      "head": "869b61fd30d40a6b2f9e6608562752c0b7d7322b",
+      "mergeBase": "c225e2a5e8ab72588c4a06bf1d20175041810c38",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 7
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "common/src/main/java/com/alibaba/nacos/common/utils/RandomUtils.java",
+          "client/src/main/java/com/alibaba/nacos/client/utils/ParamUtil.java",
+          "api/src/main/java/com/alibaba/nacos/api/ai/utils/AgentVersionRange.java",
+          "client-basic/src/main/java/com/alibaba/nacos/client/auth/impl/NacosClientAuthServiceImpl.java",
+          ".github/workflows/anti-spam.yml"
+        ],
+        "atRef": [
+          "common/src/main/java/com/alibaba/nacos/common/utils/RandomUtils.java",
+          "client/src/main/java/com/alibaba/nacos/client/utils/ParamUtil.java",
+          "api/src/main/java/com/alibaba/nacos/api/ai/utils/AgentVersionRange.java",
+          "client-basic/src/main/java/com/alibaba/nacos/client/auth/impl/NacosClientAuthServiceImpl.java",
+          ".github/workflows/anti-spam.yml"
+        ]
+      }
+    },
+    {
+      "slug": "binarywang/WxJava",
+      "language": "java",
+      "pullRequest": 4140,
+      "status": "ok",
+      "head": "3a41369fcf7fcedf861a0e2ae674fbff552998aa",
+      "mergeBase": "b73861bcbc8865c90fab328b9cbef2b6a9a7b122",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/api/WxMaService.java",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "weixin-java-qidian/src/main/java/me/chanjar/weixin/qidian/enums/WxQidianApiUrl.java",
+          "weixin-java-mp/src/main/java/me/chanjar/weixin/mp/enums/WxMpApiUrl.java",
+          "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/bean/urllink/response/QueryUrlLinkResponse.java",
+          "weixin-java-open/src/main/java/me/chanjar/weixin/open/bean/WxOpenComponentAccessToken.java",
+          "weixin-java-channel/src/main/java/me/chanjar/weixin/channel/config/impl/WxChannelDefaultConfigImpl.java"
+        ],
+        "atRef": [
+          "weixin-java-qidian/src/main/java/me/chanjar/weixin/qidian/enums/WxQidianApiUrl.java",
+          "weixin-java-mp/src/main/java/me/chanjar/weixin/mp/enums/WxMpApiUrl.java",
+          "weixin-java-miniapp/src/main/java/cn/binarywang/wx/miniapp/bean/urllink/response/QueryUrlLinkResponse.java",
+          "weixin-java-open/src/main/java/me/chanjar/weixin/open/bean/WxOpenComponentAccessToken.java",
+          "weixin-java-channel/src/main/java/me/chanjar/weixin/channel/config/impl/WxChannelDefaultConfigImpl.java"
+        ]
+      }
+    },
+    {
+      "slug": "conductor-oss/conductor",
+      "language": "java",
+      "pullRequest": 1789,
+      "status": "ok",
+      "head": "a25397dcb846f8e9485ec3df8b551587ece0c375",
+      "mergeBase": "95918adba0b852e7561583692f5cdbe8eb34e10c",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "sqlite-persistence/src/main/java/com/netflix/conductor/sqlite/dao/SqliteQueueDAO.java",
+          "postgres-persistence/src/main/java/com/netflix/conductor/postgres/dao/PostgresQueueDAO.java",
+          "redis-persistence/src/main/java/com/netflix/conductor/redis/dao/RedisWorkflowMessageQueueDAO.java",
+          "postgres-persistence/src/main/java/com/netflix/conductor/postgres/dao/PostgresExecutionDAO.java",
+          "redis-persistence/src/main/java/com/netflix/conductor/redis/dao/RedisEventHandlerDAO.java"
+        ],
+        "atRef": [
+          "sqlite-persistence/src/main/java/com/netflix/conductor/sqlite/dao/SqliteQueueDAO.java",
+          "postgres-persistence/src/main/java/com/netflix/conductor/postgres/dao/PostgresQueueDAO.java",
+          "redis-persistence/src/main/java/com/netflix/conductor/redis/dao/RedisWorkflowMessageQueueDAO.java",
+          "postgres-persistence/src/main/java/com/netflix/conductor/postgres/dao/PostgresExecutionDAO.java",
+          "redis-persistence/src/main/java/com/netflix/conductor/redis/dao/RedisEventHandlerDAO.java"
+        ]
+      }
+    },
+    {
+      "slug": "xuxueli/xxl-job",
+      "language": "java",
+      "pullRequest": 4010,
+      "status": "ok",
+      "head": "83300c060a45288ff3cb475bcb20ce15645e0d80",
+      "mergeBase": "e74c784f68f81fa89cb350913ef15794865d7b12",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/framework/controller/LoginController.java",
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/framework/controller/JobUserController.java",
+          "xxl-job-admin/src/main/resources/static/framework/admin.setting.js",
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/business/controller/JobGroupController.java",
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/framework/util/I18nUtil.java"
+        ],
+        "atRef": [
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/framework/controller/LoginController.java",
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/framework/controller/JobUserController.java",
+          "xxl-job-admin/src/main/resources/static/framework/admin.setting.js",
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/business/controller/JobGroupController.java",
+          "xxl-job-admin/src/main/java/com/xxl/job/admin/framework/util/I18nUtil.java"
+        ]
+      }
+    },
+    {
+      "slug": "opendataloader-project/opendataloader-pdf",
+      "language": "java",
+      "pullRequest": 937,
+      "status": "ok",
+      "head": "9e1a540e42a6e9a0ff0aef020595016ac8fbebef",
+      "mergeBase": "38031aaf752cb0328ef351a136d3c419168bd8e0",
+      "changed": 1,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 7
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/processors/TextLineProcessor.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/utils/TextLinks.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/processors/TableBorderProcessor.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/json/serializers/TableCellSerializer.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/processors/ListProcessor.java"
+        ],
+        "atRef": [
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/processors/TextLineProcessor.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/utils/TextLinks.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/processors/TableBorderProcessor.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/json/serializers/TableCellSerializer.java",
+          "java/opendataloader-pdf-core/src/main/java/org/opendataloader/pdf/processors/ListProcessor.java"
+        ]
+      }
+    },
+    {
+      "slug": "kestra-io/kestra",
+      "language": "java",
+      "pullRequest": 23002,
+      "status": "ok",
+      "head": "f371d7b783e5ebcedbf27adb2ad5b00bfb40d3bc",
+      "mergeBase": "ad57636df342f0a211db4e5da88c3f7af95c404c",
+      "changed": 3,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "core/src/main/java/io/kestra/core/serializers/FileSerde.java",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "core/src/main/java/io/kestra/core/serializers/FileSerde.java",
+          "webserver/src/main/java/io/kestra/webserver/services/ai/agent/tool/ReadNamespaceFileTool.java",
+          "core/src/main/java/io/kestra/core/models/property/Data.java",
+          "webserver/src/main/java/io/kestra/webserver/services/WebhookBodyService.java",
+          "core/src/main/java/io/kestra/core/runners/FlowInputOutput.java"
+        ],
+        "atRef": [
+          "core/src/main/java/io/kestra/core/serializers/FileSerde.java",
+          "webserver/src/main/java/io/kestra/webserver/services/ai/agent/tool/ReadNamespaceFileTool.java",
+          "core/src/main/java/io/kestra/core/models/property/Data.java",
+          "webserver/src/main/java/io/kestra/webserver/services/WebhookBodyService.java",
+          "core/src/main/java/io/kestra/core/runners/FlowInputOutput.java"
+        ]
+      }
+    },
+    {
+      "slug": "Anuken/Mindustry",
+      "language": "java",
+      "pullRequest": 12747,
+      "status": "ok",
+      "head": "ad745f8dd4344a9dff0682caed131df37cb65503",
+      "mergeBase": "f8a016407e4cbd35d976dca4d80fe08f18c9f8b7",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "core/src/mindustry/core/Platform.java",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "core/src/mindustry/core/NetServer.java",
+          "core/src/mindustry/mod/Mods.java",
+          "core/src/mindustry/ui/dialogs/JoinDialog.java",
+          "desktop/src/mindustry/desktop/steam/SNet.java",
+          "core/src/mindustry/input/InputHandler.java"
+        ],
+        "atRef": [
+          "core/src/mindustry/core/NetServer.java",
+          "core/src/mindustry/mod/Mods.java",
+          "core/src/mindustry/ui/dialogs/JoinDialog.java",
+          "desktop/src/mindustry/desktop/steam/SNet.java",
+          "core/src/mindustry/input/InputHandler.java"
+        ]
+      }
+    },
+    {
+      "slug": "apolloconfig/apollo",
+      "language": "java",
+      "pullRequest": 5704,
+      "status": "ok",
+      "head": "213ecf5ef9e31f1e691e1471ff2f13a74a288ed1",
+      "mergeBase": "fdad94fe1b91a3bdfe824ecd1347d2ff1a8c8c26",
+      "changed": 5,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java",
+        "others": 3,
+        "k": 20,
+        "fixmapRecall": 0.333,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/ldap/ApolloLdapAuthenticationProvider.java",
+          "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/ApolloBizAssemblyConfiguration.java",
+          "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java",
+          "apollo-audit/apollo-audit-annotation/src/main/java/com/ctrip/framework/apollo/audit/annotation/ApolloAuditLogDataInfluenceTable.java",
+          "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/dto/ApolloAuditLogDataInfluenceDTO.java"
+        ],
+        "atRef": [
+          "apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/ldap/ApolloLdapAuthenticationProvider.java",
+          "apollo-biz/src/main/java/com/ctrip/framework/apollo/biz/ApolloBizAssemblyConfiguration.java",
+          "apollo-audit/apollo-audit-impl/src/main/java/com/ctrip/framework/apollo/audit/util/ApolloAuditUtil.java",
+          "apollo-audit/apollo-audit-annotation/src/main/java/com/ctrip/framework/apollo/audit/annotation/ApolloAuditLogDataInfluenceTable.java",
+          "apollo-audit/apollo-audit-api/src/main/java/com/ctrip/framework/apollo/audit/dto/ApolloAuditLogDataInfluenceDTO.java"
+        ]
+      }
+    },
+    {
+      "slug": "alibaba/canal",
+      "language": "java",
+      "pullRequest": 5588,
+      "status": "ok",
+      "head": "4d15399b19a93cd4df7f788ec6b10f12a1ed6f84",
+      "mergeBase": "ac6242bae94b9bbe1d262bb25f02eed21793f302",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "connector/core/src/main/java/com/alibaba/otter/canal/connector/core/filter/AviaterRegexFilter.java",
+        "others": 1,
+        "k": 11,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "filter/src/main/java/com/alibaba/otter/canal/filter/aviater/AviaterRegexFilter.java",
+          "parse/src/main/java/com/alibaba/otter/canal/parse/inbound/mysql/tsdb/DatabaseTableMeta.java",
+          "parse/src/main/java/com/alibaba/otter/canal/parse/inbound/mysql/AbstractMysqlEventParser.java",
+          "instance/manager/src/main/java/com/alibaba/otter/canal/instance/manager/CanalInstanceWithManager.java",
+          "parse/src/main/java/com/alibaba/otter/canal/parse/inbound/mysql/dbsync/LogEventConvert.java"
+        ],
+        "atRef": [
+          "filter/src/main/java/com/alibaba/otter/canal/filter/aviater/AviaterRegexFilter.java",
+          "parse/src/main/java/com/alibaba/otter/canal/parse/inbound/mysql/tsdb/DatabaseTableMeta.java",
+          "parse/src/main/java/com/alibaba/otter/canal/parse/inbound/mysql/AbstractMysqlEventParser.java",
+          "instance/manager/src/main/java/com/alibaba/otter/canal/instance/manager/CanalInstanceWithManager.java",
+          "parse/src/main/java/com/alibaba/otter/canal/parse/inbound/mysql/dbsync/LogEventConvert.java"
+        ]
+      }
+    },
+    {
+      "slug": "alibaba/spring-cloud-alibaba",
+      "language": "java",
+      "pullRequest": 4415,
+      "status": "ok",
+      "head": "e73982e568ca9af4f25a3522590de325eab9944f",
+      "mergeBase": "858aa8d58d2e902770ac4c6f5598808e125e695e",
+      "changed": 2,
+      "created": 3,
+      "verify": {
+        "pass": false,
+        "missingFromVerify": [],
+        "narrativeProblems": [
+          "statement 1 is 837 characters; the bound is 800."
+        ],
+        "statements": 8
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/CircuitBreakerRuleChangeListener.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/SentinelFeignClientProperties.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/SentinelFeignClientAutoConfiguration.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/FeignClientCircuitNameResolver.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/SentinelCircuitBreakerAutoConfiguration.java"
+        ],
+        "atRef": [
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/CircuitBreakerRuleChangeListener.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/SentinelFeignClientProperties.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/SentinelFeignClientAutoConfiguration.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/feign/FeignClientCircuitNameResolver.java",
+          "spring-cloud-alibaba-starters/spring-cloud-circuitbreaker-sentinel/src/main/java/com/alibaba/cloud/circuitbreaker/sentinel/SentinelCircuitBreakerAutoConfiguration.java"
+        ]
+      }
+    },
+    {
+      "slug": "grafana/grafana",
+      "language": "go",
+      "pullRequest": 128784,
+      "status": "ok",
+      "head": "b8e826699aeac84acb705d15dbd1fe981b6f11cb",
+      "mergeBase": "dd3af36c2f8ab8f6076093ba4931f0eb4b45a485",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "pkg/services/featuremgmt/toggles_gen.json",
+        "others": 3,
+        "k": 19,
+        "fixmapRecall": 1,
+        "baselineRecall": 0.333
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "packages/grafana-data/src/types/featureToggles.gen.ts",
+          "public/app/features/explore/Logs/LogsTableWrap.tsx",
+          "public/app/features/explore/Explore.tsx",
+          "pkg/setting/setting_feature_toggles.go",
+          "public/app/features/explore/TraceView/TraceView.tsx"
+        ],
+        "atRef": [
+          "packages/grafana-data/src/types/featureToggles.gen.ts",
+          "public/app/features/explore/Logs/LogsTableWrap.tsx",
+          "public/app/features/explore/Explore.tsx",
+          "pkg/setting/setting_feature_toggles.go",
+          "public/app/features/explore/TraceView/TraceView.tsx"
+        ]
+      }
+    },
+    {
+      "slug": "traefik/traefik",
+      "language": "go",
+      "pullRequest": 13866,
+      "status": "ok",
+      "head": "37918673516eb778daa17e0590a1ee3eefedf811",
+      "mergeBase": "fab83741988ca5088f5815462d46f77bd9ade3e8",
+      "changed": 1,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "pkg/provider/kubernetes/ingress-nginx/kubernetes.go",
+          "pkg/provider/kubernetes/ingress-nginx/client.go",
+          "pkg/provider/kubernetes/ingress/kubernetes.go",
+          "pkg/provider/kubernetes/ingress-nginx/middleware.go",
+          "pkg/provider/kubernetes/ingress-nginx/translator.go"
+        ],
+        "atRef": [
+          "pkg/provider/kubernetes/ingress-nginx/kubernetes.go",
+          "pkg/provider/kubernetes/ingress-nginx/client.go",
+          "pkg/provider/kubernetes/ingress/kubernetes.go",
+          "pkg/provider/kubernetes/ingress-nginx/middleware.go",
+          "pkg/provider/kubernetes/ingress-nginx/translator.go"
+        ]
+      }
+    },
+    {
+      "slug": "usememos/memos",
+      "language": "go",
+      "pullRequest": 6620,
+      "status": "ok",
+      "head": "f70b8de253cc2dc813701eec354b31b52244e530",
+      "mergeBase": "b9eb6fc3747c1e670b08a778d8ca2edd40c78b28",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "core/configuration/plan.go",
+          "core/configuration/apply.go",
+          "cmd/memos/config.go",
+          "core/configuration/resources.go",
+          "store/auth_config.go"
+        ],
+        "atRef": [
+          "core/configuration/plan.go",
+          "core/configuration/apply.go",
+          "cmd/memos/config.go",
+          "core/configuration/resources.go",
+          "store/auth_config.go"
+        ]
+      }
+    },
+    {
+      "slug": "rclone/rclone",
+      "language": "go",
+      "pullRequest": 10337,
+      "status": "ok",
+      "head": "12b8129d0f49b9cabcc4243a60328509406ba858",
+      "mergeBase": "b0ef5f6a6eca641a6bfb55bc05ef1595f4105d07",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "backend/filen/filen.go",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "backend/drive/upload.go",
+          "backend/filen/filen.go",
+          "backend/imagekit/client/upload.go",
+          "backend/box/upload.go",
+          "backend/b2/upload.go"
+        ],
+        "atRef": [
+          "backend/drive/upload.go",
+          "backend/filen/filen.go",
+          "backend/imagekit/client/upload.go",
+          "backend/box/upload.go",
+          "backend/b2/upload.go"
+        ]
+      }
+    },
+    {
+      "slug": "FiloSottile/mkcert",
+      "language": "go",
+      "pullRequest": 216,
+      "status": "ok",
+      "head": "28654f2628d632981f653e40fb0b67e2462ba984",
+      "mergeBase": "00ded1d0148319fbe900df9251e2331e7fae8017",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 7
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "truststore_nss.go",
+        "others": 1,
+        "k": 6,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "truststore_nss.go",
+          "main.go",
+          "truststore_darwin.go",
+          "truststore_linux.go",
+          "truststore_windows.go"
+        ],
+        "atRef": [
+          "truststore_nss.go",
+          "main.go",
+          "truststore_darwin.go",
+          "truststore_linux.go",
+          "truststore_windows.go"
+        ]
+      }
+    },
+    {
+      "slug": "go-gitea/gitea",
+      "language": "go",
+      "pullRequest": 39135,
+      "status": "ok",
+      "head": "b8fdeaa3a520e12f684626a149c23f03fdb89abf",
+      "mergeBase": "e21c37703ed00a98152caf91769222ab94a70e93",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "modules/git/languagestats/language_stats_get.go",
+          "modules/git/commit_info_gogit.go",
+          "modules/emoji/emoji.go",
+          "modules/highlight/lexerdetect.go",
+          "routers/web/repo/view_home.go"
+        ],
+        "atRef": [
+          "modules/git/languagestats/language_stats_get.go",
+          "modules/git/commit_info_gogit.go",
+          "modules/emoji/emoji.go",
+          "modules/highlight/lexerdetect.go",
+          "routers/web/repo/view_home.go"
+        ]
+      }
+    },
+    {
+      "slug": "multica-ai/multica",
+      "language": "go",
+      "pullRequest": 11524,
+      "status": "ok",
+      "head": "e3e68dde608f826dac0691939d0383cf8f5f0f1d",
+      "mergeBase": "b419cd034276514b667149c39799be7ce3754f4c",
+      "changed": 4,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "scripts/brand/generate.mjs",
+          "server/pkg/agent/claude_supplement.go",
+          "apps/web/features/landing/i18n/ja.ts",
+          "apps/web/features/landing/i18n/ko.ts",
+          "packages/views/whats-new/releases.ts"
+        ],
+        "atRef": [
+          "scripts/brand/generate.mjs",
+          "server/pkg/agent/claude_supplement.go",
+          "apps/web/features/landing/i18n/ja.ts",
+          "apps/web/features/landing/i18n/ko.ts",
+          "packages/views/whats-new/releases.ts"
+        ]
+      }
+    },
+    {
+      "slug": "alibaba/open-code-review",
+      "language": "go",
+      "pullRequest": 1996,
+      "status": "ok",
+      "head": "1567c3509deb8e54919cfc7e86b60b3cdcdaedd1",
+      "mergeBase": "8f9ce54026cf2d08feb989a40d5f8de1ba89e6e4",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "internal/chatgptauth/login_recovery_test.go",
+          "internal/chatgptauth/oauth.go",
+          "internal/llm/responses_client.go",
+          "internal/chatgptauth/api_error.go",
+          "acp/internal/adapter/transport/connection.go"
+        ],
+        "atRef": [
+          "internal/chatgptauth/login_recovery_test.go",
+          "internal/chatgptauth/oauth.go",
+          "internal/llm/responses_client.go",
+          "internal/chatgptauth/api_error.go",
+          "acp/internal/adapter/transport/connection.go"
+        ]
+      }
+    },
+    {
+      "slug": "wagoodman/dive",
+      "language": "go",
+      "pullRequest": 588,
+      "status": "ok",
+      "head": "28ef20041cd49bb85846fbfc2fc00ab1b29f8485",
+      "mergeBase": "77e136d1ec218d7add9e4583a682c233f7551c82",
+      "changed": 4,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "dive/image/docker/build.go",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0.5
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          ".data/Dockerfile.test-image",
+          "Dockerfile",
+          ".data/Dockerfile.example",
+          ".data/Dockerfile.minimal",
+          "dive/image/docker/engine_resolver.go"
+        ],
+        "atRef": [
+          ".data/Dockerfile.test-image",
+          "Dockerfile",
+          ".data/Dockerfile.example",
+          ".data/Dockerfile.minimal",
+          "dive/image/docker/engine_resolver.go"
+        ]
+      }
+    },
+    {
+      "slug": "jesseduffield/lazydocker",
+      "language": "go",
+      "pullRequest": 744,
+      "status": "ok",
+      "head": "3c9d134d0534a242aed7765529def90ac9b9fa89",
+      "mergeBase": "f4fc3669ca8eb67aa350a76503397192bf26f057",
+      "changed": 1,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "vendor/github.com/pkg/errors/errors.go",
+          "vendor/github.com/docker/docker/client/client.go",
+          "vendor/github.com/docker/docker/client/errors.go",
+          "vendor/github.com/docker/docker/api/types/client.go",
+          "vendor/github.com/docker/docker/client/client_interfaces.go"
+        ],
+        "atRef": [
+          "vendor/github.com/pkg/errors/errors.go",
+          "vendor/github.com/docker/docker/client/client.go",
+          "vendor/github.com/docker/docker/client/errors.go",
+          "vendor/github.com/docker/docker/api/types/client.go",
+          "vendor/github.com/docker/docker/client/client_interfaces.go"
+        ]
+      }
+    },
+    {
+      "slug": "etcd-io/etcd",
+      "language": "go",
+      "pullRequest": 22843,
+      "status": "ok",
+      "head": "6c8b0668cf3b70bd5939665a4fc0e7341b39dbbb",
+      "mergeBase": "26c377acad0aef275effc213680cd02c7591f9e0",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "tools/.golangci.yaml",
+        "others": 2,
+        "k": 2,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "tools/.golangci.yaml",
+          "server/storage/schema/membership.go",
+          "server/storage/mvcc/kvstore.go",
+          "server/etcdserver/api/v3rpc/watch.go",
+          "server/etcdserver/server.go"
+        ],
+        "atRef": [
+          "tools/.golangci.yaml",
+          "server/storage/schema/membership.go",
+          "server/storage/mvcc/kvstore.go",
+          "server/etcdserver/api/v3rpc/watch.go",
+          "server/etcdserver/server.go"
+        ]
+      }
+    },
+    {
+      "slug": "QuantumNous/new-api",
+      "language": "go",
+      "pullRequest": 8333,
+      "status": "ok",
+      "head": "4e05b43ee12d1e19e15c294b5e1f9a8871d6c31e",
+      "mergeBase": "b388140acfd80369ec6243b16869daff1b4051f4",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "relaykit/relayconvert/testdata/golden/response/gemini_to_claude.golden.json",
+          "relaykit/relayconvert/testdata/golden/stream/claude_to_gemini.golden.json",
+          "relaykit/relayconvert/testdata/golden/stream/gemini_to_claude.golden.json",
+          "relaykit/dto/gemini.go",
+          "relaykit/relayconvert/testdata/golden/response/gemini_to_openai_responses.golden.json"
+        ],
+        "atRef": [
+          "relaykit/relayconvert/testdata/golden/response/gemini_to_claude.golden.json",
+          "relaykit/relayconvert/testdata/golden/stream/claude_to_gemini.golden.json",
+          "relaykit/relayconvert/testdata/golden/stream/gemini_to_claude.golden.json",
+          "relaykit/dto/gemini.go",
+          "relaykit/relayconvert/testdata/golden/response/gemini_to_openai_responses.golden.json"
+        ]
+      }
+    },
+    {
+      "slug": "ethereum/go-ethereum",
+      "language": "go",
+      "pullRequest": 36178,
+      "status": "ok",
+      "head": "20d67bcfcd6f9930de4ede948108a13c0e20b9b6",
+      "mergeBase": "c299edff841c698cb78b61d567937bb6d9eca3dd",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "core/types/transaction_signing.go",
+          "core/vm/eips.go",
+          "core/state_transition.go",
+          "core/txpool/validation.go",
+          "core/state_processor.go"
+        ],
+        "atRef": [
+          "core/types/transaction_signing.go",
+          "core/vm/eips.go",
+          "core/state_transition.go",
+          "core/txpool/validation.go",
+          "core/state_processor.go"
+        ]
+      }
+    },
+    {
+      "slug": "MHSanaei/3x-ui",
+      "language": "go",
+      "pullRequest": 7021,
+      "status": "ok",
+      "head": "1dcb0672aad556edd9b982310338197ec9b515f5",
+      "mergeBase": "3a27c1c169505906e89a08f7a3e998e784edd2af",
+      "changed": 4,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 12
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "internal/web/service/inbound_disable.go",
+        "others": 3,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0.333
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "internal/web/web.go",
+          "internal/web/job/xray_traffic_job.go",
+          "internal/web/job/check_client_ip_job.go",
+          "internal/web/job/node_traffic_sync_job.go",
+          "internal/web/job/check_xray_running_job.go"
+        ],
+        "atRef": [
+          "internal/web/web.go",
+          "internal/web/job/xray_traffic_job.go",
+          "internal/web/job/check_client_ip_job.go",
+          "internal/web/job/node_traffic_sync_job.go",
+          "internal/web/job/check_xray_running_job.go"
+        ]
+      }
+    },
+    {
+      "slug": "mudler/LocalAI",
+      "language": "go",
+      "pullRequest": 13417,
+      "status": "ok",
+      "head": "48daf2ce352174082c0c112e1dcc98fe291b7d7a",
+      "mergeBase": "7b414285e3a8c3df51370a5adf4f0aaad1473637",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "pkg/functions/grammars/bnf_rules.go",
+        "others": 1,
+        "k": 0,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "core/http/react-ui/public/locales/fr/addons.json",
+          "addons/tables/internal/store/changes.go",
+          "backend/go/supertonic/backend.go",
+          "core/cli/models.go",
+          "core/services/addons/updates/checker.go"
+        ],
+        "atRef": [
+          "core/http/react-ui/public/locales/fr/addons.json",
+          "addons/tables/internal/store/changes.go",
+          "backend/go/supertonic/backend.go",
+          "core/cli/models.go",
+          "core/services/addons/updates/checker.go"
+        ]
+      }
+    },
+    {
+      "slug": "dani-garcia/vaultwarden",
+      "language": "rust",
+      "pullRequest": 8006,
+      "status": "ok",
+      "head": "2424675937da154e423b44ab7c4f798f17d55d50",
+      "mergeBase": "6f7a7f70347e0cdde9d3506342ff04b22a9c78ce",
+      "changed": 6,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 13
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/api/core/two_factor/webauthn.rs",
+        "others": 3,
+        "k": 20,
+        "fixmapRecall": 0.667,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "SECURITY.md",
+          "src/api/core/two_factor/authenticator.rs",
+          "src/auth/two_factor.rs",
+          "src/api/core/two_factor/webauthn.rs",
+          "src/api/core/two_factor/mod.rs"
+        ],
+        "atRef": [
+          "SECURITY.md",
+          "src/api/core/two_factor/authenticator.rs",
+          "src/auth/two_factor.rs",
+          "src/api/core/two_factor/webauthn.rs",
+          "src/api/core/two_factor/mod.rs"
+        ]
+      }
+    },
+    {
+      "slug": "BurntSushi/ripgrep",
+      "language": "rust",
+      "pullRequest": 3627,
+      "status": "ok",
+      "head": "745bdcc312db8927cd504e11e885edb2ee0d879e",
+      "mergeBase": "0856f3971e9f0bd987282dfec64494e9e03e860d",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "crates/core/flags/hiargs.rs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 1
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "crates/core/flags/hiargs.rs",
+          "crates/core/flags/defs.rs",
+          "crates/core/flags/lowargs.rs",
+          "crates/core/flags/mod.rs",
+          "crates/core/search.rs"
+        ],
+        "atRef": [
+          "crates/core/flags/hiargs.rs",
+          "crates/core/flags/defs.rs",
+          "crates/core/flags/lowargs.rs",
+          "crates/core/flags/mod.rs",
+          "crates/core/search.rs"
+        ]
+      }
+    },
+    {
+      "slug": "openinterpreter/openinterpreter",
+      "language": "rust",
+      "pullRequest": 1878,
+      "status": "ok",
+      "head": "4db8060bc79260001db62daa004c9a66c318152c",
+      "mergeBase": "5a8f33ee6c82aee2ffbbf2e998b5f3e4995459a2",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "codex-rs/models-manager/src/manager_tests.rs",
+        "others": 3,
+        "k": 20,
+        "fixmapRecall": 0.333,
+        "baselineRecall": 0.333
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "codex-rs/models-manager/src/manager.rs",
+          "codex-rs/tui/src/render/highlight.rs",
+          "codex-rs/model-provider/src/provider.rs",
+          "codex-rs/model-provider/src/models_endpoint.rs",
+          "codex-rs/model-provider-info/src/lib.rs"
+        ],
+        "atRef": [
+          "codex-rs/models-manager/src/manager.rs",
+          "codex-rs/tui/src/render/highlight.rs",
+          "codex-rs/model-provider/src/provider.rs",
+          "codex-rs/model-provider/src/models_endpoint.rs",
+          "codex-rs/model-provider-info/src/lib.rs"
+        ]
+      }
+    },
+    {
+      "slug": "LadybirdBrowser/ladybird",
+      "language": "rust",
+      "pullRequest": 15576,
+      "status": "ok",
+      "head": "5d25ffda62ce5061e2dacc3e790d14d57812c063",
+      "mergeBase": "66550bef1fc53a6a2d8c1bcbc28d4c6912f88ed3",
+      "changed": 4,
+      "created": 4,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "Libraries/LibWeb/Rust/src/layout/block_formatting_context.rs",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0.5
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "Libraries/LibWeb/Rust/src/css/style/bridge.rs",
+          "Base/res/ladybird/about-pages/settings/content.js",
+          "Libraries/LibWeb/Rust/src/css/table_group_builder.rs",
+          "Libraries/LibWeb/Rust/src/css/style/position_try.rs",
+          "Libraries/LibWeb/Rust/src/css/resolved_value.rs"
+        ],
+        "atRef": [
+          "Libraries/LibWeb/Rust/src/css/style/bridge.rs",
+          "Base/res/ladybird/about-pages/settings/content.js",
+          "Libraries/LibWeb/Rust/src/css/table_group_builder.rs",
+          "Libraries/LibWeb/Rust/src/css/style/position_try.rs",
+          "Libraries/LibWeb/Rust/src/css/resolved_value.rs"
+        ]
+      }
+    },
+    {
+      "slug": "alacritty/alacritty",
+      "language": "rust",
+      "pullRequest": 9088,
+      "status": "ok",
+      "head": "e9758fe8624b18f97357b37d7c987a72ddde7dd6",
+      "mergeBase": "542147067dd016fc5f49120ef0ba605a98a4e3a7",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "alacritty/src/config/ui_config.rs",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 0.5,
+        "baselineRecall": 0.5
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "alacritty/src/config/ui_config.rs",
+          "alacritty/src/config/general.rs",
+          "alacritty/src/polling/ipc.rs",
+          "alacritty/src/input/keyboard.rs",
+          "alacritty/src/config/mod.rs"
+        ],
+        "atRef": [
+          "alacritty/src/config/ui_config.rs",
+          "alacritty/src/config/general.rs",
+          "alacritty/src/polling/ipc.rs",
+          "alacritty/src/input/keyboard.rs",
+          "alacritty/src/config/mod.rs"
+        ]
+      }
+    },
+    {
+      "slug": "warpdotdev/warp",
+      "language": "rust",
+      "pullRequest": 16511,
+      "status": "ok",
+      "head": "1521b7c3f55fb520511aaba909229a39abb0cabb",
+      "mergeBase": "2c01ad402d83e04a5ae1e2231639456fe423800f",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/src/code_review/diff_state/error.rs",
+          "app/src/settings_view/warp_agent_page.rs",
+          "app/src/settings_view/warp_drive_page.rs",
+          "crates/warp_errors/src/lib.rs",
+          "crates/warp_errors/src/reqwest.rs"
+        ],
+        "atRef": [
+          "app/src/code_review/diff_state/error.rs",
+          "app/src/settings_view/warp_agent_page.rs",
+          "app/src/settings_view/warp_drive_page.rs",
+          "crates/warp_errors/src/lib.rs",
+          "crates/warp_errors/src/reqwest.rs"
+        ]
+      }
+    },
+    {
+      "slug": "tw93/Pake",
+      "language": "rust",
+      "pullRequest": 1328,
+      "status": "ok",
+      "head": "28e1d42bd139fe2b4287f84226c2e19b2aa65899",
+      "mergeBase": "bf0c4332586ddae1a8d51d168841ba33245b2a93",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src-tauri/src/inject/event.js",
+          "src-tauri/src/app/menu.rs",
+          "src-tauri/src/app/window.rs",
+          "src-tauri/src/inject/find.js",
+          "src-tauri/src/inject/auth.js"
+        ],
+        "atRef": [
+          "src-tauri/src/inject/event.js",
+          "src-tauri/src/app/menu.rs",
+          "src-tauri/src/app/window.rs",
+          "src-tauri/src/inject/find.js",
+          "src-tauri/src/inject/auth.js"
+        ]
+      }
+    },
+    {
+      "slug": "sharkdp/bat",
+      "language": "rust",
+      "pullRequest": 4130,
+      "status": "ok",
+      "head": "63ed796b0a7812f3d2817b50c92e7e376393a71a",
+      "mergeBase": "49acf7a766ee0abd1217ebb4d0ab21f77e90789b",
+      "changed": 6,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/assets/build_assets.rs",
+        "others": 4,
+        "k": 20,
+        "fixmapRecall": 0.75,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/bin/bat/assets.rs",
+          "src/bin/bat/main.rs",
+          "src/bin/bat/config.rs",
+          "src/bin/bat/clap_app.rs",
+          "src/assets.rs"
+        ],
+        "atRef": [
+          "src/bin/bat/assets.rs",
+          "src/bin/bat/main.rs",
+          "src/bin/bat/config.rs",
+          "src/bin/bat/clap_app.rs",
+          "src/assets.rs"
+        ]
+      }
+    },
+    {
+      "slug": "FuelLabs/sway",
+      "language": "rust",
+      "pullRequest": 7628,
+      "status": "ok",
+      "head": "6103ca43a1d97e420a5c10f91bed9906ab1dd3d8",
+      "mergeBase": "c885853ee92f457473cd63b2a4365b9d1dc83d25",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 5
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "swayfmt/src/utils/language/expr/tests.rs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 1
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "sway-ir/src/instruction.rs",
+          "forc/src/cli/shared.rs",
+          "forc-plugins/forc-fmt/src/main.rs",
+          "sway-core/src/asm_generation/fuel/fuel_asm_builder.rs",
+          "sway-core/src/asm_generation/fuel/functions.rs"
+        ],
+        "atRef": [
+          "sway-ir/src/instruction.rs",
+          "forc/src/cli/shared.rs",
+          "forc-plugins/forc-fmt/src/main.rs",
+          "sway-core/src/asm_generation/fuel/fuel_asm_builder.rs",
+          "sway-core/src/asm_generation/fuel/functions.rs"
+        ]
+      }
+    },
+    {
+      "slug": "meilisearch/meilisearch",
+      "language": "rust",
+      "pullRequest": 6496,
+      "status": "ok",
+      "head": "119861efa62069836678d402a12a6a55d6dca1b1",
+      "mergeBase": "36dabf361a17c223e91cadc8ecf0378e90affc4b",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "crates/meilisearch/src/routes/indexes/search.rs",
+          "crates/meilisearch/src/routes/indexes/documents.rs",
+          "crates/meilisearch/src/search/mod.rs",
+          "crates/meilisearch-types/src/settings.rs",
+          "crates/meilisearch/src/documents_retrieval/mod.rs"
+        ],
+        "atRef": [
+          "crates/meilisearch/src/routes/indexes/search.rs",
+          "crates/meilisearch/src/routes/indexes/documents.rs",
+          "crates/meilisearch/src/search/mod.rs",
+          "crates/meilisearch-types/src/settings.rs",
+          "crates/meilisearch/src/documents_retrieval/mod.rs"
+        ]
+      }
+    },
+    {
+      "slug": "aaif-goose/goose",
+      "language": "rust",
+      "pullRequest": 13741,
+      "status": "ok",
+      "head": "36d0c87f9f71e8855cb5b0a2f23a1a9eaf39fe57",
+      "mergeBase": "059fee25f13fa92be561a7d42cdd04ececef5a98",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "crates/goose-cli/src/cli.rs",
+          "crates/goose/src/gateway/telegram.rs",
+          "crates/oi-kit-provider-types/src/conversation.rs",
+          "crates/goose-roaming/src/peerbook.rs",
+          "crates/goose/src/gateway/pairing.rs"
+        ],
+        "atRef": [
+          "crates/goose-cli/src/cli.rs",
+          "crates/goose/src/gateway/telegram.rs",
+          "crates/oi-kit-provider-types/src/conversation.rs",
+          "crates/goose-roaming/src/peerbook.rs",
+          "crates/goose/src/gateway/pairing.rs"
+        ]
+      }
+    },
+    {
+      "slug": "FuelLabs/fuel-core",
+      "language": "rust",
+      "pullRequest": 2956,
+      "status": "ok",
+      "head": "d6d183fd12c7777e71c2925d31ebb33c7ece68e7",
+      "mergeBase": "53a54dc5ceea33c9840300e943f0f1c2271b66f7",
+      "changed": 7,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "crates/services/txpool_v2/src/selection_algorithms/ratio_tip_gas.rs",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 0.5,
+        "baselineRecall": 0.5
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "crates/services/txpool_v2/src/pool.rs",
+          "crates/services/txpool_v2/src/shared_state.rs",
+          "crates/services/txpool_v2/src/service.rs",
+          "crates/fuel-core/src/graphql_api/api_service.rs",
+          "crates/services/producer/src/ports.rs"
+        ],
+        "atRef": [
+          "crates/services/txpool_v2/src/pool.rs",
+          "crates/services/txpool_v2/src/shared_state.rs",
+          "crates/services/txpool_v2/src/service.rs",
+          "crates/fuel-core/src/graphql_api/api_service.rs",
+          "crates/services/producer/src/ports.rs"
+        ]
+      }
+    },
+    {
+      "slug": "vercel-labs/agent-browser",
+      "language": "rust",
+      "pullRequest": 2745,
+      "status": "ok",
+      "head": "f29eba73031854d045fca0a4aa513fe5bff79bd5",
+      "mergeBase": "58d313edb6a305e3235b8a9f38960f0ae6b9c779",
+      "changed": 6,
+      "created": 2,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "cli/src/native/stream/websocket.rs",
+        "others": 5,
+        "k": 20,
+        "fixmapRecall": 0.4,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "cli/src/native/stream/websocket.rs",
+          "cli/src/native/bidi/forms.rs",
+          "cli/src/native/flow/replay.rs",
+          "cli/src/native/bidi/stream.rs",
+          "cli/src/native/interaction.rs"
+        ],
+        "atRef": [
+          "cli/src/native/stream/websocket.rs",
+          "cli/src/native/bidi/forms.rs",
+          "cli/src/native/flow/replay.rs",
+          "cli/src/native/bidi/stream.rs",
+          "cli/src/native/interaction.rs"
+        ]
+      }
+    },
+    {
+      "slug": "astral-sh/ruff",
+      "language": "rust",
+      "pullRequest": 30762,
+      "status": "ok",
+      "head": "8d5a61ad7792519fed2c390c1e20133e34de1b39",
+      "mergeBase": "ab37a8e980327682f5e03cf11db7f51a76df046c",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 8
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "crates/ty_python_semantic/resources/mdtest/narrow/conditionals/eq.md",
+        "others": 3,
+        "k": 2,
+        "fixmapRecall": 0.333,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "crates/ty_python_semantic/src/types.rs",
+          "crates/ty_python_semantic/src/types/tuple.rs",
+          "crates/ty_python_semantic/src/types/infer/comparisons.rs",
+          "crates/ty_python_semantic/src/types/infer/tests.rs",
+          "crates/ty_python_semantic/src/types/relation.rs"
+        ],
+        "atRef": [
+          "crates/ty_python_semantic/src/types.rs",
+          "crates/ty_python_semantic/src/types/tuple.rs",
+          "crates/ty_python_semantic/src/types/infer/comparisons.rs",
+          "crates/ty_python_semantic/src/types/infer/tests.rs",
+          "crates/ty_python_semantic/src/types/relation.rs"
+        ]
+      }
+    },
+    {
+      "slug": "bevyengine/bevy",
+      "language": "rust",
+      "pullRequest": 26640,
+      "status": "ok",
+      "head": "fbea8697e75ba4eade80cee6dd625f01159fee3c",
+      "mergeBase": "8c3f96155dcb3a3c006d8e18f79978626b892962",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "crates/bevy_state/src/state_scoped.rs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 1
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "crates/bevy_state/src/state/states.rs",
+          "crates/bevy_state/src/state_scoped.rs",
+          "crates/bevy_ecs/macros/src/lib.rs",
+          "crates/bevy_state/src/condition.rs",
+          "crates/bevy_state/src/app.rs"
+        ],
+        "atRef": [
+          "crates/bevy_state/src/state/states.rs",
+          "crates/bevy_state/src/state_scoped.rs",
+          "crates/bevy_ecs/macros/src/lib.rs",
+          "crates/bevy_state/src/condition.rs",
+          "crates/bevy_state/src/app.rs"
+        ]
+      }
+    },
+    {
+      "slug": "we-promise/sure",
+      "language": "ruby",
+      "pullRequest": 5785,
+      "status": "ok",
+      "head": "417d96aba8aed5b0dac7edf4c8f1258794b649b8",
+      "mergeBase": "24ab624f4f286f02e30bb54b42208644a10636be",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "app/controllers/api/v1/holdings_controller.rb",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/models/holding/current_for_investment_accounts.rb",
+          "app/controllers/api/v1/holdings_controller.rb",
+          "app/models/ibkr_account/holdings_processor.rb",
+          "app/components/UI/account_page.rb",
+          "app/controllers/api/v1/account_statements_controller.rb"
+        ],
+        "atRef": [
+          "app/models/holding/current_for_investment_accounts.rb",
+          "app/controllers/api/v1/holdings_controller.rb",
+          "app/models/ibkr_account/holdings_processor.rb",
+          "app/components/UI/account_page.rb",
+          "app/controllers/api/v1/account_statements_controller.rb"
+        ]
+      }
+    },
+    {
+      "slug": "postalserver/postal",
+      "language": "ruby",
+      "pullRequest": 3628,
+      "status": "ok",
+      "head": "be97f8f44600edd50e4a36d39433d5762fc35475",
+      "mergeBase": "d038eaa8c763d3cafa797ccd6f773d53470bd336",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/models/worker_role.rb",
+          "lib/postal/config.rb",
+          "app/lib/worker/process.rb",
+          "app/lib/worker/jobs/process_queued_messages_job.rb",
+          "app/lib/worker/jobs/process_webhook_requests_job.rb"
+        ],
+        "atRef": [
+          "app/models/worker_role.rb",
+          "lib/postal/config.rb",
+          "app/lib/worker/process.rb",
+          "app/lib/worker/jobs/process_queued_messages_job.rb",
+          "app/lib/worker/jobs/process_webhook_requests_job.rb"
+        ]
+      }
+    },
+    {
+      "slug": "spree/spree",
+      "language": "ruby",
+      "pullRequest": 15289,
+      "status": "ok",
+      "head": "f15264801511e420816fe4897d6b9993c7584a2a",
+      "mergeBase": "2e8d6766ea291e9172949044eebf3dc13473f12d",
+      "changed": 8,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "spree/core/app/models/concerns/spree/stores/markets.rb",
+        "others": 1,
+        "k": 0,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "spree/api/app/controllers/concerns/spree/api/v3/locale_and_currency.rb",
+          "spree/core/app/models/concerns/spree/stores/markets.rb",
+          "spree/core/app/models/spree/market.rb",
+          "packages/dashboard/src/routes/_authenticated/$storeId/orders/new.tsx",
+          "spree/core/lib/spree/translations.rb"
+        ],
+        "atRef": [
+          "spree/api/app/controllers/concerns/spree/api/v3/locale_and_currency.rb",
+          "spree/core/app/models/concerns/spree/stores/markets.rb",
+          "spree/core/app/models/spree/market.rb",
+          "packages/dashboard/src/routes/_authenticated/$storeId/orders/new.tsx",
+          "spree/core/lib/spree/translations.rb"
+        ]
+      }
+    },
+    {
+      "slug": "CocoaPods/CocoaPods",
+      "language": "ruby",
+      "pullRequest": 12669,
+      "status": "ok",
+      "head": "204b4158866900594790eb6d725cf80a642c0dbd",
+      "mergeBase": "2d876fccb67c9e9539f33385275aee49eac8a993",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "CHANGELOG.md",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "CONTRIBUTING.md",
+          "lib/cocoapods/installer/xcode/pods_project_generator/pod_target_installer.rb",
+          "lib/cocoapods/installer/xcode/pods_project_generator/target_installer.rb",
+          "lib/cocoapods/installer/xcode/pods_project_generator/aggregate_target_installer.rb",
+          "lib/cocoapods/installer/analyzer.rb"
+        ],
+        "atRef": [
+          "CONTRIBUTING.md",
+          "lib/cocoapods/installer/xcode/pods_project_generator/pod_target_installer.rb",
+          "lib/cocoapods/installer/xcode/pods_project_generator/target_installer.rb",
+          "lib/cocoapods/installer/xcode/pods_project_generator/aggregate_target_installer.rb",
+          "lib/cocoapods/installer/analyzer.rb"
+        ]
+      }
+    },
+    {
+      "slug": "basecamp/kamal",
+      "language": "ruby",
+      "pullRequest": 1937,
+      "status": "ok",
+      "head": "16c32521dc89036500ba78650f49ebb105d093e1",
+      "mergeBase": "eee0083b38661c3707c6b6052cc89e85038a096c",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "lib/kamal/cli/app.rb",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/kamal/commands/app/logging.rb",
+          "lib/kamal/cli/app.rb",
+          "lib/kamal/commands/accessory.rb",
+          "lib/kamal/commands/proxy.rb",
+          "lib/kamal/cli/proxy.rb"
+        ],
+        "atRef": [
+          "lib/kamal/commands/app/logging.rb",
+          "lib/kamal/cli/app.rb",
+          "lib/kamal/commands/accessory.rb",
+          "lib/kamal/commands/proxy.rb",
+          "lib/kamal/cli/proxy.rb"
+        ]
+      }
+    },
+    {
+      "slug": "gollum/gollum",
+      "language": "ruby",
+      "pullRequest": 1836,
+      "status": "ok",
+      "head": "5fc96feee18eee7a190a92c0cd4bf80dcf79a4ab",
+      "mergeBase": "98cb39347dc1fd8f5cdbde93b174bfd796b01d42",
+      "changed": 2,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/gollum/views/rss.rb",
+          "lib/gollum/public/gollum/javascript/editor/langs/rest.js",
+          "lib/gollum/views/commit.rb",
+          "lib/gollum/app.rb",
+          "lib/gollum/public/gollum/javascript/editor/gollum.editor.js"
+        ],
+        "atRef": [
+          "lib/gollum/views/rss.rb",
+          "lib/gollum/public/gollum/javascript/editor/langs/rest.js",
+          "lib/gollum/views/commit.rb",
+          "lib/gollum/app.rb",
+          "lib/gollum/public/gollum/javascript/editor/gollum.editor.js"
+        ]
+      }
+    },
+    {
+      "slug": "github-linguist/linguist",
+      "language": "ruby",
+      "pullRequest": 8022,
+      "status": "ok",
+      "head": "3c67b582de08635069a74187d607755c45f6f90e",
+      "mergeBase": "f39b13030cbbe5b2dd1ab8a98fc7f65bd239146e",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "lib/linguist/generated.rb",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 1
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/linguist/generated.rb",
+          "lib/linguist/blob_helper.rb",
+          "lib/linguist/language.rb",
+          "lib/linguist/repository.rb",
+          "tools/grammars/compiler/converter.go"
+        ],
+        "atRef": [
+          "lib/linguist/generated.rb",
+          "lib/linguist/blob_helper.rb",
+          "lib/linguist/language.rb",
+          "lib/linguist/repository.rb",
+          "tools/grammars/compiler/converter.go"
+        ]
+      }
+    },
+    {
+      "slug": "tmuxinator/tmuxinator",
+      "language": "ruby",
+      "pullRequest": 1003,
+      "status": "ok",
+      "head": "b0c35f7b484edc117f519a0a4516ae294093f4fd",
+      "mergeBase": "396e33f20c5695a4186dd8c651c8b800c47276c7",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "lib/tmuxinator/util.rb",
+        "others": 1,
+        "k": 19,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/tmuxinator/project.rb",
+          "lib/tmuxinator/cli.rb",
+          "lib/tmuxinator/hooks/project.rb",
+          "lib/tmuxinator/tmux_version.rb",
+          "lib/tmuxinator/config.rb"
+        ],
+        "atRef": [
+          "lib/tmuxinator/project.rb",
+          "lib/tmuxinator/cli.rb",
+          "lib/tmuxinator/hooks/project.rb",
+          "lib/tmuxinator/tmux_version.rb",
+          "lib/tmuxinator/config.rb"
+        ]
+      }
+    },
+    {
+      "slug": "diaspora/diaspora",
+      "language": "ruby",
+      "pullRequest": 8320,
+      "status": "ok",
+      "head": "d531b64d66fa3b3ae9de09b0feb7f8126af57ab2",
+      "mergeBase": "d1e0b163e25cca972f8a382b7206022f3701bb90",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "config/initializers/devise.rb",
+          "lib/diaspora/fetcher/public.rb",
+          "app/controllers/admin/users_controller.rb",
+          "app/models/user.rb",
+          "app/controllers/application_controller.rb"
+        ],
+        "atRef": [
+          "config/initializers/devise.rb",
+          "lib/diaspora/fetcher/public.rb",
+          "app/controllers/admin/users_controller.rb",
+          "app/models/user.rb",
+          "app/controllers/application_controller.rb"
+        ]
+      }
+    },
+    {
+      "slug": "fluent/fluentd",
+      "language": "ruby",
+      "pullRequest": 5671,
+      "status": "ok",
+      "head": "163ab90948959003319a18d8332e6b282d60fb4d",
+      "mergeBase": "bae5601e2ee7990c03a5f3fcb66162cf78927d92",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/fluent/plugin/out_http.rb",
+          "lib/fluent/plugin/in_http.rb",
+          "lib/fluent/plugin/output.rb",
+          "lib/fluent/plugin_helper/http_server/request.rb",
+          "lib/fluent/plugin/out_forward.rb"
+        ],
+        "atRef": [
+          "lib/fluent/plugin/out_http.rb",
+          "lib/fluent/plugin/in_http.rb",
+          "lib/fluent/plugin/output.rb",
+          "lib/fluent/plugin_helper/http_server/request.rb",
+          "lib/fluent/plugin/out_forward.rb"
+        ]
+      }
+    },
+    {
+      "slug": "capistrano/capistrano",
+      "language": "ruby",
+      "pullRequest": 2164,
+      "status": "ok",
+      "head": "e916d0bcbaae5597464ec8e80f68a5b4b7cbccb0",
+      "mergeBase": "79132433f6d191084fe618ce90a9d2f7a5b3b280",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/capistrano/scm/git.rb",
+          "lib/capistrano/scm.rb",
+          "lib/capistrano/configuration/scm_resolver.rb",
+          "lib/capistrano/dsl.rb",
+          "lib/capistrano/application.rb"
+        ],
+        "atRef": [
+          "lib/capistrano/scm/git.rb",
+          "lib/capistrano/scm.rb",
+          "lib/capistrano/configuration/scm_resolver.rb",
+          "lib/capistrano/dsl.rb",
+          "lib/capistrano/application.rb"
+        ]
+      }
+    },
+    {
+      "slug": "sinatra/sinatra",
+      "language": "ruby",
+      "pullRequest": 2121,
+      "status": "ok",
+      "head": "df0dff1b232c184f546c2bec8e15b91826b41126",
+      "mergeBase": "fa99a21461d4f1f5337b9b9d7a38a1b51c8f4e55",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/sinatra/base.rb",
+          "sinatra-contrib/lib/sinatra/namespace.rb",
+          "sinatra-contrib/lib/sinatra/runner.rb",
+          "sinatra-contrib/lib/sinatra/link_header.rb",
+          "sinatra-contrib/lib/sinatra/capture.rb"
+        ],
+        "atRef": [
+          "lib/sinatra/base.rb",
+          "sinatra-contrib/lib/sinatra/namespace.rb",
+          "sinatra-contrib/lib/sinatra/runner.rb",
+          "sinatra-contrib/lib/sinatra/link_header.rb",
+          "sinatra-contrib/lib/sinatra/capture.rb"
+        ]
+      }
+    },
+    {
+      "slug": "ubicloud/ubicloud",
+      "language": "ruby",
+      "pullRequest": 6941,
+      "status": "ok",
+      "head": "42ef192ee5086531b95b948621028848aa20f788",
+      "mergeBase": "0fe01f4d2e48ad563e02b8fcee50e690501203dc",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          ".github/workflows/daily-ci.yml",
+          "model/vm_host.rb",
+          "prog/storage/setup_vhost_block_backend.rb",
+          "prog/vm/run_command_nexus.rb",
+          "model/vhost_block_backend.rb"
+        ],
+        "atRef": [
+          ".github/workflows/daily-ci.yml",
+          "model/vm_host.rb",
+          "prog/storage/setup_vhost_block_backend.rb",
+          "prog/vm/run_command_nexus.rb",
+          "model/vhost_block_backend.rb"
+        ]
+      }
+    },
+    {
+      "slug": "faker-ruby/faker",
+      "language": "ruby",
+      "pullRequest": 3276,
+      "status": "ok",
+      "head": "f2cc0cc27196540d38bc32aee3e22faeb6be1afc",
+      "mergeBase": "986f613a0c22825fed3cabdf3f65692fb2954a4b",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "SECURITY.md",
+          "lib/faker/internet.rb",
+          "lib/faker.rb",
+          "lib/faker/default/company.rb",
+          "lib/faker/default/html.rb"
+        ],
+        "atRef": [
+          "SECURITY.md",
+          "lib/faker/internet.rb",
+          "lib/faker.rb",
+          "lib/faker/default/company.rb",
+          "lib/faker/default/html.rb"
+        ]
+      }
+    },
+    {
+      "slug": "Shopify/liquid",
+      "language": "ruby",
+      "pullRequest": 2007,
+      "status": "ok",
+      "head": "9973f3399e6531ac381e798039f41f33d65aa508",
+      "mergeBase": "248f3a412f59da16fc184bc0bbd92522a1f62393",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/liquid/context.rb",
+          "lib/liquid/variable_lookup.rb",
+          "lib/liquid/drop.rb",
+          "lib/liquid/template.rb",
+          "lib/liquid/tags/table_row.rb"
+        ],
+        "atRef": [
+          "lib/liquid/context.rb",
+          "lib/liquid/variable_lookup.rb",
+          "lib/liquid/drop.rb",
+          "lib/liquid/template.rb",
+          "lib/liquid/tags/table_row.rb"
+        ]
+      }
+    },
+    {
+      "slug": "nikic/PHP-Parser",
+      "language": "php",
+      "pullRequest": 1190,
+      "status": "ok",
+      "head": "67398f301e094421ed9f7266bce21d886ba86970",
+      "mergeBase": "679d41ede0ad4236c22dbb52155aaa1b159b4d5c",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "lib/PhpParser/PrettyPrinterAbstract.php",
+          "lib/PhpParser/PrettyPrinter.php",
+          "lib/PhpParser/Node/Stmt/InlineHTML.php",
+          "lib/PhpParser/PrettyPrinter/Standard.php",
+          "lib/PhpParser/ParserAbstract.php"
+        ],
+        "atRef": [
+          "lib/PhpParser/PrettyPrinterAbstract.php",
+          "lib/PhpParser/PrettyPrinter.php",
+          "lib/PhpParser/Node/Stmt/InlineHTML.php",
+          "lib/PhpParser/PrettyPrinter/Standard.php",
+          "lib/PhpParser/ParserAbstract.php"
+        ]
+      }
+    },
+    {
+      "slug": "FreshRSS/FreshRSS",
+      "language": "php",
+      "pullRequest": 9552,
+      "status": "ok",
+      "head": "73c38ddad8dece1e3adcba7e4da07af2e25e7f55",
+      "mergeBase": "6af8ebcbff9f10ec8fc7573879aa6151bc68ac56",
+      "changed": 1,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/FreshRSS.php",
+          "app/Controllers/userController.php",
+          "app/Models/Category.php",
+          "app/Services/ImportService.php",
+          "app/Controllers/importExportController.php"
+        ],
+        "atRef": [
+          "app/FreshRSS.php",
+          "app/Controllers/userController.php",
+          "app/Models/Category.php",
+          "app/Services/ImportService.php",
+          "app/Controllers/importExportController.php"
+        ]
+      }
+    },
+    {
+      "slug": "briannesbitt/Carbon",
+      "language": "php",
+      "pullRequest": 3409,
+      "status": "ok",
+      "head": "0125c22752501b9e2ad2794e91b9e05ad72eb011",
+      "mergeBase": "0d4df967b0d73a9c9c431220ccaee886be080eb8",
+      "changed": 5,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/Carbon/Lang/mk.php",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Carbon/WeekDay.php",
+          "src/Carbon/Month.php",
+          "src/Carbon/Traits/Difference.php",
+          "src/Carbon/Traits/Creator.php",
+          "src/Carbon/Traits/Localization.php"
+        ],
+        "atRef": [
+          "src/Carbon/WeekDay.php",
+          "src/Carbon/Month.php",
+          "src/Carbon/Traits/Difference.php",
+          "src/Carbon/Traits/Creator.php",
+          "src/Carbon/Traits/Localization.php"
+        ]
+      }
+    },
+    {
+      "slug": "getgrav/grav",
+      "language": "php",
+      "pullRequest": 4360,
+      "status": "ok",
+      "head": "7a1058d4ca7f62096c6ac1c8510334217e9992ee",
+      "mergeBase": "49019c95e32fbfe073e54729a0f3bb9af579f7b0",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "system/src/Grav/Common/Security.php",
+          "system/src/Grav/Common/Page/Page.php",
+          "system/src/Grav/Common/Page/Markdown/Excerpts.php",
+          "system/src/Grav/Common/Page/Medium/ImageFile.php",
+          "system/src/Grav/Common/Grav.php"
+        ],
+        "atRef": [
+          "system/src/Grav/Common/Security.php",
+          "system/src/Grav/Common/Page/Page.php",
+          "system/src/Grav/Common/Page/Markdown/Excerpts.php",
+          "system/src/Grav/Common/Page/Medium/ImageFile.php",
+          "system/src/Grav/Common/Grav.php"
+        ]
+      }
+    },
+    {
+      "slug": "cachethq/cachet",
+      "language": "php",
+      "pullRequest": 4623,
+      "status": "ok",
+      "head": "134e16cdbbcd72995835a5c229a8cd6ce91b2a0b",
+      "mergeBase": "0b08753432364e4cdf2d4cc73b1cd98c65493fe5",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "config/database.php",
+          "database/migrations/2019_08_19_000000_create_failed_jobs_table.php",
+          "config/session.php",
+          "config/queue.php",
+          "config/cachet.php"
+        ],
+        "atRef": [
+          "config/database.php",
+          "database/migrations/2019_08_19_000000_create_failed_jobs_table.php",
+          "config/session.php",
+          "config/queue.php",
+          "config/cachet.php"
+        ]
+      }
+    },
+    {
+      "slug": "erusev/parsedown",
+      "language": "php",
+      "pullRequest": 576,
+      "status": "ok",
+      "head": "e4d6c8f91138e50b9471cc67c87935ec6bbfe839",
+      "mergeBase": "448b72a149a1b19f5ba10ee37c23002ad2c9e325",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "Parsedown.php",
+          "README.md",
+          ".travis.yml",
+          "composer.json",
+          "phpunit.xml.dist"
+        ],
+        "atRef": [
+          "Parsedown.php",
+          "README.md",
+          ".travis.yml",
+          "composer.json",
+          "phpunit.xml.dist"
+        ]
+      }
+    },
+    {
+      "slug": "barryvdh/laravel-ide-helper",
+      "language": "php",
+      "pullRequest": 1783,
+      "status": "ok",
+      "head": "325f628c6d0fd05d90c82b0469a962b2b62eafe7",
+      "mergeBase": "e1b1ef74aa5343ff50f1ed860b018da5990d939a",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Method.php",
+          "src/Console/ModelsCommand.php",
+          "config/ide-helper.php",
+          "src/Alias.php",
+          "src/Generator.php"
+        ],
+        "atRef": [
+          "src/Method.php",
+          "src/Console/ModelsCommand.php",
+          "config/ide-helper.php",
+          "src/Alias.php",
+          "src/Generator.php"
+        ]
+      }
+    },
+    {
+      "slug": "Intervention/image",
+      "language": "php",
+      "pullRequest": 1557,
+      "status": "ok",
+      "head": "a8cf558ae77304a398c2b788510f1da8f53a4d5a",
+      "mergeBase": "b671d027e090ee49187d2197fcc316cbdaa83557",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Drivers/Gd/Decoders/AbstractDecoder.php",
+          "src/Drivers/Gd/Decoders/BinaryImageDecoder.php",
+          "src/Drivers/Gd/Decoders/FilePathImageDecoder.php",
+          "src/MediaType.php",
+          "src/Encoders/MediaTypeEncoder.php"
+        ],
+        "atRef": [
+          "src/Drivers/Gd/Decoders/AbstractDecoder.php",
+          "src/Drivers/Gd/Decoders/BinaryImageDecoder.php",
+          "src/Drivers/Gd/Decoders/FilePathImageDecoder.php",
+          "src/MediaType.php",
+          "src/Encoders/MediaTypeEncoder.php"
+        ]
+      }
+    },
+    {
+      "slug": "yiisoft/yii2",
+      "language": "php",
+      "pullRequest": 21052,
+      "status": "ok",
+      "head": "847591653ebc9d5bb93590cec6e037dc41880247",
+      "mergeBase": "24da8f0e6fa974fbf2b8bf7aa6391c748ea74a0a",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "framework/helpers/BaseHtml.php",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "framework/validators/RegularExpressionValidator.php",
+          "framework/helpers/BaseHtml.php",
+          "framework/validators/Validator.php",
+          "framework/validators/IpValidator.php",
+          "framework/validators/UrlValidator.php"
+        ],
+        "atRef": [
+          "framework/validators/RegularExpressionValidator.php",
+          "framework/helpers/BaseHtml.php",
+          "framework/validators/Validator.php",
+          "framework/validators/IpValidator.php",
+          "framework/validators/UrlValidator.php"
+        ]
+      }
+    },
+    {
+      "slug": "digininja/DVWA",
+      "language": "php",
+      "pullRequest": 547,
+      "status": "ok",
+      "head": "992e5cfbb60d326c2753925717a21d389c709105",
+      "mergeBase": "1ef8152d87750cee4e4022f9a7556196573575ce",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "dvwa/includes/dvwaPage.inc.php",
+          "dvwa/includes/Parsedown.php",
+          "vulnerabilities/csrf/index.php",
+          "vulnerabilities/javascript/help/help.php",
+          "about.php"
+        ],
+        "atRef": [
+          "dvwa/includes/dvwaPage.inc.php",
+          "dvwa/includes/Parsedown.php",
+          "vulnerabilities/csrf/index.php",
+          "vulnerabilities/javascript/help/help.php",
+          "about.php"
+        ]
+      }
+    },
+    {
+      "slug": "PHPOffice/PhpSpreadsheet",
+      "language": "php",
+      "pullRequest": 5077,
+      "status": "ok",
+      "head": "a0bae14f511dbccc15a2e6693745bdca9736c8aa",
+      "mergeBase": "7432633a94baf82c01fda840ebbc4fa124ee8521",
+      "changed": 2,
+      "created": 1,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/PhpSpreadsheet/Spreadsheet.php",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/PhpSpreadsheet/Spreadsheet.php",
+          "src/PhpSpreadsheet/Writer/Xlsx.php",
+          "src/PhpSpreadsheet/Reader/Xlsx.php",
+          "src/PhpSpreadsheet/Writer/Xlsx/DefinedNames.php",
+          "src/PhpSpreadsheet/Reader/Xls/LoadSpreadsheet.php"
+        ],
+        "atRef": [
+          "src/PhpSpreadsheet/Spreadsheet.php",
+          "src/PhpSpreadsheet/Writer/Xlsx.php",
+          "src/PhpSpreadsheet/Reader/Xlsx.php",
+          "src/PhpSpreadsheet/Writer/Xlsx/DefinedNames.php",
+          "src/PhpSpreadsheet/Reader/Xls/LoadSpreadsheet.php"
+        ]
+      }
+    },
+    {
+      "slug": "thephpleague/flysystem",
+      "language": "php",
+      "pullRequest": 1906,
+      "status": "ok",
+      "head": "d8cd3e2d5e986447e64bd3d62d8c71055063ad9e",
+      "mergeBase": "c8fa31b1ca17c014b4bca449a6280c254e933325",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Ftp/FtpAdapter.php",
+          "src/ZipArchive/ZipArchiveAdapter.php",
+          "src/PhpseclibV2/SftpAdapter.php",
+          "src/AsyncAwsS3/AsyncAwsS3Adapter.php",
+          "src/PhpseclibV3/SftpAdapter.php"
+        ],
+        "atRef": [
+          "src/Ftp/FtpAdapter.php",
+          "src/ZipArchive/ZipArchiveAdapter.php",
+          "src/PhpseclibV2/SftpAdapter.php",
+          "src/AsyncAwsS3/AsyncAwsS3Adapter.php",
+          "src/PhpseclibV3/SftpAdapter.php"
+        ]
+      }
+    },
+    {
+      "slug": "PHP-CS-Fixer/PHP-CS-Fixer",
+      "language": "php",
+      "pullRequest": 9900,
+      "status": "ok",
+      "head": "706849cd348acce31245c6afc500c5388ef85523",
+      "mergeBase": "4a935fc9fbccafe291deea088f41204eb2290cb0",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/RuleSet/Sets/PERCS2x0Set.php",
+          "src/RuleSet/Sets/PSR12Set.php",
+          "src/RuleSet/Sets/PSR2Set.php",
+          "src/RuleSet/Sets/SymfonySet.php",
+          "src/Fixer/LanguageConstruct/SingleSpaceAroundConstructFixer.php"
+        ],
+        "atRef": [
+          "src/RuleSet/Sets/PERCS2x0Set.php",
+          "src/RuleSet/Sets/PSR12Set.php",
+          "src/RuleSet/Sets/PSR2Set.php",
+          "src/RuleSet/Sets/SymfonySet.php",
+          "src/Fixer/LanguageConstruct/SingleSpaceAroundConstructFixer.php"
+        ]
+      }
+    },
+    {
+      "slug": "phpdotenv/phpdotenv",
+      "language": "php",
+      "pullRequest": 621,
+      "status": "ok",
+      "head": "1b8002e5c4a9dfcc881853a2c2c21e087abaaedc",
+      "mergeBase": "d704058e763a9896d3eb06e615a0a667be36b0a7",
+      "changed": 4,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "README.md",
+        "others": 1,
+        "k": 10,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Parser/Parser.php",
+          "src/Parser/EntryParser.php",
+          "src/Dotenv.php",
+          "src/Parser/Lines.php",
+          "src/Parser/ParserInterface.php"
+        ],
+        "atRef": [
+          "src/Parser/Parser.php",
+          "src/Parser/EntryParser.php",
+          "src/Dotenv.php",
+          "src/Parser/Lines.php",
+          "src/Parser/ParserInterface.php"
+        ]
+      }
+    },
+    {
+      "slug": "roots/sage",
+      "language": "php",
+      "pullRequest": 3279,
+      "status": "ok",
+      "head": "84f1710bcccab1e8a8b3cb22f6a373e0ea7206b9",
+      "mergeBase": "7920ac9eae20e7f12e62f496a41561c5c48eca1b",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "app/View/Composers/Comments.php",
+          "style.css",
+          "app/View/Composers/Post.php",
+          "resources/views/partials/content-page.blade.php",
+          "resources/views/partials/page-header.blade.php"
+        ],
+        "atRef": [
+          "app/View/Composers/Comments.php",
+          "style.css",
+          "app/View/Composers/Post.php",
+          "resources/views/partials/content-page.blade.php",
+          "resources/views/partials/page-header.blade.php"
+        ]
+      }
+    },
+    {
+      "slug": "Devolutions/UniGetUI",
+      "language": "dotnet",
+      "pullRequest": 5823,
+      "status": "ok",
+      "head": "cf953e6d738d95abe026ea1aab512e04ef7b1d2d",
+      "mergeBase": "9f9bd440d20a8acf5d9e5e5783fe3c6801b26f2d",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/UniGetUI.PackageEngine.Managers.Cargo/Cargo.cs",
+          "src/UniGetUI.PackageEngine.Managers.Cargo/CratesIOClient.cs",
+          "src/UniGetUI.PackageEngine.Tests/Infrastructure/Helpers/CargoTestFixtures.cs",
+          "src/UniGetUI.PackageEngine.Managers.Cargo/CargoManagedInstaller.cs",
+          "src/UniGetUI.PackageEngine.Managers.Pip/Pip.cs"
+        ],
+        "atRef": [
+          "src/UniGetUI.PackageEngine.Managers.Cargo/Cargo.cs",
+          "src/UniGetUI.PackageEngine.Managers.Cargo/CratesIOClient.cs",
+          "src/UniGetUI.PackageEngine.Tests/Infrastructure/Helpers/CargoTestFixtures.cs",
+          "src/UniGetUI.PackageEngine.Managers.Cargo/CargoManagedInstaller.cs",
+          "src/UniGetUI.PackageEngine.Managers.Pip/Pip.cs"
+        ]
+      }
+    },
+    {
+      "slug": "icsharpcode/ILSpy",
+      "language": "dotnet",
+      "pullRequest": 4340,
+      "status": "ok",
+      "head": "c464fc066f86217e25bb33c2dd7d1f9e169a3bae",
+      "mergeBase": "085a36d8ca0ca2fe49cb159c46a31411b7355c11",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "ICSharpCode.Decompiler/CSharp/OutputVisitor/InsertParenthesesVisitor.cs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "TestTools/nugetfuzz.cs",
+          "TestTools/decompdiff.cs",
+          "ILSpy/TextView/AvaloniaEditTextOutput.cs",
+          "ICSharpCode.Decompiler/IL/InstructionOutputExtensions.cs",
+          "ICSharpCode.Decompiler/Output/ITextOutput.cs"
+        ],
+        "atRef": [
+          "TestTools/nugetfuzz.cs",
+          "TestTools/decompdiff.cs",
+          "ILSpy/TextView/AvaloniaEditTextOutput.cs",
+          "ICSharpCode.Decompiler/IL/InstructionOutputExtensions.cs",
+          "ICSharpCode.Decompiler/Output/ITextOutput.cs"
+        ]
+      }
+    },
+    {
+      "slug": "QL-Win/QuickLook",
+      "language": "dotnet",
+      "pullRequest": 2032,
+      "status": "ok",
+      "head": "cfebd9687c5c3330ed074cf92931f7adb26f02ac",
+      "mergeBase": "2ec219aa18416c6e3b89d6aad3d82d10610f917f",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/Plugin.cs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 1,
+        "baselineRecall": 1
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/ViewerPanel.xaml.cs",
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/Plugin.cs",
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/LyricTrack/LrcLine.cs",
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/ViewerPanel.GlassLayer.cs",
+          "QuickLook.Common/Helpers/TranslationHelper.cs"
+        ],
+        "atRef": [
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/ViewerPanel.xaml.cs",
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/Plugin.cs",
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/LyricTrack/LrcLine.cs",
+          "QuickLook.Plugin/QuickLook.Plugin.VideoViewer/ViewerPanel.GlassLayer.cs",
+          "QuickLook.Common/Helpers/TranslationHelper.cs"
+        ]
+      }
+    },
+    {
+      "slug": "dotnet/maui",
+      "language": "dotnet",
+      "pullRequest": 40481,
+      "status": "ok",
+      "head": "feb1232c303ead890e58f3be60d5084c4dac40a1",
+      "mergeBase": "ff5dd8d16930dd55760068a5adb3a2d394e4a0c6",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Controls/src/Core/Items/CollectionView.cs",
+          "src/Controls/src/Core/Handlers/Items/iOS/ItemsViewLayout.cs",
+          "src/Controls/src/Core/Handlers/Items/iOS/MauiCollectionView.cs",
+          "src/Controls/src/Core/Handlers/Items2/Windows/MauiItemsView.cs",
+          "src/Controls/src/Core/Handlers/Items/iOS/ItemsViewDelegator.cs"
+        ],
+        "atRef": [
+          "src/Controls/src/Core/Items/CollectionView.cs",
+          "src/Controls/src/Core/Handlers/Items/iOS/ItemsViewLayout.cs",
+          "src/Controls/src/Core/Handlers/Items/iOS/MauiCollectionView.cs",
+          "src/Controls/src/Core/Handlers/Items2/Windows/MauiItemsView.cs",
+          "src/Controls/src/Core/Handlers/Items/iOS/ItemsViewDelegator.cs"
+        ]
+      }
+    },
+    {
+      "slug": "BCUninstaller/Bulk-Crap-Uninstaller",
+      "language": "dotnet",
+      "pullRequest": 968,
+      "status": "ok",
+      "head": "993bda8e877f955eeb42b42b63e603b5e683c534",
+      "mergeBase": "dd7ce9c75298511dcd520e21d48b3980f4f1d56f",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "source/BCU-console/Program.cs",
+          "source/UninstallTools/Junk/Finders/Registry/UninstallerKeySearcher.cs",
+          "source/UninstallTools/Junk/ProgramFilesOrphans.cs",
+          "source/UninstallTools/Junk/Finders/Registry/SoftwareRegKeyScanner.cs",
+          "source/BulkCrapUninstaller/Program.cs"
+        ],
+        "atRef": [
+          "source/BCU-console/Program.cs",
+          "source/UninstallTools/Junk/Finders/Registry/UninstallerKeySearcher.cs",
+          "source/UninstallTools/Junk/ProgramFilesOrphans.cs",
+          "source/UninstallTools/Junk/Finders/Registry/SoftwareRegKeyScanner.cs",
+          "source/BulkCrapUninstaller/Program.cs"
+        ]
+      }
+    },
+    {
+      "slug": "dotnet/roslyn",
+      "language": "dotnet",
+      "pullRequest": 86596,
+      "status": "unavailable",
+      "reason": "Command failed: gh api repos/dotnet/roslyn/pulls/86596 --jq .head.sha"
+    },
+    {
+      "slug": "jasontaylordev/CleanArchitecture",
+      "language": "dotnet",
+      "pullRequest": 1661,
+      "status": "ok",
+      "head": "55beb20194e2422f2105b3d40682b89b8701c9c0",
+      "mergeBase": "f44846e12bd807e744e23b8f9dabd7709e119854",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/ServiceDefaults/Extensions.cs",
+          "src/Infrastructure/Data/ApplicationDbContextInitialiser.cs",
+          "src/Infrastructure/DependencyInjection.cs",
+          "src/Web/Program.cs",
+          "src/AppHost/Program.cs"
+        ],
+        "atRef": [
+          "src/ServiceDefaults/Extensions.cs",
+          "src/Infrastructure/Data/ApplicationDbContextInitialiser.cs",
+          "src/Infrastructure/DependencyInjection.cs",
+          "src/Web/Program.cs",
+          "src/AppHost/Program.cs"
+        ]
+      }
+    },
+    {
+      "slug": "bitwarden/server",
+      "language": "dotnet",
+      "pullRequest": 7652,
+      "status": "ok",
+      "head": "549ddd655f2e6acc7cc61784c0232c00a16b4af8",
+      "mergeBase": "0fce684df42ee39d026c70d405850862d535b789",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Core/Auth/UserFeatures/EmergencyAccess/EmergencyAccessService.cs",
+          "src/Core/Auth/UserFeatures/EmergencyAccess/IEmergencyAccessService.cs",
+          "src/Core/AdminConsole/OrganizationFeatures/InviteLinks/ConfirmOrganizationInviteLinkCommand.cs",
+          "src/Core/Models/Mail/OrganizationUserInvitedViewModel.cs",
+          "src/Core/Auth/UserFeatures/EmergencyAccess/Commands/DeleteEmergencyAccessCommand.cs"
+        ],
+        "atRef": [
+          "src/Core/Auth/UserFeatures/EmergencyAccess/EmergencyAccessService.cs",
+          "src/Core/Auth/UserFeatures/EmergencyAccess/IEmergencyAccessService.cs",
+          "src/Core/AdminConsole/OrganizationFeatures/InviteLinks/ConfirmOrganizationInviteLinkCommand.cs",
+          "src/Core/Models/Mail/OrganizationUserInvitedViewModel.cs",
+          "src/Core/Auth/UserFeatures/EmergencyAccess/Commands/DeleteEmergencyAccessCommand.cs"
+        ]
+      }
+    },
+    {
+      "slug": "ppy/osu",
+      "language": "dotnet",
+      "pullRequest": 39125,
+      "status": "ok",
+      "head": "8a789c77324e9eff35143fbb0ade86024e75b3f7",
+      "mergeBase": "382c3bf717b7736bc74387b82249757ef5b12947",
+      "changed": 3,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "osu.Game/Screens/Footer/ScreenFooter.cs",
+        "others": 2,
+        "k": 20,
+        "fixmapRecall": 0.5,
+        "baselineRecall": 0.5
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": false,
+        "workingTree": [
+          "osu.Game/Screens/Select/FooterButtonOptions.Popover.cs",
+          "osu.Game/Screens/OnlinePlay/Playlists/PlaylistsSongSelect.cs",
+          "osu.Game/Screens/OnlinePlay/Multiplayer/MultiplayerMatchSongSelect.cs",
+          "osu.Game.Tests/Visual/SongSelect/TestSceneSongSelect.cs",
+          "osu.Game.Tests/Visual/SongSelect/TestSceneFooterButtonMods.cs"
+        ],
+        "atRef": [
+          "osu.Game/Screens/Select/FooterButtonOptions.Popover.cs",
+          "osu.Game/Screens/OnlinePlay/Playlists/PlaylistsSongSelect.cs",
+          "osu.Game/Screens/OnlinePlay/Multiplayer/MultiplayerMatchSongSelect.cs",
+          "osu.Game.Tests/Visual/SongSelect/TestSceneFooterButtonMods.cs",
+          "osu.Game.Tests/Visual/SongSelect/TestSceneSongSelect.cs"
+        ]
+      }
+    },
+    {
+      "slug": "ardalis/CleanArchitecture",
+      "language": "dotnet",
+      "pullRequest": 1197,
+      "status": "ok",
+      "head": "8709f61002ec826bd7aa9d64568dc61f9da1877d",
+      "mergeBase": "40be08e97abff8287a51f5fee129862af6e9e159",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": false,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/Clean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+          "src/Clean.Architecture.Infrastructure/Data/Migrations/20260424000000_UseDbGeneratedIds.Designer.cs",
+          "src/Clean.Architecture.Infrastructure/Data/Migrations/20260424000000_UseDbGeneratedIds.cs",
+          "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+          "sample/src/NimblePros.SampleToDo.Web/Configurations/MiddlewareConfig.cs"
+        ],
+        "atRef": [
+          "src/Clean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+          "src/Clean.Architecture.Infrastructure/Data/Migrations/20260424000000_UseDbGeneratedIds.Designer.cs",
+          "src/Clean.Architecture.Infrastructure/Data/Migrations/20260424000000_UseDbGeneratedIds.cs",
+          "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+          "sample/src/NimblePros.SampleToDo.Web/Configurations/MiddlewareConfig.cs"
+        ]
+      }
+    },
+    {
+      "slug": "DapperLib/Dapper",
+      "language": "dotnet",
+      "pullRequest": 2275,
+      "status": "ok",
+      "head": "532453ad4050ceab7beb0a1994d3051878bfa47a",
+      "mergeBase": "188094784256da61d7a37c43ea54c64213c2ce7c",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 9
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "Dapper/CommandFlags.cs",
+          "Dapper/SqlMapper.Async.cs",
+          "Dapper/CommandDefinition.cs",
+          "benchmarks/Dapper.Tests.Performance/DapperCacheImpact.cs",
+          "Dapper/SqlMapper.cs"
+        ],
+        "atRef": [
+          "Dapper/CommandFlags.cs",
+          "Dapper/SqlMapper.Async.cs",
+          "Dapper/CommandDefinition.cs",
+          "benchmarks/Dapper.Tests.Performance/DapperCacheImpact.cs",
+          "Dapper/SqlMapper.cs"
+        ]
+      }
+    },
+    {
+      "slug": "hellzerg/optimizer",
+      "language": "dotnet",
+      "pullRequest": 241,
+      "status": "ok",
+      "head": "6854e3feaaac87048df132beda9de9b9727138cf",
+      "mergeBase": "0195bfa5babb4489bcb69c2b8f43c6e669ff654b",
+      "changed": 1,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "Optimizer/Forms/MainForm.cs",
+          "Optimizer/Utilities.cs",
+          "Optimizer/Optimize.cs",
+          "Optimizer/Integrator.cs",
+          "Optimizer/HostsHelper.cs"
+        ],
+        "atRef": [
+          "Optimizer/Forms/MainForm.cs",
+          "Optimizer/Utilities.cs",
+          "Optimizer/Optimize.cs",
+          "Optimizer/Integrator.cs",
+          "Optimizer/HostsHelper.cs"
+        ]
+      }
+    },
+    {
+      "slug": "babalae/better-genshin-impact",
+      "language": "dotnet",
+      "pullRequest": 3860,
+      "status": "ok",
+      "head": "3e203cba1ef0b91ac82dd433e88e0709fe0988ba",
+      "mergeBase": "15ce1153b3a3f1cd8ca9b0eaf64dced9608595c8",
+      "changed": 6,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": false
+      },
+      "reviewers": {
+        "eligible": false,
+        "reason": "no pull request author appears in the history window"
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "BetterGenshinImpact/ViewModel/MainWindowViewModel.cs",
+          "BetterGenshinImpact/View/Controls/Markdown/MarkdownImageLoader.cs",
+          "BetterGenshinImpact/View/HtmlMaskWindow.xaml.cs",
+          "BetterGenshinImpact/ViewModel/Windows/ChildSessionWindowViewModel.cs",
+          "BetterGenshinImpact/ViewModel/Windows/RecognitionTemplateEditorViewModel.cs"
+        ],
+        "atRef": [
+          "BetterGenshinImpact/ViewModel/MainWindowViewModel.cs",
+          "BetterGenshinImpact/View/Controls/Markdown/MarkdownImageLoader.cs",
+          "BetterGenshinImpact/View/HtmlMaskWindow.xaml.cs",
+          "BetterGenshinImpact/ViewModel/Windows/ChildSessionWindowViewModel.cs",
+          "BetterGenshinImpact/ViewModel/Windows/RecognitionTemplateEditorViewModel.cs"
+        ]
+      }
+    },
+    {
+      "slug": "Sonarr/Sonarr",
+      "language": "dotnet",
+      "pullRequest": 9322,
+      "status": "ok",
+      "head": "98e9f3695862556c73c02e3776220401a7fa157c",
+      "mergeBase": "51a2412af235197ce15d7d4a17c053a8e2c26609",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 10
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "src/NzbDrone.Core/MediaFiles/EpisodeImport/Aggregation/Aggregators/Augmenters/Language/AugmentLanguageFromMediaInfo.cs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": true,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "src/NzbDrone.Core.Test/CustomFormats/Specifications/LanguageSpecification/MultiLanguageFixture.cs",
+          "src/NzbDrone.Core/Datastore/Migration/163_mediainfo_to_ffmpeg.cs",
+          "frontend/src/Components/Form/Select/EnhancedSelectInput.tsx",
+          ".github/ISSUE_TEMPLATE/feature_request.yml",
+          "frontend/src/AddSeries/ImportSeries/Import/ImportSeriesCard.module.css"
+        ],
+        "atRef": [
+          "src/NzbDrone.Core.Test/CustomFormats/Specifications/LanguageSpecification/MultiLanguageFixture.cs",
+          "src/NzbDrone.Core/Datastore/Migration/163_mediainfo_to_ffmpeg.cs",
+          "frontend/src/Components/Form/Select/EnhancedSelectInput.tsx",
+          ".github/ISSUE_TEMPLATE/feature_request.yml",
+          "frontend/src/AddSeries/ImportSeries/Import/ImportSeriesCard.module.css"
+        ]
+      }
+    },
+    {
+      "slug": "OpenRA/OpenRA",
+      "language": "dotnet",
+      "pullRequest": 22660,
+      "status": "ok",
+      "head": "1bd53a7fecbd2170c464d6fdc2c566bd205adc60",
+      "mergeBase": "1f594e32065615ed1847962c80ecfe6e868a11c3",
+      "changed": 2,
+      "created": 0,
+      "verify": {
+        "pass": true,
+        "missingFromVerify": [],
+        "narrativeProblems": [],
+        "statements": 11
+      },
+      "changeScope": {
+        "eligible": true,
+        "anchor": "OpenRA.Game/Scripting/ScriptTypes.cs",
+        "others": 1,
+        "k": 20,
+        "fixmapRecall": 0,
+        "baselineRecall": 0
+      },
+      "reviewers": {
+        "eligible": true,
+        "fixmapHit": false,
+        "baselineHit": true,
+        "suggestions": 3
+      },
+      "historical": {
+        "pass": true,
+        "workingTree": [
+          "OpenRA.Mods.Common/UtilityCommands/Documentation/ExtractEmmyLuaAPI.cs",
+          "OpenRA.Mods.Common/Scripting/ScriptEmmyTypeOverrideAttribute.cs",
+          "OpenRA.Mods.Common/Traits/RegionProximityCapturable.cs",
+          "OpenRA.Mods.Common/UtilityCommands/Documentation/ExtractTraitDocsCommand.cs",
+          "OpenRA.Mods.Common/UtilityCommands/Documentation/ExtractWeaponDocsCommand.cs"
+        ],
+        "atRef": [
+          "OpenRA.Mods.Common/UtilityCommands/Documentation/ExtractEmmyLuaAPI.cs",
+          "OpenRA.Mods.Common/Scripting/ScriptEmmyTypeOverrideAttribute.cs",
+          "OpenRA.Mods.Common/Traits/RegionProximityCapturable.cs",
+          "OpenRA.Mods.Common/UtilityCommands/Documentation/ExtractTraitDocsCommand.cs",
+          "OpenRA.Mods.Common/UtilityCommands/Documentation/ExtractWeaponDocsCommand.cs"
+        ]
+      }
+    }
+  ]
+}

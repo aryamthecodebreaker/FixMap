@@ -82,3 +82,42 @@ describe("historical scans read files like a checkout", () => {
     expect(historical.history?.commits.map((commit) => commit.hash)).toEqual([first]);
   }, TIMEOUT);
 });
+
+describe("historical scans keep a checkout's order and text (feature bench 2)", () => {
+  it("lists files in the same order as a checkout, so near ties break the same way", async () => {
+    // Git lists paths bytewise (".github/FUNDING.yml" before ".github/dependabot.yml"); the
+    // checkout scan does not. oven-sh/bun #49526 and ppy/osu #39125 swapped two files this way.
+    const root = await mkdtemp(join(tmpdir(), "fixmap-historical-order-"));
+    roots.push(root);
+    for (const path of [".github/dependabot.yml", ".github/FUNDING.yml", "src/Zeta.ts", "src/alpha.ts", "src/beta.ts"]) {
+      await mkdir(dirname(join(root, path)), { recursive: true });
+      await writeFile(join(root, path), `export const x = "${path}";\n`);
+    }
+    await git(root, "init", "--quiet");
+    await git(root, "add", "-A");
+    await git(root, "commit", "--quiet", "-m", "base");
+    const checkout = await scanRepo({ repoRoot: root, useCache: false });
+    const historical = (await scanRepoAtRef({ repoRoot: root, ref: await git(root, "rev-parse", "HEAD") })).repo;
+    expect(historical.files.map((file) => file.path)).toEqual(checkout.files.map((file) => file.path));
+  }, TIMEOUT);
+
+  it("reads a CRLF checkout of LF-committed files as the same text as the commit", async () => {
+    const root = await mkdtemp(join(tmpdir(), "fixmap-historical-crlf-"));
+    roots.push(root);
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "src/footer.ts"), "export function footer() {\n  return 'mods';\n}\n");
+    await git(root, "init", "--quiet");
+    await git(root, "config", "core.autocrlf", "false");
+    await git(root, "add", "-A");
+    await git(root, "commit", "--quiet", "-m", "base");
+    // Re-check out the way Git for Windows does by default: LF in the commit, CRLF on disk.
+    await git(root, "config", "core.autocrlf", "true");
+    await git(root, "rm", "--cached", "-r", "--quiet", ".");
+    await git(root, "reset", "--hard", "--quiet");
+    const checkout = await scanRepo({ repoRoot: root, useCache: false });
+    const historical = (await scanRepoAtRef({ repoRoot: root, ref: await git(root, "rev-parse", "HEAD") })).repo;
+    const sample = (files: typeof checkout.files) => files.find((file) => file.path === "src/footer.ts")!.textSample;
+    expect(sample(checkout.files)).toBe("export function footer() {\n  return 'mods';\n}\n");
+    expect(sample(historical.files)).toBe(sample(checkout.files));
+  }, TIMEOUT);
+});

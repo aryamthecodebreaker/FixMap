@@ -12,15 +12,21 @@ export type AgentTarget = "claude" | "cursor" | "copilot" | "agents";
 
 export function renderFeatureCatalog(format: "markdown" | "json" = "markdown"): string {
   if (format === "json") return `${JSON.stringify({ features: FIXMAP_FEATURES }, null, 2)}\n`;
+  const entry = (feature: (typeof FIXMAP_FEATURES)[number]) => [
+    `- **${feature.name}**${feature.preview ? " (preview)" : ""} — \`${feature.command}\``,
+    `  ${feature.detail}`
+  ];
+  // Previews are listed after the core loop so they do not read as its equals (#716).
   return [
     "# FixMap features",
     "",
-    ...FIXMAP_FEATURES.flatMap((feature) => [
-      `- **${feature.name}**${feature.preview ? " (preview)" : ""} — \`${feature.command}\``,
-      `  ${feature.detail}`
-    ]),
+    ...FIXMAP_FEATURES.filter((feature) => !feature.preview).flatMap(entry),
+    "",
+    "## Preview",
     "",
     "Preview features work and are tested, but their output and options may still change before v0.10.0.",
+    "",
+    ...FIXMAP_FEATURES.filter((feature) => feature.preview).flatMap(entry),
     "",
     "Run `fixmap setup --agent all` to install `/fixmap` discovery for supported coding agents; bare `fixmap setup` is preview-only.",
     ""

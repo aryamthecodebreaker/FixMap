@@ -189,8 +189,12 @@ export async function scanRepo(
   const diff = input.workingTree
     ? await readWorkingTree(repoRoot, input.includeUntracked === true, diagnostics, internalPaths)
     : await readDiff(repoRoot, diffSpec, diagnostics, internalPaths);
+  // A failed --diff/--working-tree in a plain folder already names the missing checkout as
+  // the cause; the plain-directory scan note follows it rather than displacing it.
+  const trailing = (entry: RepoMap["diagnostics"][number]) => entry.code === "not-git-repository" || entry.code.startsWith("impact-history-");
   const orderedDiagnostics = [
-    ...diagnostics.filter((entry) => !entry.code.startsWith("impact-history-")),
+    ...diagnostics.filter((entry) => !trailing(entry)),
+    ...diagnostics.filter((entry) => entry.code === "not-git-repository"),
     ...diagnostics.filter((entry) => entry.code.startsWith("impact-history-"))
   ];
 
@@ -584,6 +588,18 @@ async function listFiles(
     const state: ScanState = { count: 0, limitReported: false, linkedPaths: [] };
     files = (await walkFiles(root, root, diagnostics, state, internalCacheRoot, internalPaths, languageRegistry))
       .sort((a, b) => a.path.localeCompare(b.path));
+    // Without this, a plain folder that matched nothing read as "vague task, 0 files" with no
+    // hint that the scan itself was the degraded part.
+    if (await describeGitCheckout(root) === "not-repository") {
+      diagnostics.push({
+        code: "not-git-repository",
+        severity: "warning",
+        message:
+          `This folder is not a Git repository, so FixMap scanned it as a plain directory: scanned ${files.length.toLocaleString()} ` +
+          `${files.length === 1 ? "file" : "files"}, skipping dependency and build folders such as node_modules, dist and build. ` +
+          ".gitignore is not applied, and Git history (co-change impact), --diff, --base/--head and --working-tree are unavailable."
+      });
+    }
     if (state.linkedPaths.length > 0) {
       const paths = [...new Set(state.linkedPaths)].sort();
       diagnostics.push({
@@ -1644,11 +1660,11 @@ async function readTextSample(
     if (bytes.includes(0)) {
       return { text: "", complete: false, skipReason: "not-text" };
     }
-    const text = bytes.toString("utf8");
+    const text = decodeText(bytes);
     if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES) return { text, complete: true };
     const searchBytes = await readDistributedWindows(path, sizeBytes);
     if (searchBytes.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
-    return { text, searchText: searchBytes.toString("utf8"), complete: false, skipReason: "too-large" };
+    return { text, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
   } catch {
     return { text: "", complete: false, skipReason: "unreadable" };
   }
@@ -1700,7 +1716,7 @@ function sampleFromBytes(
 ): { text: string; searchText?: string; complete: boolean; skipReason?: RepoFile["textSampleSkipReason"] } {
   const head = sizeBytes <= MAX_TEXT_SAMPLE_BYTES ? bytes : bytes.subarray(0, MAX_TEXT_SAMPLE_BYTES);
   if (head.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
-  const text = head.toString("utf8");
+  const text = decodeText(head);
   if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES) return { text, complete: true };
   const windowBytes = Math.floor(MAX_TEXT_SAMPLE_BYTES / 4);
   const maximumStart = Math.max(0, sizeBytes - windowBytes);
@@ -1708,7 +1724,16 @@ function sampleFromBytes(
   const windows = starts.map((position) => bytes.subarray(position, position + windowBytes));
   const searchBytes = Buffer.concat(windows.flatMap((window, index) => index === 0 ? [window] : [Buffer.from("\n"), window]));
   if (searchBytes.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
-  return { text, searchText: searchBytes.toString("utf8"), complete: false, skipReason: "too-large" };
+  return { text, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
+}
+
+/**
+ * Decodes a sample with CRLF folded to LF. Git on Windows (core.autocrlf) checks text out with
+ * CRLF while the committed objects a historical scan reads hold LF, so without this a checkout
+ * and a plan at the same commit scored different text.
+ */
+function decodeText(bytes: Buffer): string {
+  return bytes.toString("utf8").replace(/\r\n/g, "\n");
 }
 
 async function readFileWindow(path: string, position: number, length: number): Promise<Buffer> {
