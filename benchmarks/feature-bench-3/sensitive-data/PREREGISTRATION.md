@@ -32,10 +32,34 @@ in" meaning signing in). They stay in the list unedited; such noise can only cou
 - **Baseline**: every code file whose text mentions a credential, token or personal-data word and
   also the word `log`, with the same hit and share measures.
 
+## Development runs (2026-11-29)
+
+39 of 41 development cases available each time.
+
+| Run | Detector | Fixed file flagged | Median share of repository flagged |
+| --- | --- | --- | --- |
+| 1 (`results-development-1.json`) | 0.9.16 rules | 20 (51%) | 7.2% |
+| 2 (`results-development-2.json`) | log calls in every supported language, secret names inside identifiers | 23 (59%) | 18.1% |
+| 3 (`results-development-3.json`) | as 2, without bare `print(` and `fmt.Print` | 23 (59%) | 15.3% |
+| Baseline | secret word + the word `log` | 24 (62%) | 5.6% |
+
+Every run is behind the baseline on both measures. Most of the remaining share comes from
+import-crossing relationships (a file that names a secret linked to any imported file that logs),
+which a lexical detector cannot narrow. Tuning stopped after run 3.
+
 ## Bars
 
-_To be set from the development run and committed before the held-out run. Until then this
-section is empty, and no held-out case has been evaluated._
+Committed before any held-out case is evaluated:
+
+1. FixMap's hit rate is at least the baseline's.
+2. FixMap's median share is at most the baseline's.
+
+Both met: sensitive-data flow may leave preview. Otherwise it keeps the preview label.
+
+**The held-out run is deliberately not made yet.** The development runs show the lexical detector
+misses both bars, so running the 75 held-out cases now would spend them to confirm a known result.
+They stay frozen and unevaluated for a structural detector (values followed from where they are
+defined into log calls), which is the remaining work for this feature.
 
 ## How it runs
 
