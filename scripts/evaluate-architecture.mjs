@@ -269,7 +269,7 @@ for (const [repo, entries] of byRepo) {
         (d ? ` drift tp=${d.tp} fp=${d.fp} fn=${d.fn}${record.exact ? " exact" : ""}` : ` (${record.reason})`));
     }
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch (error) { console.error(`cleanup: ${error.message}`); }
   }
 }
 
