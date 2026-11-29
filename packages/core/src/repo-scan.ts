@@ -1268,12 +1268,12 @@ async function readDiff(
 
   try {
     const [{ stdout: names }, { stdout: diffText }] = await Promise.all([
-      exec("git", ["diff", "--relative", "--name-only", diffSpec, ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER }),
-      exec("git", ["diff", "--relative", diffSpec, ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER })
+      exec("git", ["-c", "core.quotepath=false", "diff", "--relative", "--name-only", "-z", diffSpec, ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER }),
+      exec("git", ["-c", "core.quotepath=false", "diff", "--relative", diffSpec, ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER })
     ]);
+    // -z output is NUL-separated and never C-quoted, so non-ASCII paths arrive intact (#725).
     const tracked = names
-      .split(/\r?\n/)
-      .map((path) => path.trim())
+      .split("\0")
       .filter(Boolean)
       .map(normalizePath);
     const changedFiles = [...new Set(tracked)].sort((a, b) => a.localeCompare(b));
@@ -1383,12 +1383,12 @@ async function readWorkingTree(
 ): Promise<{ changedFiles: string[]; diffText: string }> {
   try {
     const [{ stdout: names }, { stdout: diffText }] = await Promise.all([
-      exec("git", ["diff", "--relative", "--name-only", "HEAD", ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER }),
-      exec("git", ["diff", "--relative", "HEAD", ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER })
+      exec("git", ["-c", "core.quotepath=false", "diff", "--relative", "--name-only", "-z", "HEAD", ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER }),
+      exec("git", ["-c", "core.quotepath=false", "diff", "--relative", "HEAD", ...gitPathspec(internalPaths)], { cwd: repoRoot, maxBuffer: GIT_MAX_BUFFER })
     ]);
+    // -z output is NUL-separated and never C-quoted, so non-ASCII paths arrive intact (#725).
     const tracked = names
-      .split(/\r?\n/)
-      .map((path) => path.trim())
+      .split("\0")
       .filter(Boolean)
       .map(normalizePath);
     const untracked = includeUntracked ? await listUntrackedPaths(repoRoot, internalPaths) : [];

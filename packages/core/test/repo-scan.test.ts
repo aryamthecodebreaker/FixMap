@@ -357,6 +357,27 @@ describe("scanRepo", () => {
     expect(diagnostic?.paths).toEqual(["src/login.ts"]);
   });
 
+  it("keeps non-ASCII changed paths intact in working-tree and diff modes (#725)", { timeout: 30_000 }, async () => {
+    const root = await mkdtemp(join(tmpdir(), "fixmap-unicode-"));
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "src", "日-greet.js"), "export const greet = 1;\n");
+    await writeFile(join(root, "src", "ascii.js"), "export const a = 1;\n");
+    await exec("git", ["init", "-b", "main"], { cwd: root });
+    await exec("git", ["config", "user.email", "test@example.com"], { cwd: root });
+    await exec("git", ["config", "user.name", "Test User"], { cwd: root });
+    await exec("git", ["config", "core.quotepath", "true"], { cwd: root });
+    await exec("git", ["add", "."], { cwd: root });
+    await exec("git", ["commit", "-m", "initial"], { cwd: root });
+    await writeFile(join(root, "src", "日-greet.js"), "export const greet = 2;\n");
+    await writeFile(join(root, "src", "ascii.js"), "export const a = 2;\n");
+
+    const working = await scanRepo({ repoRoot: root, workingTree: true });
+    expect(working.changedFiles).toEqual(["src/ascii.js", "src/日-greet.js"]);
+    await exec("git", ["commit", "-am", "edit"], { cwd: root });
+    const diff = await scanRepo({ repoRoot: root, diffSpec: "HEAD~1..HEAD" });
+    expect(diff.changedFiles).toEqual(["src/ascii.js", "src/日-greet.js"]);
+  });
+
   it("adds untracked files to working-tree mode only when asked", { timeout: 30_000 }, async () => {
     const root = await mkdtemp(join(tmpdir(), "fixmap-worktree-untracked-"));
     await mkdir(join(root, "src"), { recursive: true });
