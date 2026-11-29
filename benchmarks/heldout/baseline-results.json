@@ -922,7 +922,7 @@
           {
             "path": "lib/types/documentArray/methods/index.js",
             "tier": "corroborated",
-            "structuralRank": 11,
+            "structuralRank": 10,
             "structuralScore": 43,
             "lexicalRank": 30,
             "symbolRank": 19,
@@ -932,7 +932,7 @@
           {
             "path": "lib/schema.js",
             "tier": "corroborated",
-            "structuralRank": 13,
+            "structuralRank": 12,
             "structuralScore": 41,
             "lexicalRank": 5,
             "symbolRank": 15,

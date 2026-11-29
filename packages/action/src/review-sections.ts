@@ -101,7 +101,7 @@ export async function buildReviewSections(request: ReviewSectionRequest, context
   }
 
   if (request.architectureDrift) {
-    const heading = "## Architecture drift (preview)";
+    const heading = "## Architecture drift";
     if (!context.diffRefs) {
       sections.push([heading, "", `Architecture drift ${REFS_NEEDED}`, ""].join("\n"));
       warnings.push(`FixMap architecture drift ${REFS_NEEDED}`);
@@ -218,7 +218,7 @@ export function renderArchitectureDriftSection(result: ArchitectureRefComparison
   const { drift } = result;
   const edge = (entry: { from: string; to: string }) => `${markdownCode(entry.from)} -> ${markdownCode(entry.to)}`;
   const lines = [
-    "## Architecture drift (preview)",
+    "## Architecture drift",
     "",
     `- Added edges: ${drift.addedEdges.length.toLocaleString()}`,
     `- Removed edges: ${drift.removedEdges.length.toLocaleString()}`,

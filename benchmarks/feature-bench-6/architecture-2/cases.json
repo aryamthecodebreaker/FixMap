@@ -1,0 +1,2293 @@
+{
+  "benchmark": "feature-bench-6/architecture-2",
+  "frozenAt": "2026-11-29T17:46:28.237Z",
+  "rules": "scripts/build-architecture-cases.mjs header",
+  "excludedRepositoryCount": 299,
+  "counts": {
+    "go": {
+      "development": 9,
+      "heldOut": 36
+    },
+    "python": {
+      "development": 6,
+      "heldOut": 39
+    },
+    "typescript": {
+      "development": 12,
+      "heldOut": 33
+    },
+    "javascript": {
+      "development": 7,
+      "heldOut": 38
+    }
+  },
+  "cases": [
+    {
+      "kind": "go",
+      "repo": "gofiber/fiber",
+      "stars": 40357,
+      "before": "a5baad3bf80f671e2df37c1fda640f3240bd6654",
+      "after": "f625208dedbd906dc42456fee0f8b629bef19ed1",
+      "importChangingFiles": [
+        "client/core_test.go",
+        "client/transport_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "gofiber/fiber",
+      "stars": 40357,
+      "before": "67118eff1600989d82b59b83bab94f63477f6c23",
+      "after": "3b67a94b9fe260ee41a5b4ce5cb4d939c0487d71",
+      "importChangingFiles": [
+        "middleware/proxy/client.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "gofiber/fiber",
+      "stars": 40357,
+      "before": "32ef0d54ec152f3c6c739edadfbf34bc2beb5247",
+      "after": "ac00f4ce2f35d549fccf4120d67784fafc2bd973",
+      "importChangingFiles": [
+        "middleware/logger/tags.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "evanw/esbuild",
+      "stars": 40213,
+      "before": "bb0639139096c97e8c30d2785fb3a4360e0db441",
+      "after": "5e52b56fc724367b035e07cba07d25ce40774ac7",
+      "importChangingFiles": [
+        "cmd/esbuild/service_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "go-gorm/gorm",
+      "stars": 40005,
+      "before": "61520d7476a5b08cf09439da7bb2628f86d2cd25",
+      "after": "09530b8a5f7c9e798ab0623dc8c4f126e7c510de",
+      "importChangingFiles": [
+        "generics_withresult_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "go-gorm/gorm",
+      "stars": 40005,
+      "before": "1269adb0e185899ee6008159adf77777576d5116",
+      "after": "4380dd6dd1a56b7438cec1f4c5a786d006a2c29e",
+      "importChangingFiles": [
+        "tests/chainable_api_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "go-gorm/gorm",
+      "stars": 40005,
+      "before": "4808ff510c279685eeed189740abd69b8a6dd447",
+      "after": "2c3d109af3057f0d0ee64104011f12ac7bdab9bc",
+      "importChangingFiles": [
+        "logger/slog.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "docker/compose",
+      "stars": 39076,
+      "before": "3d3c8a39cfbb236f0f657daa9a87bb9783165736",
+      "after": "c1b1739f1c8a994df6e8eedfa2df7d7b9cd368ee",
+      "importChangingFiles": [
+        "pkg/compose/executor_pre_stop_test.go",
+        "pkg/compose/reconcile_pre_stop_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "docker/compose",
+      "stars": 39076,
+      "before": "00316eee3566b2d7fa221553aa95eadcaffdef78",
+      "after": "75f0c3417d586295f94a64aacf69835056df3fe8",
+      "importChangingFiles": [
+        "pkg/compose/validate_options_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "docker/compose",
+      "stars": 39076,
+      "before": "08541c2266d27056295e36d8cc7a9bdf2fefe56c",
+      "after": "00316eee3566b2d7fa221553aa95eadcaffdef78",
+      "importChangingFiles": [
+        "pkg/compose/compose_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "binwiederhier/ntfy",
+      "stars": 35821,
+      "before": "2a073b3b6fb18e594ecd9772b3c0e4f751baf870",
+      "after": "fee823f9a64d95b9c6d5a21be2046b401f24c2d3",
+      "importChangingFiles": [
+        "server/server_webpush_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "binwiederhier/ntfy",
+      "stars": 35821,
+      "before": "ea7505d570bd6b44476a853d45e43dd7c22f0363",
+      "after": "2a073b3b6fb18e594ecd9772b3c0e4f751baf870",
+      "importChangingFiles": [
+        "server/server_firebase_limiter.go",
+        "server/server_firebase_limiter_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "binwiederhier/ntfy",
+      "stars": 35821,
+      "before": "18c15d706595587c45bd1e773e3f828f2ff6cf8d",
+      "after": "f0bd1afb5f0a8ce7abe4bf4c812dfbe43aa9a719",
+      "importChangingFiles": [
+        "server/server_firebase.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "github/github-mcp-server",
+      "stars": 34839,
+      "before": "c6b62954c062b3ad779f4e208716e09cb4a723e0",
+      "after": "7edc2dd123a8923db389de8772170663cb2d8e17",
+      "importChangingFiles": [
+        "pkg/github/code_quality.go",
+        "pkg/github/code_quality_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "github/github-mcp-server",
+      "stars": 34839,
+      "before": "6718a1f082cf5a61bafb3794a805eb6b48c76373",
+      "after": "3f0bac77d46f7d822ee1a236539a7e7dff60b072",
+      "importChangingFiles": [
+        "pkg/github/update_secret_scanning_alert.go",
+        "pkg/github/update_secret_scanning_alert_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "github/github-mcp-server",
+      "stars": 34839,
+      "before": "05bfb0cb274f98f4011bed5a7f5d2ad0afcec1dd",
+      "after": "6718a1f082cf5a61bafb3794a805eb6b48c76373",
+      "importChangingFiles": [
+        "pkg/github/update_code_scanning_alert.go",
+        "pkg/github/update_code_scanning_alert_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "zeromicro/go-zero",
+      "stars": 33452,
+      "before": "8e379d99984c9dff0e031bb538bc4deea1074305",
+      "after": "43637355a69d11d2cb9241eabc71e85733faff0b",
+      "importChangingFiles": [
+        "core/stores/redis/redis_test.go",
+        "core/stores/redis/redisclustermanager_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "zeromicro/go-zero",
+      "stars": 33452,
+      "before": "9dcf9508908bdf7a31f2103290f6925d3bcbb56d",
+      "after": "f56630376b819f56d1f71247af05fdf0c7f9e0ce",
+      "importChangingFiles": [
+        "zrpc/internal/auth/auth_test.go",
+        "zrpc/internal/serverinterceptors/authinterceptor_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "zeromicro/go-zero",
+      "stars": 33452,
+      "before": "20966e979fda81311d2ff13993555afd269f30de",
+      "after": "9dcf9508908bdf7a31f2103290f6925d3bcbb56d",
+      "importChangingFiles": [
+        "tools/goctl/api/javagen/primitive_int16_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "projectdiscovery/nuclei",
+      "stars": 33432,
+      "before": "8b9e23c280e68bc2f293062f490af589f4bd7741",
+      "after": "f710b6d892235553e66395d6664ade6e743c20f2",
+      "importChangingFiles": [
+        "pkg/fuzz/parts_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "projectdiscovery/nuclei",
+      "stars": 33432,
+      "before": "90b55382e9e66b355a122073a169e5a51f37362a",
+      "after": "8b9e23c280e68bc2f293062f490af589f4bd7741",
+      "importChangingFiles": [
+        "pkg/js/libs/ssh/memo.ssh.go",
+        "pkg/js/libs/ssh/ssh_cancel_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "projectdiscovery/nuclei",
+      "stars": 33432,
+      "before": "cc41786f9da3cc52b673697f38b0ca1366f28238",
+      "after": "90b55382e9e66b355a122073a169e5a51f37362a",
+      "importChangingFiles": [
+        "pkg/templates/cluster_redirect_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "labstack/echo",
+      "stars": 32856,
+      "before": "fbd734fa3a869dcef11689271313c80d08846b41",
+      "after": "390f27837679e81b493879e32a4efcc9ecd138da",
+      "importChangingFiles": [
+        "middleware/compress_proxy_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "labstack/echo",
+      "stars": 32856,
+      "before": "53cdb2be42cccf61da4a9c6efefb769c4daac0e5",
+      "after": "f275a6b1109ee90f288b51a5e2a6fcc617491255",
+      "importChangingFiles": [
+        "middleware/proxy_scheme_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "labstack/echo",
+      "stars": 32856,
+      "before": "9489424b9b72714cf81564e64d93c38614f7a5b5",
+      "after": "b118d3d3a8d32891e0415037279e02a2a8ab72b1",
+      "importChangingFiles": [
+        "middleware/proxy_identity_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "beego/beego",
+      "stars": 32430,
+      "before": "133b2521544e760b049174c50b355f6dbec726ce",
+      "after": "aec0c619305030b689f1ee6731964be3bc573255",
+      "importChangingFiles": [
+        "server/web/server_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "beego/beego",
+      "stars": 32430,
+      "before": "5d5a166efda11ea1ee86cda5ac5753533409c9ac",
+      "after": "76259cc8177988940d0b3c1bbf30d07bde1225fb",
+      "importChangingFiles": [
+        "server/web/generic_wrapper.go",
+        "server/web/generic_wrapper_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "beego/beego",
+      "stars": 32430,
+      "before": "6c8515fe366106efbd3f1c51a58e64b24b77f217",
+      "after": "5d5a166efda11ea1ee86cda5ac5753533409c9ac",
+      "importChangingFiles": [
+        "client/httplib/httplib.go",
+        "core/config/json/json.go",
+        "core/config/toml/toml.go",
+        "core/config/xml/xml.go",
+        "core/config/yaml/yaml.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "abiosoft/colima",
+      "stars": 31872,
+      "before": "f450fa710b76165866e45ca46a1a3718266a79a7",
+      "after": "50c1e73fcf566403db17bae64d8505b0d15dcaef",
+      "importChangingFiles": [
+        "environment/vm/lima/daemon_test.go",
+        "environment/vm/lima/yaml_test.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "abiosoft/colima",
+      "stars": 31872,
+      "before": "9b8ad4c6485563dfbdd67b99fcab5042cc34586b",
+      "after": "4b56cefb758e1cabebcc8e7810d8b5531fc3560e",
+      "importChangingFiles": [
+        "config/configmanager/configmanager_test.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "abiosoft/colima",
+      "stars": 31872,
+      "before": "faf0e8b5e301362705b04305898211713403f3ff",
+      "after": "c898071da7bb25af5c1d02d6501b5353e3292463",
+      "importChangingFiles": [
+        "environment/vm/lima/certs.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "gitleaks/gitleaks",
+      "stars": 31429,
+      "before": "b66ac75e4fa93d86d78fccd6e2f36d2c0698b2a2",
+      "after": "ca20267a84aa1fa2c2a9c1a13cdb50cafb48eeb0",
+      "importChangingFiles": [
+        "detect/codec/encodings.go",
+        "detect/codec/unicode.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "gitleaks/gitleaks",
+      "stars": 31429,
+      "before": "c98e5e0d27b38d12869eae38909f2e6254655d36",
+      "after": "09242ce9c8a60d9b051fc2d166f9e849b88c7ac0",
+      "importChangingFiles": [
+        "cmd/generate/config/rules/looker.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "gitleaks/gitleaks",
+      "stars": 31429,
+      "before": "d22371873bd8bff8c66bd36a1417d2396c7f01aa",
+      "after": "3821f30b06c69f761a8019196a6ce4cd0ddc513a",
+      "importChangingFiles": [
+        "cmd/root.go",
+        "cmd/version.go",
+        "config/config.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "chubin/wttr.in",
+      "stars": 30830,
+      "before": "3859ab6d6fa81d4f90c6241354b11e4fcc48b140",
+      "after": "fcc00eb365765b44d67ead74ec2377a9a2671a0c",
+      "importChangingFiles": [
+        "internal/weather/weather_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "chubin/wttr.in",
+      "stars": 30830,
+      "before": "f699c9396717631f0a462cef3da3e259baee9062",
+      "after": "d671b1d18fc39222b1c29df4699a4405bc7559b7",
+      "importChangingFiles": [
+        "internal/query/queryparser_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "chubin/wttr.in",
+      "stars": 30830,
+      "before": "cae7a167a3b60eb2b34c8c8b45ff16fde90fbdd5",
+      "after": "add00f65015fe0db6fe92b7a16138896528bbe44",
+      "importChangingFiles": [
+        "internal/renderer/oneline/render_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "helm/helm",
+      "stars": 30521,
+      "before": "2952f151ad7d0948282367907ddcec375cec1f32",
+      "after": "97e53479190a982b5c09518c84b8f2c21f868e69",
+      "importChangingFiles": [
+        "internal/storage/driver/driver_test.go",
+        "pkg/storage/driver/driver_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "helm/helm",
+      "stars": 30521,
+      "before": "8edbd3cc1894e69fe0e7caa2f2e68fbf2ee476a8",
+      "after": "3b82b52a52b8d856fe6314411280c842938a1c20",
+      "importChangingFiles": [
+        "pkg/cmd/helpers_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "helm/helm",
+      "stars": 30521,
+      "before": "d2ff87dcced5c539d6d6dae698d9ce259b2e15c3",
+      "after": "bc047f27925d8b3ac5c99be02a763fb2524a862b",
+      "importChangingFiles": [
+        "test/e2e/helper_test.go",
+        "test/e2e/oci_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "XIU2/CloudflareSpeedTest",
+      "stars": 30344,
+      "before": "e236a24a0c0110357ce01a17c9adc9be2ee2a5e4",
+      "after": "6c599ed1a671a3be3a4e8550756c7af461543c01",
+      "importChangingFiles": [
+        "task/httping.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "sipeed/picoclaw",
+      "stars": 30181,
+      "before": "2cf030d2fd3b871d7ec17e3be34c24688aac76da",
+      "after": "612e485d4ed1f3b413a7a386ad2d15dded987dd8",
+      "importChangingFiles": [
+        "pkg/channels/deltachat/deltachat.go",
+        "pkg/channels/deltachat/deltachat_test.go",
+        "pkg/channels/deltachat/handler.go",
+        "pkg/channels/deltachat/init.go",
+        "pkg/channels/deltachat/rpc.go",
+        "pkg/gateway/gateway.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "sipeed/picoclaw",
+      "stars": 30181,
+      "before": "52320f48755852e53b8b6b10b1414a32c3f0a8a8",
+      "after": "2cf030d2fd3b871d7ec17e3be34c24688aac76da",
+      "importChangingFiles": [
+        "pkg/agent/error_format.go",
+        "pkg/agent/error_format_test.go",
+        "pkg/providers/auth_error.go",
+        "pkg/providers/auth_error_test.go",
+        "pkg/providers/error_classifier.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "go",
+      "repo": "micro-editor/micro",
+      "stars": 30014,
+      "before": "e323cde09c551a7755db50369323675c00da8a0e",
+      "after": "2cb49c4653e74ee77f1731c13dcf25c9f769a4eb",
+      "importChangingFiles": [
+        "cmd/micro/micro_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "go",
+      "repo": "trufflesecurity/trufflehog",
+      "stars": 29795,
+      "before": "2921dcc5628ef65c592f8a9e73bbcded9c1fa815",
+      "after": "23255461ddf3958c4d949d89925b03eaf263d838",
+      "importChangingFiles": [
+        "pkg/detectors/duo/duo_verify_test.go"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "python",
+      "repo": "hiyouga/LlamaFactory",
+      "stars": 76316,
+      "before": "e658cc465c4ed6f288f4565bbb82245c3786b50a",
+      "after": "aef9c06ff4e24839a282e70e1c8cac211a609814",
+      "importChangingFiles": [
+        "tests/train/test_callbacks.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "hiyouga/LlamaFactory",
+      "stars": 76316,
+      "before": "8ebba0d07dd14fdb1d429c497f018c7dae2e44b7",
+      "after": "c7548d4d2955b354e8d3f2cecc24f635ef94ca6e",
+      "importChangingFiles": [
+        "tests/data/test_collator.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "hiyouga/LlamaFactory",
+      "stars": 76316,
+      "before": "d1867f4084dee160d4aff86a5467ff397daf20bf",
+      "after": "8ebba0d07dd14fdb1d429c497f018c7dae2e44b7",
+      "importChangingFiles": [
+        "src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo.py",
+        "src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/__init__.py",
+        "src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/engine.py",
+        "src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/gradients.py",
+        "src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/model_specs.py",
+        "src/llamafactory/v1/plugins/trainer_plugins/distributed/fsdpturbo/parallel_state.py",
+        "src/llamafactory/v1/plugins/trainer_plugins/distributed/interface.py",
+        "tests_v1/plugins/trainer_plugins/distributed/test_fsdpturbo_cp_gradients.py",
+        "tests_v1/plugins/trainer_plugins/distributed/test_fsdpturbo_ep.py",
+        "tests_v1/trainers/test_gradient_lifecycle.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "pallets/flask",
+      "stars": 75287,
+      "before": "2ac89889f4cc330eabd50f295dcef02828522c69",
+      "after": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+      "importChangingFiles": [
+        "tests/test_reqctx.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "pallets/flask",
+      "stars": 75287,
+      "before": "b21425d6df207fec0c47e9563faa10a2819984ca",
+      "after": "a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c",
+      "importChangingFiles": [
+        "tests/test_reqctx.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "pallets/flask",
+      "stars": 75287,
+      "before": "4cae5d8e411b1e69949d8fae669afeacbd3e5908",
+      "after": "91c6b3fecf36b1f04554e57cc4060ccb737a445d",
+      "importChangingFiles": [
+        "tests/test_reqctx.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "Alishahryar1/free-claude-code",
+      "stars": 74112,
+      "before": "8fc16511394103b748c0921a3496a5731d3c1633",
+      "after": "e0fdc169e6d07c2e9830572fe2b52950e4ad211e",
+      "importChangingFiles": [
+        "tests/api/test_delivered_stream_recovery.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "Alishahryar1/free-claude-code",
+      "stars": 74112,
+      "before": "919a94f97607827244a0f5b43f57be6d24188291",
+      "after": "8fc16511394103b748c0921a3496a5731d3c1633",
+      "importChangingFiles": [
+        "src/free_claude_code/core/chat_completions/request.py",
+        "src/free_claude_code/core/gemini/native_request.py",
+        "src/free_claude_code/core/openai_responses/messages_request.py",
+        "tests/core/test_native_gemini_request.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "Alishahryar1/free-claude-code",
+      "stars": 74112,
+      "before": "5cae92d07891fe16c554c4e498e3dd82a3a3a207",
+      "after": "fc400d1ba76f52b85e07fb64e89b85d82da6a39b",
+      "importChangingFiles": [
+        "tests/core/test_chat_messages_stream.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "jingyaogong/minimind",
+      "stars": 72891,
+      "before": "9f05da1c3d3b4e5dc9257a525bf19e99acee401b",
+      "after": "cc9629e5f464ef46ef9411bfac916364e0a6dff1",
+      "importChangingFiles": [
+        "tests/test_attention_bool_mask.py",
+        "tests/test_generation_greedy_temperature.py",
+        "tests/test_lora_merge_fp32.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "jingyaogong/minimind",
+      "stars": 72891,
+      "before": "2de2308d71750b44d56fd28cd8756239eee18957",
+      "after": "767dd65859f06e7ab9534771fae629c53dc3f2b2",
+      "importChangingFiles": [
+        "tests/test_attention_bool_mask.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "jingyaogong/minimind",
+      "stars": 72891,
+      "before": "2de2308d71750b44d56fd28cd8756239eee18957",
+      "after": "5f69faf966c964ce549b54e4525c3640e694cba2",
+      "importChangingFiles": [
+        "tests/test_generation_greedy_temperature.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "NanmiCoder/MediaCrawler",
+      "stars": 71954,
+      "before": "09ed1ec62d885dab422a53de999f52ac0bd4966b",
+      "after": "0bcc7fc7c0b80dfa83a91204914ab20cc1dcbfe9",
+      "importChangingFiles": [
+        "media_platform/zhihu/core.py",
+        "tests/test_zhihu_fetch_errors.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "NanmiCoder/MediaCrawler",
+      "stars": 71954,
+      "before": "09ed1ec62d885dab422a53de999f52ac0bd4966b",
+      "after": "ee35986a60fddb0ebb26d01d487110ba803614fc",
+      "importChangingFiles": [
+        "tests/test_xhs_note_url_parse.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "NanmiCoder/MediaCrawler",
+      "stars": 71954,
+      "before": "ded4273a64373004f855c38b34fa8e457e9197e4",
+      "after": "eeaa4fdd6121e9bef81a24e24c2c79a7d893af77",
+      "importChangingFiles": [
+        "tests/test_ip_cache.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "HKUDS/CLI-Anything",
+      "stars": 67998,
+      "before": "877a112218846815fb80caa5d916b4a3d1569005",
+      "after": "cc07011caabac633923543a7bf7360ba4059fda6",
+      "importChangingFiles": [
+        "openrefine/agent-harness/cli_anything/openrefine/__main__.py",
+        "openrefine/agent-harness/cli_anything/openrefine/core/project.py",
+        "openrefine/agent-harness/cli_anything/openrefine/openrefine_cli.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "HKUDS/CLI-Anything",
+      "stars": 67998,
+      "before": "ce3712a5231ae8c67ced36f65de4b24405ca23e6",
+      "after": "88fe584cfb2dbf5db2bc1b2359be9b62ec8ec8ce",
+      "importChangingFiles": [
+        "eez-studio/agent-harness/cli_anything/eez_studio/__main__.py",
+        "eez-studio/agent-harness/cli_anything/eez_studio/core/export.py",
+        "eez-studio/agent-harness/cli_anything/eez_studio/core/session.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "HKUDS/CLI-Anything",
+      "stars": 67998,
+      "before": "0c2fe65e345acf20e400eee01c5e8f503d5a3ac0",
+      "after": "ce3712a5231ae8c67ced36f65de4b24405ca23e6",
+      "importChangingFiles": [
+        "live2d/agent-harness/cli_anything/live2d/core/comparer.py",
+        "live2d/agent-harness/cli_anything/live2d/core/dependency.py",
+        "live2d/agent-harness/cli_anything/live2d/core/packager.py",
+        "live2d/agent-harness/cli_anything/live2d/core/scanner.py",
+        "live2d/agent-harness/cli_anything/live2d/core/validator.py",
+        "live2d/agent-harness/cli_anything/live2d/core/yoyo_pipeline.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "scrapy/scrapy",
+      "stars": 65688,
+      "before": "3f88d4971a1a452c1414abe7e1aa660ca60ba708",
+      "after": "e68d0e38616d352e5ff980a2c37181875c50c2d0",
+      "importChangingFiles": [
+        "scrapy/commands/__init__.py",
+        "scrapy/commands/fetch.py",
+        "scrapy/commands/parse.py",
+        "tests/test_command_fetch.py",
+        "tests/test_command_parse.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "scrapy/scrapy",
+      "stars": 65688,
+      "before": "49ed471a611d81ee5d55834ee95827f7ae3992bc",
+      "after": "fdeac2f26c665d497b8234b4e1ef0720f0e25d7c",
+      "importChangingFiles": [
+        "scrapy/commands/parse.py",
+        "scrapy/contracts/__init__.py",
+        "scrapy/core/_scraper.py",
+        "scrapy/core/_spidermw.py",
+        "scrapy/extensions/debug.py",
+        "scrapy/extensions/memusage.py",
+        "scrapy/extensions/telnet.py",
+        "scrapy/signalmanager.py",
+        "scrapy/utils/_engine.py",
+        "scrapy/utils/_signal.py",
+        "scrapy/utils/asyncgen.py",
+        "scrapy/utils/asyncio.py",
+        "scrapy/utils/engine.py",
+        "scrapy/utils/python.py",
+        "scrapy/utils/signal.py",
+        "scrapy/utils/spider.py",
+        "tests/test_crawl.py",
+        "tests/test_pipeline_media.py",
+        "tests/test_spider.py",
+        "tests/test_spidermiddleware.py",
+        "tests/test_spidermiddleware_base.py",
+        "tests/test_spidermiddleware_depth.py",
+        "tests/test_spidermiddleware_stickymeta.py",
+        "tests/test_utils_asyncgen.py",
+        "tests/test_utils_asyncio.py",
+        "tests/test_utils_defer.py",
+        "tests/test_utils_python.py",
+        "tests/test_utils_signal.py",
+        "tests/utils/engine.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "scrapy/scrapy",
+      "stars": 65688,
+      "before": "b48959aca607431e23df26627dd73e89e4bb5997",
+      "after": "49ed471a611d81ee5d55834ee95827f7ae3992bc",
+      "importChangingFiles": [
+        "scrapy/_addons.py",
+        "scrapy/_extension.py",
+        "scrapy/_middleware.py",
+        "scrapy/addons.py",
+        "scrapy/commands/settings.py",
+        "scrapy/core/_scraper.py",
+        "scrapy/core/_spidermw.py",
+        "scrapy/core/downloader/__init__.py",
+        "scrapy/core/downloader/_middleware.py",
+        "scrapy/core/downloader/middleware.py",
+        "scrapy/core/spidermw.py",
+        "scrapy/crawler.py",
+        "scrapy/extension.py",
+        "scrapy/middleware.py",
+        "scrapy/pipelines/__init__.py",
+        "tests/test_downloadermiddleware.py",
+        "tests/test_downloadermiddleware_httpcache.py",
+        "tests/test_middleware.py",
+        "tests/test_spidermiddleware.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "virattt/ai-hedge-fund",
+      "stars": 64902,
+      "before": "5733abb02ecbf6bc2647fe2044d0e9565f927749",
+      "after": "7fbe9205c02168ca64b6fef4ec6fafe7020d65e5",
+      "importChangingFiles": [
+        "hedge_fund/data/__init__.py",
+        "hedge_fund/data/cached.py",
+        "hedge_fund/data/client.py",
+        "hedge_fund/data/protocol.py",
+        "hedge_fund/data/test_cached.py",
+        "hedge_fund/data/test_client.py",
+        "hedge_fund/data/test_client_contract.py",
+        "hedge_fund/data/test_screener.py",
+        "hedge_fund/pipeline/clock.py",
+        "hedge_fund/run.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "virattt/ai-hedge-fund",
+      "stars": 64902,
+      "before": "b674f359ea537b54562db8430495240a6e8d702d",
+      "after": "5733abb02ecbf6bc2647fe2044d0e9565f927749",
+      "importChangingFiles": [
+        "hedge_fund/tui/test_backtest.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "virattt/ai-hedge-fund",
+      "stars": 64902,
+      "before": "6640aca40ce78394762518a5b2f35d924fcd4a3a",
+      "after": "b674f359ea537b54562db8430495240a6e8d702d",
+      "importChangingFiles": [
+        "hedge_fund/tui/backtest.py",
+        "hedge_fund/tui/paper.py",
+        "hedge_fund/tui/session_report.py",
+        "hedge_fund/tui/test_backtest.py",
+        "hedge_fund/tui/test_report.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "keras-team/keras",
+      "stars": 64458,
+      "before": "d001afc9245250c9e5ed18c369b92973d7f7c1fe",
+      "after": "579bad6a022a0faef964ad35fddb46a81476d555",
+      "importChangingFiles": [
+        "keras/src/trainers/trainer.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "keras-team/keras",
+      "stars": 64458,
+      "before": "082c2e291519f36109a9e913d007d03e1d795974",
+      "after": "d001afc9245250c9e5ed18c369b92973d7f7c1fe",
+      "importChangingFiles": [
+        "keras/api/_tf_keras/keras/backend/__init__.py",
+        "keras/api/_tf_keras/keras/utils/__init__.py",
+        "keras/api/backend/__init__.py",
+        "keras/api/utils/__init__.py",
+        "keras/src/backend/common/__init__.py",
+        "keras/src/backend/common/autocast_scope.py",
+        "keras/src/backend/common/autocast_scope_test.py",
+        "keras/src/backend/common/dtypes.py",
+        "keras/src/backend/common/standardization.py",
+        "keras/src/backend/common/standardization_test.py",
+        "keras/src/backend/common/variables.py",
+        "keras/src/backend/common/variables_test.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "keras-team/keras",
+      "stars": 64458,
+      "before": "21c66708d8c6355ffcd9f964ee2140ef06c06f40",
+      "after": "082c2e291519f36109a9e913d007d03e1d795974",
+      "importChangingFiles": [
+        "keras/src/backend/jax/ops/__init__.py",
+        "keras/src/backend/numpy/ops/__init__.py",
+        "keras/src/backend/tensorflow/ops/__init__.py",
+        "keras/src/backend/torch/ops/__init__.py",
+        "keras/src/layers/preprocessing/image_preprocessing/aug_mix.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "bilibili/GPT-SoVITS",
+      "stars": 64316,
+      "before": "b4570b876f5c086819ba84e3215472733c6a7b70",
+      "after": "04a44eb977586645f33594b72af13a035a2056c6",
+      "importChangingFiles": [
+        "GPT_SoVITS/TTS_infer_pack/TTS.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "bilibili/GPT-SoVITS",
+      "stars": 64316,
+      "before": "1b47ca07ef43a284e0b8bd7f29d3e1e3ff76082a",
+      "after": "1d9fe63d2875238bc240bd5e7b8dacaee73f8396",
+      "importChangingFiles": [
+        "GPT_SoVITS/TTS_infer_pack/TTS.py",
+        "GPT_SoVITS/TTS_infer_pack/streaming.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "bilibili/GPT-SoVITS",
+      "stars": 64316,
+      "before": "48b1a0169a28582a8984402f82cf438d3bfa6aca",
+      "after": "25937fe2d80a4b746b048f85a58f4b74d5a06792",
+      "importChangingFiles": [
+        "GPT_SoVITS/Accel/MLX/AR/backends/mlx_static.py",
+        "GPT_SoVITS/Accel/MLX/AR/backends/mlx_varlen.py",
+        "GPT_SoVITS/Accel/MLX/AR/runner_mlx.py",
+        "GPT_SoVITS/Accel/MLX/AR/structs_mlx.py",
+        "GPT_SoVITS/Accel/MLX/AR/t2s_engine_mlx.py",
+        "GPT_SoVITS/Accel/MLX/AR/t2s_model_abc_mlx.py",
+        "GPT_SoVITS/Accel/MLX/__init__.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/backends/flash_attn_varlen_cuda_graph.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/backends/torch_static_cuda_graph.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/backends/torch_varlen.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/export.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/quantization.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/runner.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/structs.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/t2s_engine.py",
+        "GPT_SoVITS/Accel/PyTorch/AR/t2s_model_abc.py",
+        "GPT_SoVITS/Accel/PyTorch/G2PW/model.py",
+        "GPT_SoVITS/Accel/PyTorch/__init__.py",
+        "GPT_SoVITS/Accel/__init__.py",
+        "GPT_SoVITS/Accel/adapter.py",
+        "GPT_SoVITS/TTS_infer_pack/TTS.py",
+        "GPT_SoVITS/feature_extractor/cnhubert.py",
+        "GPT_SoVITS/inference_webui.py",
+        "GPT_SoVITS/inference_webui_fast.py",
+        "api_v2.py",
+        "tools/portable_runtime.py",
+        "tools/uvr5/mdxnet.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "karpathy/nanochat",
+      "stars": 60983,
+      "before": "f8a85a5fb45d5a6b5778fd2e027e9a084c2c1909",
+      "after": "eb16d017f28f9642958e09ca9b2c42667159031f",
+      "importChangingFiles": [
+        "scripts/infer_bench.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "karpathy/nanochat",
+      "stars": 60983,
+      "before": "a9d0a862c6085fad013d370e71c14b1e9431a14c",
+      "after": "f8a85a5fb45d5a6b5778fd2e027e9a084c2c1909",
+      "importChangingFiles": [
+        "tests/test_execution.py",
+        "tests/test_optim.py",
+        "tests/test_tokenizer.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "karpathy/nanochat",
+      "stars": 60983,
+      "before": "f4f69f9dc5f50657d3a398d068bd1eb5c55fd612",
+      "after": "a9d0a862c6085fad013d370e71c14b1e9431a14c",
+      "importChangingFiles": [
+        "nanochat/gpt.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "MemPalace/mempalace",
+      "stars": 60756,
+      "before": "0378ee26a5bd0057b573e6b0a4fc3015613cecc1",
+      "after": "ea9853ade2e57ddc4862be84283cf9e61bd850fd",
+      "importChangingFiles": [
+        "mempalace/repair.py",
+        "tests/test_repair.py"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "python",
+      "repo": "MemPalace/mempalace",
+      "stars": 60756,
+      "before": "43954067fa2d2c09bdb31da8a6c1b0568194a709",
+      "after": "0378ee26a5bd0057b573e6b0a4fc3015613cecc1",
+      "importChangingFiles": [
+        "tests/test_integrity_check.py"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "python",
+      "repo": "MemPalace/mempalace",
+      "stars": 60756,
+      "before": "242a9cb47fede91bde0bc9990e57493ad0422aa6",
+      "after": "00dee45ec4f54a48ddb66b8ed4ed2007386af3eb",
+      "importChangingFiles": [
+        "mempalace/cli/cmd_repair.py",
+        "mempalace/integrity_check.py",
+        "mempalace/palace/palace_lock.py",
+        "tests/test_integrity_check.py",
+        "tests/test_miner_fts5_validation.py"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "python",
+      "repo": "FoundationAgents/OpenManus",
+      "stars": 59058,
+      "before": "656ca607e4d75226bd1135a3eb18083efe9272a6",
+      "after": "1dc4c9cb5ab13a59786dec37e53d204efb00d793",
+      "importChangingFiles": [
+        "app/agent/mcp.py",
+        "tests/tools/test_browser_use_mcp.py"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "python",
+      "repo": "FoundationAgents/OpenManus",
+      "stars": 59058,
+      "before": "05c5bbb1a878f2e4ffe3a3a1f8856a9a5013f1b2",
+      "after": "656ca607e4d75226bd1135a3eb18083efe9272a6",
+      "importChangingFiles": [
+        "app/agent/browser.py"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "python",
+      "repo": "FoundationAgents/OpenManus",
+      "stars": 59058,
+      "before": "997352716f22eeab95c030399f716f57374240d2",
+      "after": "05c5bbb1a878f2e4ffe3a3a1f8856a9a5013f1b2",
+      "importChangingFiles": [
+        "app/agent/browser.py",
+        "app/agent/manus.py",
+        "app/mcp/server.py",
+        "app/tool/__init__.py",
+        "app/tool/browser_use_tool.py",
+        "tests/tools/test_browser_use_mcp.py",
+        "tests/tools/test_browser_use_tool.py"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "python",
+      "repo": "ultralytics/yolov5",
+      "stars": 58328,
+      "before": "5f545814d4dbcd0c9ea773b0defc0d680173c118",
+      "after": "1e7cf74cb64d719b34f7315aa13eab9e32cde672",
+      "importChangingFiles": [
+        "utils/loggers/clearml/clearml_utils.py",
+        "utils/loggers/comet/__init__.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "ultralytics/yolov5",
+      "stars": 58328,
+      "before": "3cec02715303440c602c4061ba4deee85f32c633",
+      "after": "f9e040b2c57e1db73f138ea420494fdeb05939da",
+      "importChangingFiles": [
+        "hubconf.py",
+        "utils/segment/plots.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "ultralytics/yolov5",
+      "stars": 58328,
+      "before": "4301381200c53d2ba09642bf78265c668c5d0996",
+      "after": "3cec02715303440c602c4061ba4deee85f32c633",
+      "importChangingFiles": [
+        "train.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "Textualize/rich",
+      "stars": 57931,
+      "before": "7ceca93d4bb1435358ac7d247505692097fe4b47",
+      "after": "364ce24a3be6bb1e525a952c935b2532f06f7c7e",
+      "importChangingFiles": [
+        "rich/json.py",
+        "rich/palette.py",
+        "rich/screen.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "Textualize/rich",
+      "stars": 57931,
+      "before": "4a9a4637c91640fded310bc657af57f4ffd86bdc",
+      "after": "b502fbdd4009c7375b86b5b4c956978851c67b77",
+      "importChangingFiles": [
+        "examples/bars.py",
+        "examples/live_progress.py",
+        "examples/print_calendar.py",
+        "rich/columns.py",
+        "rich/screen.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "python",
+      "repo": "Textualize/rich",
+      "stars": 57931,
+      "before": "de4a8bd5746a3cbda6d8ead9f75cbf49f868a639",
+      "after": "64f2f1cf89a698f17f5b2c801b014dc8aced1177",
+      "importChangingFiles": [
+        "rich/emoji.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vuejs/core",
+      "stars": 55133,
+      "before": "21738b527bac4a91eef9cbdfc2cc5ac1f3dbdec9",
+      "after": "cbd95955a5362b44060908f6e28ad447c3031b8a",
+      "importChangingFiles": [
+        "packages/compiler-sfc/__tests__/compileScript/defineProps.spec.ts",
+        "packages/compiler-sfc/__tests__/compileScript/resolveType.spec.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vuejs/core",
+      "stars": 55133,
+      "before": "e5a217390d1b3be17a76253bbc32f06df2d9b1a7",
+      "after": "6782586546cfe580ef7b5c18d692199d52f13e77",
+      "importChangingFiles": [
+        "packages/shared/src/looseEqual.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vuejs/core",
+      "stars": 55133,
+      "before": "7ef6817112bb420ef47a7252821b37caae016ac9",
+      "after": "b5b2310d88002424af5f404e75e0ca8fc59047bc",
+      "importChangingFiles": [
+        "packages/runtime-core/src/component.ts",
+        "packages/runtime-dom/__tests__/helpers/useCssVars.spec.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "justjavac/wechat-miniapp-radar",
+      "stars": 51140,
+      "before": "ece71adce448abbcee24922a59595cf2e9735f84",
+      "after": "0606e299377d211f869bc81a9d4691c0a028cb63",
+      "importChangingFiles": [
+        "scripts/import-readme.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "justjavac/wechat-miniapp-radar",
+      "stars": 51140,
+      "before": "4db8f4b4420e61aa0f255efb1a0149b4e0feedc5",
+      "after": "1125d9a7f6951f2e44d468895972f0ecad0b2a79",
+      "importChangingFiles": [
+        "scripts/validate-data.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "type-challenges/type-challenges",
+      "stars": 48575,
+      "before": "20e6abfc0c2595793e5ccc48f7c151a5c662a9d1",
+      "after": "cba6405d3b3eeddba6d6888e12e62189e9cb1235",
+      "importChangingFiles": [
+        "scripts/build.ts",
+        "scripts/generate-play.ts",
+        "scripts/readme.ts",
+        "scripts/translate-cli.ts",
+        "scripts/translate.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "mifi/lossless-cut",
+      "stars": 46535,
+      "before": "61d13a7cce714963fca3de0d96aa396c434cd108",
+      "after": "093b9767aa57ef3e21c28082bfb93e580527e42a",
+      "importChangingFiles": [
+        "src/renderer/src/hooks/useFfmpegOperations.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "mifi/lossless-cut",
+      "stars": 46535,
+      "before": "2f2fab0f35f357dbded55ac47b6e17c490bdab17",
+      "after": "56f66f634984b861cbfcf792451084ec168cc3d3",
+      "importChangingFiles": [
+        "src/preload/window.d.ts",
+        "src/renderer/src/index.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "mifi/lossless-cut",
+      "stars": 46535,
+      "before": "baf5be38c1ad8abb5029d992432a8bf2bdcb6227",
+      "after": "5fce53455002487600ce0dc6579fdabf31c74ce7",
+      "importChangingFiles": [
+        "script/featureMedia.ts",
+        "src/common/types.ts",
+        "src/renderer/src/StreamsSelector.tsx",
+        "src/renderer/src/hooks/useFfmpegOperations.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "fastapi/full-stack-fastapi-template",
+      "stars": 46364,
+      "before": "6b5b88676033c8be7352a826fefb59071dd19cfd",
+      "after": "7c11b644a3e6d30ab4dcc27927b7c8fdfb37da1b",
+      "importChangingFiles": [
+        "frontend/tests/reset-password.spec.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "fastapi/full-stack-fastapi-template",
+      "stars": 46364,
+      "before": "75b402644329e53b2c9c862181b47003ad5fc914",
+      "after": "981ae061b442cdd77ed410a1c42aa8a7f079729e",
+      "importChangingFiles": [
+        "frontend/tests/reset-password.spec.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "fastapi/full-stack-fastapi-template",
+      "stars": 46364,
+      "before": "6d75b2d1325999796018c626cf64ec5608e7ca7e",
+      "after": "6dbb2e82569437955fe40a8c75f8f669b0e326a2",
+      "importChangingFiles": [
+        "frontend/src/routeTree.gen.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "react-hook-form/react-hook-form",
+      "stars": 44929,
+      "before": "b91c1ab9d36a848c873f3cf9b658875a2def1571",
+      "after": "239aed829b3e23b60c0fd61dff0946771b525402",
+      "importChangingFiles": [
+        "src/logic/getDirtyFields.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "react-hook-form/react-hook-form",
+      "stars": 44929,
+      "before": "76706184b0acaa06c21edb25e13999b0935d715c",
+      "after": "d576de4f77263acfffec2a1e4b49a2aa7af7ccda",
+      "importChangingFiles": [
+        "src/__tests__/utils/isFileList.test.ts",
+        "src/logic/validateField.ts",
+        "src/utils/cloneObject.ts",
+        "src/utils/flatten.ts",
+        "src/utils/formData.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "react-hook-form/react-hook-form",
+      "stars": 44929,
+      "before": "a6bfd152d40a6c9b9b8d06c0343f15d00b80d2b1",
+      "after": "bdf6bdda17580e8e50cbc37d73ca675407111c2f",
+      "importChangingFiles": [
+        "src/__tests__/useFieldArray/staleValidation.test.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "AykutSarac/jsoncrack.com",
+      "stars": 44633,
+      "before": "a46d0d0adb098e12e577a083e87ead7f61f90098",
+      "after": "c30e379df2c35af5f7d6e81476acf329d3980598",
+      "importChangingFiles": [
+        "apps/www/src/features/modals/EditorChoiceModal/index.tsx",
+        "apps/www/src/pages/editor.tsx"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "AykutSarac/jsoncrack.com",
+      "stars": 44633,
+      "before": "f46579b01be9e5649c4782cbbb45fcd49bb0a9f6",
+      "after": "d84b39663b16be66a98646995efb4b15f82a7a6b",
+      "importChangingFiles": [
+        "apps/www/src/pages/editor.tsx"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "AykutSarac/jsoncrack.com",
+      "stars": 44633,
+      "before": "963216f7a34cddddcfbd208eab12f91eacf7ecc5",
+      "after": "f46579b01be9e5649c4782cbbb45fcd49bb0a9f6",
+      "importChangingFiles": [
+        "apps/www/src/features/modals/NodeModal/index.tsx"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "Crosstalk-Solutions/project-nomad",
+      "stars": 44626,
+      "before": "f633b36e261d2a32abda56495d262c193c6a196b",
+      "after": "13048a89bc64367ba6250ac44e451f64ffbaeb5c",
+      "importChangingFiles": [
+        "admin/app/jobs/run_download_job.ts",
+        "admin/app/services/collection_manifest_service.ts",
+        "admin/app/utils/resource_aliases.ts",
+        "admin/tests/unit/resource_aliases.spec.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "Crosstalk-Solutions/project-nomad",
+      "stars": 44626,
+      "before": "7cabb3b60b5f2fe176c594a0388b872c326e3b34",
+      "after": "d1e17fa17b416c509f275258ec597287daac87a1",
+      "importChangingFiles": [
+        "admin/database/migrations/1786000000004_reset_non_wikipedia_selection.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "Crosstalk-Solutions/project-nomad",
+      "stars": 44626,
+      "before": "1d6becd923eb274bba1d6284ddffdfeea195474f",
+      "after": "0e4f0615fa2acc3511e8091fb1857bd547b610f1",
+      "importChangingFiles": [
+        "admin/tests/unit/zim_extraction_resume.spec.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "colinhacks/zod",
+      "stars": 44507,
+      "before": "ca0229a404818290e6cdcfefcd7eb2d04bcbb543",
+      "after": "cc4cd4ee9c52fcaa10964e48cc144541e41a5ed9",
+      "importChangingFiles": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/mini/schemas.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "colinhacks/zod",
+      "stars": 44507,
+      "before": "56222cd1532c07bcb91b67df529cab4c0a215330",
+      "after": "ca0229a404818290e6cdcfefcd7eb2d04bcbb543",
+      "importChangingFiles": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/mini/schemas.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "colinhacks/zod",
+      "stars": 44507,
+      "before": "ad32d7512ce4fe4d4b3cfc0d1f3ce93b2e553519",
+      "after": "d6bc1e30ac35fe8d2dfcb2c929dc76c87b274e94",
+      "importChangingFiles": [
+        "packages/zod/src/v4/classic/schemas.ts",
+        "packages/zod/src/v4/mini/schemas.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "linshenkx/prompt-optimizer",
+      "stars": 42793,
+      "before": "6cc51bd632ec9f6374fd8bcbbeb85c35d813f238",
+      "after": "a24c21f939a365a00259c2ab164a97050208de09",
+      "importChangingFiles": [
+        "tests/e2e/regression/html-preview.spec.ts",
+        "tests/e2e/regression/output-architecture.spec.ts",
+        "tests/e2e/regression/output-source-wrapping.spec.ts",
+        "tests/e2e/regression/reasoning-display.spec.ts",
+        "tests/e2e/regression/settings-and-variable-extraction.spec.ts",
+        "tests/extension/html-preview.spec.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "linshenkx/prompt-optimizer",
+      "stars": 42793,
+      "before": "e423230250e2109804f4bbddad53a6f500db798b",
+      "after": "71bd99ca769371c67be46ccbfbb638fb583884c9",
+      "importChangingFiles": [
+        "packages/core/src/index.ts",
+        "packages/core/src/services/image-model/manager.ts",
+        "packages/core/src/services/llm/adapters/chatgpt-subscription-adapter.ts",
+        "packages/core/src/services/llm/adapters/registry.ts",
+        "packages/core/src/services/llm/service.ts",
+        "packages/core/src/services/model/connection-defaults.ts",
+        "packages/core/src/services/model/manager.ts",
+        "packages/core/src/types/global.d.ts",
+        "packages/core/tests/unit/image/image-model-manager.test.ts",
+        "packages/core/tests/unit/llm/chatgpt-subscription.test.ts",
+        "packages/core/tests/unit/model/connection-defaults.test.ts",
+        "packages/core/tests/unit/model/manager.test.ts",
+        "packages/ui/tests/unit/components/ChatGPTSubscriptionConnection.spec.ts",
+        "packages/ui/tests/unit/utils/backup-integrity-roundtrip.spec.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "linshenkx/prompt-optimizer",
+      "stars": 42793,
+      "before": "facdbd33c6394dd760d3c3fe0b83eb041898775a",
+      "after": "e423230250e2109804f4bbddad53a6f500db798b",
+      "importChangingFiles": [
+        "packages/web/src/bootstrap.ts",
+        "packages/web/tests/unit/bootstrap.spec.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "lfnovo/open-notebook",
+      "stars": 42332,
+      "before": "80fd9c2f06edb390b7c1effd4c75632e37bfed4a",
+      "after": "af3158028f946af8a48571d7809ca6c23518e70b",
+      "importChangingFiles": [
+        "frontend/src/components/podcasts/EpisodeCard.test.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "lfnovo/open-notebook",
+      "stars": 42332,
+      "before": "c439586afbb3b0fe6813b68f055607f313654b4d",
+      "after": "39b43740b4383681edb05e056ede7bd64ddd6968",
+      "importChangingFiles": [
+        "frontend/src/app/(dashboard)/notebooks/components/NotebookCard.test.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "lfnovo/open-notebook",
+      "stars": 42332,
+      "before": "427b895fb2ac3249606ca91aaba66c245054364d",
+      "after": "c347cda24fefc24ccca62d032727fa1dc85d82a8",
+      "importChangingFiles": [
+        "frontend/src/lib/utils/date-locale.test.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "hexojs/hexo",
+      "stars": 41782,
+      "before": "2c0ff5f085a0f7b9e39421dd5e9d7f140eda3c7f",
+      "after": "b9ea5de6d13070209d94deae92d50ff37c1b6d2c",
+      "importChangingFiles": [
+        "lib/plugins/processor/asset.ts",
+        "lib/plugins/processor/post.ts",
+        "test/scripts/processors/source_id_index.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "hexojs/hexo",
+      "stars": 41782,
+      "before": "a18e97491f63410edf5d42af5611825485c00cf5",
+      "after": "4b325f3341b4de457e2cd48b81add3a36cf1becf",
+      "importChangingFiles": [
+        "lib/models/types/moment.ts",
+        "lib/plugins/processor/asset.ts",
+        "lib/plugins/processor/post.ts",
+        "test/scripts/processors/common.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "hexojs/hexo",
+      "stars": 41782,
+      "before": "25dd2acf0227050fd1d54b2b0a1558e2d7ef102d",
+      "after": "a18e97491f63410edf5d42af5611825485c00cf5",
+      "importChangingFiles": [
+        "lib/extend/injector.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vercel-labs/skills",
+      "stars": 41368,
+      "before": "8815a2799e1f9a0a500c51a9c7a721bf261c2d9a",
+      "after": "0fc24510565da62dc4daa7421c3baabde9f35b3e",
+      "importChangingFiles": [
+        "tests/installer-copy.test.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vercel-labs/skills",
+      "stars": 41368,
+      "before": "920a1393372bc58c86cca618ef33c9f29058d512",
+      "after": "bd8d442d01b507237938622791eb4596fa2ad284",
+      "importChangingFiles": [
+        "tests/symlinked-skill-tree-discovery.test.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vercel-labs/skills",
+      "stars": 41368,
+      "before": "99ac99be8b50c5439199f8dcdbbb0c4c6d33210a",
+      "after": "fb4bd8ea7696970c1b39cfff006179a36997bcb7",
+      "importChangingFiles": [
+        "src/update-source.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "styled-components/styled-components",
+      "stars": 41040,
+      "before": "7bf8c98ad8671f7416fcee189264e424a21e5fb6",
+      "after": "e7318e306fe81ed81b230fffdb2cbf66f0c24847",
+      "importChangingFiles": [
+        "packages/styled-components/test-types/attributes-index-signature.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "styled-components/styled-components",
+      "stars": 41040,
+      "before": "24218448f16a1fe2823daee4541d1f6a66b30a23",
+      "after": "e2aa1c8f6e40b74ae164e7489f68067019d47772",
+      "importChangingFiles": [
+        "packages/native-showcase/src/widgets/TextInputStates.tsx",
+        "packages/native-showcase/src/widgets/registry.ts",
+        "packages/styled-components/src/models/StyledNativeComponent.ts",
+        "packages/styled-components/src/models/compileNative.ts",
+        "packages/styled-components/src/native/conditionMatching.ts",
+        "packages/styled-components/src/native/index.ts",
+        "packages/styled-components/src/native/pseudoBits.ts",
+        "packages/styled-components/src/native/pseudoState.ts",
+        "packages/styled-components/src/native/responsive.ts",
+        "packages/styled-components/src/native/test/pseudo-element-state.test.tsx",
+        "packages/styled-components/src/native/test/pseudoState.test.ts",
+        "packages/styled-components/src/native/textInputTypes.ts",
+        "packages/styled-components/src/native/web-bridge/index.tsx",
+        "packages/styled-components/src/parser/emit-web.ts",
+        "packages/styled-components/src/parser/nativePlan.ts",
+        "packages/styled-components/src/test/types.native.tsx",
+        "packages/styled-components/src/test/web-bridge.test.tsx",
+        "packages/styled-components/src/utils/bridgeRewrites.ts",
+        "packages/styled-components/src/utils/compiler.ts",
+        "packages/styled-components/src/utils/test/bridgeRewrites.test.ts",
+        "packages/styled-components/src/utils/test/compiler.test.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "styled-components/styled-components",
+      "stars": 41040,
+      "before": "734e2b34c3eae9474da6e691b4897f58ab0b3e4f",
+      "after": "7eb41ff23a6623bb40ee89800a44805b1415bc43",
+      "importChangingFiles": [
+        "packages/styled-components/src/constructors/createGlobalStyle.ts",
+        "packages/styled-components/src/constructors/test/createGlobalStyle.rsc.test.tsx",
+        "packages/styled-components/src/models/StyledComponent.ts",
+        "packages/styled-components/src/utils/isStaticRules.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "umami-software/umami",
+      "stars": 40479,
+      "before": "a66f86c7c51b7f0af264277639d8347d9ef4d2b8",
+      "after": "1f5131dcdf7d26bc9051521598a10b58238295a6",
+      "importChangingFiles": [
+        "src/lib/collection-session.test.ts",
+        "src/queries/sql/sessions/tryClaimAnonymousSession.test.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "umami-software/umami",
+      "stars": 40479,
+      "before": "84018587be7096957146184bf7ddc0586486e7bb",
+      "after": "a66f86c7c51b7f0af264277639d8347d9ef4d2b8",
+      "importChangingFiles": [
+        "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsChart.tsx",
+        "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsTable.tsx"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "umami-software/umami",
+      "stars": 40479,
+      "before": "66582dba2ef35035686f6229e224814630d57323",
+      "after": "855f6f0c7c2b01bf249225f2856f6b0c0ed46153",
+      "importChangingFiles": [
+        "src/components/common/DataGrid.test.tsx",
+        "tests/e2e/data-grid-search.spec.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vadimdemedes/ink",
+      "stars": 40340,
+      "before": "0c0ebc048ccfc3d78dcdf1602df3fd3e31f8258f",
+      "after": "011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098",
+      "importChangingFiles": [
+        "src/ink.tsx",
+        "test/use-layout-effect-frames.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vadimdemedes/ink",
+      "stars": 40340,
+      "before": "8d07777881600a2486b66e296a64c046425350d2",
+      "after": "2a885845648d70564a8722bf06bd38802614740f",
+      "importChangingFiles": [
+        "src/ink.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "typescript",
+      "repo": "vadimdemedes/ink",
+      "stars": 40340,
+      "before": "dc4bc6d30d960886bccbd55affbc2866e86a2708",
+      "after": "8d07777881600a2486b66e296a64c046425350d2",
+      "importChangingFiles": [
+        "test/components.tsx",
+        "test/suspend-terminal.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "Unitech/pm2",
+      "stars": 43341,
+      "before": "c22d2c36a1dc7e153b8ebee39839dc7bb9df0332",
+      "after": "af66dd5f057d441079d6941ff04eba2b44a07511",
+      "importChangingFiles": [
+        "lib/API.js",
+        "lib/God/ClusterMode.js",
+        "lib/God/ForkMode.js",
+        "test/programmatic/common.mocha.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "Unitech/pm2",
+      "stars": 43341,
+      "before": "a4dbc9d3a6ffc07a634e1fa73c8816eac71df775",
+      "after": "a5bb177ef50a8caf3c2d542f3778648b381edc93",
+      "importChangingFiles": [
+        "lib/God/ForkMode.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "Unitech/pm2",
+      "stars": 43341,
+      "before": "0a6df25a8ac39a4bb28e95f083065e62d39b8246",
+      "after": "a4dbc9d3a6ffc07a634e1fa73c8816eac71df775",
+      "importChangingFiles": [
+        "test/programmatic/common.mocha.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "remoteintech/remote-jobs",
+      "stars": 41228,
+      "before": "d5d7387ba5bf0305a9165a75e0ce1195d3154122",
+      "after": "b7c0541e4cde64203f6f06fb95fddcc938b5b371",
+      "importChangingFiles": [
+        "tests/collections.test.js"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "javascript",
+      "repo": "remoteintech/remote-jobs",
+      "stars": 41228,
+      "before": "d7a62b5bf63f011735687a6783e9aa6eb819acaf",
+      "after": "767d2e4a5b895851fe18892dd83d7ba28054f8e5",
+      "importChangingFiles": [
+        ".github/scripts/validate-companies.js"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "javascript",
+      "repo": "drawdb-io/drawdb",
+      "stars": 40461,
+      "before": "ffc0f9cd1a76cfd4d48ddf31ba53641305607959",
+      "after": "b397d84cec63133318400ee8e104aa30da269e26",
+      "importChangingFiles": [
+        "src/utils/importSQL/mssql.js"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "javascript",
+      "repo": "drawdb-io/drawdb",
+      "stars": 40461,
+      "before": "86e443fc17cc59d9ca36e02198d335fabfe9ec6f",
+      "after": "ffc0f9cd1a76cfd4d48ddf31ba53641305607959",
+      "importChangingFiles": [
+        "src/i18n/i18n.js"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "javascript",
+      "repo": "drawdb-io/drawdb",
+      "stars": 40461,
+      "before": "53cf4109fa6bfa6d192c1082ac340dc3cccb95f7",
+      "after": "86e443fc17cc59d9ca36e02198d335fabfe9ec6f",
+      "importChangingFiles": [
+        "src/utils/importSQL/postgres.js"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "javascript",
+      "repo": "preactjs/preact",
+      "stars": 39032,
+      "before": "a639c81947c43d234e8900ede608349d13392e07",
+      "after": "28f916d1bf966820fbfd2726bf7b041abf872b19",
+      "importChangingFiles": [
+        "src/component.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "preactjs/preact",
+      "stars": 39032,
+      "before": "39b6821f8cdb5b4a7a543fb83fbe41507efd1655",
+      "after": "d47a41b4d71a82a45e42cda92c080f0686329ac0",
+      "importChangingFiles": [
+        "src/component.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "preactjs/preact",
+      "stars": 39032,
+      "before": "d03afe278171f36ebd180b0a21aee15030c30604",
+      "after": "1197633d4f924a25bd8a393c58951cf8e38d2280",
+      "importChangingFiles": [
+        "hooks/src/index.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "fastify/fastify",
+      "stars": 37479,
+      "before": "6de5abedb24424f0e8fa3612035d212d580f8d90",
+      "after": "eb0875825a3924abc8283cfaaaf8ea7a00cd22a4",
+      "importChangingFiles": [
+        "lib/head-route.js",
+        "lib/log-controller.js",
+        "lib/server.js",
+        "test/logger/log-controller.test.js",
+        "test/wrap-thenable.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "fastify/fastify",
+      "stars": 37479,
+      "before": "e61a91e73bed771396d8ae7365b5d3ca2501e624",
+      "after": "5d4c23352d90c2474bfaf1a0d530c86b699cb795",
+      "importChangingFiles": [
+        "test/close-disposable.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "fastify/fastify",
+      "stars": 37479,
+      "before": "e03b48ba3cd92dcbdafcb624579318e0f22176d2",
+      "after": "2cbb98e25f75e23cf8dafedc9a111943f2888669",
+      "importChangingFiles": [
+        "lib/context.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "carbon-app/carbon",
+      "stars": 36153,
+      "before": "c1d021abc526e5e0f4342e38550fc52c7fc9e7ca",
+      "after": "5f752c28e818a876a66e3d4000270f0707ec139a",
+      "importChangingFiles": [
+        "components/Carbon.js",
+        "components/Editor.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "koajs/koa",
+      "stars": 35683,
+      "before": "98a19bc3e4e0670bc9b98dfd923170e649d0248a",
+      "after": "86b9b9dbe8ebcfa11ffb3693f68062f917a53508",
+      "importChangingFiles": [
+        "tests/bench/index.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "koajs/koa",
+      "stars": 35683,
+      "before": "b22416f966ce453a35725fcd168096d7c5da9b09",
+      "after": "98a19bc3e4e0670bc9b98dfd923170e649d0248a",
+      "importChangingFiles": [
+        "tests/bench/application/index.js",
+        "tests/bench/index.js",
+        "tests/bench/index.test.js",
+        "tests/bench/request/index.js",
+        "tests/bench/search-params/index.js",
+        "tests/utils/http.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "koajs/koa",
+      "stars": 35683,
+      "before": "cd3fc6984312ead5526ad09efd83e14a25ab12f8",
+      "after": "b22416f966ce453a35725fcd168096d7c5da9b09",
+      "importChangingFiles": [
+        "tests/unit/exports.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "openai/codex-plugin-cc",
+      "stars": 35526,
+      "before": "807e03ac9d5aa23bc395fdec8c3767500a86b3cf",
+      "after": "430e2a8630f973382d10e336f2a64b611c84f9f3",
+      "importChangingFiles": [
+        "plugins/codex/scripts/codex-companion.mjs",
+        "plugins/codex/scripts/lib/claude-session-transfer.mjs",
+        "plugins/codex/scripts/session-lifecycle-hook.mjs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "openai/codex-plugin-cc",
+      "stars": 35526,
+      "before": "11a720b7db874ae5801607cafbde8d6885ce9022",
+      "after": "c24afe8404e576bb28706b0e840d241b13e48e2d",
+      "importChangingFiles": [
+        "tests/runtime.test.mjs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "openai/codex-plugin-cc",
+      "stars": 35526,
+      "before": "bc8fa661a50998ead1c1164a94339fc9cab1d742",
+      "after": "11a720b7db874ae5801607cafbde8d6885ce9022",
+      "importChangingFiles": [
+        "tests/bump-version.test.mjs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "alvarotrigo/fullPage.js",
+      "stars": 35346,
+      "before": "c93f2e1cd582ebd7728b59c352b51738af6aef98",
+      "after": "0cc43c4d5d2d36c64b08e83f6e119fd480c36c72",
+      "importChangingFiles": [
+        "src/js/mixed/index.min.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "alvarotrigo/fullPage.js",
+      "stars": 35346,
+      "before": "071b4aecbcdc6d7cc6d5d6b70b1b84ff332058c7",
+      "after": "423c0270ef334c6fc1728c7caba843b3a5165584",
+      "importChangingFiles": [
+        "src/js/mixed/index.min.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "alvarotrigo/fullPage.js",
+      "stars": 35346,
+      "before": "a7c93ad9c215f444ddb3265eb0ef9506bc26f07b",
+      "after": "9c719df28df39487d63dfbd8be8f8d53a46449c5",
+      "importChangingFiles": [
+        "src/js/mixed/index.min.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "sahat/hackathon-starter",
+      "stars": 35258,
+      "before": "2219cd5f0308cc523643851ecada3b1b5042a7dd",
+      "after": "73faf8c249d050da6d3ec6c7779fd2b6d3d88159",
+      "importChangingFiles": [
+        "test/morgan.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "vercel-labs/agent-skills",
+      "stars": 35149,
+      "before": "847de8d5c764d477a207228a162360a62a07e0de",
+      "after": "190df9e7d4497c159c50dfa1c0a2c54d9772d197",
+      "importChangingFiles": [
+        "packages/vercel-optimize-tests/test/vercel-command.test.mjs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "vercel-labs/agent-skills",
+      "stars": 35149,
+      "before": "18a24346600009dc3fcb99e4b2cd83b301601775",
+      "after": "583754a2b2d022e61396b14dc46db5f20c3c1d2b",
+      "importChangingFiles": [
+        "skills/vercel-optimize/lib/render-report.mjs",
+        "skills/vercel-optimize/scripts/render-report.mjs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "vercel-labs/agent-skills",
+      "stars": 35149,
+      "before": "c39c4eb8a2981b0455e033882812c9df49bb72c5",
+      "after": "08ae718367df11a4d386d123bf84952967a80696",
+      "importChangingFiles": [
+        "packages/vercel-optimize-tests/test/flags-gate.test.mjs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "NginxProxyManager/nginx-proxy-manager",
+      "stars": 34919,
+      "before": "5b7e34eb67d35aa91dd3fe3818525caa42cfeca5",
+      "after": "66ab4b24d1a07587ec0d481740ce57abefbebfaa",
+      "importChangingFiles": [
+        "backend/internal/access-list.js",
+        "backend/internal/nginx.js",
+        "backend/lib/nginx-values.js",
+        "backend/test/nginx-values.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "NginxProxyManager/nginx-proxy-manager",
+      "stars": 34919,
+      "before": "04c1f5ae7690c3c421c42696840e778370ef0aa6",
+      "after": "5b7e34eb67d35aa91dd3fe3818525caa42cfeca5",
+      "importChangingFiles": [
+        "backend/internal/user.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "NginxProxyManager/nginx-proxy-manager",
+      "stars": 34919,
+      "before": "0792a5e24f1b6c2831972c163763d21b0664d2ca",
+      "after": "04c1f5ae7690c3c421c42696840e778370ef0aa6",
+      "importChangingFiles": [
+        "backend/internal/proxy-host.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "qishibo/AnotherRedisDesktopManager",
+      "stars": 34858,
+      "before": "e653dc230d64855bd41d18358e9b2079d1278705",
+      "after": "64501444abf337d4857a8ec5986e784eb07f6d02",
+      "importChangingFiles": [
+        "src/util.js"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "javascript",
+      "repo": "qishibo/AnotherRedisDesktopManager",
+      "stars": 34858,
+      "before": "755489657849dc2bb99b310e8c08be1d6c7a7133",
+      "after": "77206e024537ad4242d481278bcf0048f5b1f7b2",
+      "importChangingFiles": [
+        "src/i18n/i18n.js"
+      ],
+      "split": "development"
+    },
+    {
+      "kind": "javascript",
+      "repo": "pcottle/learnGitBranching",
+      "stars": 34267,
+      "before": "39ca7fb5f190cc1aa3af865b66916d748c1bdb8f",
+      "after": "ef37959cbc2b0dec83bee219a476c11fa35457fc",
+      "importChangingFiles": [
+        "__tests__/commandParsing.spec.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "pcottle/learnGitBranching",
+      "stars": 34267,
+      "before": "a934c548b186a7b7f463cf2f74921c39d2d01a38",
+      "after": "9bc1f9aea7b5062e631c1d14fd087bb87aa9e33a",
+      "importChangingFiles": [
+        "__tests__/goalWindowSize.spec.js",
+        "src/js/level/index.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "pcottle/learnGitBranching",
+      "stars": 34267,
+      "before": "60356021559e1643b081cb640c364f8fc0f857f2",
+      "after": "0d3ffc03b651b4282f2f3c122e89a47dbbda1158",
+      "importChangingFiles": [
+        "__tests__/commandLine.spec.js",
+        "__tests__/commandParsing.spec.js",
+        "__tests__/optionParser.spec.js",
+        "src/js/commands/index.js",
+        "src/js/commands/optionParser.js",
+        "src/js/util/index.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "gethomepage/homepage",
+      "stars": 33869,
+      "before": "c8fc92f67560c93cc48bd42d7a0d3fc1c17bd7a2",
+      "after": "cb05ce19a9ed8f247bd6e5a80ebfdea5ce2eb2f6",
+      "importChangingFiles": [
+        "src/widgets/calendar/integrations/ical.test.jsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "gethomepage/homepage",
+      "stars": 33869,
+      "before": "42a26dcdc6b231062d362c109c1ef9410f0271ff",
+      "after": "017088e6599c7a56bdc2c576e803f73f5c0d3cd2",
+      "importChangingFiles": [
+        "src/widgets/glances/components/chart.test.jsx",
+        "src/widgets/glances/components/chart_dual.jsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "gethomepage/homepage",
+      "stars": 33869,
+      "before": "fdf584e1853469bd34eb119e7c033ba31d6eb825",
+      "after": "28fe418e50ce6d2be84138db28daee080a3f3bff",
+      "importChangingFiles": [
+        "src/widgets/components.js",
+        "src/widgets/netbird/component.test.jsx",
+        "src/widgets/netbird/widget.test.js",
+        "src/widgets/widgets.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "decolua/9router",
+      "stars": 32989,
+      "before": "1da78e2bfabb0ed743b4ea345cd8438cb5ed3879",
+      "after": "6b8b7ceb9f8809b6df73a4c3bf4d6c98295cd734",
+      "importChangingFiles": [
+        "open-sse/providers/shared.js",
+        "tests/unit/antigravity-ua-parity.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "decolua/9router",
+      "stars": 32989,
+      "before": "9fb84c94f16d1b251a90aba72b7c9c134037ba5d",
+      "after": "1da78e2bfabb0ed743b4ea345cd8438cb5ed3879",
+      "importChangingFiles": [
+        "open-sse/executors/default.js",
+        "open-sse/services/tokenRefresh/providers.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "decolua/9router",
+      "stars": 32989,
+      "before": "bc3a88b993a1f52631af7b79c071d08c1157311f",
+      "after": "767d7aeb0b342cfd849d54de19bd04e13810bb7f",
+      "importChangingFiles": [
+        "tests/unit/antigravity-claude-5-5.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "docsifyjs/docsify",
+      "stars": 31611,
+      "before": "ca6012fb0aa5d973b40e1cf8e1d88bdd0e0c7d6b",
+      "after": "0e0cd50b326042d37b1f613eb654434c5db0e2df",
+      "importChangingFiles": [
+        "src/core/render/embed.js",
+        "test/e2e/embed.test.js",
+        "test/unit/embed-cache.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "docsifyjs/docsify",
+      "stars": 31611,
+      "before": "220ee768f61025ecd30778df7199c26df50be055",
+      "after": "91c923accf6e215fb3083c490a4ba64aec63a674",
+      "importChangingFiles": [
+        "test/unit/ajax.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "kind": "javascript",
+      "repo": "docsifyjs/docsify",
+      "stars": 31611,
+      "before": "f34374b7423340e5ddec81c8ff565c26cc056fb5",
+      "after": "ffbc2f105861088668a3e74ef676dcc976d3cde6",
+      "importChangingFiles": [
+        "test/unit/search-markdown-to-txt.test.js"
+      ],
+      "split": "held-out"
+    }
+  ]
+}

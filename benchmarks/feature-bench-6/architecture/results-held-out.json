@@ -1,0 +1,5952 @@
+{
+  "benchmark": "feature-bench-6/architecture",
+  "split": "held-out",
+  "evaluatedAt": "2026-11-29T17:14:31.738Z",
+  "summary": {
+    "all": {
+      "cases": 137,
+      "scored": 125,
+      "unavailable": 12,
+      "casesWithReferenceDrift": 62,
+      "drift": {
+        "tp": 278,
+        "fp": 128,
+        "fn": 7,
+        "precision": 0.685,
+        "recall": 0.975
+      },
+      "exactCases": 115,
+      "exactRate": 0.92,
+      "graph": {
+        "tp": 64229,
+        "fp": 5931,
+        "fn": 1399,
+        "precision": 0.915,
+        "recall": 0.979
+      }
+    },
+    "go": {
+      "cases": 32,
+      "scored": 32,
+      "unavailable": 0,
+      "casesWithReferenceDrift": 4,
+      "drift": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "exactCases": 32,
+      "exactRate": 1,
+      "graph": {
+        "tp": 13961,
+        "fp": 134,
+        "fn": 195,
+        "precision": 0.99,
+        "recall": 0.986
+      }
+    },
+    "python": {
+      "cases": 38,
+      "scored": 29,
+      "unavailable": 9,
+      "casesWithReferenceDrift": 13,
+      "drift": {
+        "tp": 85,
+        "fp": 11,
+        "fn": 1,
+        "precision": 0.885,
+        "recall": 0.988
+      },
+      "exactCases": 24,
+      "exactRate": 0.828,
+      "graph": {
+        "tp": 19925,
+        "fp": 2029,
+        "fn": 532,
+        "precision": 0.908,
+        "recall": 0.974
+      }
+    },
+    "typescript": {
+      "cases": 36,
+      "scored": 36,
+      "unavailable": 0,
+      "casesWithReferenceDrift": 25,
+      "drift": {
+        "tp": 133,
+        "fp": 117,
+        "fn": 6,
+        "precision": 0.532,
+        "recall": 0.957
+      },
+      "exactCases": 31,
+      "exactRate": 0.861,
+      "graph": {
+        "tp": 26910,
+        "fp": 3210,
+        "fn": 276,
+        "precision": 0.893,
+        "recall": 0.99
+      }
+    },
+    "javascript": {
+      "cases": 31,
+      "scored": 28,
+      "unavailable": 3,
+      "casesWithReferenceDrift": 20,
+      "drift": {
+        "tp": 56,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "exactCases": 28,
+      "exactRate": 1,
+      "graph": {
+        "tp": 3433,
+        "fp": 558,
+        "fn": 396,
+        "precision": 0.86,
+        "recall": 0.897
+      }
+    }
+  },
+  "results": [
+    {
+      "repo": "fatedier/frp",
+      "kind": "go",
+      "before": "0368148cc3de0837abaf84c6b9af501d7fe505c6",
+      "after": "4c07ebda5b8119f8825e5870027c147aea0d9b68",
+      "status": "scored",
+      "scope": 90,
+      "referenceEdges": 349,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 349,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "fatedier/frp",
+      "kind": "go",
+      "before": "967a7505aef0af02d0392b65a74e392fcd4406e2",
+      "after": "f32adb3bbb72809ba43d6f4c9d85ee1ba87803c0",
+      "status": "scored",
+      "scope": 89,
+      "referenceEdges": 348,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 348,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "fatedier/frp",
+      "kind": "go",
+      "before": "a73e8a14fccdb2e0ec49ff32cabb5371365d2723",
+      "after": "8d5e9d2b21e573f2bcac068a8a438571171c4920",
+      "status": "scored",
+      "scope": 89,
+      "referenceEdges": 348,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 348,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "gin-gonic/gin",
+      "kind": "go",
+      "before": "5c00df8afadd06cc5be530dde00fe6d9fa4a2e4a",
+      "after": "6f1d5fe3cdb171a08928c3c9dd3fbcfc9ee1b521",
+      "status": "scored",
+      "scope": 7,
+      "referenceEdges": 12,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "gin-gonic/gin",
+      "kind": "go",
+      "before": "771dcc6476d7bc6abb9ec0235ecefa4d38fe6fb0",
+      "after": "c358d5656d0feb8b310d4ec379bccde46ccc8cc7",
+      "status": "scored",
+      "scope": 7,
+      "referenceEdges": 12,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "junegunn/fzf",
+      "kind": "go",
+      "before": "793e58b5585051aaff6041aece882963ca891f4c",
+      "after": "a650900edac4d755aaf0044182036debb6b0a98a",
+      "status": "scored",
+      "scope": 6,
+      "referenceEdges": 7,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "junegunn/fzf",
+      "kind": "go",
+      "before": "b5f2ba4fd4f1ef06d8ba7283ec02d9b06c301ad9",
+      "after": "50e6c026ec23df76de316cca9fe2d9eea56cb38f",
+      "status": "scored",
+      "scope": 6,
+      "referenceEdges": 7,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "junegunn/fzf",
+      "kind": "go",
+      "before": "232722145e887677b78210bdf32e30a8ac97a7de",
+      "after": "f779e6a4df17493a0be5d8a68ef48d009df4d4b4",
+      "status": "scored",
+      "scope": 6,
+      "referenceEdges": 7,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "nektos/act",
+      "kind": "go",
+      "before": "2540ba6c49dfbafe167d655e4044921cd2ed19e7",
+      "after": "dfa7f8969ccbe333c216298de2161454de8daaef",
+      "status": "scored",
+      "scope": 15,
+      "referenceEdges": 28,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "nektos/act",
+      "kind": "go",
+      "before": "a456b6b560db74fc0c59fcde385c0d29ff4f4517",
+      "after": "52d11769b6f63de314821524bf116492d18ed1d7",
+      "status": "scored",
+      "scope": 15,
+      "referenceEdges": 28,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "nektos/act",
+      "kind": "go",
+      "before": "ec4776c6fe62d8225f5eaad0a7563e8f271f1de5",
+      "after": "3fde8e609623104b099747ff67166561ecb7e6be",
+      "status": "scored",
+      "scope": 15,
+      "referenceEdges": 28,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "usememos/memos",
+      "kind": "go",
+      "before": "7667d643ddb0efab35bfd3c21a1e74294a83d4da",
+      "after": "99003b4165526e353953082fb16e7455cc5183b3",
+      "status": "scored",
+      "scope": 61,
+      "referenceEdges": 214,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 214,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 14,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "usememos/memos",
+      "kind": "go",
+      "before": "eebd1b038bbcc846e592dbc96cf4613f019914d9",
+      "after": "78a8dc8f810eb104a0855f8a8b23f15a6914f6ee",
+      "status": "scored",
+      "scope": 61,
+      "referenceEdges": 214,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 214,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 14,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "usememos/memos",
+      "kind": "go",
+      "before": "051ece474152e12cf54a28c0b2af8eca07816421",
+      "after": "ecabc47b7779d90d24ab7bb4286dd2bf47c7f04c",
+      "status": "scored",
+      "scope": 61,
+      "referenceEdges": 213,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 213,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 14,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "jesseduffield/lazydocker",
+      "kind": "go",
+      "before": "3974f6fec1f33b9454e59d77ed7372eed2e35f69",
+      "after": "f5ff116af920c2ad8a094c77845f6e32b105f156",
+      "status": "scored",
+      "scope": 16,
+      "referenceEdges": 35,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 44,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "AlistGo/alist",
+      "kind": "go",
+      "before": "fb0731a6953012e7b72b89bf5473817caa4625f9",
+      "after": "d7bfdc7996d22f37350e7c37385ad690a0ef364e",
+      "status": "scored",
+      "scope": 180,
+      "referenceEdges": 1105,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1061,
+        "fp": 0,
+        "fn": 44
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "drivers\tdrivers/ipfs_api",
+        "drivers\tdrivers/kodbox",
+        "drivers\tdrivers/lanzou",
+        "drivers\tdrivers/lenovonas_share",
+        "drivers\tdrivers/local",
+        "drivers\tdrivers/mediafire",
+        "drivers\tdrivers/mediatrack",
+        "drivers\tdrivers/mega",
+        "drivers\tdrivers/misskey",
+        "drivers\tdrivers/mopan",
+        "drivers\tdrivers/netease_music",
+        "drivers\tdrivers/onedrive",
+        "drivers\tdrivers/onedrive_app",
+        "drivers\tdrivers/onedrive_sharelink",
+        "drivers\tdrivers/pcloud"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "AlistGo/alist",
+      "kind": "go",
+      "before": "bf11e7ffea491fd6d08dc8c8cfe2e4b9a1d8df99",
+      "after": "bfa46d224e7364a744e5410d4e4a92707a9450bb",
+      "status": "scored",
+      "scope": 180,
+      "referenceEdges": 1106,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1062,
+        "fp": 0,
+        "fn": 44
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "drivers\tdrivers/ipfs_api",
+        "drivers\tdrivers/kodbox",
+        "drivers\tdrivers/lanzou",
+        "drivers\tdrivers/lenovonas_share",
+        "drivers\tdrivers/local",
+        "drivers\tdrivers/mediafire",
+        "drivers\tdrivers/mediatrack",
+        "drivers\tdrivers/mega",
+        "drivers\tdrivers/misskey",
+        "drivers\tdrivers/mopan",
+        "drivers\tdrivers/netease_music",
+        "drivers\tdrivers/onedrive",
+        "drivers\tdrivers/onedrive_app",
+        "drivers\tdrivers/onedrive_sharelink",
+        "drivers\tdrivers/pcloud"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "AlistGo/alist",
+      "kind": "go",
+      "before": "c7af2252b7232917ac63cd6dcf42d1c9c8b5fbee",
+      "after": "bf11e7ffea491fd6d08dc8c8cfe2e4b9a1d8df99",
+      "status": "scored",
+      "scope": 180,
+      "referenceEdges": 1106,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1062,
+        "fp": 0,
+        "fn": 44
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "drivers\tdrivers/ipfs_api",
+        "drivers\tdrivers/kodbox",
+        "drivers\tdrivers/lanzou",
+        "drivers\tdrivers/lenovonas_share",
+        "drivers\tdrivers/local",
+        "drivers\tdrivers/mediafire",
+        "drivers\tdrivers/mediatrack",
+        "drivers\tdrivers/mega",
+        "drivers\tdrivers/misskey",
+        "drivers\tdrivers/mopan",
+        "drivers\tdrivers/netease_music",
+        "drivers\tdrivers/onedrive",
+        "drivers\tdrivers/onedrive_app",
+        "drivers\tdrivers/onedrive_sharelink",
+        "drivers\tdrivers/pcloud"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "v2ray/v2ray-core",
+      "kind": "go",
+      "before": "1f70185b852fbfa6aaa0aa1fd906651e7f324d4b",
+      "after": "807922f883c5d02805f93ae9a1e601d442f454bb",
+      "status": "scored",
+      "scope": 120,
+      "referenceEdges": 911,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 901,
+        "fp": 0,
+        "fn": 10
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "main/distro/all\tmain/confloader/external",
+        "main/distro/all\tmain/json",
+        "main/distro/all\ttransport/internet/headers/http",
+        "main/distro/all\ttransport/internet/headers/noop",
+        "main/distro/all\ttransport/internet/headers/srtp",
+        "main/distro/all\ttransport/internet/headers/tls",
+        "main/distro/all\ttransport/internet/headers/utp",
+        "main/distro/all\ttransport/internet/headers/wechat",
+        "main/distro/all\ttransport/internet/headers/wireguard",
+        "main/distro/all\ttransport/internet/xtls"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "v2ray/v2ray-core",
+      "kind": "go",
+      "before": "03fb76216974b88c5a15288245e3cc904b66c519",
+      "after": "bcc7b78ff784adf1f2d964fcd30aa7d8cedb271b",
+      "status": "scored",
+      "scope": 139,
+      "referenceEdges": 953,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 943,
+        "fp": 0,
+        "fn": 10
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "main/distro/all\tmain/confloader/external",
+        "main/distro/all\tmain/json",
+        "main/distro/all\ttransport/internet/headers/http",
+        "main/distro/all\ttransport/internet/headers/noop",
+        "main/distro/all\ttransport/internet/headers/srtp",
+        "main/distro/all\ttransport/internet/headers/tls",
+        "main/distro/all\ttransport/internet/headers/utp",
+        "main/distro/all\ttransport/internet/headers/wechat",
+        "main/distro/all\ttransport/internet/headers/wireguard",
+        "main/distro/all\ttransport/internet/xtls"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "v2ray/v2ray-core",
+      "kind": "go",
+      "before": "4130b545796839903bc72a83e045d167f06096b6",
+      "after": "0650af46f4d7768cf778ce0e1ebd64349d23841a",
+      "status": "scored",
+      "scope": 139,
+      "referenceEdges": 952,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 942,
+        "fp": 0,
+        "fn": 10
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "main/distro/all\tmain/confloader/external",
+        "main/distro/all\tmain/json",
+        "main/distro/all\ttransport/internet/headers/http",
+        "main/distro/all\ttransport/internet/headers/noop",
+        "main/distro/all\ttransport/internet/headers/srtp",
+        "main/distro/all\ttransport/internet/headers/tls",
+        "main/distro/all\ttransport/internet/headers/utp",
+        "main/distro/all\ttransport/internet/headers/wechat",
+        "main/distro/all\ttransport/internet/headers/wireguard",
+        "main/distro/all\ttransport/internet/xtls"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "charmbracelet/bubbletea",
+      "kind": "go",
+      "before": "4d611720dd2bb4036932f29519d519fb4ce8af41",
+      "after": "bb45cb61b7642babc469c8e21950d2a0ec1e11a2",
+      "status": "scored",
+      "scope": 68,
+      "referenceEdges": 0,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 67,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "charmbracelet/bubbletea",
+      "kind": "go",
+      "before": "96d69d2f7eb182bb311be08fc56ed2c208239aff",
+      "after": "41bc6265643a4709ad355581b01e6bb70b2ed8ea",
+      "status": "scored",
+      "scope": 67,
+      "referenceEdges": 0,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 66,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "charmbracelet/bubbletea",
+      "kind": "go",
+      "before": "7df1e650b31224cc8cc6e80f9854551c9dccde10",
+      "after": "bbe4faf35db767a2657396f25da0f1c7c8fa0c03",
+      "status": "scored",
+      "scope": 66,
+      "referenceEdges": 0,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 65,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "XTLS/Xray-core",
+      "kind": "go",
+      "before": "4d0bfb4d0d543f9efa4efcc5301d715c5c6ec768",
+      "after": "5780f0df90f5ea7724c00ed6e13127dc1be3d816",
+      "status": "scored",
+      "scope": 175,
+      "referenceEdges": 1462,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1451,
+        "fp": 0,
+        "fn": 11
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "main/distro/all\tmain/commands/all",
+        "main/distro/all\tmain/confloader/external",
+        "main/distro/all\tmain/json",
+        "main/distro/all\tmain/toml",
+        "main/distro/all\tmain/yaml",
+        "main/distro/all\ttransport/internet/headers/http",
+        "main/distro/all\ttransport/internet/headers/noop",
+        "main/distro/all\ttransport/internet/tls",
+        "main/distro/all\ttransport/internet/udp",
+        "main/distro/all\ttransport/internet/websocket",
+        "main/distro/all\ttransport/internet/xdrive"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "XTLS/Xray-core",
+      "kind": "go",
+      "before": "67756b3674d56b72c7a7e675e8dcd3f883e1b2f7",
+      "after": "db6664bd689ea5b5933cc4ab9a686b0ee01a178c",
+      "status": "scored",
+      "scope": 175,
+      "referenceEdges": 1462,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1451,
+        "fp": 0,
+        "fn": 11
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "main/distro/all\tmain/commands/all",
+        "main/distro/all\tmain/confloader/external",
+        "main/distro/all\tmain/json",
+        "main/distro/all\tmain/toml",
+        "main/distro/all\tmain/yaml",
+        "main/distro/all\ttransport/internet/headers/http",
+        "main/distro/all\ttransport/internet/headers/noop",
+        "main/distro/all\ttransport/internet/tls",
+        "main/distro/all\ttransport/internet/udp",
+        "main/distro/all\ttransport/internet/websocket",
+        "main/distro/all\ttransport/internet/xdrive"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "XTLS/Xray-core",
+      "kind": "go",
+      "before": "c5ccb356aa5ef45335f633132e7cead664b8fce2",
+      "after": "9576662b8e851fa4a85682af22761e22424681f9",
+      "status": "scored",
+      "scope": 175,
+      "referenceEdges": 1462,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1451,
+        "fp": 0,
+        "fn": 11
+      },
+      "exact": true,
+      "truncated": {
+        "files": 2,
+        "edges": 1
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "main/distro/all\tmain/commands/all",
+        "main/distro/all\tmain/confloader/external",
+        "main/distro/all\tmain/json",
+        "main/distro/all\tmain/toml",
+        "main/distro/all\tmain/yaml",
+        "main/distro/all\ttransport/internet/headers/http",
+        "main/distro/all\ttransport/internet/headers/noop",
+        "main/distro/all\ttransport/internet/tls",
+        "main/distro/all\ttransport/internet/udp",
+        "main/distro/all\ttransport/internet/websocket",
+        "main/distro/all\ttransport/internet/xdrive"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "schollz/croc",
+      "kind": "go",
+      "before": "be950002207550dcad237d0f45237ee8b90071be",
+      "after": "14494656fdb682a5d054463a03b244227e53671c",
+      "status": "scored",
+      "scope": 37,
+      "referenceEdges": 89,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 89,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "schollz/croc",
+      "kind": "go",
+      "before": "a271846a27c50d1369d9f84a3ab0fb65590ebb76",
+      "after": "423275963acc5a5d14bfca28d8eff9c0cae67a80",
+      "status": "scored",
+      "scope": 37,
+      "referenceEdges": 89,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 89,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "schollz/croc",
+      "kind": "go",
+      "before": "43f94aed0a4484b43462952ee3b26530f6d4a388",
+      "after": "5075f156862d5e26fd167183634adf1c0d77b750",
+      "status": "scored",
+      "scope": 37,
+      "referenceEdges": 89,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 89,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "SagerNet/sing-box",
+      "kind": "go",
+      "before": "88bbb4b8de91b550833561093c9f767b0121b026",
+      "after": "1dba909c62de7064107508620bc2fdebbf0c0d0c",
+      "status": "scored",
+      "scope": 149,
+      "referenceEdges": 760,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 760,
+        "fp": 67,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 12,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "common/certificate\tcommon/jni",
+        "common/httpclient\tcommon/certificate",
+        "common/httpclient\tcommon/proxybridge",
+        "common/httpclient\troute",
+        "common/ktls\tcommon/badtls",
+        "common/ktls\tcommon/badversion",
+        "common/settings\tconstant",
+        "common/tls\tcommon/certificate",
+        "experimental/libbox\texperimental/libbox/internal/procfs",
+        "include\tdns/transport/dhcp",
+        "include\tdns/transport/quic",
+        "include\texperimental/clashapi",
+        "include\texperimental/v2rayapi",
+        "include\tprotocol/hysteria",
+        "include\tprotocol/hysteria2"
+      ]
+    },
+    {
+      "repo": "SagerNet/sing-box",
+      "kind": "go",
+      "before": "fb540b25903f51884f07348b4a69c524c4724f1c",
+      "after": "397f1ca2ef87d38178da74ae7134d73b76e86c03",
+      "status": "scored",
+      "scope": 149,
+      "referenceEdges": 760,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 760,
+        "fp": 67,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 12,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "common/certificate\tcommon/jni",
+        "common/httpclient\tcommon/certificate",
+        "common/httpclient\tcommon/proxybridge",
+        "common/httpclient\troute",
+        "common/ktls\tcommon/badtls",
+        "common/ktls\tcommon/badversion",
+        "common/settings\tconstant",
+        "common/tls\tcommon/certificate",
+        "experimental/libbox\texperimental/libbox/internal/procfs",
+        "include\tdns/transport/dhcp",
+        "include\tdns/transport/quic",
+        "include\texperimental/clashapi",
+        "include\texperimental/v2rayapi",
+        "include\tprotocol/hysteria",
+        "include\tprotocol/hysteria2"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/Python",
+      "kind": "python",
+      "before": "32e2d504be1377957a4b6daf4cabe6a29c28489a",
+      "after": "8747434276472b260c8480bd7226c4a629bc1109",
+      "status": "scored",
+      "scope": 1604,
+      "referenceEdges": 133,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 133,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "TheAlgorithms/Python",
+      "kind": "python",
+      "before": "50dff2c8e11386efd0868e2a0b74aeea22931b06",
+      "after": "f465ad780670dffc467c5fd5363f9fecc9dd172c",
+      "status": "scored",
+      "scope": 1604,
+      "referenceEdges": 132,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 132,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "TheAlgorithms/Python",
+      "kind": "python",
+      "before": "78e489f5dda5c68ce76c873af12a98c259661a3a",
+      "after": "a7a298e4175e38aed996fbc97d34548816d3ba90",
+      "status": "scored",
+      "scope": 1603,
+      "referenceEdges": 131,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 131,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "anthropics/skills",
+      "kind": "python",
+      "before": "9d2f1ae187231d8199c64b5b762e1bdf2244733d",
+      "after": "fa0fa64bdc967915dc8399e803be67759e1e62b8",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "kind": "python",
+      "before": "21d9c1d01ecc12538dab19811fd247ef2f96ef60",
+      "after": "7482c092d9c0074a89803c9fdb63a969e7fe17fc",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "kind": "python",
+      "before": "eb31b5c9453628def5e6758a27a8e3a87b4ab101",
+      "after": "945314a45ddbe02935f2fd287b797dc0ba4a01e4",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "kind": "python",
+      "before": "485a7b93b6d910733f08409b1460f18537bc0d17",
+      "after": "5640da71452db9f751460f80662b15f40b59d18d",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "Graphify-Labs/graphify",
+      "kind": "python",
+      "before": "996b92c4b35365f5cbaae8a12870d11af54f5bba",
+      "after": "ffc38121725a43d80571152e593430c3c008ce7e",
+      "status": "scored",
+      "scope": 775,
+      "referenceEdges": 1501,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1434,
+        "fp": 5,
+        "fn": 67
+      },
+      "exact": false,
+      "truncated": {
+        "files": 33,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [
+        "+ tests/test_extract.py\tgraphify/cache.py"
+      ],
+      "graphMissed": [
+        "graphify/build.py\tgraphify/dedup.py",
+        "graphify/build.py\tgraphify/security.py",
+        "graphify/cache.py\tgraphify/ids.py",
+        "graphify/cli.py\tgraphify/__main__.py",
+        "graphify/cli.py\tgraphify/cache.py",
+        "graphify/cli.py\tgraphify/callflow_html.py",
+        "graphify/cli.py\tgraphify/cargo_introspect.py",
+        "graphify/cli.py\tgraphify/cross_repo_calls.py",
+        "graphify/cli.py\tgraphify/cross_repo_types.py",
+        "graphify/cli.py\tgraphify/detect.py",
+        "graphify/cli.py\tgraphify/diagnostics.py",
+        "graphify/cli.py\tgraphify/exporters/html.py",
+        "graphify/cli.py\tgraphify/extract.py",
+        "graphify/cli.py\tgraphify/extractors/resolution.py",
+        "graphify/cli.py\tgraphify/extractors/terraform.py"
+      ],
+      "graphExtra": [
+        "graphify/callflow_html.py\tgraphify/exporters/html.py",
+        "graphify/extractors/csharp.py\tgraphify/exporters/html.py",
+        "graphify/security.py\tgraphify/exporters/html.py",
+        "graphify/tree_html.py\tgraphify/exporters/html.py",
+        "tests/test_install_references.py\tgraphify/build.py"
+      ]
+    },
+    {
+      "repo": "Graphify-Labs/graphify",
+      "kind": "python",
+      "before": "43d7cd178cc6bde04ccccbc2aedd404e436c1d54",
+      "after": "2ee82fff52d3fd3bf1b867eb028ec57aa38af677",
+      "status": "scored",
+      "scope": 775,
+      "referenceEdges": 1500,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1433,
+        "fp": 5,
+        "fn": 67
+      },
+      "exact": true,
+      "truncated": {
+        "files": 33,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "graphify/build.py\tgraphify/dedup.py",
+        "graphify/build.py\tgraphify/security.py",
+        "graphify/cache.py\tgraphify/ids.py",
+        "graphify/cli.py\tgraphify/__main__.py",
+        "graphify/cli.py\tgraphify/cache.py",
+        "graphify/cli.py\tgraphify/callflow_html.py",
+        "graphify/cli.py\tgraphify/cargo_introspect.py",
+        "graphify/cli.py\tgraphify/cross_repo_calls.py",
+        "graphify/cli.py\tgraphify/cross_repo_types.py",
+        "graphify/cli.py\tgraphify/detect.py",
+        "graphify/cli.py\tgraphify/diagnostics.py",
+        "graphify/cli.py\tgraphify/exporters/html.py",
+        "graphify/cli.py\tgraphify/extract.py",
+        "graphify/cli.py\tgraphify/extractors/resolution.py",
+        "graphify/cli.py\tgraphify/extractors/terraform.py"
+      ],
+      "graphExtra": [
+        "graphify/callflow_html.py\tgraphify/exporters/html.py",
+        "graphify/extractors/csharp.py\tgraphify/exporters/html.py",
+        "graphify/security.py\tgraphify/exporters/html.py",
+        "graphify/tree_html.py\tgraphify/exporters/html.py",
+        "tests/test_install_references.py\tgraphify/build.py"
+      ]
+    },
+    {
+      "repo": "Graphify-Labs/graphify",
+      "kind": "python",
+      "before": "732a3aedcbdb7870de5f756b7a86f6e93e07af8c",
+      "after": "43d7cd178cc6bde04ccccbc2aedd404e436c1d54",
+      "status": "scored",
+      "scope": 774,
+      "referenceEdges": 1498,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1431,
+        "fp": 5,
+        "fn": 67
+      },
+      "exact": true,
+      "truncated": {
+        "files": 33,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "graphify/build.py\tgraphify/dedup.py",
+        "graphify/build.py\tgraphify/security.py",
+        "graphify/cache.py\tgraphify/ids.py",
+        "graphify/cli.py\tgraphify/__main__.py",
+        "graphify/cli.py\tgraphify/cache.py",
+        "graphify/cli.py\tgraphify/callflow_html.py",
+        "graphify/cli.py\tgraphify/cargo_introspect.py",
+        "graphify/cli.py\tgraphify/cross_repo_calls.py",
+        "graphify/cli.py\tgraphify/cross_repo_types.py",
+        "graphify/cli.py\tgraphify/detect.py",
+        "graphify/cli.py\tgraphify/diagnostics.py",
+        "graphify/cli.py\tgraphify/exporters/html.py",
+        "graphify/cli.py\tgraphify/extract.py",
+        "graphify/cli.py\tgraphify/extractors/resolution.py",
+        "graphify/cli.py\tgraphify/extractors/terraform.py"
+      ],
+      "graphExtra": [
+        "graphify/callflow_html.py\tgraphify/exporters/html.py",
+        "graphify/extractors/csharp.py\tgraphify/exporters/html.py",
+        "graphify/security.py\tgraphify/exporters/html.py",
+        "graphify/tree_html.py\tgraphify/exporters/html.py",
+        "tests/test_install_references.py\tgraphify/build.py"
+      ]
+    },
+    {
+      "repo": "github/spec-kit",
+      "kind": "python",
+      "before": "f432bd2f8b234b5f2a69197695bfe3a3af7ae3bb",
+      "after": "dfe33ea93b090c0938b7a3facaa615a073ae3fc0",
+      "status": "scored",
+      "scope": 664,
+      "referenceEdges": 2520,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 2426,
+        "fp": 428,
+        "fn": 94
+      },
+      "exact": true,
+      "truncated": {
+        "files": 38,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_assets.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_init_options.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_toml_string.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/agents.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/events/command_run.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/extensions/__init__.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integration_state.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/__init__.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/_helpers.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/installer.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/__init__.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/authentication/github_http.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/authentication/http.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/extensions/_catalog_versions.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/integrations/__init__.py"
+      ],
+      "graphExtra": [
+        "src/specify_cli/agents.py\ttests/specify_cli/integrations/__init__.py",
+        "src/specify_cli/integrations/alquimia/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/base.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/claude/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/claude/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/copilot/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/droid/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/vibe/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/vibe/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/presets/_resolver.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/workflows/step/_dispatch_settings.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/command/__init__.py\ttests/specify_cli/integrations/__init__.py",
+        "src/specify_cli/workflows/step/command/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/do_while/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/fan_in/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py"
+      ]
+    },
+    {
+      "repo": "github/spec-kit",
+      "kind": "python",
+      "before": "4f9d6161d082e90ed776b767679dda05648ca313",
+      "after": "f432bd2f8b234b5f2a69197695bfe3a3af7ae3bb",
+      "status": "scored",
+      "scope": 664,
+      "referenceEdges": 2519,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 2425,
+        "fp": 428,
+        "fn": 94
+      },
+      "exact": true,
+      "truncated": {
+        "files": 38,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_assets.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_init_options.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_toml_string.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/agents.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/events/command_run.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/extensions/__init__.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integration_state.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/__init__.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/_helpers.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/installer.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/__init__.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/authentication/github_http.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/authentication/http.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/extensions/_catalog_versions.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/integrations/__init__.py"
+      ],
+      "graphExtra": [
+        "src/specify_cli/agents.py\ttests/specify_cli/integrations/__init__.py",
+        "src/specify_cli/integrations/alquimia/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/base.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/claude/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/claude/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/copilot/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/droid/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/vibe/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/vibe/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/presets/_resolver.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/workflows/step/_dispatch_settings.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/command/__init__.py\ttests/specify_cli/integrations/__init__.py",
+        "src/specify_cli/workflows/step/command/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/do_while/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/fan_in/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py"
+      ]
+    },
+    {
+      "repo": "github/spec-kit",
+      "kind": "python",
+      "before": "bf674565c6fba29856587bca1d6e04581e08298f",
+      "after": "3df7575e60f14f9e0d42485740c33dbdf769a0c7",
+      "status": "scored",
+      "scope": 664,
+      "referenceEdges": 2518,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 5,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 2424,
+        "fp": 428,
+        "fn": 94
+      },
+      "exact": false,
+      "truncated": {
+        "files": 38,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [
+        "+ src/specify_cli/agents.py\tsrc/specify_cli/__init__.py",
+        "+ src/specify_cli/agents.py\tsrc/specify_cli/extensions/__init__.py",
+        "+ src/specify_cli/agents.py\tsrc/specify_cli/extensions/_skill_resources.py",
+        "+ src/specify_cli/agents.py\tsrc/specify_cli/integrations/_file_changes.py",
+        "+ src/specify_cli/agents.py\tsrc/specify_cli/presets/__init__.py"
+      ],
+      "graphMissed": [
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_assets.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_init_options.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/_toml_string.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/agents.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/events/command_run.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/extensions/__init__.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integration_state.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/__init__.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/_helpers.py",
+        "src/specify_cli/events/__init__.py\tsrc/specify_cli/integrations/installer.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/__init__.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/authentication/github_http.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/authentication/http.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/extensions/_catalog_versions.py",
+        "src/specify_cli/extensions/__init__.py\tsrc/specify_cli/integrations/__init__.py"
+      ],
+      "graphExtra": [
+        "src/specify_cli/agents.py\ttests/specify_cli/integrations/__init__.py",
+        "src/specify_cli/integrations/alquimia/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/base.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/claude/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/claude/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/copilot/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/droid/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/integrations/vibe/__init__.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/integrations/vibe/__init__.py\ttests/specify_cli/extensions/__init__.py",
+        "src/specify_cli/presets/_resolver.py\ttests/specify_cli/__init__.py",
+        "src/specify_cli/workflows/step/_dispatch_settings.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/command/__init__.py\ttests/specify_cli/integrations/__init__.py",
+        "src/specify_cli/workflows/step/command/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/do_while/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py",
+        "src/specify_cli/workflows/step/fan_in/__init__.py\ttests/specify_cli/workflows/expressions/__init__.py"
+      ]
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "kind": "python",
+      "before": "c582b1c563a99ae2046ce5356ad53bfe00e8ad7e",
+      "after": "3dab6969d069b920c18bf5a9093de7df8bd6655e",
+      "status": "scored",
+      "scope": 47,
+      "referenceEdges": 182,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 2
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 180,
+        "fp": 0,
+        "fn": 2
+      },
+      "exact": false,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [
+        "- browser_use/browser/browser.py\tbrowser_use/harness_cloud.py",
+        "- browser_use/browser/browser.py\tbrowser_use/repl/session.py"
+      ],
+      "graphMissed": [
+        "browser_use/browser/browser.py\tbrowser_use/harness_cloud.py",
+        "browser_use/browser/browser.py\tbrowser_use/repl/session.py"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "kind": "python",
+      "before": "94784c1f7ecb6b0a5f565b7f9fba59e395b7e048",
+      "after": "dc4cf238743f4bdfe27fe57eae1174245178a5dd",
+      "status": "scored",
+      "scope": 47,
+      "referenceEdges": 182,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 181,
+        "fp": 0,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "browser_use/browser/browser.py\tbrowser_use/harness_cloud.py"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "kind": "python",
+      "before": "b2a5cd5cb1311de152a6bf2a2a551330c5e45e78",
+      "after": "91b932d2492878a6a137bae38ec605209f9a298b",
+      "status": "scored",
+      "scope": 47,
+      "referenceEdges": 182,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 182,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "openai/whisper",
+      "kind": "python",
+      "before": "423492dda7806206abe56bdfe427c1096473a020",
+      "after": "27f971320a50e65fd510b88be04219a6ade31f9b",
+      "status": "scored",
+      "scope": 14,
+      "referenceEdges": 27,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "openai/whisper",
+      "kind": "python",
+      "before": "ad3250a846fe7553a25064a2dc593e492dadf040",
+      "after": "839639a223b92ad61851baae9ad8a695ccb41ce5",
+      "status": "scored",
+      "scope": 14,
+      "referenceEdges": 27,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "openai/whisper",
+      "kind": "python",
+      "before": "500d0fe9668fae5fe2af2b6a3c4950f8a29aa145",
+      "after": "b80bcf610d89960bc658b61af9c333fc6d978d78",
+      "status": "scored",
+      "scope": 14,
+      "referenceEdges": 27,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "kind": "python",
+      "before": "821d37eec1b8ef4cd00d8fac73ecdb54aa94c847",
+      "after": "b0a616d9fa301a50bf5809c64f97e5f2d6ae941d",
+      "status": "scored",
+      "scope": 712,
+      "referenceEdges": 1216,
+      "referenceDrift": {
+        "added": 9,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 9,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1215,
+        "fp": 21,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "fastapi/applications.py\tfastapi/telemetry/_runtime.py"
+      ],
+      "graphExtra": [
+        "fastapi/applications.py\tfastapi/__init__.py",
+        "fastapi/applications.py\tfastapi/responses.py",
+        "tests/main.py\tfastapi/security/http.py",
+        "tests/test_concurrency.py\tfastapi/types.py",
+        "tests/test_return_none_stringified_annotations.py\tfastapi/security/http.py",
+        "tests/test_tutorial/test_cookie_params/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_custom_request_and_route/test_tutorial001.py\tfastapi/middleware/gzip.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008.py\tfastapi/types.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008c.py\tfastapi/types.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008d.py\tfastapi/types.py",
+        "tests/test_tutorial/test_encoder/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_openapi_callbacks/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_python_types/test_tutorial008b.py\tfastapi/types.py",
+        "tests/test_tutorial/test_python_types/test_tutorial009_tutorial009b.py\tfastapi/types.py",
+        "tests/test_tutorial/test_security/test_tutorial004.py\tfastapi/types.py"
+      ]
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "kind": "python",
+      "before": "b2831196bfee3eb9ce303a3c6440f2a104832954",
+      "after": "55ee14be5e915409a2150366a64f8b26c9ae7c83",
+      "status": "scored",
+      "scope": 708,
+      "referenceEdges": 1208,
+      "referenceDrift": {
+        "added": 7,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 9,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1207,
+        "fp": 21,
+        "fn": 1
+      },
+      "exact": false,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [
+        "+ fastapi/applications.py\tfastapi/__init__.py",
+        "+ fastapi/applications.py\tfastapi/responses.py",
+        "- fastapi/routing.py\tfastapi/__init__.py"
+      ],
+      "graphMissed": [
+        "fastapi/applications.py\tfastapi/telemetry/_runtime.py"
+      ],
+      "graphExtra": [
+        "fastapi/applications.py\tfastapi/__init__.py",
+        "fastapi/applications.py\tfastapi/responses.py",
+        "tests/main.py\tfastapi/security/http.py",
+        "tests/test_concurrency.py\tfastapi/types.py",
+        "tests/test_return_none_stringified_annotations.py\tfastapi/security/http.py",
+        "tests/test_tutorial/test_cookie_params/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_custom_request_and_route/test_tutorial001.py\tfastapi/middleware/gzip.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008.py\tfastapi/types.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008c.py\tfastapi/types.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008d.py\tfastapi/types.py",
+        "tests/test_tutorial/test_encoder/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_openapi_callbacks/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_python_types/test_tutorial008b.py\tfastapi/types.py",
+        "tests/test_tutorial/test_python_types/test_tutorial009_tutorial009b.py\tfastapi/types.py",
+        "tests/test_tutorial/test_security/test_tutorial004.py\tfastapi/types.py"
+      ]
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "kind": "python",
+      "before": "a1b3be01aadc61c67edc09eed4f6cc1fcc3d3b8f",
+      "after": "2d64371a2b1a57dc70bcb52b720a313de900b243",
+      "status": "scored",
+      "scope": 705,
+      "referenceEdges": 1201,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1200,
+        "fp": 20,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "fastapi/applications.py\tfastapi/telemetry/_runtime.py"
+      ],
+      "graphExtra": [
+        "fastapi/routing.py\tfastapi/__init__.py",
+        "tests/main.py\tfastapi/security/http.py",
+        "tests/test_concurrency.py\tfastapi/types.py",
+        "tests/test_return_none_stringified_annotations.py\tfastapi/security/http.py",
+        "tests/test_tutorial/test_cookie_params/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_custom_request_and_route/test_tutorial001.py\tfastapi/middleware/gzip.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008.py\tfastapi/types.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008c.py\tfastapi/types.py",
+        "tests/test_tutorial/test_dependencies/test_tutorial008d.py\tfastapi/types.py",
+        "tests/test_tutorial/test_encoder/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_openapi_callbacks/test_tutorial001.py\tfastapi/types.py",
+        "tests/test_tutorial/test_python_types/test_tutorial008b.py\tfastapi/types.py",
+        "tests/test_tutorial/test_python_types/test_tutorial009_tutorial009b.py\tfastapi/types.py",
+        "tests/test_tutorial/test_security/test_tutorial004.py\tfastapi/types.py",
+        "tests/test_tutorial/test_security/test_tutorial005.py\tfastapi/types.py"
+      ]
+    },
+    {
+      "repo": "odysseus-dev/odysseus",
+      "kind": "python",
+      "before": "22f937c529b05c396419ee949dc73a95346ea047",
+      "after": "1a7fbc4f99cc9fd90c0d18c9aa5ca4776530e1eb",
+      "status": "scored",
+      "scope": 232,
+      "referenceEdges": 360,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 344,
+        "fp": 107,
+        "fn": 16
+      },
+      "exact": true,
+      "truncated": {
+        "files": 89,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "core/database.py\tcore/notes_markdown.py",
+        "mcp_servers/email_server.py\tcore/database.py",
+        "mcp_servers/email_server.py\troutes/email_helpers.py",
+        "routes/calendar_routes.py\troutes/prefs_routes.py",
+        "routes/chat_helpers.py\troutes/chat_routes.py",
+        "routes/chat_routes.py\troutes/email_routes.py",
+        "routes/cookbook_routes.py\tcore/atomic_io.py",
+        "routes/cookbook_routes.py\tservices/hwfit/hardware.py",
+        "routes/email/email_helpers.py\tcore/atomic_io.py",
+        "routes/email/email_routes.py\troutes/gallery/gallery_routes.py",
+        "routes/session_routes.py\tcore/middleware.py",
+        "routes/session_routes.py\troutes/chat_helpers.py",
+        "src/agent_tools/media_tools.py\tsrc/agent_tools/ocr_engine.py",
+        "src/agent_tools/web_tools.py\tservices/search/content.py",
+        "src/agent_tools/web_tools_prewave3.py\tservices/search/content.py"
+      ],
+      "graphExtra": [
+        "core/note_versions.py\tsrc/agent_runtime/authority.py",
+        "mcp_servers/email_server.py\troutes/email/__init__.py",
+        "routes/chat_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/chat_routes.py\tsrc/agent_runtime/runtime_selection.py",
+        "routes/codex_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/document/document_routes.py\troutes/email/__init__.py",
+        "routes/document/document_routes.py\tsrc/agent_tools/document_tools.py",
+        "routes/editor_agent_routes.py\tsrc/agent_tools/editor_tools.py",
+        "routes/email/email_helpers.py\troutes/email/__init__.py",
+        "routes/email/email_pollers.py\troutes/email/__init__.py",
+        "routes/email/email_routes.py\troutes/email/__init__.py",
+        "routes/model_routes.py\tsrc/agent_tools/__init__.py",
+        "routes/shell_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/skills_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/task/task_routes.py\tsrc/agent_runtime/authority.py"
+      ]
+    },
+    {
+      "repo": "odysseus-dev/odysseus",
+      "kind": "python",
+      "before": "28064263ff7401f98f2ae6b8b808fdcee755d9bb",
+      "after": "a65ec2bcba420f9295c3959742f915c095774353",
+      "status": "scored",
+      "scope": 229,
+      "referenceEdges": 334,
+      "referenceDrift": {
+        "added": 9,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 8,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1
+      },
+      "graph": {
+        "tp": 320,
+        "fp": 105,
+        "fn": 14
+      },
+      "exact": false,
+      "truncated": {
+        "files": 84,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [
+        "+ core/database.py\tcore/notes_markdown.py"
+      ],
+      "extra": [],
+      "graphMissed": [
+        "core/database.py\tcore/notes_markdown.py",
+        "mcp_servers/email_server.py\tcore/database.py",
+        "mcp_servers/email_server.py\troutes/email_helpers.py",
+        "routes/calendar_routes.py\troutes/prefs_routes.py",
+        "routes/chat_routes.py\troutes/email_routes.py",
+        "routes/cookbook_routes.py\tcore/atomic_io.py",
+        "routes/cookbook_routes.py\tservices/hwfit/hardware.py",
+        "routes/email/email_helpers.py\tcore/atomic_io.py",
+        "routes/email/email_routes.py\troutes/gallery/gallery_routes.py",
+        "routes/session_routes.py\tcore/middleware.py",
+        "src/agent_tools/media_tools.py\tsrc/agent_tools/ocr_engine.py",
+        "src/agent_tools/web_tools.py\tservices/search/content.py",
+        "src/agent_tools/web_tools_prewave3.py\tservices/search/content.py",
+        "src/agent_tools/web_tools_prewave3.py\tservices/youtube/youtube_handler.py"
+      ],
+      "graphExtra": [
+        "mcp_servers/email_server.py\troutes/email/__init__.py",
+        "routes/chat_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/chat_routes.py\tsrc/agent_runtime/runtime_selection.py",
+        "routes/codex_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/document/document_routes.py\troutes/email/__init__.py",
+        "routes/document/document_routes.py\tsrc/agent_tools/document_tools.py",
+        "routes/editor_agent_routes.py\tsrc/agent_tools/editor_tools.py",
+        "routes/email/email_helpers.py\troutes/email/__init__.py",
+        "routes/email/email_pollers.py\troutes/email/__init__.py",
+        "routes/email/email_routes.py\troutes/email/__init__.py",
+        "routes/model_routes.py\tsrc/agent_tools/__init__.py",
+        "routes/shell_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/skills_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/task/task_routes.py\tsrc/agent_runtime/authority.py",
+        "services/research/research_handler.py\tsrc/search/__init__.py"
+      ]
+    },
+    {
+      "repo": "odysseus-dev/odysseus",
+      "kind": "python",
+      "before": "9f335f97526d35e1d5b6232363188be1d340adfb",
+      "after": "9fdeb64a86be0aa7afcbdc701f3ca9954a724eff",
+      "status": "scored",
+      "scope": 227,
+      "referenceEdges": 325,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 312,
+        "fp": 105,
+        "fn": 13
+      },
+      "exact": true,
+      "truncated": {
+        "files": 83,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "mcp_servers/email_server.py\tcore/database.py",
+        "mcp_servers/email_server.py\troutes/email_helpers.py",
+        "routes/calendar_routes.py\troutes/prefs_routes.py",
+        "routes/chat_routes.py\troutes/email_routes.py",
+        "routes/cookbook_routes.py\tcore/atomic_io.py",
+        "routes/cookbook_routes.py\tservices/hwfit/hardware.py",
+        "routes/email/email_helpers.py\tcore/atomic_io.py",
+        "routes/email/email_routes.py\troutes/gallery/gallery_routes.py",
+        "routes/session_routes.py\tcore/middleware.py",
+        "src/agent_tools/media_tools.py\tsrc/agent_tools/ocr_engine.py",
+        "src/agent_tools/web_tools.py\tservices/search/content.py",
+        "src/agent_tools/web_tools_prewave3.py\tservices/search/content.py",
+        "src/agent_tools/web_tools_prewave3.py\tservices/youtube/youtube_handler.py"
+      ],
+      "graphExtra": [
+        "mcp_servers/email_server.py\troutes/email/__init__.py",
+        "routes/chat_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/chat_routes.py\tsrc/agent_runtime/runtime_selection.py",
+        "routes/codex_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/document/document_routes.py\troutes/email/__init__.py",
+        "routes/document/document_routes.py\tsrc/agent_tools/document_tools.py",
+        "routes/editor_agent_routes.py\tsrc/agent_tools/editor_tools.py",
+        "routes/email/email_helpers.py\troutes/email/__init__.py",
+        "routes/email/email_pollers.py\troutes/email/__init__.py",
+        "routes/email/email_routes.py\troutes/email/__init__.py",
+        "routes/model_routes.py\tsrc/agent_tools/__init__.py",
+        "routes/shell_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/skills_routes.py\tsrc/agent_runtime/authority.py",
+        "routes/task/task_routes.py\tsrc/agent_runtime/authority.py",
+        "services/research/research_handler.py\tsrc/search/__init__.py"
+      ]
+    },
+    {
+      "repo": "666ghj/MiroFish",
+      "kind": "python",
+      "before": "d64175943e0d9057d313f6acb081947f3f0d3f4d",
+      "after": "f0d487f3104743e195bdac1befbdf8bfd0ae3ce2",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "666ghj/MiroFish",
+      "kind": "python",
+      "before": "c81d62897543a633ee05c659db90ebe6c8930b0f",
+      "after": "407c391f35c89bcb9ac46c0e4ead14167f299bd1",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "666ghj/MiroFish",
+      "kind": "python",
+      "before": "dd7a646d6bda444bee0f4738f3d5b5db502a4cbe",
+      "after": "e4aa38dff249036872142b5bbaa6dd2534c6f39e",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "Z4nzu/hackingtool",
+      "kind": "python",
+      "before": "e3824c8a267dbd5dc05f44cc3ed87ef7b291909d",
+      "after": "be005ce3d52e8826d24bf0cb8107ee51918de178",
+      "status": "scored",
+      "scope": 79,
+      "referenceEdges": 194,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 194,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Z4nzu/hackingtool",
+      "kind": "python",
+      "before": "266153e3fc26d06425a4b744223c566377403d7f",
+      "after": "e3824c8a267dbd5dc05f44cc3ed87ef7b291909d",
+      "status": "scored",
+      "scope": 79,
+      "referenceEdges": 194,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 194,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Z4nzu/hackingtool",
+      "kind": "python",
+      "before": "3204c47556c1fc8ef25683691cc9c301dbd0fddc",
+      "after": "4a9c3d0075b7fe295986e0aaec49c09b4612d60b",
+      "status": "scored",
+      "scope": 79,
+      "referenceEdges": 194,
+      "referenceDrift": {
+        "added": 48,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 48,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 194,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "abi/screenshot-to-code",
+      "kind": "python",
+      "before": "ee4401afa8259f907764853c62619b795c388c29",
+      "after": "00db2b41284e1a8aca1a09525ff2631cf9463b04",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "abi/screenshot-to-code",
+      "kind": "python",
+      "before": "9937dae3b6c56c97e3dffce81f4cdc607b8d85c1",
+      "after": "18de719bb0ba09466c920de3096994fe3307de38",
+      "status": "unavailable",
+      "reason": "no Python packages with __init__.py"
+    },
+    {
+      "repo": "usestrix/strix",
+      "kind": "python",
+      "before": "f170822fc1917d747d4d28f2a69135163341d50e",
+      "after": "19989e905de0768bed9ba5fdd93d8daafa82168f",
+      "status": "scored",
+      "scope": 262,
+      "referenceEdges": 672,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 672,
+        "fp": 117,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "strix/agents/factory.py\tstrix/agents/__init__.py",
+        "strix/agents/factory.py\tstrix/core/agents.py",
+        "strix/agents/factory.py\tstrix/telemetry/logging.py",
+        "strix/agents/prompt.py\tstrix/telemetry/logging.py",
+        "strix/config/codex.py\tstrix/telemetry/logging.py",
+        "strix/config/loader.py\tstrix/telemetry/logging.py",
+        "strix/config/models.py\tstrix/agents/__init__.py",
+        "strix/config/models.py\tstrix/core/agents.py",
+        "strix/config/models.py\tstrix/telemetry/logging.py",
+        "strix/core/action_approval_files.py\tstrix/telemetry/logging.py",
+        "strix/core/action_approvals.py\tstrix/telemetry/logging.py",
+        "strix/core/agents.py\tstrix/telemetry/logging.py",
+        "strix/core/execution.py\tstrix/agents/__init__.py",
+        "strix/core/execution.py\tstrix/telemetry/logging.py",
+        "strix/core/hooks.py\tstrix/agents/__init__.py"
+      ]
+    },
+    {
+      "repo": "usestrix/strix",
+      "kind": "python",
+      "before": "c2fd0d7f9ca80f5a78bf7d4727a3f41fdfd32e4a",
+      "after": "ccef1bb83476a4329a3a226c1c4bde137139424d",
+      "status": "scored",
+      "scope": 262,
+      "referenceEdges": 672,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 672,
+        "fp": 117,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "strix/agents/factory.py\tstrix/agents/__init__.py",
+        "strix/agents/factory.py\tstrix/core/agents.py",
+        "strix/agents/factory.py\tstrix/telemetry/logging.py",
+        "strix/agents/prompt.py\tstrix/telemetry/logging.py",
+        "strix/config/codex.py\tstrix/telemetry/logging.py",
+        "strix/config/loader.py\tstrix/telemetry/logging.py",
+        "strix/config/models.py\tstrix/agents/__init__.py",
+        "strix/config/models.py\tstrix/core/agents.py",
+        "strix/config/models.py\tstrix/telemetry/logging.py",
+        "strix/core/action_approval_files.py\tstrix/telemetry/logging.py",
+        "strix/core/action_approvals.py\tstrix/telemetry/logging.py",
+        "strix/core/agents.py\tstrix/telemetry/logging.py",
+        "strix/core/execution.py\tstrix/agents/__init__.py",
+        "strix/core/execution.py\tstrix/telemetry/logging.py",
+        "strix/core/hooks.py\tstrix/agents/__init__.py"
+      ]
+    },
+    {
+      "repo": "usestrix/strix",
+      "kind": "python",
+      "before": "6ed21629b0b3c291f5c865a5a8e280ff74392cc9",
+      "after": "c2fd0d7f9ca80f5a78bf7d4727a3f41fdfd32e4a",
+      "status": "scored",
+      "scope": 262,
+      "referenceEdges": 672,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 672,
+        "fp": 117,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 5,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "strix/agents/factory.py\tstrix/agents/__init__.py",
+        "strix/agents/factory.py\tstrix/core/agents.py",
+        "strix/agents/factory.py\tstrix/telemetry/logging.py",
+        "strix/agents/prompt.py\tstrix/telemetry/logging.py",
+        "strix/config/codex.py\tstrix/telemetry/logging.py",
+        "strix/config/loader.py\tstrix/telemetry/logging.py",
+        "strix/config/models.py\tstrix/agents/__init__.py",
+        "strix/config/models.py\tstrix/core/agents.py",
+        "strix/config/models.py\tstrix/telemetry/logging.py",
+        "strix/core/action_approval_files.py\tstrix/telemetry/logging.py",
+        "strix/core/action_approvals.py\tstrix/telemetry/logging.py",
+        "strix/core/agents.py\tstrix/telemetry/logging.py",
+        "strix/core/execution.py\tstrix/agents/__init__.py",
+        "strix/core/execution.py\tstrix/telemetry/logging.py",
+        "strix/core/hooks.py\tstrix/agents/__init__.py"
+      ]
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "kind": "python",
+      "before": "bfb7d4ea0117db989036ba26d5dd43cc6220c52a",
+      "after": "71f598c57612d97a5dd27263568d5964d386b61c",
+      "status": "scored",
+      "scope": 433,
+      "referenceEdges": 68,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 68,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 32,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "kind": "python",
+      "before": "0fabb475a25fc58c03e09a0523b0c89e08a89664",
+      "after": "bfb7d4ea0117db989036ba26d5dd43cc6220c52a",
+      "status": "scored",
+      "scope": 433,
+      "referenceEdges": 68,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 68,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 32,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "TauricResearch/TradingAgents",
+      "kind": "typescript",
+      "before": "81501e0f108c9960f55f0f45b79cafa7857f2c0a",
+      "after": "121265d18d467ac717f7af99cb0d669c15d2e73c",
+      "status": "scored",
+      "scope": 174,
+      "referenceEdges": 675,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 675,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "OpenCut-app/OpenCut",
+      "kind": "typescript",
+      "before": "400f097becba5db0fbc305d5a65348cb81c20356",
+      "after": "e668010778568641babef2cc40be4703ae6916d6",
+      "status": "scored",
+      "scope": 66,
+      "referenceEdges": 86,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 80
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "apps/web/src/components/ui/accordion.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/alert-dialog.tsx\tapps/web/src/components/ui/button.tsx",
+        "apps/web/src/components/ui/alert-dialog.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/alert.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/aspect-ratio.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/avatar.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/badge.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/breadcrumb.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/button-group.tsx\tapps/web/src/components/ui/separator.tsx",
+        "apps/web/src/components/ui/button-group.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/button.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/calendar.tsx\tapps/web/src/components/ui/button.tsx",
+        "apps/web/src/components/ui/calendar.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/card.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/carousel.tsx\tapps/web/src/components/ui/button.tsx"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "OpenCut-app/OpenCut",
+      "kind": "typescript",
+      "before": "ccb67d9a952db94b76b4c44cfccffa1cb38126ff",
+      "after": "0f3ea7ef7f8fabdecd740cce1f7f91a39651beee",
+      "status": "scored",
+      "scope": 65,
+      "referenceEdges": 86,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 80
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "apps/web/src/components/ui/accordion.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/alert-dialog.tsx\tapps/web/src/components/ui/button.tsx",
+        "apps/web/src/components/ui/alert-dialog.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/alert.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/aspect-ratio.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/avatar.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/badge.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/breadcrumb.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/button-group.tsx\tapps/web/src/components/ui/separator.tsx",
+        "apps/web/src/components/ui/button-group.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/button.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/calendar.tsx\tapps/web/src/components/ui/button.tsx",
+        "apps/web/src/components/ui/calendar.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/card.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/carousel.tsx\tapps/web/src/components/ui/button.tsx"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "OpenCut-app/OpenCut",
+      "kind": "typescript",
+      "before": "3f2d5cfcaa708dc84d1920a69a98f395d01bd7dc",
+      "after": "446e68e65ee765d6d54dee8085d569009ff47a77",
+      "status": "scored",
+      "scope": 63,
+      "referenceEdges": 85,
+      "referenceDrift": {
+        "added": 4,
+        "removed": 3
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 6
+      },
+      "graph": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 80
+      },
+      "exact": false,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [
+        "+ apps/web/src/components/ui/aspect-ratio.tsx\tapps/web/src/lib/utils.ts",
+        "+ apps/web/src/components/ui/command.tsx\tapps/web/src/components/ui/input-group.tsx",
+        "+ apps/web/src/components/ui/menubar.tsx\tapps/web/src/components/ui/dropdown-menu.tsx",
+        "+ apps/web/src/components/ui/sheet.tsx\tapps/web/src/components/ui/button.tsx",
+        "- apps/web/src/routes/index.tsx\tapps/web/src/lib/progress/default.ts",
+        "- apps/web/src/routes/index.tsx\tapps/web/src/lib/progress/types.ts"
+      ],
+      "extra": [],
+      "graphMissed": [
+        "apps/web/src/components/ui/accordion.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/alert-dialog.tsx\tapps/web/src/components/ui/button.tsx",
+        "apps/web/src/components/ui/alert-dialog.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/alert.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/aspect-ratio.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/avatar.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/badge.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/breadcrumb.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/button-group.tsx\tapps/web/src/components/ui/separator.tsx",
+        "apps/web/src/components/ui/button-group.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/button.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/calendar.tsx\tapps/web/src/components/ui/button.tsx",
+        "apps/web/src/components/ui/calendar.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/card.tsx\tapps/web/src/lib/utils.ts",
+        "apps/web/src/components/ui/carousel.tsx\tapps/web/src/components/ui/button.tsx"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "kind": "typescript",
+      "before": "ec089ce10014c47f0dfa6108db18fa9c2c9fd12b",
+      "after": "21f18cb4c695893f644d29ec512edf9e4d41c9df",
+      "status": "scored",
+      "scope": 271,
+      "referenceEdges": 404,
+      "referenceDrift": {
+        "added": 7,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 7,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 404,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "kind": "typescript",
+      "before": "7f383a8e0f34f72b6eb519798633cea5c0769be6",
+      "after": "a1137b8e3be028baa193e4c03d396c6e78ec78ef",
+      "status": "scored",
+      "scope": 257,
+      "referenceEdges": 381,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 381,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "ChatGPTNextWeb/NextChat",
+      "kind": "typescript",
+      "before": "6e8ec477c3f0c5a60376e1f2c288abddaec8b40f",
+      "after": "53df54b4786c724e058f50b964846ec249044848",
+      "status": "scored",
+      "scope": 191,
+      "referenceEdges": 733,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 733,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "ChatGPTNextWeb/NextChat",
+      "kind": "typescript",
+      "before": "defdcdb55d850cd12c4c657eb83729fd66e215c0",
+      "after": "f3a9213835f7bf546078dc4b1a973b4afe1bcf69",
+      "status": "scored",
+      "scope": 189,
+      "referenceEdges": 731,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 731,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "ChatGPTNextWeb/NextChat",
+      "kind": "typescript",
+      "before": "defdcdb55d850cd12c4c657eb83729fd66e215c0",
+      "after": "a05bf276f3cb96c1f712b2f9cff02d2551a2168d",
+      "status": "scored",
+      "scope": 190,
+      "referenceEdges": 732,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 732,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "realworld-apps/realworld",
+      "kind": "typescript",
+      "before": "fcb98824ab60abee9c67aeba6a86feb4a39fab35",
+      "after": "077acadfef620af681090c336c68ae754a92a797",
+      "status": "scored",
+      "scope": 26,
+      "referenceEdges": 46,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 46,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "realworld-apps/realworld",
+      "kind": "typescript",
+      "before": "ad527b532578665c4b7b1c9389a78780c08afbf1",
+      "after": "8ad0a491f0b30bf5f7456174857b32e815b57177",
+      "status": "scored",
+      "scope": 26,
+      "referenceEdges": 46,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 46,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "realworld-apps/realworld",
+      "kind": "typescript",
+      "before": "b649a89616548220b026e8010dd0eae512ea129e",
+      "after": "ad527b532578665c4b7b1c9389a78780c08afbf1",
+      "status": "scored",
+      "scope": 26,
+      "referenceEdges": 44,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "Fission-AI/OpenSpec",
+      "kind": "typescript",
+      "before": "c56078dc268933df5675017d4f9628b1aee609dd",
+      "after": "bf31e0b5d18a225809daff8c65d2f081d5178c97",
+      "status": "scored",
+      "scope": 536,
+      "referenceEdges": 1497,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1497,
+        "fp": 19,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 12,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 1,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "website/app/api/search/route.ts\twebsite/lib/source.ts",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/components/mdx.tsx",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/lib/shared.ts",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/lib/source.ts",
+        "website/app/docs/layout.tsx\twebsite/lib/layout.shared.tsx",
+        "website/app/docs/layout.tsx\twebsite/lib/source.ts",
+        "website/app/layout.tsx\twebsite/components/provider.tsx",
+        "website/app/layout.tsx\twebsite/lib/shared.ts",
+        "website/app/llms-full.txt/route.ts\twebsite/lib/source.ts",
+        "website/app/llms.mdx/docs/[[...slug]]/route.ts\twebsite/lib/source.ts",
+        "website/app/llms.txt/route.ts\twebsite/lib/source.ts",
+        "website/app/og/docs/[...slug]/route.tsx\twebsite/lib/shared.ts",
+        "website/app/og/docs/[...slug]/route.tsx\twebsite/lib/source.ts",
+        "website/app/robots.ts\twebsite/lib/shared.ts",
+        "website/app/sitemap.ts\twebsite/lib/shared.ts"
+      ]
+    },
+    {
+      "repo": "Fission-AI/OpenSpec",
+      "kind": "typescript",
+      "before": "cd541a0ca084522f178e95e18ba250b21fb3a7f7",
+      "after": "c56078dc268933df5675017d4f9628b1aee609dd",
+      "status": "scored",
+      "scope": 536,
+      "referenceEdges": 1496,
+      "referenceDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1496,
+        "fp": 19,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 12,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 1,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "website/app/api/search/route.ts\twebsite/lib/source.ts",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/components/mdx.tsx",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/lib/shared.ts",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/lib/source.ts",
+        "website/app/docs/layout.tsx\twebsite/lib/layout.shared.tsx",
+        "website/app/docs/layout.tsx\twebsite/lib/source.ts",
+        "website/app/layout.tsx\twebsite/components/provider.tsx",
+        "website/app/layout.tsx\twebsite/lib/shared.ts",
+        "website/app/llms-full.txt/route.ts\twebsite/lib/source.ts",
+        "website/app/llms.mdx/docs/[[...slug]]/route.ts\twebsite/lib/source.ts",
+        "website/app/llms.txt/route.ts\twebsite/lib/source.ts",
+        "website/app/og/docs/[...slug]/route.tsx\twebsite/lib/shared.ts",
+        "website/app/og/docs/[...slug]/route.tsx\twebsite/lib/source.ts",
+        "website/app/robots.ts\twebsite/lib/shared.ts",
+        "website/app/sitemap.ts\twebsite/lib/shared.ts"
+      ]
+    },
+    {
+      "repo": "Fission-AI/OpenSpec",
+      "kind": "typescript",
+      "before": "dff0188f8bfb526cd19390331fc3dfb10381fb88",
+      "after": "cd541a0ca084522f178e95e18ba250b21fb3a7f7",
+      "status": "scored",
+      "scope": 535,
+      "referenceEdges": 1492,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1492,
+        "fp": 19,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 12,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 1,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "website/app/api/search/route.ts\twebsite/lib/source.ts",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/components/mdx.tsx",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/lib/shared.ts",
+        "website/app/docs/[[...slug]]/page.tsx\twebsite/lib/source.ts",
+        "website/app/docs/layout.tsx\twebsite/lib/layout.shared.tsx",
+        "website/app/docs/layout.tsx\twebsite/lib/source.ts",
+        "website/app/layout.tsx\twebsite/components/provider.tsx",
+        "website/app/layout.tsx\twebsite/lib/shared.ts",
+        "website/app/llms-full.txt/route.ts\twebsite/lib/source.ts",
+        "website/app/llms.mdx/docs/[[...slug]]/route.ts\twebsite/lib/source.ts",
+        "website/app/llms.txt/route.ts\twebsite/lib/source.ts",
+        "website/app/og/docs/[...slug]/route.tsx\twebsite/lib/shared.ts",
+        "website/app/og/docs/[...slug]/route.tsx\twebsite/lib/source.ts",
+        "website/app/robots.ts\twebsite/lib/shared.ts",
+        "website/app/sitemap.ts\twebsite/lib/shared.ts"
+      ]
+    },
+    {
+      "repo": "upstash/context7",
+      "kind": "typescript",
+      "before": "aa4831d8313ffc1c58786fd33be811b8d215ad31",
+      "after": "17839096a0efe61b4b8a88cc20a8147784234cfa",
+      "status": "scored",
+      "scope": 217,
+      "referenceEdges": 357,
+      "referenceDrift": {
+        "added": 11,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 11,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 357,
+        "fp": 39,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 3,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "packages/sdk/src/client.test.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/commands/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/commands/types.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/command.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/commands/command.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/get-context/index.test.ts\tpackages/sdk/src/utils/test-utils.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/commands/command.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/commands/types.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/utils/format.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/utils/test-utils.ts"
+      ]
+    },
+    {
+      "repo": "upstash/context7",
+      "kind": "typescript",
+      "before": "f65b49389be58035d302d854a744f0fd329a1579",
+      "after": "e78d1e494a1393fa6da1a4cdc8edd955de495b90",
+      "status": "scored",
+      "scope": 215,
+      "referenceEdges": 346,
+      "referenceDrift": {
+        "added": 5,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 5,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 346,
+        "fp": 39,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 3,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "packages/sdk/src/client.test.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/commands/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/commands/types.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/command.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/commands/command.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/get-context/index.test.ts\tpackages/sdk/src/utils/test-utils.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/commands/command.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/commands/types.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/utils/format.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/utils/test-utils.ts"
+      ]
+    },
+    {
+      "repo": "upstash/context7",
+      "kind": "typescript",
+      "before": "42da8fc086c52382764b5e28d3424cb4586a3e29",
+      "after": "4c98769fea0403bf5f22865320b0783e8cae1fd5",
+      "status": "scored",
+      "scope": 214,
+      "referenceEdges": 341,
+      "referenceDrift": {
+        "added": 20,
+        "removed": 4
+      },
+      "fixmapDrift": {
+        "added": 20,
+        "removed": 4
+      },
+      "drift": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 341,
+        "fp": 39,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 3,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "packages/sdk/src/client.test.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/commands/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/commands/types.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/client.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/command.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/commands/command.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/get-context/index.test.ts\tpackages/sdk/src/utils/test-utils.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/commands/command.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/commands/types.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/get-context/index.ts\tpackages/sdk/src/utils/format.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/error/index.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/http/index.ts",
+        "packages/sdk/src/commands/search-library/index.test.ts\tpackages/sdk/src/utils/test-utils.ts"
+      ]
+    },
+    {
+      "repo": "sansan0/TrendRadar",
+      "kind": "typescript",
+      "before": "d56f408caecd979283d879dbe809267c10e503d1",
+      "after": "02a448c20f7bb029b68781bbc66396110a6ec9b9",
+      "status": "scored",
+      "scope": 88,
+      "referenceEdges": 117,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 117,
+        "fp": 281,
+        "fn": 0
+      },
+      "exact": false,
+      "truncated": {
+        "files": 19,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/layout/CommandPalette.tsx"
+      ],
+      "graphMissed": [],
+      "graphExtra": [
+        "editor/src/App.tsx\teditor/src/components/guided/GuidedSectionOutline.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/CommandPalette.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/ProFilePanel.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/SideNav.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/SourceDrawer.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/TopNavBar.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ExportCenterDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ImportSyncDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ReportPreviewPanel.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/VersionsDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/AiSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/FilterSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/OnboardingSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/PushScheduleSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/ReportSection.tsx"
+      ]
+    },
+    {
+      "repo": "sansan0/TrendRadar",
+      "kind": "typescript",
+      "before": "c58803ce5876909935bc6357178ec2a659224952",
+      "after": "30735503c3c3bedc25d0d17a9c1c3f3e2af64b42",
+      "status": "scored",
+      "scope": 87,
+      "referenceEdges": 116,
+      "referenceDrift": {
+        "added": 34,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 56,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 34,
+        "fp": 22,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 116,
+        "fp": 280,
+        "fn": 0
+      },
+      "exact": false,
+      "truncated": {
+        "files": 19,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/App.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/guided/GuidedSectionOutline.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/guided/GuidedTrialFiles.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/layout/ProFilePanel.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/layout/SideNav.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/layout/SourceDrawer.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/layout/TopNavBar.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/modals/ChangesDialog.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/modals/ExportCenterDialog.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/modals/ImportSyncDialog.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/modals/ReportPreviewPanel.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/sections/AiSection.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/sections/FilterSection.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/sections/OnboardingSection.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/sections/PushScheduleSection.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/sections/ReportSection.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/sections/SourcesSection.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/sections/StorageSystemSection.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/components/ui/primitives.tsx",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/lib/defaults.ts",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/lib/presets.ts",
+        "+ editor/src/__tests__/editor-integration.test.tsx\teditor/src/store/editor-store.tsx"
+      ],
+      "graphMissed": [],
+      "graphExtra": [
+        "editor/src/App.tsx\teditor/src/components/guided/GuidedSectionOutline.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/CommandPalette.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/ProFilePanel.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/SideNav.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/SourceDrawer.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/TopNavBar.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ExportCenterDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ImportSyncDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ReportPreviewPanel.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/VersionsDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/AiSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/FilterSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/OnboardingSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/PushScheduleSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/ReportSection.tsx"
+      ]
+    },
+    {
+      "repo": "sansan0/TrendRadar",
+      "kind": "typescript",
+      "before": "d2d72503d8c5c71cda03fdbe143fe7ff853cbe55",
+      "after": "c58803ce5876909935bc6357178ec2a659224952",
+      "status": "scored",
+      "scope": 73,
+      "referenceEdges": 82,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 92,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 91,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 82,
+        "fp": 258,
+        "fn": 0
+      },
+      "exact": false,
+      "truncated": {
+        "files": 18,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [
+        "+ editor/src/App.tsx\teditor/src/components/guided/GuidedSectionOutline.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/layout/CommandPalette.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/layout/ProFilePanel.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/layout/SideNav.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/layout/SourceDrawer.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/layout/TopNavBar.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/modals/ExportCenterDialog.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/modals/ImportSyncDialog.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/modals/ReportPreviewPanel.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/modals/VersionsDialog.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/sections/AiSection.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/sections/FilterSection.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/sections/OnboardingSection.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/sections/PushScheduleSection.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/sections/ReportSection.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/sections/SourcesSection.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/sections/StorageSystemSection.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/shared/SharedControls.tsx",
+        "+ editor/src/App.tsx\teditor/src/components/ui/primitives.tsx",
+        "+ editor/src/App.tsx\teditor/src/i18n/index.ts",
+        "+ editor/src/App.tsx\teditor/src/lib/types.ts",
+        "+ editor/src/App.tsx\teditor/src/lib/utils.ts",
+        "+ editor/src/App.tsx\teditor/src/store/editor-store.tsx",
+        "+ editor/src/components/layout/CommandPalette.tsx\teditor/src/components/ui/primitives.tsx",
+        "+ editor/src/components/layout/CommandPalette.tsx\teditor/src/i18n/index.ts",
+        "+ editor/src/components/layout/CommandPalette.tsx\teditor/src/lib/pro-navigation.ts",
+        "+ editor/src/components/layout/CommandPalette.tsx\teditor/src/lib/types.ts",
+        "+ editor/src/components/layout/CommandPalette.tsx\teditor/src/lib/utils.ts",
+        "+ editor/src/components/layout/CommandPalette.tsx\teditor/src/store/editor-store.tsx",
+        "+ editor/src/components/layout/ConfigMenuPopover.tsx\teditor/src/components/ui/primitives.tsx",
+        "+ editor/src/components/layout/ConfigMenuPopover.tsx\teditor/src/i18n/index.ts",
+        "+ editor/src/components/layout/ConfigMenuPopover.tsx\teditor/src/lib/utils.ts",
+        "+ editor/src/components/layout/ConfigMenuPopover.tsx\teditor/src/store/editor-store.tsx",
+        "+ editor/src/components/layout/LanguageMenuPopover.tsx\teditor/src/components/ui/primitives.tsx",
+        "+ editor/src/components/layout/LanguageMenuPopover.tsx\teditor/src/i18n/index.ts",
+        "+ editor/src/components/layout/LanguageMenuPopover.tsx\teditor/src/lib/types.ts",
+        "+ editor/src/components/layout/LanguageMenuPopover.tsx\teditor/src/lib/utils.ts",
+        "+ editor/src/components/layout/LanguageMenuPopover.tsx\teditor/src/store/editor-store.tsx",
+        "+ editor/src/components/layout/ProFilePanel.tsx\teditor/src/components/sections/ProTextFields.tsx",
+        "+ editor/src/components/layout/ProFilePanel.tsx\teditor/src/components/sections/ProYamlFields.tsx"
+      ],
+      "graphMissed": [],
+      "graphExtra": [
+        "editor/src/App.tsx\teditor/src/components/guided/GuidedSectionOutline.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/CommandPalette.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/ProFilePanel.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/SideNav.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/SourceDrawer.tsx",
+        "editor/src/App.tsx\teditor/src/components/layout/TopNavBar.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ExportCenterDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ImportSyncDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/ReportPreviewPanel.tsx",
+        "editor/src/App.tsx\teditor/src/components/modals/VersionsDialog.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/AiSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/FilterSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/OnboardingSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/PushScheduleSection.tsx",
+        "editor/src/App.tsx\teditor/src/components/sections/ReportSection.tsx"
+      ]
+    },
+    {
+      "repo": "socketio/socket.io",
+      "kind": "typescript",
+      "before": "19a6932ebcfa7932c92f76975c283b8723fbc0a3",
+      "after": "0e247793ee17f8461a5c542c4f904a628150d30b",
+      "status": "scored",
+      "scope": 378,
+      "referenceEdges": 313,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 312,
+        "fp": 4,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 12,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "packages/socket.io/test/support/util.ts\tpackages/socket.io/test/support/expectjs.d.ts"
+      ],
+      "graphExtra": [
+        "examples/basic-crud-application/vue-client/src/App.vue\texamples/basic-crud-application/vue-client/src/socket.js",
+        "examples/basic-crud-application/vue-client/src/App.vue\texamples/basic-crud-application/vue-client/src/stores/todo.js",
+        "examples/basic-crud-application/vue-client/src/stores/todo.js\texamples/basic-crud-application/vue-client/src/socket.js",
+        "examples/private-messaging/src/App.vue\texamples/private-messaging/src/socket.js"
+      ]
+    },
+    {
+      "repo": "socketio/socket.io",
+      "kind": "typescript",
+      "before": "ced7dfdef2408e1cd078e6f8bb408e024cffc21b",
+      "after": "03945df6b750dfa6379305ef29ea4235a424ca47",
+      "status": "scored",
+      "scope": 375,
+      "referenceEdges": 307,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 306,
+        "fp": 4,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 12,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "packages/socket.io/test/support/util.ts\tpackages/socket.io/test/support/expectjs.d.ts"
+      ],
+      "graphExtra": [
+        "examples/basic-crud-application/vue-client/src/App.vue\texamples/basic-crud-application/vue-client/src/socket.js",
+        "examples/basic-crud-application/vue-client/src/App.vue\texamples/basic-crud-application/vue-client/src/stores/todo.js",
+        "examples/basic-crud-application/vue-client/src/stores/todo.js\texamples/basic-crud-application/vue-client/src/socket.js",
+        "examples/private-messaging/src/App.vue\texamples/private-messaging/src/socket.js"
+      ]
+    },
+    {
+      "repo": "socketio/socket.io",
+      "kind": "typescript",
+      "before": "0109787bca5bddaecf0295263656009b9a18ff95",
+      "after": "ced7dfdef2408e1cd078e6f8bb408e024cffc21b",
+      "status": "scored",
+      "scope": 374,
+      "referenceEdges": 307,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 306,
+        "fp": 4,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 12,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "packages/socket.io/test/support/util.ts\tpackages/socket.io/test/support/expectjs.d.ts"
+      ],
+      "graphExtra": [
+        "examples/basic-crud-application/vue-client/src/App.vue\texamples/basic-crud-application/vue-client/src/socket.js",
+        "examples/basic-crud-application/vue-client/src/App.vue\texamples/basic-crud-application/vue-client/src/stores/todo.js",
+        "examples/basic-crud-application/vue-client/src/stores/todo.js\texamples/basic-crud-application/vue-client/src/socket.js",
+        "examples/private-messaging/src/App.vue\texamples/private-messaging/src/socket.js"
+      ]
+    },
+    {
+      "repo": "reduxjs/redux",
+      "kind": "typescript",
+      "before": "5a612d3b3b1d19b0f6e6c1df01f7626eb7f9e863",
+      "after": "c2a2c0eda4591963abf30474c373c09c9596b21e",
+      "status": "scored",
+      "scope": 139,
+      "referenceEdges": 167,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 163,
+        "fp": 0,
+        "fn": 4
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 6,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "test/utils/formatProdErrorMessage.spec.ts\tsrc/utils/formatProdErrorMessage.ts",
+        "test/utils/isAction.spec.ts\tsrc/utils/isAction.ts",
+        "test/utils/isPlainObject.spec.ts\tsrc/utils/isPlainObject.ts",
+        "test/utils/warning.spec.ts\tsrc/utils/warning.ts"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "reduxjs/redux",
+      "kind": "typescript",
+      "before": "4fabc718a86a3db41c219528d1a45f0ffacbf5f2",
+      "after": "dd19b0a12525e010a7d525897eb0ed20854d121d",
+      "status": "scored",
+      "scope": 142,
+      "referenceEdges": 167,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 163,
+        "fp": 0,
+        "fn": 4
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 6,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "test/utils/formatProdErrorMessage.spec.ts\tsrc/utils/formatProdErrorMessage.ts",
+        "test/utils/isAction.spec.ts\tsrc/utils/isAction.ts",
+        "test/utils/isPlainObject.spec.ts\tsrc/utils/isPlainObject.ts",
+        "test/utils/warning.spec.ts\tsrc/utils/warning.ts"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "reduxjs/redux",
+      "kind": "typescript",
+      "before": "b396de8169683ec41bef74e274262f54579edbd9",
+      "after": "4fabc718a86a3db41c219528d1a45f0ffacbf5f2",
+      "status": "scored",
+      "scope": 140,
+      "referenceEdges": 167,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 163,
+        "fp": 0,
+        "fn": 4
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 6,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "test/utils/formatProdErrorMessage.spec.ts\tsrc/utils/formatProdErrorMessage.ts",
+        "test/utils/isAction.spec.ts\tsrc/utils/isAction.ts",
+        "test/utils/isPlainObject.spec.ts\tsrc/utils/isPlainObject.ts",
+        "test/utils/warning.spec.ts\tsrc/utils/warning.ts"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "tashfeenahmed/freellmapi",
+      "kind": "typescript",
+      "before": "322fba953c901a38022382f4fd7adfe2e603070c",
+      "after": "2d5b416c31e823c6280e115514f087e289448b02",
+      "status": "scored",
+      "scope": 1117,
+      "referenceEdges": 3067,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 3061,
+        "fp": 690,
+        "fn": 6
+      },
+      "exact": true,
+      "truncated": {
+        "files": 15,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 57,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "desktop/src/main.ts\tdesktop/src/server.d.mts",
+        "desktop/src/stats.ts\tdesktop/src/server.d.mts",
+        "server/src/services/model-groups.ts\tserver/src/db/index.ts",
+        "server/src/services/model-groups.ts\tserver/src/lib/endpoint-scope.ts",
+        "server/src/services/quirks.ts\tserver/src/db/index.ts",
+        "server/src/services/quirks.ts\tserver/src/db/types.ts"
+      ],
+      "graphExtra": [
+        "client/src/App.tsx\tclient/src/components/auth-gate.tsx",
+        "client/src/App.tsx\tclient/src/components/command-palette-state.ts",
+        "client/src/App.tsx\tclient/src/components/command-palette.tsx",
+        "client/src/App.tsx\tclient/src/components/error-boundary.tsx",
+        "client/src/App.tsx\tclient/src/components/new-build-prompt.tsx",
+        "client/src/App.tsx\tclient/src/components/settings-dialog.tsx",
+        "client/src/App.tsx\tclient/src/components/toaster.tsx",
+        "client/src/App.tsx\tclient/src/components/ui/button.tsx",
+        "client/src/App.tsx\tclient/src/components/ui/dropdown-menu.tsx",
+        "client/src/App.tsx\tclient/src/components/update-reminder.tsx",
+        "client/src/App.tsx\tclient/src/components/updates-dialog.tsx",
+        "client/src/App.tsx\tclient/src/hooks/use-premium.ts",
+        "client/src/App.tsx\tclient/src/i18n/index.ts",
+        "client/src/App.tsx\tclient/src/lib/api.ts",
+        "client/src/App.tsx\tclient/src/lib/toast.ts"
+      ]
+    },
+    {
+      "repo": "tashfeenahmed/freellmapi",
+      "kind": "typescript",
+      "before": "144f54bf429559c8e5ef704a77cb85eca12788f2",
+      "after": "20d3c58e014a87f255bf0da4a9ed5414c3d2febb",
+      "status": "scored",
+      "scope": 1116,
+      "referenceEdges": 3065,
+      "referenceDrift": {
+        "added": 12,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 15,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 12,
+        "fp": 3,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 3059,
+        "fp": 690,
+        "fn": 6
+      },
+      "exact": false,
+      "truncated": {
+        "files": 15,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 57,
+      "missed": [],
+      "extra": [
+        "+ client/src/components/keys/key-check-notice.test.tsx\tclient/src/i18n/index.ts",
+        "+ client/src/components/keys/key-check-notice.test.tsx\tclient/src/i18n/locale-config.ts",
+        "+ client/src/components/keys/key-check-notice.tsx\tclient/src/i18n/index.ts"
+      ],
+      "graphMissed": [
+        "desktop/src/main.ts\tdesktop/src/server.d.mts",
+        "desktop/src/stats.ts\tdesktop/src/server.d.mts",
+        "server/src/services/model-groups.ts\tserver/src/db/index.ts",
+        "server/src/services/model-groups.ts\tserver/src/lib/endpoint-scope.ts",
+        "server/src/services/quirks.ts\tserver/src/db/index.ts",
+        "server/src/services/quirks.ts\tserver/src/db/types.ts"
+      ],
+      "graphExtra": [
+        "client/src/App.tsx\tclient/src/components/auth-gate.tsx",
+        "client/src/App.tsx\tclient/src/components/command-palette-state.ts",
+        "client/src/App.tsx\tclient/src/components/command-palette.tsx",
+        "client/src/App.tsx\tclient/src/components/error-boundary.tsx",
+        "client/src/App.tsx\tclient/src/components/new-build-prompt.tsx",
+        "client/src/App.tsx\tclient/src/components/settings-dialog.tsx",
+        "client/src/App.tsx\tclient/src/components/toaster.tsx",
+        "client/src/App.tsx\tclient/src/components/ui/button.tsx",
+        "client/src/App.tsx\tclient/src/components/ui/dropdown-menu.tsx",
+        "client/src/App.tsx\tclient/src/components/update-reminder.tsx",
+        "client/src/App.tsx\tclient/src/components/updates-dialog.tsx",
+        "client/src/App.tsx\tclient/src/hooks/use-premium.ts",
+        "client/src/App.tsx\tclient/src/i18n/index.ts",
+        "client/src/App.tsx\tclient/src/lib/api.ts",
+        "client/src/App.tsx\tclient/src/lib/toast.ts"
+      ]
+    },
+    {
+      "repo": "tashfeenahmed/freellmapi",
+      "kind": "typescript",
+      "before": "6f583db8a7050f09e85dd94b3654bde942a8fe44",
+      "after": "32b427c0f77348d41c161edf5f5976745713c47c",
+      "status": "scored",
+      "scope": 1112,
+      "referenceEdges": 3053,
+      "referenceDrift": {
+        "added": 11,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 11,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 3047,
+        "fp": 687,
+        "fn": 6
+      },
+      "exact": true,
+      "truncated": {
+        "files": 15,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 55,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "desktop/src/main.ts\tdesktop/src/server.d.mts",
+        "desktop/src/stats.ts\tdesktop/src/server.d.mts",
+        "server/src/services/model-groups.ts\tserver/src/db/index.ts",
+        "server/src/services/model-groups.ts\tserver/src/lib/endpoint-scope.ts",
+        "server/src/services/quirks.ts\tserver/src/db/index.ts",
+        "server/src/services/quirks.ts\tserver/src/db/types.ts"
+      ],
+      "graphExtra": [
+        "client/src/App.tsx\tclient/src/components/auth-gate.tsx",
+        "client/src/App.tsx\tclient/src/components/command-palette-state.ts",
+        "client/src/App.tsx\tclient/src/components/command-palette.tsx",
+        "client/src/App.tsx\tclient/src/components/error-boundary.tsx",
+        "client/src/App.tsx\tclient/src/components/new-build-prompt.tsx",
+        "client/src/App.tsx\tclient/src/components/settings-dialog.tsx",
+        "client/src/App.tsx\tclient/src/components/toaster.tsx",
+        "client/src/App.tsx\tclient/src/components/ui/button.tsx",
+        "client/src/App.tsx\tclient/src/components/ui/dropdown-menu.tsx",
+        "client/src/App.tsx\tclient/src/components/update-reminder.tsx",
+        "client/src/App.tsx\tclient/src/components/updates-dialog.tsx",
+        "client/src/App.tsx\tclient/src/hooks/use-premium.ts",
+        "client/src/App.tsx\tclient/src/i18n/index.ts",
+        "client/src/App.tsx\tclient/src/lib/api.ts",
+        "client/src/App.tsx\tclient/src/lib/toast.ts"
+      ]
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "kind": "typescript",
+      "before": "3c403591a7011c1371c6f584a1d1c213a75c4746",
+      "after": "597b029dc9f1c1bbb48b71dc3d8abf25efec6f8c",
+      "status": "scored",
+      "scope": 311,
+      "referenceEdges": 977,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 977,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "kind": "typescript",
+      "before": "50f5b2e11ad6bf2b93fc284819067b37616342fd",
+      "after": "41a236c3b0933698c6994df96a1ba44c494dfb7e",
+      "status": "scored",
+      "scope": 311,
+      "referenceEdges": 977,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 977,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "kind": "typescript",
+      "before": "aacf611faf0d329f3c49e4a1f9828864a5c13752",
+      "after": "81dc4792e6db5f256dd748a69ee56a58857f5f4d",
+      "status": "scored",
+      "scope": 311,
+      "referenceEdges": 976,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 976,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 8,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "remix-run/react-router",
+      "kind": "typescript",
+      "before": "1afdc718267e515178869f837d6e52ba110d072e",
+      "after": "3ca58125e373080b0ceee305c5f363017f207e43",
+      "status": "scored",
+      "scope": 765,
+      "referenceEdges": 1251,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1250,
+        "fp": 46,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 24,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 260,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "packages/react-router-dev/cli/commands.ts\tpackages/react-router-dev/development-condition-enabled/false.mjs"
+      ],
+      "graphExtra": [
+        "packages/react-router/__tests__/Route-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Router-basename-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Router-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Routes-location-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Routes-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/absolute-path-matching-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/createRoutesFromChildren-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/data-router-context-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-params-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-splat-matching-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-warning-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/dom/dom-export-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/generatePath-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/index-routes-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/layout-routes-test.tsx\tpackages/react-router/index.ts"
+      ]
+    },
+    {
+      "repo": "remix-run/react-router",
+      "kind": "typescript",
+      "before": "28febe07661be62b5b4e5fc47f848baf03bf0d18",
+      "after": "1afdc718267e515178869f837d6e52ba110d072e",
+      "status": "scored",
+      "scope": 764,
+      "referenceEdges": 1250,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1249,
+        "fp": 46,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 24,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 260,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "packages/react-router-dev/cli/commands.ts\tpackages/react-router-dev/development-condition-enabled/false.mjs"
+      ],
+      "graphExtra": [
+        "packages/react-router/__tests__/Route-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Router-basename-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Router-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Routes-location-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Routes-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/absolute-path-matching-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/createRoutesFromChildren-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/data-router-context-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-params-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-splat-matching-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-warning-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/dom/dom-export-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/generatePath-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/index-routes-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/layout-routes-test.tsx\tpackages/react-router/index.ts"
+      ]
+    },
+    {
+      "repo": "remix-run/react-router",
+      "kind": "typescript",
+      "before": "b1718f4865e9d932f122d736653e6b963fc9757f",
+      "after": "f6ec552451b44caaa0a56b63b86aeefe4b4e1b78",
+      "status": "scored",
+      "scope": 764,
+      "referenceEdges": 1249,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 1248,
+        "fp": 46,
+        "fn": 1
+      },
+      "exact": true,
+      "truncated": {
+        "files": 24,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 260,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "packages/react-router-dev/cli/commands.ts\tpackages/react-router-dev/development-condition-enabled/false.mjs"
+      ],
+      "graphExtra": [
+        "packages/react-router/__tests__/Route-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Router-basename-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Router-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Routes-location-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/Routes-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/absolute-path-matching-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/createRoutesFromChildren-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/data-router-context-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-params-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-splat-matching-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/descendant-routes-warning-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/dom/dom-export-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/generatePath-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/index-routes-test.tsx\tpackages/react-router/index.ts",
+        "packages/react-router/__tests__/layout-routes-test.tsx\tpackages/react-router/index.ts"
+      ]
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "kind": "javascript",
+      "before": "6f1c2bfff0c837d268929a7c4e490918eb4fab29",
+      "after": "ca88b4f377fd94f780ac9035808dc4dc54e7a9cf",
+      "status": "scored",
+      "scope": 53,
+      "referenceEdges": 41,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 41,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 2,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "kind": "javascript",
+      "before": "84740e3d344b69b4a133201fa519eb37a62a2b2a",
+      "after": "df9e89941d50419fd5bcf1de41e28097f1db49b2",
+      "status": "scored",
+      "scope": 51,
+      "referenceEdges": 39,
+      "referenceDrift": {
+        "added": 9,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 9,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 2,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "kind": "javascript",
+      "before": "70d0065eed666a96534217880aeb066695eed0ce",
+      "after": "11adca68ec928a58730761bcde125a8834a2f11c",
+      "status": "scored",
+      "scope": 45,
+      "referenceEdges": 30,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 2,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "kind": "javascript",
+      "before": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "after": "701e2cbaa028ec09c45c66ce819200a27fe039cb",
+      "status": "scored",
+      "scope": 43,
+      "referenceEdges": 17,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "kind": "javascript",
+      "before": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+      "after": "9f17476d0b2e97aba4552637629c0757cf5f74a2",
+      "status": "scored",
+      "scope": 41,
+      "referenceEdges": 16,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "louislam/uptime-kuma",
+      "kind": "javascript",
+      "before": "dcc55dcbd7edbad28a79accd019fdf0b95ec8c37",
+      "after": "d35c3fafa1da1fe42d86de55e60632255fd9a225",
+      "status": "unavailable",
+      "reason": "dependency-cruiser failed: ERROR: error TS18002: The 'files' list in config file '/tmp/fixmap-arch-eval-aoi1y8/tsconfig.json' is empty."
+    },
+    {
+      "repo": "louislam/uptime-kuma",
+      "kind": "javascript",
+      "before": "8c079b8d4fb287816ddb02792c2a7fe12a5d5323",
+      "after": "3afce7210a36d99280435db352c05a70d001d5d3",
+      "status": "unavailable",
+      "reason": "dependency-cruiser failed: ERROR: error TS18002: The 'files' list in config file '/tmp/fixmap-arch-eval-aoi1y8/tsconfig.json' is empty."
+    },
+    {
+      "repo": "louislam/uptime-kuma",
+      "kind": "javascript",
+      "before": "00be64c07243dd7485800640b9a85eff91ed3185",
+      "after": "8c079b8d4fb287816ddb02792c2a7fe12a5d5323",
+      "status": "unavailable",
+      "reason": "dependency-cruiser failed: ERROR: error TS18002: The 'files' list in config file '/tmp/fixmap-arch-eval-aoi1y8/tsconfig.json' is empty."
+    },
+    {
+      "repo": "cloudflare/security-audit-skill",
+      "kind": "javascript",
+      "before": "8bac42001ddd90a4dcd8d5a5045199283a8eba75",
+      "after": "158eb448038e65f05bc5f2ba36c7e981e6890cea",
+      "status": "scored",
+      "scope": 4,
+      "referenceEdges": 3,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "anuraghazra/github-readme-stats",
+      "kind": "javascript",
+      "before": "f5de29fa6738724db250a8ac245c4d09bbd5ec18",
+      "after": "a11169e2f1b51165c012fb0429beda20ac8b93f9",
+      "status": "scored",
+      "scope": 84,
+      "referenceEdges": 208,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 4
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 4
+      },
+      "drift": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 208,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "anuraghazra/github-readme-stats",
+      "kind": "javascript",
+      "before": "a72d88fd540ee1175aae750669541a1913eb8432",
+      "after": "f5de29fa6738724db250a8ac245c4d09bbd5ec18",
+      "status": "scored",
+      "scope": 85,
+      "referenceEdges": 211,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 211,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "anuraghazra/github-readme-stats",
+      "kind": "javascript",
+      "before": "af1d8cad6f74ae8449d96647b440f5c8cc2d621a",
+      "after": "b240a06e7bbd2a861b45a51d9ad95d1563a147c0",
+      "status": "scored",
+      "scope": 84,
+      "referenceEdges": 211,
+      "referenceDrift": {
+        "added": 7,
+        "removed": 2
+      },
+      "fixmapDrift": {
+        "added": 7,
+        "removed": 2
+      },
+      "drift": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 211,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "expressjs/express",
+      "kind": "javascript",
+      "before": "0dee2c52c7c873498f8ed7d8ee4ddd0a04d3ada8",
+      "after": "1c6f1b0fe4000977b9a7b4f34097e4d527dd9824",
+      "status": "scored",
+      "scope": 142,
+      "referenceEdges": 154,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 96
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "examples/auth/index.js\tindex.js",
+        "examples/content-negotiation/index.js\tindex.js",
+        "examples/cookie-sessions/index.js\tindex.js",
+        "examples/cookies/index.js\tindex.js",
+        "examples/downloads/index.js\tindex.js",
+        "examples/ejs/index.js\tindex.js",
+        "examples/error-pages/index.js\tindex.js",
+        "examples/error/index.js\tindex.js",
+        "examples/hello-world/index.js\tindex.js",
+        "examples/markdown/index.js\tindex.js",
+        "examples/multi-router/controllers/api_v1.js\tindex.js",
+        "examples/multi-router/controllers/api_v2.js\tindex.js",
+        "examples/multi-router/index.js\tindex.js",
+        "examples/mvc/index.js\tindex.js",
+        "examples/mvc/lib/boot.js\tindex.js"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "expressjs/express",
+      "kind": "javascript",
+      "before": "6d2df035a95f3d1002be3e29997b7a4bfe976b5f",
+      "after": "a419aa7350389a275ab45fde2e849ed1f02449ef",
+      "status": "scored",
+      "scope": 141,
+      "referenceEdges": 153,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 57,
+        "fp": 0,
+        "fn": 96
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "examples/auth/index.js\tindex.js",
+        "examples/content-negotiation/index.js\tindex.js",
+        "examples/cookie-sessions/index.js\tindex.js",
+        "examples/cookies/index.js\tindex.js",
+        "examples/downloads/index.js\tindex.js",
+        "examples/ejs/index.js\tindex.js",
+        "examples/error-pages/index.js\tindex.js",
+        "examples/error/index.js\tindex.js",
+        "examples/hello-world/index.js\tindex.js",
+        "examples/markdown/index.js\tindex.js",
+        "examples/multi-router/controllers/api_v1.js\tindex.js",
+        "examples/multi-router/controllers/api_v2.js\tindex.js",
+        "examples/multi-router/index.js\tindex.js",
+        "examples/mvc/index.js\tindex.js",
+        "examples/mvc/lib/boot.js\tindex.js"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "expressjs/express",
+      "kind": "javascript",
+      "before": "cf6722bf89a86905281d9160b6482e08166b5ef0",
+      "after": "6d2df035a95f3d1002be3e29997b7a4bfe976b5f",
+      "status": "scored",
+      "scope": 141,
+      "referenceEdges": 154,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 96
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "examples/auth/index.js\tindex.js",
+        "examples/content-negotiation/index.js\tindex.js",
+        "examples/cookie-sessions/index.js\tindex.js",
+        "examples/cookies/index.js\tindex.js",
+        "examples/downloads/index.js\tindex.js",
+        "examples/ejs/index.js\tindex.js",
+        "examples/error-pages/index.js\tindex.js",
+        "examples/error/index.js\tindex.js",
+        "examples/hello-world/index.js\tindex.js",
+        "examples/markdown/index.js\tindex.js",
+        "examples/multi-router/controllers/api_v1.js\tindex.js",
+        "examples/multi-router/controllers/api_v2.js\tindex.js",
+        "examples/multi-router/index.js\tindex.js",
+        "examples/mvc/index.js\tindex.js",
+        "examples/mvc/lib/boot.js\tindex.js"
+      ],
+      "graphExtra": []
+    },
+    {
+      "repo": "chartjs/Chart.js",
+      "kind": "javascript",
+      "before": "72a0715dc36af423f3c67abb595d00b8bc9a1a62",
+      "after": "80278f7ecf92bf0e2217d1e47b56f0268ec74f0e",
+      "status": "scored",
+      "scope": 781,
+      "referenceEdges": 441,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 441,
+        "fp": 2,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 11,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "docs/.vitepress/theme/VersionMenu.vue\tdocs/.vitepress/theme/versions.data.ts",
+        "docs/.vitepress/theme/VersionMenu.vue\tdocs/.vitepress/theme/versions.ts"
+      ]
+    },
+    {
+      "repo": "chartjs/Chart.js",
+      "kind": "javascript",
+      "before": "2186650b47c48ef71909d1044982028d5db4aeb0",
+      "after": "a699002e0dc3d6caba78778aec899a16e08f6271",
+      "status": "scored",
+      "scope": 779,
+      "referenceEdges": 436,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 385,
+        "fp": 2,
+        "fn": 51
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 11,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "src/controllers/controller.polarArea.ts\tsrc/types/basic.d.ts",
+        "src/controllers/controller.polarArea.ts\tsrc/types/index.d.ts",
+        "src/controllers/controller.radar.ts\tsrc/types/basic.d.ts",
+        "src/controllers/controller.radar.ts\tsrc/types/index.d.ts",
+        "src/core/core.adapters.ts\tsrc/types/basic.d.ts",
+        "src/core/core.adapters.ts\tsrc/types/index.d.ts",
+        "src/core/core.animation.ts\tsrc/types/basic.d.ts",
+        "src/core/core.defaults.ts\tsrc/types/basic.d.ts",
+        "src/core/core.element.ts\tsrc/types/animation.d.ts",
+        "src/core/core.element.ts\tsrc/types/basic.d.ts",
+        "src/core/core.element.ts\tsrc/types/geometric.d.ts",
+        "src/core/core.interaction.ts\tsrc/types/index.d.ts",
+        "src/core/core.layouts.ts\tsrc/types/index.d.ts",
+        "src/elements/element.arc.ts\tsrc/types/index.d.ts",
+        "src/elements/element.bar.ts\tsrc/types/geometric.d.ts"
+      ],
+      "graphExtra": [
+        "docs/.vitepress/theme/VersionMenu.vue\tdocs/.vitepress/theme/versions.data.ts",
+        "docs/.vitepress/theme/VersionMenu.vue\tdocs/.vitepress/theme/versions.ts"
+      ]
+    },
+    {
+      "repo": "chartjs/Chart.js",
+      "kind": "javascript",
+      "before": "1bc0c84b781c499b4c59b4875ce321e2ac425fa3",
+      "after": "2186650b47c48ef71909d1044982028d5db4aeb0",
+      "status": "scored",
+      "scope": 779,
+      "referenceEdges": 436,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 385,
+        "fp": 2,
+        "fn": 51
+      },
+      "exact": true,
+      "truncated": {
+        "files": 4,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 11,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "src/controllers/controller.polarArea.ts\tsrc/types/basic.d.ts",
+        "src/controllers/controller.polarArea.ts\tsrc/types/index.d.ts",
+        "src/controllers/controller.radar.ts\tsrc/types/basic.d.ts",
+        "src/controllers/controller.radar.ts\tsrc/types/index.d.ts",
+        "src/core/core.adapters.ts\tsrc/types/basic.d.ts",
+        "src/core/core.adapters.ts\tsrc/types/index.d.ts",
+        "src/core/core.animation.ts\tsrc/types/basic.d.ts",
+        "src/core/core.defaults.ts\tsrc/types/basic.d.ts",
+        "src/core/core.element.ts\tsrc/types/animation.d.ts",
+        "src/core/core.element.ts\tsrc/types/basic.d.ts",
+        "src/core/core.element.ts\tsrc/types/geometric.d.ts",
+        "src/core/core.interaction.ts\tsrc/types/index.d.ts",
+        "src/core/core.layouts.ts\tsrc/types/index.d.ts",
+        "src/elements/element.arc.ts\tsrc/types/index.d.ts",
+        "src/elements/element.bar.ts\tsrc/types/geometric.d.ts"
+      ],
+      "graphExtra": [
+        "docs/.vitepress/theme/VersionMenu.vue\tdocs/.vitepress/theme/versions.data.ts",
+        "docs/.vitepress/theme/VersionMenu.vue\tdocs/.vitepress/theme/versions.ts"
+      ]
+    },
+    {
+      "repo": "leonardomso/33-js-concepts",
+      "kind": "javascript",
+      "before": "f4d52461ef0c387607abcca1e31d4e1fc162dc81",
+      "after": "1e7c22dc878f8f2eace4a000f3c394e63369043d",
+      "status": "scored",
+      "scope": 31,
+      "referenceEdges": 0,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "jgraph/drawio-desktop",
+      "kind": "javascript",
+      "before": "0623fb3c1523639b06600d5c33e3a127bf82aa1c",
+      "after": "5e8406789216bed8f043bc503f4927b4034d7a71",
+      "status": "scored",
+      "scope": 34,
+      "referenceEdges": 32,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "jgraph/drawio-desktop",
+      "kind": "javascript",
+      "before": "0ee2793c93cbc3f8fd223421dbadb27cb82654ef",
+      "after": "e56fc327204185ade4458336babe8c60897e02c3",
+      "status": "scored",
+      "scope": 33,
+      "referenceEdges": 30,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "jgraph/drawio-desktop",
+      "kind": "javascript",
+      "before": "08aa1a8ec82a396a9b8987417cfb21ca116762aa",
+      "after": "0ee2793c93cbc3f8fd223421dbadb27cb82654ef",
+      "status": "scored",
+      "scope": 32,
+      "referenceEdges": 28,
+      "referenceDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 1,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "lodash/lodash",
+      "kind": "javascript",
+      "before": "156e1965ae78b121a88f81178ab81632304e8d64",
+      "after": "dfa407db0bf5b200f2c7a9e4f06830ceaf074be9",
+      "status": "scored",
+      "scope": 27,
+      "referenceEdges": 26,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 26,
+        "fp": 9,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 9,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": [
+        "lib/common/file.js\tlodash.js",
+        "lib/common/minify.js\tlodash.js",
+        "lib/common/util.js\tlodash.js",
+        "lib/fp/build-dist.js\tlodash.js",
+        "lib/fp/build-doc.js\tlodash.js",
+        "lib/fp/build-modules.js\tlodash.js",
+        "lib/main/build-doc.js\tlodash.js",
+        "lib/main/build-modules.js\tlodash.js",
+        "lib/main/build-site.js\tlodash.js"
+      ]
+    },
+    {
+      "repo": "iamkun/dayjs",
+      "kind": "javascript",
+      "before": "9e3132e952ca0fbd3c38de3ef8bc9a5e24d235a4",
+      "after": "269a7a9cf3649b7a4b328e771173701764a8480d",
+      "status": "scored",
+      "scope": 323,
+      "referenceEdges": 327,
+      "referenceDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 2,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 325,
+        "fp": 181,
+        "fn": 2
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "types/index.d.ts\ttypes/locale/index.d.ts",
+        "types/locale/index.d.ts\ttypes/locale/types.d.ts"
+      ],
+      "graphExtra": [
+        "docs/demo/index.js\tsrc/index.js",
+        "src/locale/af.js\tsrc/index.js",
+        "src/locale/am.js\tsrc/index.js",
+        "src/locale/ar-dz.js\tsrc/index.js",
+        "src/locale/ar-iq.js\tsrc/index.js",
+        "src/locale/ar-kw.js\tsrc/index.js",
+        "src/locale/ar-ly.js\tsrc/index.js",
+        "src/locale/ar-ma.js\tsrc/index.js",
+        "src/locale/ar-sa.js\tsrc/index.js",
+        "src/locale/ar-tn.js\tsrc/index.js",
+        "src/locale/ar.js\tsrc/index.js",
+        "src/locale/az.js\tsrc/index.js",
+        "src/locale/be.js\tsrc/index.js",
+        "src/locale/bg.js\tsrc/index.js",
+        "src/locale/bi.js\tsrc/index.js"
+      ]
+    },
+    {
+      "repo": "iamkun/dayjs",
+      "kind": "javascript",
+      "before": "34423ff7079769cdae3cd5f265ac612a454aa0ce",
+      "after": "88ad3fd5b56291ca3be48400f65f5f8316403c83",
+      "status": "scored",
+      "scope": 323,
+      "referenceEdges": 325,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 323,
+        "fp": 181,
+        "fn": 2
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "types/index.d.ts\ttypes/locale/index.d.ts",
+        "types/locale/index.d.ts\ttypes/locale/types.d.ts"
+      ],
+      "graphExtra": [
+        "docs/demo/index.js\tsrc/index.js",
+        "src/locale/af.js\tsrc/index.js",
+        "src/locale/am.js\tsrc/index.js",
+        "src/locale/ar-dz.js\tsrc/index.js",
+        "src/locale/ar-iq.js\tsrc/index.js",
+        "src/locale/ar-kw.js\tsrc/index.js",
+        "src/locale/ar-ly.js\tsrc/index.js",
+        "src/locale/ar-ma.js\tsrc/index.js",
+        "src/locale/ar-sa.js\tsrc/index.js",
+        "src/locale/ar-tn.js\tsrc/index.js",
+        "src/locale/ar.js\tsrc/index.js",
+        "src/locale/az.js\tsrc/index.js",
+        "src/locale/be.js\tsrc/index.js",
+        "src/locale/bg.js\tsrc/index.js",
+        "src/locale/bi.js\tsrc/index.js"
+      ]
+    },
+    {
+      "repo": "iamkun/dayjs",
+      "kind": "javascript",
+      "before": "1b0989a651c2371408417cb760e6db9c915a0e20",
+      "after": "9e9f76cf117fa834260b30193434bc4481b4b6be",
+      "status": "scored",
+      "scope": 322,
+      "referenceEdges": 322,
+      "referenceDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 4,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 320,
+        "fp": 181,
+        "fn": 2
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [
+        "types/index.d.ts\ttypes/locale/index.d.ts",
+        "types/locale/index.d.ts\ttypes/locale/types.d.ts"
+      ],
+      "graphExtra": [
+        "docs/demo/index.js\tsrc/index.js",
+        "src/locale/af.js\tsrc/index.js",
+        "src/locale/am.js\tsrc/index.js",
+        "src/locale/ar-dz.js\tsrc/index.js",
+        "src/locale/ar-iq.js\tsrc/index.js",
+        "src/locale/ar-kw.js\tsrc/index.js",
+        "src/locale/ar-ly.js\tsrc/index.js",
+        "src/locale/ar-ma.js\tsrc/index.js",
+        "src/locale/ar-sa.js\tsrc/index.js",
+        "src/locale/ar-tn.js\tsrc/index.js",
+        "src/locale/ar.js\tsrc/index.js",
+        "src/locale/az.js\tsrc/index.js",
+        "src/locale/be.js\tsrc/index.js",
+        "src/locale/bg.js\tsrc/index.js",
+        "src/locale/bi.js\tsrc/index.js"
+      ]
+    },
+    {
+      "repo": "google/zx",
+      "kind": "javascript",
+      "before": "e2eb47b01a7ac7377a12f26a322a61db720968c6",
+      "after": "03b9ba59576b539e0d5a78dc32d58a131b744d49",
+      "status": "scored",
+      "scope": 71,
+      "referenceEdges": 49,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "google/zx",
+      "kind": "javascript",
+      "before": "4844b490ce3dbdb230c1f907ec63d0bcbe51c1b6",
+      "after": "e2eb47b01a7ac7377a12f26a322a61db720968c6",
+      "status": "scored",
+      "scope": 72,
+      "referenceEdges": 49,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 1
+      },
+      "drift": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "google/zx",
+      "kind": "javascript",
+      "before": "dab607cdee91894ab4901c8b39b1660090367a9c",
+      "after": "660c7dc24d54424312f86754840f6b2ef1dc40bb",
+      "status": "scored",
+      "scope": 73,
+      "referenceEdges": 50,
+      "referenceDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 0,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 1,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "sudheerj/reactjs-interview-questions",
+      "kind": "javascript",
+      "before": "bcdb32b64269313ca31e9400ef2d7d16594e6670",
+      "after": "f6f27276da3afcac4de3b9922175aa4d7b0d7a3f",
+      "status": "scored",
+      "scope": 24,
+      "referenceEdges": 22,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    },
+    {
+      "repo": "sudheerj/reactjs-interview-questions",
+      "kind": "javascript",
+      "before": "df7dc6cd0162a7d57d31b832d17dda14099607ca",
+      "after": "e25664137e37308e72b96cd7c710dd3e4b5f910b",
+      "status": "scored",
+      "scope": 21,
+      "referenceEdges": 19,
+      "referenceDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "fixmapDrift": {
+        "added": 3,
+        "removed": 0
+      },
+      "drift": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "graph": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact": true,
+      "truncated": {
+        "files": 0,
+        "edges": 0
+      },
+      "crossRootFixmapEdges": 0,
+      "missed": [],
+      "extra": [],
+      "graphMissed": [],
+      "graphExtra": []
+    }
+  ]
+}

@@ -209,7 +209,7 @@ describe("Action review sections (preview)", { timeout: 30_000 }, () => {
       { "src/a.ts": 'import { b } from "./b";\nexport const a = b;\n', "src/b.ts": 'import { a } from "./a";\nexport const b = a;\n' }
     );
     const result = await run(root, prEnv(git(root, "rev-parse", "main"), { INPUT_ARCHITECTURE_DRIFT: "true" }));
-    expect(result.summary).toContain("## Architecture drift (preview)");
+    expect(result.summary).toContain("## Architecture drift");
     expect(result.summary).toContain("- Added edges: 2");
     expect(result.summary).toContain("- New cycles: 1 (resolved: 0)");
     expect(result.summary).toContain("- `src/a.ts` -> `src/b.ts`");

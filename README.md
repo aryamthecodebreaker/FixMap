@@ -147,7 +147,7 @@ Compare architecture at two committed refs without checking either one out:
 fixmap history --repo . --from v0.9.0 --to HEAD
 ```
 
-The result records both immutable commit IDs and reports added or removed edges, cycle and policy drift, and coupling growth. It reads Git objects directly and leaves HEAD and the worktree untouched.
+The result records both immutable commit IDs and reports added or removed edges, cycle and policy drift, and coupling growth. It reads Git objects directly and leaves HEAD and the worktree untouched. On 180 fresh real commits from 66 repositories, checked against import graphs built by `go list`, grimp and dependency-cruiser, its added and removed edges had 0.968 precision and 0.998 recall (`benchmarks/feature-bench-6/architecture-2/`).
 
 Import a normalized, versioned external scanner or SBOM evidence bundle:
 
@@ -488,7 +488,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aryamthecodebreaker/FixMap@v0.9.17
+      - uses: aryamthecodebreaker/FixMap@v0.9.18
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```

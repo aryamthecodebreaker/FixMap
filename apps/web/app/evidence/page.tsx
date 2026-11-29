@@ -108,7 +108,7 @@ export default function EvidencePage() {
             <h2 id="features">Features against simple baselines</h2>
             <p>
               Each feature is judged on real fixes it had never been tested on, with the bar written down before the run. The first four rows are the latest
-              feature bench ({siteStats.featureBench.available} fixes in seven languages); contract checks and sensitive data have their own benches. A feature that
+              feature bench ({siteStats.featureBench.available} fixes in seven languages); contract checks, sensitive data and architecture drift have their own benches. A feature that
               meets its bar leaves preview; one that misses keeps its preview label until a new fresh set passes.
             </p>
             <div className="table-wrap">
@@ -120,6 +120,7 @@ export default function EvidencePage() {
                   <tr><td>Reviewer suggestions include the fix&apos;s author</td><td className="num">{rate(bench.reviewers.fixmapHitRate)}</td><td>above busiest committers ({rate(bench.reviewers.baselineHitRate)})</td><td>{bench.reviewers.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Plans for an older commit match a checkout</td><td className="num">{bench.historicalPlans.passed}/{bench.historicalPlans.of}</td><td>every case</td><td>{bench.historicalPlans.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Contract checks call a breaking change breaking (vs oasdiff and buf)</td><td className="num">{rate(siteStats.contracts.all.breakingRecall)} caught, {rate(siteStats.contracts.all.falseAlarmRate)} false alarms</td><td>at least 80% caught, at most 15% false alarms</td><td>{siteStats.contracts.all.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Architecture drift reports the import edges a commit added and removed (vs go list, grimp and dependency-cruiser)</td><td className="num">{rate(siteStats.architectureDrift.precision)} precision, {rate(siteStats.architectureDrift.recall)} recall</td><td>at least 95% each, 90% of commits exact</td><td>{siteStats.architectureDrift.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Sensitive-data flows point at real leak fixes</td><td className="num">{rate(siteStats.sensitiveData.fixmap.recall)}</td><td>at least keyword search ({rate(siteStats.sensitiveData.baseline.recall)})</td><td>{siteStats.sensitiveData.bars.meetsBar ? "Met" : "Missed"}</td></tr>
                 </tbody>
               </table>
@@ -130,7 +131,8 @@ export default function EvidencePage() {
               keyword search ({rate(siteStats.sensitiveData.fixmap.medianShare)} against {rate(siteStats.sensitiveData.baseline.medianShare)}) but finds fewer
               of the real leak fixes, which were labeled by hand without seeing either result.{" "}
               <a href={`${repoUrl}/tree/main/benchmarks/feature-bench`}>Feature bench bars</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-3`}>contract and sensitive-data bars</a>.
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-3`}>contract and sensitive-data bars</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-6`}>architecture-drift bars</a>.
             </p>
 
             <h2 id="labels">Confidence labels</h2>

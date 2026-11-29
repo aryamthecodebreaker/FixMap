@@ -289,10 +289,10 @@ describe("fixmap mcp server", () => {
     const { tools } = await client.listTools();
     const preview = tools.filter((tool) => tool.description?.startsWith("Preview (may change before v0.10.0): ")).map((tool) => tool.name).sort();
     expect(preview).toEqual([
-      "fixmap_alternatives", "fixmap_ask", "fixmap_capability", "fixmap_conflicts", "fixmap_dossier", "fixmap_history", "fixmap_intent", "fixmap_migrate",
+      "fixmap_alternatives", "fixmap_ask", "fixmap_capability", "fixmap_conflicts", "fixmap_dossier", "fixmap_intent", "fixmap_migrate",
       "fixmap_outcomes", "fixmap_reverse_docs", "fixmap_reviewers", "fixmap_runtime", "fixmap_supply_chain", "fixmap_workspace"
     ]);
-    for (const finished of ["fixmap_plan", "fixmap_context", "fixmap_graph", "fixmap_verify", "fixmap_explain", "fixmap_compare", "fixmap_doctor", "fixmap_change_scope", "fixmap_contracts"]) {
+    for (const finished of ["fixmap_plan", "fixmap_context", "fixmap_graph", "fixmap_verify", "fixmap_explain", "fixmap_compare", "fixmap_doctor", "fixmap_change_scope", "fixmap_contracts", "fixmap_history"]) {
       expect(preview).not.toContain(finished);
     }
   });

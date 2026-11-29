@@ -11,6 +11,7 @@ import polyglotDataset from "../../../../benchmarks/polyglot-heldout-3/dataset.j
 import featureBench from "../../../../benchmarks/feature-bench/results-5.json";
 import contractRetest from "../../../../benchmarks/feature-bench-3/contracts-3/results-all.json";
 import sensitiveHeldOut from "../../../../benchmarks/feature-bench-3/sensitive-data/results-held-out.json";
+import architectureDrift from "../../../../benchmarks/feature-bench-6/architecture-2/results-all.json";
 import cli from "../../../../packages/cli/package.json";
 
 type EvaluationCase = {
@@ -111,6 +112,16 @@ export const siteStats = {
   featureBench: featureBench.summary,
   contracts: contractRetest.summary,
   sensitiveData: sensitiveHeldOut.summary.judged,
+  /** Feature bench 6, second fresh set: drift against go list, grimp and dependency-cruiser, with its pre-registered bars. */
+  architectureDrift: (() => {
+    const summary = architectureDrift.summary;
+    const kinds = [summary.go, summary.python, summary.typescript, summary.javascript];
+    const judged = kinds.filter((kind) => kind.drift.tp + kind.drift.fn >= 10);
+    const meetsBar = (summary.all.drift.precision ?? 0) >= 0.95 && (summary.all.drift.recall ?? 0) >= 0.95 &&
+      (summary.all.exactRate ?? 0) >= 0.9 && summary.all.unavailable / summary.all.cases <= 0.15 &&
+      judged.every((kind) => (kind.drift.precision ?? 0) >= 0.85 && (kind.drift.recall ?? 0) >= 0.85);
+    return { precision: summary.all.drift.precision ?? 0, recall: summary.all.drift.recall ?? 0, scored: summary.all.scored, meetsBar };
+  })(),
   version: cli.version,
   medianSeconds: (savings.performance.medianScanAndRankMs / 1000).toFixed(2),
   confidenceCalibration,

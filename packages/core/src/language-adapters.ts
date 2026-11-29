@@ -43,10 +43,78 @@ const IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
 const JAVA_CONTROL_WORDS = new Set(["catch", "do", "else", "for", "if", "new", "return", "switch", "synchronized", "throw", "while"]);
 const CSHARP_CONTROL_WORDS = new Set(["catch", "do", "else", "for", "foreach", "if", "lock", "return", "switch", "throw", "using", "while"]);
 
+const REGEX_PRECEDER = /[(,=:[!&|?{};+\-*%<>~^]/;
+const REGEX_KEYWORDS = /\b(?:return|typeof|case|do|else|in|of|void|yield|await|delete|throw)$/;
+
+/**
+ * Replaces JavaScript/TypeScript comments with spaces (newlines kept, so offsets and line numbers
+ * do not move). Strings, template literals and regex literals are skipped, so `//` inside
+ * "https://..." or a `"` inside /["']/ is not mistaken for a comment or a string.
+ */
+export function blankJavaScriptComments(text: string): string {
+  const out = text.split("");
+  let index = 0;
+  let previous = "";
+  const blank = (from: number, to: number): void => {
+    for (let position = from; position < to; position++) if (out[position] !== "\n") out[position] = " ";
+  };
+  while (index < text.length) {
+    const char = text[index];
+    const next = text[index + 1];
+    if (char === "/" && next === "/") {
+      const end = text.indexOf("\n", index);
+      const stop = end === -1 ? text.length : end;
+      blank(index, stop);
+      index = stop;
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      const end = text.indexOf("*/", index + 2);
+      const stop = end === -1 ? text.length : end + 2;
+      blank(index, stop);
+      index = stop;
+      continue;
+    }
+    if (char === "\"" || char === "'" || char === "`") {
+      index++;
+      while (index < text.length && text[index] !== char) {
+        if (text[index] === "\\") index++;
+        else if (char !== "`" && text[index] === "\n") break;
+        index++;
+      }
+      index++;
+      previous = char;
+      continue;
+    }
+    if (char === "/") {
+      const before = text.slice(Math.max(0, index - 12), index).trimEnd();
+      if (previous === "" || REGEX_PRECEDER.test(previous) || REGEX_KEYWORDS.test(before)) {
+        index++;
+        let inClass = false;
+        while (index < text.length && text[index] !== "\n") {
+          const current = text[index];
+          if (current === "\\") index++;
+          else if (current === "[") inClass = true;
+          else if (current === "]") inClass = false;
+          else if (current === "/" && !inClass) break;
+          index++;
+        }
+        index++;
+        previous = "/";
+        continue;
+      }
+    }
+    if (char !== undefined && !/\s/.test(char)) previous = char;
+    index++;
+  }
+  return out.join("");
+}
+
 const javascriptAdapter: LanguageAdapter = {
   id: "javascript-typescript",
   extensions: [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".svelte", ".ts", ".tsx", ".vue"],
-  extractImports(text) {
+  extractImports(source) {
+    const text = blankJavaScriptComments(source);
     const patterns = [
       /\bimport\s+[^'"()]*?from\s*["']([^"'\n]+)["']/g,
       /\bimport\s*["']([^"'\n]+)["']/g,
@@ -376,9 +444,13 @@ export function languageAdapterForFile(file: Pick<RepoFile, "extension">): Langu
   return ADAPTER_BY_EXTENSION.get(file.extension.toLowerCase());
 }
 
-export function extractLanguageImports(file: Pick<RepoFile, "extension" | "textSample" | "searchTextSample">): LanguageImport[] {
+export function extractLanguageImports(file: Pick<RepoFile, "extension" | "textSample">): LanguageImport[] {
   const cached = IMPORT_CACHE.get(file);
-  const text = file.searchTextSample ?? file.textSample;
+  // Imports come from the head sample, which starts at the first byte. The search windows of an
+  // oversized file start mid-file, often inside a docstring or template literal, which flips
+  // string and comment masking and turned example code into imports (feature bench 6: FastAPI's
+  // docstring `from fastapi import FastAPI` became an edge to fastapi/__init__.py).
+  const text = file.textSample;
   const extension = file.extension.toLowerCase();
   const imports = cached?.text === text && cached.extension === extension
     ? cached.facts : languageAdapterForFile(file)?.extractImports(text) ?? [];

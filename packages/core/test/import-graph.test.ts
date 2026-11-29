@@ -8,6 +8,62 @@ function codeFile(path: string, textSample: string): RepoFile {
 }
 
 describe("buildImportGraph", () => {
+  it("resolves a Python absolute import to the package copy beside the importer", () => {
+    const graph = buildImportGraph([
+      codeFile("skills/docx/scripts/comment.py", "from office.helpers import rezip\n"),
+      codeFile("skills/docx/scripts/office/__init__.py", ""),
+      codeFile("skills/docx/scripts/office/helpers/__init__.py", "def rezip(): pass\n"),
+      codeFile("skills/pptx/scripts/office/__init__.py", ""),
+      codeFile("skills/pptx/scripts/office/helpers/__init__.py", "def rezip(): pass\n"),
+      codeFile("skills/xlsx/scripts/office/__init__.py", ""),
+      codeFile("skills/xlsx/scripts/office/helpers/__init__.py", "def rezip(): pass\n")
+    ]);
+    expect([...(graph.imports.get("skills/docx/scripts/comment.py") ?? [])])
+      .toEqual(["skills/docx/scripts/office/helpers/__init__.py"]);
+  });
+
+  it("reads path aliases from a tsconfig with comments and trailing commas", () => {
+    const tsconfig = [
+      "{",
+      "  // App aliases",
+      "  \"compilerOptions\": {",
+      "    \"paths\": {",
+      "      \"#/*\": [\"./src/*\"],",
+      "      \"@/*\": [\"./src/*\"], /* both point at src */",
+      "    },",
+      "  },",
+      "}"
+    ].join("\n");
+    const graph = buildImportGraph([
+      { ...codeFile("apps/web/tsconfig.json", tsconfig), extension: ".json", kind: "config", isSource: false },
+      codeFile("apps/web/src/components/ui/aspect-ratio.tsx", "import { cn } from \"#/lib/utils.ts\";\nimport { Button } from \"@/components/ui/button\";\n"),
+      codeFile("apps/web/src/lib/utils.ts", "export const cn = 1;\n"),
+      codeFile("apps/web/src/components/ui/button.tsx", "export const Button = 1;\n")
+    ]);
+    expect([...(graph.imports.get("apps/web/src/components/ui/aspect-ratio.tsx") ?? [])].sort())
+      .toEqual(["apps/web/src/components/ui/button.tsx", "apps/web/src/lib/utils.ts"]);
+  });
+  it("ignores commented-out JavaScript imports but keeps imports after URLs, regexes and quotes", () => {
+    const graph = buildImportGraph([
+      codeFile("test/logout.test.ts", [
+        "// import { describe } from \"./baseFixture\"",
+        "/* import { legacy } from \"./legacy\"",
+        "   require(\"./alsoLegacy\") */",
+        "const url = \"https://example.com//path\";",
+        "const quote = /[\"']/g;",
+        "const ratio = total / count; const other = 4 / 2;",
+        "import { real } from \"./real\";",
+        "const later = () => import(\"./lazy\");"
+      ].join("\n")),
+      codeFile("test/baseFixture.ts", "export const describe = 1;\n"),
+      codeFile("test/legacy.ts", "export const legacy = 1;\n"),
+      codeFile("test/alsoLegacy.ts", "export const x = 1;\n"),
+      codeFile("test/real.ts", "export const real = 1;\n"),
+      codeFile("test/lazy.ts", "export const lazy = 1;\n")
+    ]);
+    expect([...(graph.imports.get("test/logout.test.ts") ?? [])].sort()).toEqual(["test/lazy.ts", "test/real.ts"]);
+  });
+
   it("does not connect Python docstring imports to existing repository modules", () => {
     const graph = buildImportGraph([
       codeFile("app/service.py", '"""\nfrom . import decoy\n"""\nfrom . import actual\n'),
@@ -16,6 +72,25 @@ describe("buildImportGraph", () => {
     ]);
     expect([...(graph.imports.get("app/service.py") ?? [])]).toEqual(["app/actual.py"]);
     expect(graph.importedBy.get("app/decoy.py")).toBeUndefined();
+  });
+
+  it("resolves dotted module names, .jsx specifiers of .tsx files, *.css.ts styles and declaration-only modules", () => {
+    const graph = buildImportGraph([
+      codeFile("src/app.ts", [
+        "import { AppModule } from \"./app.module\";",
+        "import config from \"../vite.config\";",
+        "export * from \"./draw-window.jsx\";",
+        "import type { Api } from \"./api\";",
+        "import styles from \"./theme.css\";"
+      ].join("\n")),
+      codeFile("src/app.module.ts", "export class AppModule {}\n"),
+      codeFile("vite.config.ts", "export default {};\n"),
+      codeFile("src/draw-window.tsx", "export const DrawWindow = () => null;\n"),
+      codeFile("src/api.d.ts", "export type Api = {};\n"),
+      codeFile("src/theme.css.ts", "export default {};\n")
+    ]);
+    expect([...(graph.imports.get("src/app.ts") ?? [])].sort())
+      .toEqual(["src/api.d.ts", "src/app.module.ts", "src/draw-window.tsx", "src/theme.css.ts", "vite.config.ts"]);
   });
 
   it("resolves relative imports including compiled .js specifiers and index files", () => {
@@ -97,6 +172,21 @@ describe("buildImportGraph", () => {
     expect([...(graph.imports.get("app/service.py") ?? [])].sort()).toEqual(["app/sessions.py", "app/tokens.py"]);
     expect([...(graph.importedBy.get("app/tokens.py") ?? [])]).toEqual(["app/service.py"]);
     expect(graph.importedBy.get("unrelated/tokens.py")).toBeUndefined();
+  });
+
+  it("links `from pkg import submodule` to the submodule, and to pkg/__init__.py only for package names", () => {
+    const graph = buildImportGraph([
+      codeFile("agent/backends/cloak.py", "from agent.runtime import state, tools\nfrom agent.runtime.result import Error\n"),
+      codeFile("agent/backends/other.py", "from agent.runtime import state, VERSION\nfrom agent.runtime import *\n"),
+      codeFile("agent/runtime/__init__.py", "VERSION = 1\n"),
+      codeFile("agent/runtime/state.py", "x = 1\n"),
+      codeFile("agent/runtime/tools.py", "x = 1\n"),
+      codeFile("agent/runtime/result.py", "class Error(Exception): pass\n")
+    ]);
+    expect([...(graph.imports.get("agent/backends/cloak.py") ?? [])].sort())
+      .toEqual(["agent/runtime/result.py", "agent/runtime/state.py", "agent/runtime/tools.py"]);
+    expect([...(graph.imports.get("agent/backends/other.py") ?? [])].sort())
+      .toEqual(["agent/runtime/__init__.py", "agent/runtime/state.py"]);
   });
 
   it("resolves Python relative, package, and imported-module relationships", () => {
