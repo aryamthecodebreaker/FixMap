@@ -67,3 +67,20 @@ uploads `results-<split>.json`.
 
 The checkers and GitHub data are used for evaluation only. FixMap itself gains no network, API or
 account behavior.
+
+## Held-out result (2026-11-29, run once on Linux, recorded as measured)
+
+`results-held-out.json`: 73 cases, none unavailable. **Missed its bar; API contract checks stay
+in preview.**
+
+| | Cases | Checker breaking | Caught | False alarms | Agreement | Always "compatible" |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 73 | 28 | 18 (64%) | 6 of 45 (13%) | 74% | 62% |
+| OpenAPI | 34 | 9 | 7 (78%) | 5 of 25 (20%) | 79% | 74% |
+| Protobuf | 39 | 19 | 11 (58%) | 1 of 20 (5%) | 69% | 51% |
+
+Bar 1 (catch at least 80%) missed; bars 2 and 3 met. What the misses were: six of the protobuf
+misses are `go_package` file-option changes that buf's `FILE` rules count as breaking and FixMap
+does not read, one is a `json_name` option change, and one a deleted import; the two OpenAPI misses
+are a removed path and a removed success response. These 73 cases are development cases from now
+on; any fix is judged on a new fresh set.
