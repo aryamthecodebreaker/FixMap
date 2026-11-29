@@ -14,6 +14,8 @@ export type ArchitecturePolicy = {
     reason: string;
     severity: "warning" | "error";
     decisionId?: string;
+    /** Reviewed exceptions: an import from a matching file to a matching file is allowed, with its reason. */
+    allow: Array<{ from: string[]; to: string[]; reason: string }>;
   }>;
   requiredTests: Array<{
     id: string;
@@ -137,6 +139,7 @@ export function evaluateArchitecturePolicy(
       if (!matchesAny(from, rule.from)) continue;
       for (const to of targets) {
         if (!matchesAny(to, rule.deny)) continue;
+        if (rule.allow.some((entry) => matchesAny(from, entry.from) && matchesAny(to, entry.to))) continue;
         findings.push({
           code: "boundary-violation",
           severity: rule.severity,
@@ -290,8 +293,21 @@ function boundaryRule(value: unknown, index: number): ArchitecturePolicy["bounda
     deny: patterns(rule.deny, "boundary deny"),
     reason: reason(rule.reason),
     severity: severity(rule.severity),
-    ...(typeof rule.decisionId === "string" && rule.decisionId.trim() ? { decisionId: rule.decisionId.trim() } : {})
+    ...(typeof rule.decisionId === "string" && rule.decisionId.trim() ? { decisionId: rule.decisionId.trim() } : {}),
+    allow: boundaryAllow(rule.allow, index)
   };
+}
+
+function boundaryAllow(value: unknown, index: number): ArchitecturePolicy["boundaries"][number]["allow"] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 200) throw new Error(`boundaries[${index}].allow must be an array of at most 200 entries.`);
+  return value.map((entry, position) => {
+    const where = `boundaries[${index}].allow[${position}]`;
+    if (!isRecord(entry)) throw new Error(`${where} must be an object.`);
+    const unknown = Object.keys(entry).filter((key) => key !== "from" && key !== "to" && key !== "reason");
+    if (unknown.length > 0) throw new Error(`${where} has unknown field ${unknown[0]}.`);
+    return { from: patterns(entry.from, "allow from"), to: patterns(entry.to, "allow to"), reason: reason(entry.reason) };
+  });
 }
 
 function testRule(value: unknown, index: number): ArchitecturePolicy["requiredTests"][number] {
