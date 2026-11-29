@@ -18,7 +18,7 @@ import { rankContextFilesHybrid } from "./semantic.js";
 import type { createCustomLanguageContext } from "./custom-language-context.js";
 type CustomContext = ReturnType<typeof createCustomLanguageContext>;
 import type { EmbeddingProvider, HybridRankingResult } from "./semantic.js";
-import type { FixMapReport, PackageScript, RankedFile, RepoFile, RepoMap, ReportRetrieval, RiskNote, ScanDiagnostic, TestRoute } from "./types.js";
+import type { FixMapReport, ImpactFile, PackageScript, RankedFile, RepoFile, RepoMap, ReportRetrieval, RiskNote, ScanDiagnostic, TestRoute } from "./types.js";
 import { assessAnnotations, validateAnnotationStore } from "./annotations.js";
 import type { AnnotationAssessment, AnnotationRename } from "./annotations.js";
 import { inventoryDecisionRecords, selectDecisionRecords } from "./decisions.js";
@@ -824,7 +824,19 @@ export function buildSummary(contextFileCount: number, testRouteCount: number, i
   return `FixMap found ${contextFileCount} ${files}, ${impactFileCount} ${impact}, and generated ${testRouteCount} ${routes}.`;
 }
 
+/**
+ * The default reader is a person, often on a first run (#714): sections with nothing to say
+ * are left out, each file shows its two leading reasons, and files linked only by Git
+ * co-change sit below the import and test evidence. JSON and agent output keep everything.
+ */
 export function renderMarkdownReport(report: FixMapReport): string {
+  const impactFiles = report.impact?.files ?? [];
+  const coChangeOnly = impactFiles.filter((file) => file.evidence.length > 0 && file.evidence.every((entry) => entry.kind === "co-change"));
+  const structuralImpact = impactFiles.filter((file) => !coChangeOnly.includes(file));
+  const impactLine = (file: ImpactFile) =>
+    `- ${markdownCode(file.path)} (${file.confidence} confidence, impact ${file.score}): ${shortReasons(file.evidence.map((entry) => entry.reason))}`;
+  const shortened = report.contextFiles.some((file) => file.reasons.length > SHORT_REASON_COUNT) ||
+    impactFiles.some((file) => file.evidence.length > SHORT_REASON_COUNT);
   const lines = [
     "# FixMap Report",
     "",
@@ -832,44 +844,37 @@ export function renderMarkdownReport(report: FixMapReport): string {
     "",
     "## Context Files",
     "",
-    ...listOrEmpty(report.contextFiles.map((file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, score ${file.score}): ${file.reasons.join("; ")}`)),
-    "",
-    "## Impact Graph",
-    "",
-    ...listOrEmpty((report.impact?.files ?? []).map((file) =>
-      `- ${markdownCode(file.path)} (${file.confidence} confidence, impact ${file.score}): ${file.evidence.map((entry) => entry.reason).join("; ")}`
-    )),
+    ...listOrEmpty(report.contextFiles.map((file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, score ${file.score}): ${shortReasons(file.reasons)}`)),
     ...(report.impact ? [
       "",
-      `Inspection order: ${report.impact.inspectionOrder.map(markdownCode).join(" → ") || "None"}.`,
+      "## Impact Graph",
+      ...(structuralImpact.length > 0 ? ["", ...structuralImpact.map(impactLine)] : []),
+      ...(coChangeOnly.length > 0 ? [
+        "",
+        "Co-change history only (often committed together with the context; no import or test link):",
+        "",
+        ...coChangeOnly.map(impactLine)
+      ] : []),
+      "",
+      ...(report.impact.inspectionOrder.length > 0 ? [`Inspection order: ${report.impact.inspectionOrder.map(markdownCode).join(" → ")}.`] : []),
       `History evidence: ${report.impact.history.available
         ? `${report.impact.history.eligibleCommits.toLocaleString()} eligible ${report.impact.history.eligibleCommits === 1 ? "commit" : "commits"}${report.impact.history.shallow ? " (shallow)" : ""}${report.impact.history.truncated ? " (bounded)" : ""}`
         : "not available; import and test evidence only"}.`
     ] : []),
-    "",
-    "## Test Routes",
-    "",
-    ...listOrEmpty(report.testRoutes.map((route) => {
+    ...(shortened ? ["", "Reasons are shortened to the leading two. `--format json` lists every reason; `--explain <path>` explains one file."] : []),
+    ...section("Test Routes", report.testRoutes.map((route) => {
       const related = route.relatedFiles.length > 0 ? ` Related: ${route.relatedFiles.map(markdownCode).join(", ")}.` : "";
       return `- ${markdownCode(route.command)}: ${route.reason}.${related}`;
     })),
-    "",
-    "## Risk Map",
-    "",
-    ...listOrEmpty(report.risks.map((risk) => `- **${risk.severity}** ${risk.area}: ${risk.reason}`)),
-    ...(report.annotations || report.decisions ? [
-      "",
-      "## Human Intent",
-      "",
-      ...listOrEmpty([
+    ...section("Risk Map", report.risks.map((risk) => `- **${risk.severity}** ${risk.area}: ${risk.reason}`)),
+    ...section("Human Intent", [
         ...(report.decisions ?? []).map((decision) =>
           `- **ADR ${decision.status}**${decision.authoredStatus ? ` (authored status: ${markdownCode(inlineProse(decision.authoredStatus))})` : ""} ${markdownCode(decision.path)} — ${decision.title}: ${inlineProse(decision.decision)}${decision.source ? ` (locally attributed to ${markdownCode(decision.source.url)}; remote source unverified)` : ""}`
         ),
         ...(report.annotations?.entries ?? []).map((assessment) =>
           `- **annotation ${assessment.status}** ${describeAnnotationScope(assessment)}: ${assessment.annotation.note}`
         )
-      ])
-    ] : []),
+    ]),
     ...(report.evidence ? [
       "",
       "## External Evidence",
@@ -884,18 +889,10 @@ export function renderMarkdownReport(report: FixMapReport): string {
     ] : []),
     ...(report.sensitiveData ? renderSensitiveDataMarkdown(report.sensitiveData) : []),
     ...(report.supplyChain ? renderSupplyChainReportMarkdown(report.supplyChain) : []),
-    ...(report.policy ? [
-      "",
-      "## Architecture Policy",
-      "",
-      ...listOrEmpty(report.policy.findings.map((finding) =>
-        `- **${finding.severity}** ${markdownCode(finding.ruleId)}: ${finding.message}`
-      ))
-    ] : []),
-    "",
-    "## Changed Files",
-    "",
-    ...listOrEmpty(report.changedFiles.map((path) => `- ${markdownCode(path)}`)),
+    ...section("Architecture Policy", (report.policy?.findings ?? []).map((finding) =>
+      `- **${finding.severity}** ${markdownCode(finding.ruleId)}: ${finding.message}`
+    )),
+    ...section("Changed Files", report.changedFiles.map((path) => `- ${markdownCode(path)}`)),
     ...(report.analysis ? [
       "",
       "## Analysis",
@@ -905,10 +902,7 @@ export function renderMarkdownReport(report: FixMapReport): string {
       `- Ranking shape: **${report.analysis.ranking.clustered ? "clustered" : "separated"}**`,
       `- Next action: ${report.analysis.nextAction}`
     ] : []),
-    "",
-    "## Diagnostics",
-    "",
-    ...listOrEmpty(report.diagnostics.flatMap((diagnostic) => [
+    ...section("Diagnostics", report.diagnostics.flatMap((diagnostic) => [
       `- **${diagnostic.severity}** ${diagnostic.message}`,
       ...(diagnostic.paths ?? []).slice(0, 8).map((path) => `  - ${markdownCode(path)}`)
     ]))
@@ -983,6 +977,18 @@ function describeAnnotationScope(assessment: AnnotationAssessment): string {
   if (scope.kind === "symbol") return `${markdownCode(scope.symbol)} in ${markdownCode(scope.path)}`;
   if (scope.kind === "service") return `service ${markdownCode(scope.name)}`;
   return `contract ${markdownCode(scope.name)}${scope.path ? ` in ${markdownCode(scope.path)}` : ""}`;
+}
+
+const SHORT_REASON_COUNT = 2;
+
+function shortReasons(reasons: string[]): string {
+  const shown = reasons.slice(0, SHORT_REASON_COUNT).join("; ");
+  return reasons.length > SHORT_REASON_COUNT ? `${shown} (+${reasons.length - SHORT_REASON_COUNT} more)` : shown;
+}
+
+/** A Markdown section, or nothing when it has no entries to show. */
+function section(heading: string, entries: string[]): string[] {
+  return entries.length > 0 ? ["", `## ${heading}`, "", ...entries] : [];
 }
 
 function listOrEmpty(lines: string[]): string[] {
