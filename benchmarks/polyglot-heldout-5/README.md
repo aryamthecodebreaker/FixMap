@@ -15,6 +15,8 @@ A fresh set of real fixes no FixMap test has used. Its first use is feature benc
    from GitHub metadata only. FixMap is not run. `dataset.json` is committed.
 4. Feature bench 5 runs once on Linux (`eval/feature-bench-5`).
 
+Frozen 2026-11-29: 105 cases, 15 per language.
+
 ## Candidate and case rules
 
 As `polyglot-heldout-3` and `-4`, except the search depth above: skipping archived repositories,
