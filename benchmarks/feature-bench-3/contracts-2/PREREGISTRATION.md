@@ -36,3 +36,17 @@ All three met: API contract checks leave preview. Otherwise they keep the previe
 
 Push `eval/contracts-2` once. The workflow runs
 `node scripts/evaluate-contracts.mjs --set contracts-2 --split all` and uploads `results-all.json`.
+
+## Result (2026-11-29, run once on Linux, recorded as measured)
+
+`results-all.json`: 160 cases, 7 unavailable. **Missed its bar; API contract checks stay in preview.**
+
+| | Scored | Checker breaking | Caught | False alarms | Agreement | Always "compatible" |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 153 | 30 | 22 (73%) | 9% | 83% | 80% |
+| OpenAPI | 73 | 14 | 8 (57%) | 19% | 67% | 81% |
+| Protobuf | 80 | 16 | 14 (88%) | 0% | 98% | 80% |
+
+Bar 1 (catch at least 80%) missed; bars 2 and 3 met overall. Protobuf on its own met all three bars;
+OpenAPI missed all three. Up from 64% caught on the first set. These 160 cases are development cases
+from now on.
