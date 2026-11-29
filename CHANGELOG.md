@@ -6,6 +6,31 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.16 - 2026-11-29
+
+### Evidence
+
+- Feature bench 2: the four features that missed their bars in 0.9.9 were judged again on 133 merged fixes they had never been measured on (`benchmarks/feature-bench/PREREGISTRATION-2.md`, run once on Linux, `results-2.json`). **Change scope met its bar** (it found 48% of the other files a fix changed, against 19% for listing the same folder) and leaves preview. Verify (131 of 132), plans at an older commit (130 of 132) and reviewer suggestions (68% against 68% for the busiest committers, a tie) missed and stay in preview. Every miss traced to a bug fixed below; those cases cannot also prove the fixes, so the three stay in preview until a new fresh set passes.
+- Reviewer suggestions rank by evidence and widen from the changed file to its folder and then the repository; change scope uses files that changed together in Git history.
+
+### Fixed
+
+- Plans at an older commit list files in the same order as a checkout, so tied files no longer swap places, and Windows checkouts (CRLF) read the same text as the committed files.
+- Verify keeps each narration sentence within its length limit when it lists long paths.
+- `test:*` scripts are ranked by the task and the file each one runs instead of taken in `package.json` order; when none matches, FixMap says so instead of routing unrelated suites (#718).
+- Verify no longer attaches a package-wide test command to config files such as `.dockerignore` as a high-confidence test for that file (#702).
+- Tests stay with the source file they relate to; the website demo no longer names an auth test as the closest test for a billing file (#693).
+- A `\t` escape in pasted code is no longer glued onto the next identifier (`tsupportsColor`) (#713).
+- A missing `--semantic-model` folder gets a clear message instead of `ENOENT` (#717).
+- The homepage and Evidence page derive every status and comparison word from the recorded data, and the web smoke test fails if prose and numbers disagree (#694).
+
+### Improved
+
+- `plan` in a folder that is not a Git repository says so and what that turns off (#715).
+- The default text report hides empty sections, shortens each file's reasons, and lists files linked only by Git co-change under their own heading (#714).
+- `fixmap --help` is a short page for plan, context, verify and setup; `fixmap help --all` has everything, and `fixmap features` lists preview features separately (#716).
+- `fixmap graph --report plan.json` (and the MCP graph tool's `report` input) renders the graph stored in a saved plan, with its fingerprints, without rescanning (#703).
+
 ## 0.9.15 - 2026-11-25
 
 ### Evidence

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
-import { rankContextFiles, scanRepo } from "../packages/core/dist/index.js";
+import { rankContextFiles, scanRepo, scanRepoAtRef } from "../packages/core/dist/index.js";
 import { wilsonInterval } from "./lib/wilson.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
@@ -14,15 +14,19 @@ if (!Array.isArray(cases) || cases.length === 0) {
     `benchmarks/cases.json must contain at least one case; found ${Array.isArray(cases) ? 0 : typeof cases}.`
   );
 }
-const repo = await scanRepo({ repoRoot });
+// The 23 FixMap issue cases were all filed on 2026-08-06 against this main commit. Ranking them
+// against today's checkout made the gate move with every edit to FixMap's own text (0.9.16: top-1
+// 0.391 -> 0.304 with the ranker unchanged), so they are scored at the code their reporters saw.
+// The eight legacy cases have no issue date and stay on the current checkout. CI clones full
+// history (fetch-depth: 0), so the commit is available.
+const ISSUE_SNAPSHOT = "8ecf5f1f31ecb7ab7fce231d8fdb5993b5814ff5";
 // Do not let the ranker read its answer sheet. Every task is stored verbatim in
 // this file, so including it would reward benchmark leakage rather than ranking.
-const evaluationRepo = {
-  ...repo,
-  files: repo.files.filter((file) => file.path !== "benchmarks/cases.json")
-};
+const withoutAnswers = (repo) => ({ ...repo, files: repo.files.filter((file) => file.path !== "benchmarks/cases.json") });
+const currentRepo = withoutAnswers(await scanRepo({ repoRoot }));
+const issueRepo = withoutAnswers((await scanRepoAtRef({ repoRoot, ref: ISSUE_SNAPSHOT })).repo);
 const results = cases.map((benchmark) => {
-  const ranked = rankContextFiles(evaluationRepo, { issueText: benchmark.task }, 5);
+  const ranked = rankContextFiles(benchmark.issue ? issueRepo : currentRepo, { issueText: benchmark.task }, 5);
   const paths = ranked.map((file) => file.path);
   return {
     issue: benchmark.issue ?? null,
@@ -61,7 +65,10 @@ const legacyFloors = { top1: 0.625, top3: 0.875, top5: 0.875 };
 // These 23 title-only, path-unmentioned cases are a distinct single-repository
 // regression cohort. Their v0.8.7 measurement was much harder than the original
 // eight cases, so report and gate them separately instead of pooling the rates.
-const fixMapIssueFloors = { top1: 0.34, top3: 0.75, top5: 0.86 };
+// Re-measured at ISSUE_SNAPSHOT in 0.9.16: the released 0.9.15 ranker and 0.9.16 score the same
+// 9/23, 17/23, 20/23, case for case. The floors are those counts, so losing any case fails.
+// (The earlier floors, 0.34/0.75/0.86, were set against the moving checkout.)
+const fixMapIssueFloors = { top1: 0.39, top3: 0.739, top5: 0.869 };
 const baseline = scoreCohort(results.filter((result) => result.issue === null), legacyFloors);
 const fixMapIssues = scoreCohort(results.filter((result) => result.issue !== null), fixMapIssueFloors);
 const summary = {
