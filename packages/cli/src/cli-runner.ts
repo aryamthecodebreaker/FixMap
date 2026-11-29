@@ -117,6 +117,7 @@ Usage:
   fixmap capabilities
   fixmap context --issue "Fix login" --budget 10000
   fixmap graph --issue "Fix login" --format mermaid
+  fixmap graph --report plan.json --format mermaid
   fixmap workspace --config .fixmap/workspace.json --seed auth --format json
   fixmap ask --report plan.json --question "Which tests should I run?"
   fixmap migrate --input migration.json --format markdown
