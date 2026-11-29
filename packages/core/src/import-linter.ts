@@ -24,6 +24,8 @@ export type ImportLinterContract = {
 export type ImportLinterConfig = {
   source: string;
   rootPackages: string[];
+  /** import-linter's exclude_type_checking_imports: imports under `if TYPE_CHECKING:` do not count. */
+  excludeTypeCheckingImports: boolean;
   contracts: ImportLinterContract[];
 };
 
@@ -34,6 +36,7 @@ export type TranslatedBoundary = {
   reason: string;
   severity: "error";
   allow?: Array<{ from: string[]; to: string[]; reason: string }>;
+  ignoreTypeOnlyImports?: true;
 };
 
 export type ImportLinterTranslation = {
@@ -100,7 +103,12 @@ function parseIni(source: string, text: string): ImportLinterConfig | undefined 
     }
     contracts.push({ id: match[1]!.trim(), name: values.name ?? match[1]!.trim(), type: (values.type ?? "").trim(), options });
   }
-  return { source, rootPackages: [...list(main.root_packages), ...list(main.root_package)], contracts };
+  return {
+    source,
+    rootPackages: [...list(main.root_packages), ...list(main.root_package)],
+    excludeTypeCheckingImports: /^true$/i.test((main.exclude_type_checking_imports ?? "").trim()),
+    contracts
+  };
 }
 
 const LIST_KEYS = new Set(["source_modules", "forbidden_modules", "layers", "containers", "modules", "ignore_imports", "root_packages"]);
@@ -143,6 +151,7 @@ function parseToml(source: string, text: string): ImportLinterConfig | undefined
   return {
     source,
     rootPackages: [...asList(main?.root_packages), ...asList(main?.root_package)],
+    excludeTypeCheckingImports: main?.exclude_type_checking_imports === true,
     contracts: contracts.map((entry, position) => {
       const options: ImportLinterContract["options"] = {};
       for (const [key, value] of Object.entries(entry)) {
@@ -215,12 +224,24 @@ function packageBases(rootPackages: string[], paths: string[]): Map<string, stri
   return bases;
 }
 
+/**
+ * A module name or import-linter pattern as path globs. `*` stands for one module level and `**`
+ * for any number, as in import-linter: `pkg.*.models` -> pkg/<any>/models, `pkg.vg.**` -> every
+ * module under pkg/vg, and a bare `**` -> every module.
+ */
 function moduleGlobs(module: string, bases: Map<string, string>, asPackage = true): string[] | undefined {
   const parts = module.trim().split(".");
+  if (parts.length === 1 && parts[0] === "**") return ["**"];
   const base = bases.get(parts[0]!);
   if (base === undefined) return undefined;
   const path = [base, ...parts].filter(Boolean).join("/");
+  if (parts[parts.length - 1] === "**") return [path];
   return asPackage ? [`${path}.py`, `${path}/**`] : [`${path}.py`, `${path}/__init__.py`];
+}
+
+/** Whether `inner` is `outer` or one of its descendants (plain module names only). */
+function isWithin(inner: string, outer: string): boolean {
+  return inner === outer || inner.startsWith(`${outer}.`);
 }
 
 function ignoreEntries(contract: ImportLinterContract, bases: Map<string, string>, reason: string): NonNullable<TranslatedBoundary["allow"]> {
@@ -271,7 +292,8 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
           boundaries.push({
             id: ruleIdFor(contract, part++), from: sources.slice(fromStart, fromStart + MAX_PATTERNS),
             deny: targets.slice(start, start + MAX_PATTERNS), reason, severity: "error",
-            ...(allow.length > 0 ? { allow: allow.slice(0, 200) } : {})
+            ...(allow.length > 0 ? { allow: allow.slice(0, 200) } : {}),
+            ...(config.excludeTypeCheckingImports ? { ignoreTypeOnlyImports: true as const } : {})
           });
         }
       }
@@ -281,7 +303,15 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
       return Array.isArray(value) ? value : typeof value === "string" && value ? [value] : [];
     };
     if (contract.type === "forbidden") {
-      add(resolve(list("source_modules"), "source module"), resolve(list("forbidden_modules"), "forbidden module"));
+      const sources = list("source_modules");
+      const forbidden = list("forbidden_modules");
+      const sourceGlobs = resolve(sources, "source module");
+      // import-linter does not count imports among the source modules themselves, even when a
+      // forbidden module contains them (source plugin.builtin, forbidden plugin).
+      if (sources.some((source) => forbidden.some((module) => isWithin(source, module))) && sourceGlobs.length > 0) {
+        allow.push({ from: sourceGlobs.slice(0, MAX_PATTERNS), to: sourceGlobs.slice(0, MAX_PATTERNS), reason: `imports among the source modules of "${contract.name}"` });
+      }
+      add(sourceGlobs, resolve(forbidden, "forbidden module"));
     } else if (contract.type === "independence") {
       const modules = list("modules");
       for (const module of modules) add(resolve([module], "module"), resolve(modules.filter((other) => other !== module), "module"));

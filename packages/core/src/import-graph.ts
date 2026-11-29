@@ -23,6 +23,8 @@ export type ImportGraph = {
   truncatedFiles: number;
   truncatedEdges: number;
   customDiagnostics?: Array<{ path: string; adapter: string; code: string }>;
+  /** Edges that exist only because of type-checking imports (Python `if TYPE_CHECKING:`). */
+  typeOnlyImports?: Map<string, Set<string>>;
 };
 
 export type ImportProximity = {
@@ -72,11 +74,13 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
   const workspacePackages = buildWorkspacePackages(files);
   const imports = new Map<string, Set<string>>();
   const importedBy = new Map<string, Set<string>>();
+  /** Edges that exist only because of type-checking imports (a subset of imports). */
+  const typeOnlyImports = new Map<string, Set<string>>();
   let truncatedEdges = 0;
   const customDiagnostics: NonNullable<ImportGraph["customDiagnostics"]> = [];
   const candidatePaths = files.map((file) => file.path);
 
-  function* targetGroups(file: RepoFile): Generator<string[]> {
+  function* targetGroups(file: RepoFile): Generator<{ targets: string[]; typeOnly: boolean }> {
     if (custom?.supports(file.extension)) {
       const extraction = custom.extract(file);
       if (extraction.status === "failed") {
@@ -86,22 +90,24 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
           const resolved = custom.resolve(file.extension, file.path, imported, candidatePaths);
           if (resolved.status === "failed") {
             if (customDiagnostics.length < MAX_GRAPH_FILES) customDiagnostics.push({ path: file.path, adapter: resolved.adapter, code: resolved.code });
-          } else if (resolved.status === "ok") yield resolved.targets;
+          } else if (resolved.status === "ok") yield { targets: resolved.targets, typeOnly: false };
         }
       }
       return;
     }
     for (const imported of extractLanguageImports(file)) {
-      yield resolveLanguageImport(file.path, imported, resolverIndex, aliases, workspacePackages);
+      yield { targets: resolveLanguageImport(file.path, imported, resolverIndex, aliases, workspacePackages), typeOnly: imported.typeOnly === true };
     }
   }
 
   for (const file of parseable) {
     let edges = 0;
     let edgeTruncated = false;
+    const runtimeTargets = new Set<string>();
     importsLoop:
-    for (const targets of targetGroups(file)) {
+    for (const { targets, typeOnly } of targetGroups(file)) {
       for (const target of targets) {
+        if (!typeOnly) runtimeTargets.add(target);
         if (edges >= MAX_EDGES_PER_FILE) {
           truncatedEdges += 1;
           edgeTruncated = true;
@@ -112,6 +118,9 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
         addEdge(importedBy, target, file.path);
         edges += 1;
       }
+    }
+    for (const target of imports.get(file.path) ?? []) {
+      if (!runtimeTargets.has(target)) addEdge(typeOnlyImports, file.path, target);
     }
     const dotnetProject = resolverIndex.dotnetProjectByFile.get(file.path);
     if (!edgeTruncated && dotnetProject && file.path.toLowerCase().endsWith(".cs")) {
@@ -198,6 +207,7 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
     importedBy,
     truncatedFiles: Math.max(0, allParseable.length - parseable.length),
     truncatedEdges,
+    typeOnlyImports,
     ...(custom ? { customDiagnostics } : {})
   };
 }

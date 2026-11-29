@@ -16,6 +16,8 @@ export type ArchitecturePolicy = {
     decisionId?: string;
     /** Reviewed exceptions: an import from a matching file to a matching file is allowed, with its reason. */
     allow: Array<{ from: string[]; to: string[]; reason: string }>;
+    /** Skip imports that exist only for type checking (import-linter's exclude_type_checking_imports). */
+    ignoreTypeOnlyImports?: boolean;
   }>;
   requiredTests: Array<{
     id: string;
@@ -140,6 +142,7 @@ export function evaluateArchitecturePolicy(
       for (const to of targets) {
         if (!matchesAny(to, rule.deny)) continue;
         if (rule.allow.some((entry) => matchesAny(from, entry.from) && matchesAny(to, entry.to))) continue;
+        if (rule.ignoreTypeOnlyImports && graph.typeOnlyImports?.get(from)?.has(to)) continue;
         findings.push({
           code: "boundary-violation",
           severity: rule.severity,
@@ -294,8 +297,14 @@ function boundaryRule(value: unknown, index: number): ArchitecturePolicy["bounda
     reason: reason(rule.reason),
     severity: severity(rule.severity),
     ...(typeof rule.decisionId === "string" && rule.decisionId.trim() ? { decisionId: rule.decisionId.trim() } : {}),
-    allow: boundaryAllow(rule.allow, index)
+    allow: boundaryAllow(rule.allow, index),
+    ...(rule.ignoreTypeOnlyImports === undefined ? {} : { ignoreTypeOnlyImports: booleanField(rule.ignoreTypeOnlyImports, `boundaries[${index}].ignoreTypeOnlyImports`) })
   };
+}
+
+function booleanField(value: unknown, label: string): boolean {
+  if (typeof value !== "boolean") throw new Error(`${label} must be true or false.`);
+  return value;
 }
 
 function boundaryAllow(value: unknown, index: number): ArchitecturePolicy["boundaries"][number]["allow"] {

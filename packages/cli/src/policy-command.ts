@@ -31,7 +31,7 @@ const POLICY_PATH = ".fixmap/policy.json";
 const MAX_INIT_MODULES = 8;
 const MATCH_SAMPLE = 10;
 const RULE_KEYS: Record<string, readonly string[]> = {
-  boundaries: ["id", "from", "deny", "reason", "severity", "decisionId", "allow"],
+  boundaries: ["id", "from", "deny", "reason", "severity", "decisionId", "allow", "ignoreTypeOnlyImports"],
   requiredTests: ["id", "paths", "tests", "reason", "severity"],
   requiredReviews: ["id", "paths", "reviewers", "reason"],
   contracts: ["id", "paths", "forbidBreaking", "reason", "severity", "allowBreaking"]

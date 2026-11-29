@@ -95,6 +95,68 @@ describe("import-linter translation", () => {
     expect(translation.boundaries.every((rule) => /^il-[a-z0-9._-]+$/.test(rule.id))).toBe(true);
   });
 
+  it("translates wildcard ignore_imports and allows imports among source modules a forbidden module contains", () => {
+    const config = parseImportLinterConfig(".importlinter", [
+      "[importlinter]", "root_packages =", "    library", "    snpdb", "    plugin", "",
+      "[importlinter:contract:base]", "name = library is a base layer", "type = forbidden",
+      "source_modules =", "    library", "forbidden_modules =", "    snpdb",
+      "ignore_imports =", "    library.**.tests.** -> **", "    library.vg.** -> **", "",
+      "[importlinter:contract:plugins]", "name = Plugins use the public API", "type = forbidden",
+      "source_modules =", "    plugin.builtin", "forbidden_modules =", "    plugin", ""
+    ].join("\n"))!;
+    const files = [
+      file("library/__init__.py"), file("snpdb/__init__.py"), file("plugin/__init__.py"),
+      file("library/utils/tests/test_db.py", "from snpdb.models import Model\n"),
+      file("library/vg/cli.py", "from snpdb.models import Model\n"),
+      file("library/core.py", "from snpdb.models import Model\n"),
+      file("snpdb/models.py", "class Model: pass\n"),
+      file("plugin/builtin/__init__.py"),
+      file("plugin/builtin/a.py", "from plugin.builtin import b\nfrom plugin.registry import r\n"),
+      file("plugin/builtin/b.py", "x = 1\n"),
+      file("plugin/registry.py", "r = 1\n")
+    ];
+    const translation = translateImportLinter(config, files);
+    const policy = parseArchitecturePolicy({
+      path: ".fixmap/policy.json",
+      content: JSON.stringify({ architecturePolicyVersion: 1, boundaries: translation.boundaries }),
+      fingerprint: "test"
+    });
+    const repo = { files, changedFiles: [] } as unknown as RepoMap;
+    const violations = evaluateArchitecturePolicy(policy, { repo }).findings
+      .filter((finding) => finding.code === "boundary-violation").map((finding) => finding.paths);
+    expect(violations).toEqual([
+      ["library/core.py", "snpdb/models.py"],
+      ["plugin/builtin/a.py", "plugin/registry.py"]
+    ]);
+  });
+
+  it("honours exclude_type_checking_imports: imports under if TYPE_CHECKING: do not count", () => {
+    const config = parseImportLinterConfig(".importlinter", [
+      "[importlinter]", "root_package = app", "exclude_type_checking_imports = True", "",
+      "[importlinter:contract:low]", "name = models stay below views", "type = forbidden",
+      "source_modules =", "    app.models", "forbidden_modules =", "    app.views", ""
+    ].join("\n"))!;
+    expect(config.excludeTypeCheckingImports).toBe(true);
+    const files = [
+      file("app/__init__.py"), file("app/models/__init__.py"), file("app/views/__init__.py"),
+      file("app/models/typed.py", "from typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from app.views.page import Page\n\nx = 1\n"),
+      file("app/models/both.py", "import typing\nif typing.TYPE_CHECKING:\n    from app.views.page import Page\nfrom app.views.page import Page\n"),
+      file("app/models/runtime.py", "def f():\n    from app.views.page import Page\n"),
+      file("app/views/page.py", "class Page: pass\n")
+    ];
+    const translation = translateImportLinter(config, files);
+    expect(translation.boundaries.every((rule) => rule.ignoreTypeOnlyImports === true)).toBe(true);
+    const policy = parseArchitecturePolicy({
+      path: ".fixmap/policy.json",
+      content: JSON.stringify({ architecturePolicyVersion: 1, boundaries: translation.boundaries }),
+      fingerprint: "test"
+    });
+    const repo = { files, changedFiles: [] } as unknown as RepoMap;
+    const violations = evaluateArchitecturePolicy(policy, { repo }).findings
+      .filter((finding) => finding.code === "boundary-violation").map((finding) => finding.paths[0]);
+    expect(violations).toEqual(["app/models/both.py", "app/models/runtime.py"]);
+  });
+
   it("finds the first configuration in import-linter's lookup order", () => {
     expect(findImportLinterConfig([file("pyproject.toml", TOML), file(".importlinter", INI)])?.source).toBe(".importlinter");
     expect(findImportLinterConfig([file("setup.cfg", "[metadata]\nname = x\n"), file("pyproject.toml", TOML)])?.source).toBe("pyproject.toml");

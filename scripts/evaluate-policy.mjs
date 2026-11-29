@@ -66,6 +66,8 @@ function fixmapViolations(dir, entry, mode) {
   if (mode === "drop") writeFileSync(configPath, stripIgnoreImports(readFileSync(configPath, "utf8"), entry.config.endsWith(".toml")));
   rmSync(join(dir, ".fixmap", "policy.json"), { force: true });
   const init = run(process.execPath, [CLI, "policy", "init", "--from-import-linter", "--repo", dir]);
+  // Nothing translatable means FixMap enforces no boundary here: zero violations, scored as such.
+  if (init.status !== 0 && /has no contract FixMap can translate/.test(init.stderr)) return new Set();
   if (init.status !== 0) throw new Error(`fixmap policy init failed: ${firstLine(init)}`);
   git(dir, "add", "-A");
   git(dir, "-c", "user.email=bench@fixmap.invalid", "-c", "user.name=bench", "commit", "--quiet", "--no-verify", "-m", "bench policy");
