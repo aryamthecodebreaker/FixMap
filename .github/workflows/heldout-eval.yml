@@ -42,6 +42,9 @@ jobs:
           echo "name=$suite" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npm run build:core
+      - name: Build the CLI (architecture bench runs fixmap history)
+        if: steps.suite.outputs.kind == 'architecture'
+        run: npm run build:cli
       - name: Install pinned contract checkers (bench only)
         if: steps.suite.outputs.kind == 'contracts'
         run: |
