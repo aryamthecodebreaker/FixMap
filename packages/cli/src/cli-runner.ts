@@ -1606,6 +1606,12 @@ async function runVerify(
     );
     return 1;
   }
+  // JSON null, a number, a string or an array is valid JSON but not a report (#723).
+  if (report === null || typeof report !== "object" || Array.isArray(report)) {
+    io.stderr(`"${options.reportPath}" is not a FixMap JSON report: it holds ${report === null ? "null" : Array.isArray(report) ? "an array" : `a ${typeof report}`}, not an object.\n` +
+      "Generate one with: fixmap plan --issue \"...\" --format json --output plan.json\n");
+    return 1;
+  }
   if (!Array.isArray(report.contextFiles)) {
     if (isReportComparison(report)) {
       io.stderr(
