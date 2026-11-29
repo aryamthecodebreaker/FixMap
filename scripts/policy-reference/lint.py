@@ -161,7 +161,10 @@ def main():
         source, target = module_file(importer, bases, root), module_file(imported, bases, root)
         if source and target:
             violations.add((source, target))
-    print(json.dumps({"violations": sorted(violations), "contracts": len(restated), "skipped": skipped}))
+    print(json.dumps({"violations": sorted(violations), "contracts": len(restated), "skipped": skipped,
+                      "unmapped": sorted({f"{a} -> {b}" for a, b in pattern.findall(output)
+                                          if not module_file(a, bases, root) or not module_file(b, bases, root)})[:20],
+                      "rawTail": output[-6000:]}))
 
 
 if __name__ == "__main__":

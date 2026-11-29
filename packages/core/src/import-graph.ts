@@ -361,7 +361,16 @@ function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffi
   const suffixes = [`${root}/__init__.py`, `${root}.py`, `${root}/__init__.pyi`, `${root}.pyi`];
   const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate)).slice(0, 1);
   if (exact.length > 0 || !allowSuffix) return exact;
-  const matches = [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))];
+  // A match is importable under this absolute name only from an import root: the folder above it
+  // must not itself be inside a package (no __init__.py there), unless it is the importing script's
+  // own folder, which Python puts first on sys.path. Otherwise `import docker` would link to some
+  // integrations/penpot/docker.py module of the repository.
+  const importerDir = fromPath.split("/").slice(0, -1).join("/");
+  const matches = [...new Set(suffixes.flatMap((suffix) =>
+    (resolverIndex.suffixPaths.get(suffix) ?? []).filter((match) => {
+      const importRoot = match.slice(0, match.length - suffix.length).replace(/\/$/, "");
+      return importRoot === "" || importRoot === importerDir || !resolverIndex.repoPaths.has(`${importRoot}/__init__.py`);
+    })))];
   if (matches.length <= 1) return matches;
   // Several copies of the same package (skills/docx/scripts/office and skills/xlsx/scripts/office):
   // Python finds the one beside the importing script first, so keep only the copies that share the

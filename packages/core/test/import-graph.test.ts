@@ -22,6 +22,22 @@ describe("buildImportGraph", () => {
       .toEqual(["logging/__init__.py", "packages/net_addr/net_addr/helpers.py"]);
   });
 
+  it("does not link a third-party import to a module nested inside a repository package", () => {
+    const graph = buildImportGraph([
+      codeFile("src/cataforge/__init__.py", ""),
+      codeFile("src/cataforge/utils/__init__.py", ""),
+      codeFile("src/cataforge/utils/docker_util.py", "import docker\nimport net_addr\n"),
+      codeFile("src/cataforge/adapter/__init__.py", ""),
+      codeFile("src/cataforge/adapter/penpot/__init__.py", ""),
+      codeFile("src/cataforge/adapter/penpot/docker.py", "x = 1\n"),
+      codeFile("packages/net_addr/net_addr/__init__.py", "")
+    ]);
+    // docker.py sits inside the cataforge package, so `import docker` is the third-party library;
+    // packages/net_addr is an import root (no __init__.py above it), so `import net_addr` resolves.
+    expect([...(graph.imports.get("src/cataforge/utils/docker_util.py") ?? [])])
+      .toEqual(["packages/net_addr/net_addr/__init__.py"]);
+  });
+
   it("follows Python's precedence: a package beats a same-named module, and stubs only stand in", () => {
     const graph = buildImportGraph([
       codeFile("library/fake_data.py", "from snpdb.models import Lab\nfrom snpdb import types\n"),

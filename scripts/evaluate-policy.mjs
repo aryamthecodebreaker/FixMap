@@ -82,7 +82,7 @@ function referenceViolations(dir, entry, mode) {
   if (result.status !== 0) throw new Error(`import-linter reference failed: ${firstLine(result)}`);
   const parsed = JSON.parse(result.stdout);
   if (parsed.error) throw new Error(`import-linter: ${parsed.error}`);
-  return { pairs: new Set(parsed.violations.map(([from, to]) => `${from}\t${to}`)), contracts: parsed.contracts, skipped: parsed.skipped };
+  return { pairs: new Set(parsed.violations.map(([from, to]) => `${from}\t${to}`)), contracts: parsed.contracts, skipped: parsed.skipped, unmapped: parsed.unmapped ?? [], rawTail: parsed.rawTail ?? "" };
 }
 
 const results = [];
@@ -107,7 +107,8 @@ for (const entry of cases) {
         exact: tp === fixmap.size && tp === reference.pairs.size, restatedContracts: reference.contracts,
         missed: [...reference.pairs].filter((pair) => !fixmap.has(pair)).sort().slice(0, 25),
         extra: [...fixmap].filter((pair) => !reference.pairs.has(pair)).sort().slice(0, 25),
-        skipped: reference.skipped.slice(0, 10)
+        skipped: reference.skipped.slice(0, 10), unmapped: reference.unmapped,
+        ...(fixmap.size !== tp || reference.pairs.size !== tp ? { referenceOutputTail: reference.rawTail } : {})
       };
     }
     record.status = "scored";
