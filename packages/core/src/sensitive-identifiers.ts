@@ -70,6 +70,10 @@ export function argumentsCarrySecret(argumentsText: string, tainted: ReadonlySet
 }
 
 const MAX_TAINTED = 100;
+/** Error and status names in multi-value assignments (`key, err := ...`, `v, ok := ...`) never hold the secret. */
+const NEVER_TAINTED = new Set(["err", "error", "e", "ok", "_"]);
+/** A call's argument list (nested once): `name(...)` or `)(...)`. */
+const CALL_ARGUMENTS = /([A-Za-z_$\])][\w$]*\s*)\((?:[^()]|\([^()]*\))*\)/g;
 const ASSIGNMENT = /^\s*(?:(?:const|let|var|val|final|my|auto)\s+)?([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)*)\s*:?=(?!=)\s*(.+)$/;
 
 /**
@@ -81,7 +85,11 @@ export function taintedNames(text: string): Set<string> {
   const tainted = new Set<string>();
   const assignments = text.split("\n").flatMap((line) => {
     const match = ASSIGNMENT.exec(line);
-    return match ? [{ names: match[1]!.split(",").map((name) => name.trim()).filter(Boolean), value: match[2]! }] : [];
+    if (!match) return [];
+    const names = match[1]!.split(",").map((name) => name.trim()).filter((name) => name && !NEVER_TAINTED.has(name));
+    // A call's result is not secret because a secret went in (`resp, err := http.Get(url + apiKey)`),
+    // so call arguments are dropped; a tuple or grouping after `=` is kept.
+    return [{ names, value: match[2]!.replace(CALL_ARGUMENTS, "$1()") }];
   });
   for (let pass = 0; pass < 2 && tainted.size < MAX_TAINTED; pass += 1) {
     for (const { names, value } of assignments) {

@@ -66,3 +66,19 @@ describe("tainted names", () => {
     expect([...taintedNames("cfg = load_config()\nopts = { verbose: true }\nport = options.port")]).toEqual([]);
   });
 });
+
+// Development run 10 (kipsilabs/altmount, now a development case): `key, err := lookup(apiKey)`
+// tainted `err`, so every slog.Error(..., err) counted as logging a secret.
+describe("tainting stops at calls and error values", () => {
+  it("does not taint the result of a call that receives a secret", () => {
+    expect([...taintedNames("resp, err := http.Get(url + apiKey)\nkey, err := lookup(apiKey)")]).toEqual([]);
+  });
+
+  it("never taints err, ok or _", () => {
+    expect([...taintedNames("password, err := cfg.Password, nil\nsecretValue, ok := creds.secret, true")]).toEqual(["password", "secretValue"]);
+  });
+
+  it("still taints a tuple built from a credential object", () => {
+    expect([...taintedNames("msg_args = (resp, resp.text, resp.headers)")]).toEqual(["msg_args"]);
+  });
+});

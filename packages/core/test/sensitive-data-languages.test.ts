@@ -96,3 +96,17 @@ describe("any logging method and one-step assignments", () => {
     expect(flagged("apiclient.py", 'self.apikey = os.environ["API_KEY"]\nmsg_args = (resp, resp.text, resp.headers)\nself.logger.info("bad response %s %s %s", *msg_args)')).toBe(true);
   });
 });
+
+describe("pulled import flows need the same secret name", () => {
+  const collect = (files: RepoFile[]) => (sensitiveDataFlowEvidenceProvider.collect({ repo: { root: "/r", files } } as never) as { relationships: Array<{ relation: string }> }).relationships;
+
+  it("links a sink that logs a secret name the imported file defines", () => {
+    const relations = collect([file("src/profile.ts", "export const emailAddress = getEmail();"), file("src/telemetry.ts", "import { emailAddress } from './profile';\nanalytics.track(emailAddress);")]);
+    expect(relations.some((relation) => relation.relation === "structurally-connected-sensitive-signal")).toBe(true);
+  });
+
+  it("does not link a sink that logs a different secret than the imported file holds", () => {
+    const relations = collect([file("src/db.ts", "export const dbPassword = process.env.DB_PASSWORD;"), file("src/handler.ts", "import { pool } from './db';\nconst apiKey = req.query.key;\nlogger.info(\"key\", apiKey);")]);
+    expect(relations.some((relation) => relation.relation === "structurally-connected-sensitive-signal")).toBe(false);
+  });
+});
