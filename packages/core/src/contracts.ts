@@ -1,3 +1,4 @@
+import { protobufEntries } from "./protobuf-contract.js";
 import type { RepoMap } from "./types.js";
 import { createGraphIdentity } from "./identity-graph.js";
 import type { IdentityGraphNode } from "./identity-graph.js";
@@ -5,7 +6,7 @@ import { markdownCode } from "./markdown.js";
 import { parseYamlSubset, YamlSubsetError } from "./yaml-subset.js";
 
 export type ContractKind = "openapi" | "asyncapi" | "graphql" | "protobuf" | "json-schema" | "migration";
-export type ContractEntryRole = "operation" | "type" | "field" | "argument" | "required-field" | "migration";
+export type ContractEntryRole = "operation" | "type" | "field" | "argument" | "required-field" | "response" | "migration";
 
 export type ContractSource = {
   path: string;
@@ -113,7 +114,13 @@ export function inventoryContracts(
     validateContractSource(source);
     if (seenPaths.has(source.path)) throw new Error(`Duplicate contract source path: ${source.path}`);
     seenPaths.add(source.path);
-    const result = parseContract(source);
+    // A parser bug on one file must not take down the whole inventory: report it as unreadable.
+    let result: ReturnType<typeof parseContract>;
+    try {
+      result = parseContract(source);
+    } catch (error) {
+      result = parseFailed(source, error instanceof Error ? error.message : String(error));
+    }
     if (result.surface) surfaces.push(result.surface);
     if (result.diagnostic) diagnostics.push(result.diagnostic);
   }
@@ -426,6 +433,11 @@ function parseOpenApiJson(root: Record<string, unknown>): { name?: string; entri
         const signature = scalarSignature(recordValue(parameter.schema));
         entries.push(entry(`argument:${operation}:${location}:${parameter.name}`, "argument", signature, parameter.required === true));
       }
+      // Success responses only: removing one breaks clients (oasdiff: response-success-status-removed);
+      // error responses are not something clients rely on succeeding.
+      for (const status of Object.keys(recordValue(recordValue(operationValue).responses))) {
+        if (/^2(\d\d|XX)$/i.test(status)) entries.push(entry(`response:${operation}:${status}`, "response", "success"));
+      }
     }
   }
   const schemas = recordValue(recordValue(root.components).schemas);
@@ -505,30 +517,7 @@ function parseGraphql(content: string): { entries: ContractEntry[] } {
 }
 
 function parseProtobuf(content: string): { entries: ContractEntry[] } {
-  const entries: ContractEntry[] = [];
-  const clean = content.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, "");
-  for (const match of clean.matchAll(/\bmessage\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const message = match[1]!;
-    entries.push(entry(`type:${message}`, "type", "message"));
-    for (const field of (match[2] ?? "").matchAll(/\b(?:(?:optional|required|repeated)\s+)?([.A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s+([A-Za-z_]\w*)\s*=\s*(\d+)/g)) {
-      entries.push(entry(`field:${message}#${field[3]}`, "field", `${field[1]} ${field[2]}`, false));
-    }
-  }
-  for (const match of clean.matchAll(/\benum\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const enumName = match[1]!;
-    entries.push(entry(`type:${enumName}`, "type", "enum"));
-    for (const value of (match[2] ?? "").matchAll(/\b([A-Za-z_]\w*)\s*=\s*(-?\d+)/g)) {
-      entries.push(entry(`field:${enumName}#${value[2]}`, "field", `enum-value ${value[1]}`));
-    }
-  }
-  for (const match of clean.matchAll(/\bservice\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const service = match[1]!;
-    entries.push(entry(`type:${service}`, "type", "service"));
-    for (const rpc of (match[2] ?? "").matchAll(/\brpc\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s+returns\s*\(([^)]*)\)/g)) {
-      entries.push(entry(`operation:${service}.${rpc[1]}`, "operation", `${rpc[2]?.trim()} -> ${rpc[3]?.trim()}`));
-    }
-  }
-  return { entries };
+  return { entries: protobufEntries(content).map((value) => entry(value.key, value.role, value.signature)) };
 }
 
 function parseMigration(content: string): { entries: ContractEntry[] } {

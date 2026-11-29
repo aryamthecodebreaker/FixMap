@@ -13,3 +13,14 @@ describe("contracts that cannot be read on either side", () => {
     expect(comparison.diagnostics.some((diagnostic) => diagnostic.code === "contract-parse-failed")).toBe(true);
   });
 });
+
+describe("a contract whose parser fails", () => {
+  it("is reported as unreadable instead of throwing out of the inventory", () => {
+    // Two different fields claim number 1 in one message: invalid protobuf, conflicting entries.
+    const content = 'syntax = "proto3";\nmessage A {\n  string one = 1;\n  string two = 1;\n}\n';
+    const inventory = inventoryContracts([{ path: "a.proto", content, fingerprint: `git:${"c".repeat(40)}` }]);
+    expect(inventory.surfaces).toEqual([]);
+    expect(inventory.diagnostics.map((diagnostic) => diagnostic.code)).toEqual(["contract-parse-failed"]);
+    expect(inventory.diagnostics[0]!.message).toMatch(/conflicting entries/);
+  });
+});
