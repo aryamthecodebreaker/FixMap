@@ -56,12 +56,36 @@ const LITERAL_SECRET_FIELD = new RegExp(String.raw`${SECRET_WORD}\s*(?:[=:]|\{|%
  * (outside string literals), or a literal that formats a secret field. Prose about a secret
  * ("no saved password") does not count.
  */
+const STRING_LITERAL = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
+
 export function argumentsCarrySecret(argumentsText: string): boolean {
   const literals: string[] = [];
-  const code = argumentsText.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g, (literal) => {
+  const code = argumentsText.replace(STRING_LITERAL, (literal) => {
     literals.push(literal);
     return " ";
   });
   if (literals.some((literal) => LITERAL_SECRET_FIELD.test(literal))) return true;
   return (code.match(/[A-Za-z_$][\w$]*/g) ?? []).some(isSensitiveIdentifier);
+}
+
+/**
+ * Whole-object logging (Deng et al., APSEC 2020: the leading root cause of secrets in logs): a log
+ * call that receives an object which usually carries credentials, or dumps one whole, even though
+ * no secret word appears in the call.
+ */
+const CREDENTIAL_CARRIERS = new Set(["req", "request", "headers", "header", "config", "cfg", "conf", "settings", "options", "opts", "env", "environ", "session", "auth", "credentials", "creds", "secrets"]);
+const ENVIRONMENT_DUMP = /\bprocess\.env\b(?!\.)|\bos\.environ\b(?!\[|\.get)|\benv::vars\s*\(|\bSystem\.getenv\s*\(\s*\)|\bEnvironment\.GetEnvironmentVariables\s*\(/;
+const WHOLE_DUMP = /(?:%\+?v|\{:\??#?\}|\{:#?\?\}|\brepr\s*\(|\bJSON\.stringify\s*\(|\bjson\.dumps\s*\(|\binspect\s*\()/;
+
+export function argumentsLogWholeObject(argumentsText: string): boolean {
+  if (ENVIRONMENT_DUMP.test(argumentsText)) return true;
+  const code = argumentsText.replace(STRING_LITERAL, " ");
+  // A carrier passed whole: `request`, `cfg`, `req.headers` (a carrier member that is itself a carrier).
+  const passedWhole = (code.match(/[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*/g) ?? []).some((expression) => {
+    const parts = expression.split(".").map((part) => part.toLowerCase());
+    return CREDENTIAL_CARRIERS.has(parts[parts.length - 1]!) && parts.every((part) => CREDENTIAL_CARRIERS.has(part) || part === parts[0]);
+  });
+  if (passedWhole) return true;
+  // A dump format applied to a carrier: "%+v" with cfg, JSON.stringify(options), repr(settings).
+  return WHOLE_DUMP.test(argumentsText) && (code.match(/[A-Za-z_$][\w$]*/g) ?? []).some((name) => CREDENTIAL_CARRIERS.has(name.toLowerCase()));
 }

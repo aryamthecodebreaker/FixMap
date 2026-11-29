@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { argumentsCarrySecret, isSensitiveIdentifier } from "../src/sensitive-identifiers.js";
+import { argumentsCarrySecret, argumentsLogWholeObject, isSensitiveIdentifier } from "../src/sensitive-identifiers.js";
 
 // Head-noun rule after ClueFinder (Nan et al., NDSS 2018) and the veto idea of CodeQL's
 // SensitiveDataHeuristics: a secret word counts only as the last word of a name, and names that
@@ -43,4 +43,16 @@ describe("formatted secrets and personal data", () => {
   it.each(["pageNumber", "lineNumber", "emailTemplate", "versionNumber"])("%s is not", (name) => {
     expect(isSensitiveIdentifier(name)).toBe(false);
   });
+});
+
+// Deng et al. (APSEC 2020): the top root cause of secrets in logs is logging a whole object that
+// carries them (request, headers, config, environment), where no secret word reaches the log call.
+describe("whole-object logging", () => {
+  it.each([
+    'req.headers)', '"incoming", request)', '"config: %+v", cfg)', '"env {:?}", std::env::vars())',
+    'JSON.stringify(options))', 'repr(settings))', 'process.env)', 'f"{os.environ}")', '"session", session)'
+  ])("counts %s", (text) => expect(argumentsLogWholeObject(text)).toBe(true));
+
+  it.each(['"listening on %s", addr)', 'user.id)', '"request failed: %v", err)', 'JSON.stringify(result))'])(
+    "does not count %s", (text) => expect(argumentsLogWholeObject(text)).toBe(false));
 });

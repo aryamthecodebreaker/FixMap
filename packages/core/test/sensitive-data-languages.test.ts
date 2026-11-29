@@ -74,3 +74,9 @@ describe("logging wrappers", () => {
     expect(linked('const password = read();\nwrite("ok");')).toBe(false);
   });
 });
+
+describe("whole-object logging reaches the detector", () => {
+  it("flags a file that logs a whole request when the file also handles a secret", () => {
+    expect(flagged("handler.ts", 'const apiKey = req.headers["x-api-key"];\nlogger.debug("incoming", req.headers);')).toBe(true);
+  });
+});
