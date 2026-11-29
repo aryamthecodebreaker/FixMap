@@ -16,10 +16,12 @@ import { materializePinnedRepository } from "./lib/external-cache.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-// Bench 1 (PREREGISTRATION.md) or bench 2 (PREREGISTRATION-2.md): same bars, different frozen cases.
+// Bench 1, 2 or 4 (PREREGISTRATION.md, -2, -4): same bars, different frozen cases. Bench 4 judges
+// only Verify and historical plans; the other measures are recorded for reference.
 const BENCHES = {
   "feature-bench": { results: "results.json", suites: ["heldout", "polyglot-heldout"] },
-  "feature-bench-2": { results: "results-2.json", suites: ["polyglot-heldout-2", "polyglot-heldout-3"] }
+  "feature-bench-2": { results: "results-2.json", suites: ["polyglot-heldout-2", "polyglot-heldout-3"] },
+  "feature-bench-4": { results: "results-4.json", suites: ["polyglot-heldout-4"] }
 };
 const benchName = args.includes("--bench") ? args[args.indexOf("--bench") + 1] : "feature-bench";
 const bench = BENCHES[benchName];
