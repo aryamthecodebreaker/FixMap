@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import { sensitiveDataFlowEvidenceProvider } from "../src/sensitive-data.js";
+import type { RepoFile } from "../src/types.js";
+
+// Feature bench 3 sensitive-data development run: FixMap flagged 51% of fixed files against 62% for a
+// crude keyword baseline. Real misses were log calls outside JS/Python (Go, C#, Rust, Java, PHP) and
+// secret words such as `secret` or `credentials`. Each sample below comes from one of those shapes.
+const file = (path: string, text: string): RepoFile => ({
+  path, extension: path.slice(path.lastIndexOf(".")), sizeBytes: text.length, isSource: true, isTest: false,
+  kind: "code", textSample: text, textSampleComplete: true, contentFingerprint: `sha256:${path}`
+});
+const flagged = (path: string, text: string) => {
+  const result = sensitiveDataFlowEvidenceProvider.collect({ repo: { root: "/r", files: [file(path, text)] } } as never) as { relationships: unknown[] };
+  return result.relationships.length > 0;
+};
+
+describe("sensitive-data log sinks and secrets across languages", () => {
+  it.each([
+    ["Go log", "events.go", 'log.Printf("sending event with credentials %v", event.Credentials)'],
+    ["Go slog", "config.go", 'slog.Info("download", "apiKey", cfg.APIKey)'],
+    ["C# ILogger", "Conn.cs", '_logger.LogInformation("Server {Name} has no saved password", name);'],
+    ["C# Console", "Mask.cs", 'Console.WriteLine($"target url secret: {url}");'],
+    ["Rust tracing", "remote.rs", 'tracing::debug!("sudo password: {}", password);'],
+    ["Rust println", "credential.rs", 'println!("has_password={}", credential.secret);'],
+    ["Java logger", "AuditLog.java", 'LOG.info("S3 request credentials={}", credentials);'],
+    ["PHP error_log", "MailSendJob.php", 'error_log("sending mail with password " . $password);'],
+    ["Python print", "arguments.py", 'print(f"netplay password {args.netplaypass}")'],
+    ["Python private key", "account.py", 'logger.debug("private_key=%s", private_key)']
+  ])("flags a file with a secret and a %s call", (_name, path, text) => {
+    expect(flagged(path, text)).toBe(true);
+  });
+
+  it("does not flag a log call that mentions no secret", () => {
+    expect(flagged("server.go", 'log.Printf("listening on %s", addr)')).toBe(false);
+  });
+
+  it("does not flag secret vocabulary with no sink", () => {
+    expect(flagged("types.go", "type Credentials struct { Password string }")).toBe(false);
+  });
+});

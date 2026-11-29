@@ -15,14 +15,18 @@ export const SENSITIVE_DATA_PROVIDER_VERSION = "1.0.0";
 const PROVIDER_VERSION = SENSITIVE_DATA_PROVIDER_VERSION;
 
 const SOURCE_RULES: readonly SignalRule<SensitiveDataCategory>[] = [
-  { id: "credential-password", category: "credential", pattern: /\b(?:password|passwd|credential|client[_-]?secret|api[_-]?key)\b/i },
-  { id: "token-auth", category: "token", pattern: /\b(?:access[_-]?token|refresh[_-]?token|bearer|authorization|jwt)\b/i },
+  // Matched inside identifiers too (has_password, dbPassword, apiKey): code names secrets that way.
+  { id: "credential-password", category: "credential", pattern: /(?:password|passwd|passphrase|credential|secret(?!ary)|api[_-]?key|private[_-]?key|access[_-]?key)/i },
+  { id: "token-auth", category: "token", pattern: /(?:access[_-]?token|refresh[_-]?token|auth[_-]?token|session[_-]?token|bearer|authorization|jwt)/i },
   { id: "pii-contact", category: "pii", pattern: /\b(?:email[_-]?address|phone[_-]?number|date[_-]?of[_-]?birth|social[_-]?security|ssn)\b/i },
   { id: "payment-card", category: "payment", pattern: /\b(?:card[_-]?number|payment[_-]?method|cvv|cvc|iban)\b/i }
 ];
 
 const SINK_RULES: readonly SignalRule<SensitiveSinkCategory>[] = [
-  { id: "sink-log", category: "logging", pattern: /\b(?:console\.(?:log|info|warn|error)|logger\.(?:debug|info|warn|error)|logging\.(?:debug|info|warning|error))\s*\(/i },
+  // Log calls in every supported language: JS console, Python logging/print, Go log/slog/fmt, Java and
+  // Kotlin loggers and System.out, C# ILogger and Console, Rust print/tracing macros, PHP error_log
+  // and PSR-3 loggers.
+  { id: "sink-log", category: "logging", pattern: /(?:\bconsole\.(?:log|info|warn|error|debug)\s*\(|(?:\b|\$this->|_)(?:logger|log|logging|slog|zap|tracing)\s*(?:\.|::|->)\s*(?:debug|info|infof|warn|warnf|warning|error|errorf|trace|fatal|critical|printf|println|print|log\w*)\s*!?\s*\(|\b(?:println|eprintln|print|info|debug|warn|error|trace)!\s*\(|\bConsole\.Write(?:Line)?\s*\(|\bSystem\.(?:out|err)\.print(?:ln|f)?\s*\(|\berror_log\s*\(|\bprint\s*\(|\bfmt\.(?:Print|Printf|Println|Fprintf|Fprintln)\s*\()/i },
   { id: "sink-network", category: "network", pattern: /\b(?:fetch|axios\.(?:get|post|put|patch)|requests\.(?:get|post|put|patch)|httpClient\.(?:get|post|put|patch)|sendRequest)\s*\(/i },
   { id: "sink-storage", category: "storage", pattern: /\b(?:writeFile|localStorage\.setItem|sessionStorage\.setItem|\.save|\.persist|INSERT\s+INTO|UPDATE\s+[^\s]+\s+SET)\b/i },
   { id: "sink-analytics", category: "analytics", pattern: /\b(?:analytics\.(?:track|identify)|telemetry\.(?:track|capture)|captureEvent|trackEvent)\s*\(/i }

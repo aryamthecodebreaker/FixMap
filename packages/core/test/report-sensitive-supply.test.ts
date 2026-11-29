@@ -226,7 +226,8 @@ describe("sensitive-data evidence in verify", () => {
     const result = verifyPlan(plan("src/auth/session.ts"), repo, { sensitiveData: true });
     expect(result.sensitiveData?.introducedCheck).toBe("compared-with-diff");
     const flows = result.sensitiveData!.flows;
-    expect(flows.find((flow) => flow.source.path === "src/auth/session.ts")).toMatchObject({ relation: "same-file", introducedByDiff: true, source: { category: "token" }, sink: { category: "logging", line: 3 } });
+    // The literal "sk_live_SUPERSECRET..." also reads as credential vocabulary; check the token flow.
+    expect(flows.find((flow) => flow.source.path === "src/auth/session.ts" && flow.source.category === "token")).toMatchObject({ relation: "same-file", introducedByDiff: true, source: { category: "token" }, sink: { category: "logging", line: 3 } });
     expect(flows.find((flow) => flow.source.path === "src/payments/charge.ts")).not.toHaveProperty("introducedByDiff");
     const finding = result.findings.find((entry) => entry.code === "sensitive-data-flow-introduced");
     expect(finding).toMatchObject({ severity: "info", paths: ["src/auth/session.ts"] });
