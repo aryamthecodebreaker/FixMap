@@ -20,6 +20,9 @@ export function parseActionIssueSource(input: string): ActionIssueSource | undef
       "https://github.com/owner/repository/issues/123 URL; the Action reads public issues anonymously."
     );
   }
+  // A URL is the whole input or it is prose: "https://github.com/o/r/issues/7 breaks reset" is a
+  // task description, as in the CLI's parser (#722).
+  if (/\s/.test(trimmed)) return undefined;
   if (/^https?:\/\/(?:www\.|api\.)?github\.com\//i.test(trimmed)) {
     const canonical = new URL(trimmed);
     if (canonical.protocol !== "https:") {

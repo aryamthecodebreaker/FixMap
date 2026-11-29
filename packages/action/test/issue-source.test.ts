@@ -14,6 +14,12 @@ describe("Action GitHub issue URL normalization", () => {
     }));
   });
 
+  it("treats text with spaces as prose even when it starts with a GitHub URL (#722)", () => {
+    expect(parseActionIssueSource("https://github.com/o/r/issues/710 breaks password reset")).toBeUndefined();
+    expect(parseActionIssueSource("https://github.com/o/r/issues/710\nThe reset flow fails")).toBeUndefined();
+    expect(() => parseActionIssueSource("https://token@github.com/o/r/issues/1 extra words")).toThrow("credentials");
+  });
+
   it("still rejects insecure, credentialed, and encoded-separator variants", () => {
     expect(() => parseActionIssueSource("http://www.github.com/o/r/issues/1")).toThrow("must use https");
     expect(() => parseActionIssueSource("https://token@api.github.com/repos/o/r/issues/1")).toThrow("credentials");

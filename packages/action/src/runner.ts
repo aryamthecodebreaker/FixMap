@@ -122,9 +122,17 @@ export async function runAction(
     }
     return;
   }
-  if (readInput("annotation-request", env) || readInput("allow-annotation-write", env) === "true") throw new Error("Annotation inputs require mode: annotate.");
+  // Every spelling parseBooleanInput accepts as true (True, YES, 1, ...) and any unparseable value
+  // gets the specific message; only an explicit false is harmless outside annotate mode (#727).
+  const annotationWrite = readInput("allow-annotation-write", env);
+  if (readInput("annotation-request", env) || (annotationWrite && !/^(?:false|0|no)$/i.test(annotationWrite))) {
+    throw new Error("Annotation inputs require mode: annotate.");
+  }
   const event = readEvent(env.GITHUB_EVENT_PATH, readFile);
-  const rawIssue = readInput("issue", env) || buildPullRequestIssueText(event);
+  // Only an explicit issue input may name a URL to fetch; text taken from the pull request
+  // title and body is always prose, whatever it starts with (#722).
+  const issueInput = readInput("issue", env);
+  const rawIssue = issueInput || buildPullRequestIssueText(event);
   const diffSpec = readInput("diff", env);
   const workingTree = parseBooleanInput("working-tree", readInput("working-tree", env));
   const includeUntracked = parseBooleanInput("include-untracked", readInput("include-untracked", env));
@@ -169,7 +177,7 @@ export async function runAction(
   }
   if (failOn === "warning") throw new Error("fail-on: warning is a verify-mode input; remove it or set mode: verify.");
 
-  const issueSource = rawIssue ? parseActionIssueSource(rawIssue) : undefined;
+  const issueSource = issueInput ? parseActionIssueSource(issueInput) : undefined;
   if (issueSource && env.GITHUB_REPOSITORY &&
     env.GITHUB_REPOSITORY.toLowerCase() !== `${issueSource.owner}/${issueSource.repository}`.toLowerCase()) {
     throw new Error(
