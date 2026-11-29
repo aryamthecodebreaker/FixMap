@@ -31,7 +31,9 @@ for (const [index, entry] of cases.entries()) {
   try {
     git(dir, ["init", "--quiet"]);
     git(dir, ["remote", "add", "origin", `https://github.com/${entry.repo}.git`]);
-    git(dir, ["fetch", "--quiet", "--filter=blob:none", "--depth=1", "origin", entry.before]);
+    // One full pack for the single commit: a blobless clone fetched every file the scan read one
+    // object at a time, which ran for hours.
+    git(dir, ["fetch", "--quiet", "--depth=1", "origin", entry.before]);
     const { repo } = await core.scanRepoAtRef({ repoRoot: dir, ref: entry.before });
     const signals = core.sensitiveDataFlowEvidenceProvider.collect({ repo });
     const pathById = new Map(signals.items.flatMap((item) => item.subjects?.[0]?.path ? [[item.id, item.subjects[0].path]] : []));
