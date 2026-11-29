@@ -409,7 +409,13 @@ function explainRule(policy: ArchitecturePolicy, id: string, repo: RepoMap): Pol
       ...base,
       checks: "Files matching from must not import files matching deny. Plan reports it for ranked files; Verify for changed files.",
       severity: entry.rule.severity,
-      patterns: { from: entry.rule.from, deny: entry.rule.deny },
+      patterns: {
+        from: entry.rule.from,
+        deny: entry.rule.deny,
+        ...(entry.rule.allow.length > 0
+          ? { allow: entry.rule.allow.map((allowed) => `${allowed.from.join(" | ")} -> ${allowed.to.join(" | ")} (${allowed.reason})`) }
+          : {})
+      },
       coveredFiles: covered(entry.rule.from),
       currentViolations: violations
     };

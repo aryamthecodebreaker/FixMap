@@ -58,6 +58,42 @@ describe("fixmap policy", () => {
     expect(await readFile(join(root, ".fixmap", "policy.json"), "utf8")).toBe("{ \"mine\": true }\n");
   }, TIMEOUT);
 
+  it("init --from-import-linter writes boundary rules whose allow entries honour ignore_imports", { timeout: TIMEOUT }, async () => {
+    const root = await repository({
+      ".importlinter": [
+        "[importlinter]", "root_package = shop", "",
+        "[importlinter:contract:domain]", "name = Domain stays pure", "type = forbidden",
+        "source_modules =", "    shop.domain", "forbidden_modules =", "    shop.web", "    flask",
+        "ignore_imports =", "    shop.domain.legacy -> shop.web.forms", ""
+      ].join("\n"),
+      "shop/__init__.py": "",
+      "shop/domain/__init__.py": "",
+      "shop/domain/legacy.py": "from shop.web.forms import Form\n",
+      "shop/domain/model.py": "from shop.web.views import View\n",
+      "shop/web/__init__.py": "",
+      "shop/web/forms.py": "class Form: pass\n",
+      "shop/web/views.py": "class View: pass\n"
+    });
+    const run = output();
+    expect(await runCli(["policy", "init", "--from-import-linter", "--repo", root], run.io)).toBe(0);
+    const text = run.stdout.join("");
+    expect(text).toContain("1 boundary rule from 1 import-linter contract");
+    expect(text).toContain("1 reviewed allow entry from ignore_imports");
+    expect(text).toContain("flask is not a package in this repository");
+    const policy = parseArchitecturePolicy({ path: ".fixmap/policy.json", content: await readFile(join(root, ".fixmap", "policy.json"), "utf8"), fingerprint: "t" });
+    expect(policy.boundaries[0]?.allow).toHaveLength(1);
+    const explain = output();
+    expect(await runCli(["policy", "explain", "il-domain", "--repo", root, "--format", "json"], explain.io)).toBe(0);
+    const explanation = JSON.parse(explain.stdout.join(""));
+    expect(explanation.currentViolations).toBe(1);
+    expect(explanation.patterns.allow[0]).toContain("shop/domain/legacy.py");
+
+    const none = output();
+    const empty = await repository({ "app.py": "print(1)\n" });
+    expect(await runCli(["policy", "init", "--from-import-linter", "--repo", empty], none.io)).toBe(1);
+    expect(none.stderr.join("")).toContain("No import-linter configuration found");
+  });
+
   it("check points at each problem with a JSON pointer and exits 1", async () => {
     const root = await repository({
       ".fixmap/policy.json": JSON.stringify({
