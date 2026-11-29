@@ -88,3 +88,18 @@ This amendment was decided after seeing development results, and it flips the de
 (judged: FixMap 11/19 at 3.4% against the baseline's 10/19 at 4.5%, both bars met; all genuine:
 11/21 against 12/21, bar 1 missed). So the held-out result is published both ways: the judged set
 decides the label, and the all-genuine numbers are reported beside it.
+
+## Held-out result (2026-11-29, run once on Linux, recorded as measured)
+
+`results-held-out.json`: 75 cases, 73 available. **Missed its bar; sensitive-data flow stays in
+preview.**
+
+| | Cases | FixMap hits | FixMap share | Baseline hits | Baseline share |
+| --- | --- | --- | --- | --- | --- |
+| Judged (genuine, non-test fix) | 39 | 16 (41%) | 1.6% | 31 (79%) | 5.2% |
+| All genuine | 42 | 16 (38%) | 1.6% | 34 (81%) | 5.2% |
+
+Bar 2 (share at most the baseline's) met; bar 1 (hit rate at least the baseline's) missed by a wide
+margin, with or without the amendment. The detector tuned on 21 development cases did not
+generalize: requiring the secret to visibly reach a sink call's arguments cut noise to a third of the
+baseline's but missed most fresh leak fixes. These 75 cases are development cases from now on.
