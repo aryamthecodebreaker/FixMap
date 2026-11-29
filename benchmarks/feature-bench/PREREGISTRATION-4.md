@@ -37,3 +37,21 @@ is published as measured.
 `node scripts/evaluate-features.mjs --bench feature-bench-4 --discard-checkouts` writes
 `results-4.json`, once, on Linux (`.github/workflows/heldout-eval.yml`, branch `eval/feature-bench-4`).
 The change-scope and reviewer measures are computed and recorded too, but judge nothing here.
+
+## Result (2026-11-29, run once on Linux, recorded as measured)
+
+`results-4.json`: 104 cases, none unavailable.
+
+| Feature | Result | Bar | |
+| --- | --- | --- | --- |
+| Verify and its narration | 104 / 104 | every case | **met: leaves preview** |
+| Historical plans | 103 / 104 | every case | missed by one |
+
+The historical miss (winsw/winsw#1337) was a real bug: `node_modules` committed under
+`.github/actions/...` is skipped by a checkout scan but was read at an older commit, so vendored
+node-fetch files outranked source. Fixed after this run, with a test; these 104 cases are
+development cases now, so historical plans stay in preview until a new fresh set passes.
+
+Recorded for reference only, judging nothing here: change scope 0.371 vs 0.204 (same-folder);
+reviewer suggestions 0.667 vs 0.608 (busiest committers), over 51 eligible cases. Reviewer
+suggestions need their own pre-registered run to leave preview.

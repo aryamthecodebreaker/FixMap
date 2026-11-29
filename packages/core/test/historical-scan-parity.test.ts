@@ -121,3 +121,24 @@ describe("historical scans keep a checkout's order and text (feature bench 2)", 
     expect(sample(historical.files)).toBe(sample(checkout.files));
   }, TIMEOUT);
 });
+
+// Feature bench 4 (winsw/winsw#1337, now a development case): node_modules committed under
+// .github/actions/... was skipped by the checkout scan but read at an older commit, so vendored
+// node-fetch files outranked real source.
+describe("historical scans skip the same folders as a checkout", () => {
+  it("leaves out committed node_modules and other always-ignored folders", async () => {
+    const root = await mkdtemp(join(tmpdir(), "fixmap-historical-ignored-"));
+    roots.push(root);
+    for (const path of ["src/app.ts", ".github/actions/release/node_modules/node-fetch/lib/index.js", "tools/.venv/lib/site.py"]) {
+      await mkdir(dirname(join(root, path)), { recursive: true });
+      await writeFile(join(root, path), "export const fetch = () => 1;\n");
+    }
+    await git(root, "init", "--quiet");
+    await git(root, "add", "-A", "--force");
+    await git(root, "commit", "--quiet", "-m", "base");
+    const checkout = await scanRepo({ repoRoot: root, useCache: false });
+    const historical = (await scanRepoAtRef({ repoRoot: root, ref: await git(root, "rev-parse", "HEAD") })).repo;
+    expect(historical.files.map((file) => file.path)).toEqual(checkout.files.map((file) => file.path));
+    expect(historical.files.map((file) => file.path)).toEqual(["src/app.ts"]);
+  }, TIMEOUT);
+});

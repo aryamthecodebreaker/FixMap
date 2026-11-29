@@ -5,7 +5,7 @@ import { mkdir, open, readdir, readFile, realpath, rename, stat, unlink, writeFi
 import { homedir } from "node:os";
 import { dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { promisify } from "node:util";
-import { ALWAYS_IGNORED_DIRS, GENERATED_DIRS, SOURCE_FILE_EXTENSIONS, isGeneratedPath } from "./paths.js";
+import { ALWAYS_IGNORED_DIRS, GENERATED_DIRS, SOURCE_FILE_EXTENSIONS, isGeneratedPath, isInAlwaysIgnoredDir } from "./paths.js";
 import { isLanguageTestPath } from "./language-adapters.js";
 import type { LanguageRegistry } from "./language-registry.js";
 import { markdownCode } from "./markdown.js";
@@ -1137,10 +1137,6 @@ function sameFilesystemPath(left: string, right: string): boolean {
   return process.platform === "win32"
     ? left.toLowerCase() === right.toLowerCase()
     : left === right;
-}
-
-function isInAlwaysIgnoredDir(relativePath: string): boolean {
-  return relativePath.split("/").slice(0, -1).some((segment) => ALWAYS_IGNORED_DIRS.has(segment));
 }
 
 function reportScanLimit(diagnostics: RepoMap["diagnostics"], skipped?: string[]): void {
