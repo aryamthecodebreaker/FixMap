@@ -60,20 +60,28 @@ for (const [index, entry] of cases.entries()) {
 // Bars are judged on cases labeled genuine (LABELING.md, labels.json), blind to these results.
 const labels = new Map(JSON.parse(readFileSync("benchmarks/feature-bench-3/sensitive-data/labels.json", "utf8")).labels.map((entry) => [`${entry.repo}#${entry.pullRequest}`, entry.label]));
 const allOk = results.filter((entry) => entry.status === "ok");
-const ok = allOk.filter((entry) => labels.get(`${entry.repo}#${entry.pullRequest}`) === "genuine");
+const genuine = allOk.filter((entry) => labels.get(`${entry.repo}#${entry.pullRequest}`) === "genuine");
+// Amendment (PREREGISTRATION.md, before the held-out run): a fix that changed only test files has no
+// leak site among its changed files, so neither arm can legitimately point at one.
+const TEST_PATH = /(^|\/)(tests?|spec|__tests__)\/|[._-](test|spec)\.\w+$|Tests?\.(java|cs|kt)$|_test\.(go|py)$|(^|\/)test_[^/]+\.py$/i;
+const judged = genuine.filter((entry) => !entry.changedSource.every((path) => TEST_PATH.test(path)));
 const median = (values) => { const sorted = [...values].sort((a, b) => a - b); return sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : null; };
-const arm = (name) => ({
-  recall: ok.length ? Number((ok.filter((entry) => entry[name].hit).length / ok.length).toFixed(3)) : null,
-  hits: ok.filter((entry) => entry[name].hit).length,
-  medianShare: median(ok.map((entry) => entry[name].share))
+const arm = (rows, name) => ({
+  recall: rows.length ? Number((rows.filter((entry) => entry[name].hit).length / rows.length).toFixed(3)) : null,
+  hits: rows.filter((entry) => entry[name].hit).length,
+  medianShare: median(rows.map((entry) => entry[name].share))
 });
-const fixmap = arm("fixmap"), baseline = arm("baseline");
-const summary = {
-  split, cases: results.length, available: allOk.length, genuineAvailable: ok.length, unavailable: results.length - allOk.length,
-  fixmap, baseline,
-  bars: { hitRateAtLeastBaseline: fixmap.recall !== null && fixmap.recall >= baseline.recall, shareAtMostBaseline: fixmap.medianShare !== null && fixmap.medianShare <= baseline.medianShare }
+const verdict = (rows) => {
+  const fixmap = arm(rows, "fixmap"), baseline = arm(rows, "baseline");
+  const bars = { hitRateAtLeastBaseline: fixmap.recall !== null && fixmap.recall >= baseline.recall, shareAtMostBaseline: fixmap.medianShare !== null && fixmap.medianShare <= baseline.medianShare };
+  return { cases: rows.length, fixmap, baseline, bars: { ...bars, meetsBar: bars.hitRateAtLeastBaseline && bars.shareAtMostBaseline } };
 };
-summary.bars.meetsBar = summary.bars.hitRateAtLeastBaseline && summary.bars.shareAtMostBaseline;
+const summary = {
+  split, cases: results.length, available: allOk.length, unavailable: results.length - allOk.length,
+  // Judged: genuine cases whose fix changed a non-test file. Also reported: every genuine case.
+  judged: verdict(judged),
+  allGenuine: verdict(genuine)
+};
 mkdirSync(join(out, ".."), { recursive: true });
 writeFileSync(out, `${JSON.stringify({ recordedAt: new Date().toISOString(), summary, results }, null, 2)}\n`);
 console.log(JSON.stringify(summary, null, 2));

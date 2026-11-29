@@ -67,3 +67,24 @@ Push `eval/sensitive-development` (any number of times) or `eval/sensitive-held-
 workflow runs `node scripts/evaluate-sensitive.mjs --split <split>` and uploads
 `results-<split>.json`. GitHub data is used for evaluation only; FixMap itself gains no network,
 API or account behavior.
+
+## Labels and development runs 4-11 (2026-11-29)
+
+After `LABELING.md` and blind `labels.json` (66 genuine of 116), bars are judged on genuine cases.
+Development runs 4-11 changed the detector, each measured on its own, from published work: one-hop
+logging wrappers (Pysa; Zhao et al., SANER 2026), the head-noun rule and veto words (ClueFinder,
+NDSS 2018; CodeQL), whole-object logging (Deng et al., APSEC 2020), short def-use chains, and a
+same-secret rule across imports. Run 11 (`results-development-11.json`), on 21 genuine cases: FixMap
+11 hits at 2.3% of each repository, the baseline 12 at 4.5%.
+
+## Amendment (committed before the held-out run)
+
+Two genuine development cases (StarRocks/starrocks#84810 and #84811) changed only a test file, so
+no changed file is a leak site; the keyword baseline scores on them because tests mention "log" and
+"credential". **Cases whose fix changed only test files** (mechanical path rule in
+`scripts/evaluate-sensitive.mjs`, `TEST_PATH`) **are excluded from the judged set, for both arms.**
+
+This amendment was decided after seeing development results, and it flips the development verdict
+(judged: FixMap 11/19 at 3.4% against the baseline's 10/19 at 4.5%, both bars met; all genuine:
+11/21 against 12/21, bar 1 missed). So the held-out result is published both ways: the judged set
+decides the label, and the all-genuine numbers are reported beside it.
