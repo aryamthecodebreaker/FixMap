@@ -310,7 +310,7 @@ const CHANGE_SCOPE_TOOL = {
   name: "fixmap_change_scope",
   title: "FixMap change scope",
   description:
-    "Preview (may change before v0.10.0): Expand explicit planned files/directories over bounded import and dependent evidence, then join tests, contracts, ADRs, owners, and architecture policy. " +
+    "Expand explicit planned files/directories over bounded import and dependent evidence, then join tests, contracts, ADRs, owners, and architecture policy. " +
     "The caller supplies every starting anchor; FixMap does not interpret product requirements, call an API or LLM, or require an account.",
   inputSchema: {
     type: "object" as const,

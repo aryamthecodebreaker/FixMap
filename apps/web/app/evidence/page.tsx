@@ -106,7 +106,11 @@ export default function EvidencePage() {
             </p>
 
             <h2 id="features">Features against simple baselines</h2>
-            <p>Measured on {siteStats.featureBench.available} real fixes with bars written before the run. A feature that misses keeps its preview label until a fresh test passes.</p>
+            <p>
+              Measured on {siteStats.featureBench.available} real fixes from seven languages that these features had never been tested on, with the bars written
+              down before the run (the second feature bench; the first one&apos;s cases are now practice cases). A feature that meets its bar leaves preview; one that
+              misses keeps its preview label until a fresh test passes.
+            </p>
             <div className="table-wrap">
               <table className="data-table">
                 <thead><tr><th>Feature</th><th className="num">FixMap</th><th>Bar</th><th>Result</th></tr></thead>
@@ -118,7 +122,12 @@ export default function EvidencePage() {
                 </tbody>
               </table>
             </div>
-            <p>Fixes for all four are in progress and will be judged again on fresh cases, not the ones above. <a href={`${repoUrl}/blob/main/benchmarks/feature-bench/PREREGISTRATION.md`}>Read the bars</a>.</p>
+            <p>
+              Every miss here traced to a specific bug, each now fixed with a test: plans at an older commit listed tied files in a different order, and one Verify
+              sentence ran past its length limit. Reviewer suggestions tied with the baseline instead of beating it. Because the cases above revealed these bugs,
+              they cannot also prove the fixes; the missed features stay in preview until a new fresh set passes.{" "}
+              <a href={`${repoUrl}/blob/main/benchmarks/feature-bench/PREREGISTRATION-2.md`}>Read the bars</a>.
+            </p>
 
             <h2 id="labels">Confidence labels</h2>
             <p>Labels are bands of evidence, not probabilities. In this small sample, high confidence is not reliably more accurate than medium.</p>

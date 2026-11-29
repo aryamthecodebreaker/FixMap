@@ -141,7 +141,7 @@ Commands:
   doctor              Check the FixMap install for stale global or npx shadows
   validate            Validate a saved FixMap report or other saved artifact
   benchmark           Backtest BM25, FixMap, and Impact Graph on pre-change snapshots
-  change-scope        Preview: Expand explicit planned paths into bounded structural consequences
+  change-scope        Expand explicit planned paths into bounded structural consequences
   reviewers           Preview: Suggest reviewers per changed path from CODEOWNERS, owners, policy, and history
   editor              Preview: Serve a local read-only NDJSON editor session
   capability          Preview: Create, update, remove, or show a persistent product capability

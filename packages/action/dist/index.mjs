@@ -802,7 +802,7 @@ function extractTaskSignals(input) {
   const visibleIssueText = stripHtmlComments(issueText);
   const issueSignalText = stripHttpUrls(visibleIssueText);
   const diffSignalText = stripHttpUrls(redactSensitiveTaskText(extractDiffContentLines(input.diffText ?? "")));
-  const taskText = [issueSignalText, diffSignalText].join("\n");
+  const taskText = stripStringEscapes([issueSignalText, diffSignalText].join("\n"));
   const tokens = tokenizeText(taskText);
   return {
     tokens,
@@ -814,6 +814,9 @@ function extractTaskSignals(input) {
     uncheckedChecklistLinesRemoved: prepared.removed,
     uncheckedChecklistLinesPreserved: prepared.preserved
   };
+}
+function stripStringEscapes(text2) {
+  return text2.replace(/(?<=["'`\s]|\\[nrt])\\[nrt](?=[\p{L}_$\\])/gu, " ");
 }
 function prepareChecklistText(text2) {
   const unchecked = /^\s*[-*]\s*\[\s\]\s+/;
@@ -8050,13 +8053,13 @@ async function readTextSample(path, sizeBytes) {
     if (bytes.includes(0)) {
       return { text: "", complete: false, skipReason: "not-text" };
     }
-    const text2 = bytes.toString("utf8");
+    const text2 = decodeText(bytes);
     if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES)
       return { text: text2, complete: true };
     const searchBytes = await readDistributedWindows(path, sizeBytes);
     if (searchBytes.includes(0))
       return { text: "", complete: false, skipReason: "not-text" };
-    return { text: text2, searchText: searchBytes.toString("utf8"), complete: false, skipReason: "too-large" };
+    return { text: text2, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
   } catch {
     return { text: "", complete: false, skipReason: "unreadable" };
   }
@@ -8089,7 +8092,7 @@ function sampleFromBytes(bytes, sizeBytes) {
   const head = sizeBytes <= MAX_TEXT_SAMPLE_BYTES ? bytes : bytes.subarray(0, MAX_TEXT_SAMPLE_BYTES);
   if (head.includes(0))
     return { text: "", complete: false, skipReason: "not-text" };
-  const text2 = head.toString("utf8");
+  const text2 = decodeText(head);
   if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES)
     return { text: text2, complete: true };
   const windowBytes = Math.floor(MAX_TEXT_SAMPLE_BYTES / 4);
@@ -8099,7 +8102,10 @@ function sampleFromBytes(bytes, sizeBytes) {
   const searchBytes = Buffer.concat(windows.flatMap((window, index) => index === 0 ? [window] : [Buffer.from("\n"), window]));
   if (searchBytes.includes(0))
     return { text: "", complete: false, skipReason: "not-text" };
-  return { text: text2, searchText: searchBytes.toString("utf8"), complete: false, skipReason: "too-large" };
+  return { text: text2, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
+}
+function decodeText(bytes) {
+  return bytes.toString("utf8").replace(/\r\n/g, "\n");
 }
 async function readFileWindow(path, position, length) {
   const handle = await open(path, "r");
@@ -8199,7 +8205,7 @@ async function scanCommit(repoRoot, requestedRef, commit, options = {}) {
       described.set(entry2.path, describeFileFromBytes(entry2.path, entry2.size, bytes, `git:${entry2.oid}`));
     }
   }
-  const files = entries.map((entry2) => described.get(entry2.path) ?? describeFileFromBytes(entry2.path, entry2.size, void 0, `git:${entry2.oid}`));
+  const files = entries.map((entry2) => described.get(entry2.path) ?? describeFileFromBytes(entry2.path, entry2.size, void 0, `git:${entry2.oid}`)).sort((a, b) => a.path.localeCompare(b.path));
   const history = options.includeHistory ? await readRepositoryHistory(repoRoot, new Set(files.map((file) => file.path)), diagnostics, commit) : void 0;
   return {
     requestedRef,
@@ -11084,14 +11090,14 @@ function buildVerifyNarrative(report, changed, changedSource, changedTests, impa
   if (changed.length > 0)
     narrative.push({
       classification: "observation",
-      text: `${changed.length} file${changed.length === 1 ? "" : "s"} changed: ${changed.slice(0, 8).join(", ")}${changed.length > 8 ? ", ..." : ""}.`,
+      text: `${changed.length} file${changed.length === 1 ? "" : "s"} changed: ${listPathsWithin(changed, 120)}.`,
       evidence: changed.map((path) => ({ kind: "changed-file", path, detail: "Present in the resolved verification diff." }))
     });
   narrative.push(...crossRepository);
   if (unmapped.length > 0)
     narrative.push({
       classification: "observation",
-      text: `The plan did not rank ${unmapped.slice(0, 8).join(", ")}${unmapped.length > 8 ? ", ..." : ""}, but the diff changes ${unmapped.length === 1 ? "it" : "them"}.`,
+      text: `The plan did not rank ${listPathsWithin(unmapped, 120)}, but the diff changes ${unmapped.length === 1 ? "it" : "them"}.`,
       evidence: unmapped.map((path) => ({ kind: "changed-file", path, detail: "Changed source file absent from the saved plan." }))
     });
   for (const finding of policy?.findings ?? []) {
@@ -11234,6 +11240,21 @@ function renderVerifyMarkdown(result) {
     lines.push(...renderSensitiveDataMarkdown(result.sensitiveData));
   return `${lines.join("\n")}
 `;
+}
+var STATEMENT_LIMIT = 800;
+function listPathsWithin(paths, reserve) {
+  const budget = STATEMENT_LIMIT - reserve;
+  const shown = [];
+  let length = 0;
+  for (const path of paths.slice(0, 8)) {
+    const added = (shown.length === 0 ? 0 : 2) + path.length;
+    if (shown.length > 0 && length + added > budget)
+      break;
+    shown.push(path);
+    length += added;
+  }
+  const rest = paths.length - shown.length;
+  return rest > 0 ? `${shown.join(", ")} and ${rest} more` : shown.join(", ");
 }
 
 // packages/core/dist/ownership.js

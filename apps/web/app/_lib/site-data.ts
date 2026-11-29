@@ -6,7 +6,8 @@ import savings from "../../../../benchmarks/external/savings-results.json";
 import adversarial from "../../../../benchmarks/adversarial/results.json";
 import polyglotBaseline from "../../../../benchmarks/polyglot-heldout-3/baseline-results.json";
 import polyglotDataset from "../../../../benchmarks/polyglot-heldout-3/dataset.json";
-import featureBench from "../../../../benchmarks/feature-bench/results.json";
+// The current feature bench: bench 2 (fresh cases, PREREGISTRATION-2.md). Bench 1 stays recorded in results.json.
+import featureBench from "../../../../benchmarks/feature-bench/results-2.json";
 import cli from "../../../../packages/cli/package.json";
 
 type EvaluationCase = {
