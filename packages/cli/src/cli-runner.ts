@@ -28,6 +28,7 @@ import { clarifyMissingPath } from "./explain-path.js";
 import type { RepositoryBenchmark } from "./benchmark.js";
 import type { WatchRepositoryInput, WatchUpdate } from "./watch.js";
 import { decodeInputText, describeInputReadError, readDecodedTextFile } from "./decode-input.js";
+import { SHORT_USAGE } from "./short-usage.js";
 import {
   buildReportForRepository,
   isSafeGitRefName,
@@ -205,28 +206,6 @@ syntax is *, **, ?, repository-root-leading /, directory-trailing /, comments, a
 Absolute paths pasted from inside the repository are normalized to repository-relative patterns.
 Set FIXMAP_PROGRESS=1 to print scan and clone phases to stderr.
 Set FIXMAP_CACHE_DIR to move the OS scan cache, and FIXMAP_VERBOSE_USAGE=1 to include this full help after argument errors.
-`;
-
-/** First-run help: the core loop only. The full reference stays one flag away (#716). */
-export const SHORT_USAGE = `FixMap maps an issue, prompt, or diff to context files, test routes, and review risks.
-
-Usage:
-  fixmap plan --issue "Users cannot reset passwords" [--repo <path|url>] [--format agent|json]
-  fixmap context --issue "Fix login" --budget 10000
-  fixmap plan --issue "Fix login" --format json --output plan.json
-  fixmap verify --report plan.json --working-tree
-  fixmap setup --agent claude|cursor|copilot|agents|all
-
-Core commands:
-  plan                Rank context files, test routes, and risks for a task, issue URL, or diff
-  context             Package the highest-value source ranges within a token budget
-  verify              Compare a saved plan against the diff that followed it
-  setup               Preview workflows, or explicitly install /fixmap for coding agents
-
-More:
-  fixmap help --all           Every command (including previews) and every option
-  fixmap <command> --help     Help for one command
-  fixmap features             The capability catalog, with preview features listed separately
 `;
 
 const DOCTOR_USAGE = `Usage: fixmap doctor [--format markdown|json]\n\nChecks the running FixMap binary, PATH/global shadows, and known install blind spots.\n`;
