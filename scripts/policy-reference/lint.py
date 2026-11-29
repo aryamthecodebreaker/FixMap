@@ -59,7 +59,7 @@ def package_bases(root, names):
     bases = {}
     candidates = []
     for current, folders, files in os.walk(root):
-        folders[:] = sorted(name for name in folders if not name.startswith(".") and name not in {"node_modules", ".venv", "build", "dist"})
+        folders[:] = sorted(name for name in folders if not name.startswith(".") and name not in {"node_modules", ".venv"})
         for name in names:
             if os.path.basename(current) == name and "__init__.py" in files:
                 candidates.append((os.path.relpath(current, root).count(os.sep), name, os.path.dirname(current)))
@@ -75,7 +75,7 @@ def module_file(module, bases, root):
     if base is None:
         return None
     stem = os.path.join(base, *module.split("."))
-    for candidate in (stem + ".py", os.path.join(stem, "__init__.py")):
+    for candidate in (os.path.join(stem, "__init__.py"), stem + ".py"):  # a package wins over a module, as in Python
         if os.path.isfile(candidate):
             return os.path.relpath(candidate, root).replace(os.sep, "/")
     return None
@@ -126,7 +126,9 @@ def main():
     if not restated:
         print(json.dumps({"violations": [], "contracts": 0, "skipped": skipped}))
         return
-    lines = ["[importlinter]", "root_packages =", *[f"    {name}" for name in roots if name.split(".")[0] in bases], ""]
+    exclude_type_checking = str(main_options.get("exclude_type_checking_imports", "false")).strip().lower() == "true"
+    lines = ["[importlinter]", "root_packages =", *[f"    {name}" for name in roots if name.split(".")[0] in bases],
+             f"exclude_type_checking_imports = {'True' if exclude_type_checking else 'False'}", ""]
     for index, (sources, targets, ignore, as_packages) in enumerate(restated):
         lines += [f"[importlinter:contract:c{index}]", f"name = c{index}", "type = forbidden", "allow_indirect_imports = True",
                   f"as_packages = {'True' if as_packages else 'False'}", "unmatched_ignore_imports_alerting = none",
@@ -138,7 +140,9 @@ def main():
     ref = os.path.join(root, ".fixmap-bench-importlinter.ini")
     with open(ref, "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines))
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join(sorted(set(bases.values()))))
+    # A very wide terminal: lint-imports wraps long lines otherwise, and a wrapped violation line
+    # would not be read.
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(sorted(set(bases.values()))), COLUMNS="100000", NO_COLOR="1", TERM="dumb")
     lint_imports = os.path.join(os.path.dirname(sys.executable), "lint-imports")
     result = subprocess.run([lint_imports, "--config", ref, "--no-cache"],
                             cwd=root, env=env, capture_output=True, text=True, timeout=900)
@@ -147,8 +151,13 @@ def main():
     if "Contracts:" not in output and "Contracts" not in output:
         print(json.dumps({"error": (output.strip().splitlines() or ["lint-imports produced no report"])[-1][:300]}))
         return
+    pattern = re.compile(r"^-\s+([\w.]+)\s+->\s+([\w.]+)\s+\(l\.[^)]*\)\s*$", re.MULTILINE)
+    candidates = [line for line in output.splitlines() if "->" in line and "(l." in line]
+    if len(candidates) != len(pattern.findall(output)):
+        print(json.dumps({"error": f"could not read {len(candidates) - len(pattern.findall(output))} lint-imports violation lines"}))
+        return
     violations = set()
-    for importer, imported in re.findall(r"^-\s+([\w.]+)\s+->\s+([\w.]+)\s+\(l\.[^)]*\)\s*$", output, re.MULTILINE):
+    for importer, imported in pattern.findall(output):
         source, target = module_file(importer, bases, root), module_file(imported, bases, root)
         if source and target:
             violations.add((source, target))

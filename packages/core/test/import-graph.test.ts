@@ -22,6 +22,18 @@ describe("buildImportGraph", () => {
       .toEqual(["logging/__init__.py", "packages/net_addr/net_addr/helpers.py"]);
   });
 
+  it("follows Python's precedence: a package beats a same-named module, and stubs only stand in", () => {
+    const graph = buildImportGraph([
+      codeFile("library/fake_data.py", "from snpdb.models import Lab\nfrom snpdb import types\n"),
+      codeFile("snpdb/__init__.py", ""),
+      codeFile("snpdb/models.py", "class Lab: pass\n"),
+      codeFile("snpdb/models/__init__.py", "class Lab: pass\n"),
+      codeFile("snpdb/types.pyi", "x: int\n")
+    ]);
+    expect([...(graph.imports.get("library/fake_data.py") ?? [])].sort())
+      .toEqual(["snpdb/models/__init__.py", "snpdb/types.pyi"]);
+  });
+
   it("resolves a Python absolute import to the package copy beside the importer", () => {
     const graph = buildImportGraph([
       codeFile("skills/docx/scripts/comment.py", "from office.helpers import rezip\n"),

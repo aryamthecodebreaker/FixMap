@@ -356,8 +356,10 @@ function resolvePythonImport(fromPath: string, imported: LanguageImport, resolve
 
 function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffix: boolean, fromPath: string): string[] {
   if (!root) return [];
-  const suffixes = [`${root}.py`, `${root}.pyi`, `${root}/__init__.py`, `${root}/__init__.pyi`];
-  const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate));
+  // Python's precedence: a package directory wins over a module file of the same name, and a .pyi
+  // stub stands in only when there is no real module.
+  const suffixes = [`${root}/__init__.py`, `${root}.py`, `${root}/__init__.pyi`, `${root}.pyi`];
+  const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate)).slice(0, 1);
   if (exact.length > 0 || !allowSuffix) return exact;
   const matches = [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))];
   if (matches.length <= 1) return matches;
