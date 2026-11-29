@@ -43,7 +43,7 @@ jobs:
         if: steps.suite.outputs.kind == 'contracts'
         run: |
           # go install verifies module checksums against sum.golang.org.
-          go install github.com/oasdiff/oasdiff@v1.10.23
+          go install github.com/tufin/oasdiff@v1.10.23  # v1.10.x still declares the tufin module path
           go install github.com/bufbuild/buf/cmd/buf@v1.47.2
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Evaluate once
