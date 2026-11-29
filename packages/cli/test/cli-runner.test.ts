@@ -206,7 +206,7 @@ describe("CLI argument handling", () => {
     expect(features.find((feature) => feature.name === "Plan")?.preview).toBeUndefined();
 
     const help = capture();
-    expect(await runCli(["--help"], help.dependencies)).toBe(0);
+    expect(await runCli(["help", "--all"], help.dependencies)).toBe(0);
     const commands = help.stdout.join("").split("Commands:")[1]?.split("Options:")[0] ?? "";
     for (const command of ["change-scope", "reviewers", "editor", "capability", "capabilities", "workspace", "ask", "migrate", "alternatives", "reverse-docs", "history", "contracts", "supply-chain", "runtime", "sandbox"]) {
       expect(commands).toMatch(new RegExp(`\\n  ${command} +Preview: `));
@@ -214,6 +214,38 @@ describe("CLI argument handling", () => {
     for (const command of ["plan", "verify", "context", "graph", "annotate", "watch"]) {
       expect(commands).not.toMatch(new RegExp(`\\n  ${command} +Preview: `));
     }
+  });
+
+  // #716: the default help was a 50+ line wall; the core loop must fit on one screen.
+  it.each([["--help"], ["-h"], ["help"]])("keeps default help %s short and focused on the core loop", async (...args) => {
+    const io = capture();
+    expect(await runCli(args, io.dependencies)).toBe(0);
+    const text = io.stdout.join("");
+    expect(text.trimEnd().split("\n").length).toBeLessThanOrEqual(25);
+    for (const command of ["plan", "context", "verify", "setup"]) expect(text).toMatch(new RegExp(`\\n  ${command} +\\S`));
+    expect(text).toContain("fixmap help --all");
+    expect(text).not.toContain("reverse-docs");
+  });
+
+  it.each([["help", "--all"], ["--help", "--all"], ["-h", "--all"]])("prints every command and option for %s %s", async (...args) => {
+    const io = capture();
+    expect(await runCli(args, io.dependencies)).toBe(0);
+    const text = io.stdout.join("");
+    for (const command of ["plan", "verify", "doctor", "validate", "benchmark", "context", "graph", "workspace", "reverse-docs", "watch", "annotate", "features", "setup", "mcp"]) {
+      expect(text).toMatch(new RegExp(`\\n  ${command} +\\S`));
+    }
+    expect(text).toContain("Options:");
+    expect(text).toContain("--fail-on <level>");
+  });
+
+  it("separates preview features from the core catalog in fixmap features", async () => {
+    const io = capture();
+    expect(await runCli(["features"], io.dependencies)).toBe(0);
+    const [core = "", preview = ""] = io.stdout.join("").split("## Preview");
+    expect(core).toContain("**Plan**");
+    expect(core).not.toContain("**Reverse documentation**");
+    expect(preview).toContain("**Reverse documentation** (preview)");
+    expect(preview).not.toContain("**Plan**");
   });
 
   it("documents the features subcommand directly", async () => {
