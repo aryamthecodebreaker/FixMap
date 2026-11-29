@@ -12,15 +12,19 @@
 //   5. Stop a kind at 80 cases. A repository is a development repository when the first byte of
 //      sha256(owner/name) mod 4 == 0; its cases may inform the bars. All other cases are held out.
 //
-// Usage: node scripts/build-contract-cases.mjs [--out <path>]
+//   6. --exclude <cases.json> (repeatable) drops every repository already used by an earlier set,
+//      so a re-test runs on repositories no contract test has seen.
+//
+// Usage: node scripts/build-contract-cases.mjs [--out <path>] [--exclude <cases.json>]...
 // This uses public GitHub data during development only; it adds nothing to the FixMap product.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const args = process.argv.slice(2);
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : "benchmarks/feature-bench-3/contracts/cases.json";
+const excluded = new Set(args.flatMap((arg, index) => arg === "--exclude" ? JSON.parse(readFileSync(args[index + 1], "utf8")).cases.map((entry) => entry.repo) : []));
 
 const KINDS = {
   openapi: {
@@ -78,7 +82,7 @@ for (const [kind, rule] of Object.entries(KINDS)) {
   const repos = [];
   for (const repo of [...fileByRepo.keys()].sort()) {
     const meta = gh(`repos/${repo}`);
-    if (!meta || meta.fork || meta.archived || meta.stargazers_count < MIN_STARS) continue;
+    if (excluded.has(repo) || !meta || meta.fork || meta.archived || meta.stargazers_count < MIN_STARS) continue;
     repos.push({ repo, path: fileByRepo.get(repo), stars: meta.stargazers_count });
   }
   repos.sort((a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo));
@@ -108,6 +112,7 @@ writeFileSync(out, `${JSON.stringify({
   benchmark: "feature-bench-3/contracts",
   frozenAt: new Date().toISOString(),
   rules: "scripts/build-contract-cases.mjs header",
+  excludedRepositories: [...excluded].sort(),
   counts: Object.fromEntries(["openapi", "protobuf"].map((kind) => [kind, {
     development: cases.filter((entry) => entry.kind === kind && entry.split === "development").length,
     heldOut: cases.filter((entry) => entry.kind === kind && entry.split === "held-out").length

@@ -26,7 +26,7 @@ jobs:
         id: suite
         run: |
           suite="${GITHUB_REF_NAME#eval/}"
-          if [[ "$suite" == "contracts-development" || "$suite" == "contracts-held-out" ]]; then
+          if [[ "$suite" == "contracts-development" || "$suite" == "contracts-held-out" || "$suite" =~ ^contracts-[0-9]+$ ]]; then
             echo "kind=contracts" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" == "sensitive-development" || "$suite" == "sensitive-held-out" ]]; then
             echo "kind=sensitive" >> "$GITHUB_OUTPUT"
@@ -54,7 +54,12 @@ jobs:
           set -o pipefail
           if [[ "${{ steps.suite.outputs.kind }}" == "contracts" ]]; then
             oasdiff --version; buf --version
-            node scripts/evaluate-contracts.mjs --split "${GITHUB_REF_NAME#eval/contracts-}" 2>&1 | tee evaluation.log
+            suite="${GITHUB_REF_NAME#eval/}"
+            if [[ "$suite" =~ ^contracts-[0-9]+$ ]]; then
+              node scripts/evaluate-contracts.mjs --set "$suite" --split all 2>&1 | tee evaluation.log
+            else
+              node scripts/evaluate-contracts.mjs --split "${suite#contracts-}" 2>&1 | tee evaluation.log
+            fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "sensitive" ]]; then
             node scripts/evaluate-sensitive.mjs --split "${GITHUB_REF_NAME#eval/sensitive-}" 2>&1 | tee evaluation.log
           elif [[ "${{ steps.suite.outputs.kind }}" == "features" ]]; then
@@ -69,7 +74,7 @@ jobs:
           path: |
             benchmarks/${{ steps.suite.outputs.name }}/baseline-results.json
             benchmarks/feature-bench/results*.json
-            benchmarks/feature-bench-3/contracts/results-*.json
+            benchmarks/feature-bench-3/contracts*/results-*.json
             benchmarks/feature-bench-3/sensitive-data/results-*.json
             evaluation.log
           if-no-files-found: warn

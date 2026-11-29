@@ -19,6 +19,10 @@ is 0 is a **development** repository (any number of runs, may inform the bars); 
 cannot be fetched or none of its changed files is a code file FixMap reads; unavailable cases count
 against no bar.
 
+The frozen list holds 116 cases from 103 repositories: 41 development and 75 held out. Title
+matching is mechanical, so a few cases are not about leaking data at all (for example "logging
+in" meaning signing in). They stay in the list unedited; such noise can only count against FixMap.
+
 ## Measures
 
 - **Hit**: a file the fix changed is an endpoint of any source-to-sink relationship FixMap reports

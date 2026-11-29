@@ -2,7 +2,10 @@
 // Feature bench 3, API contracts: does FixMap's contract comparison agree with an established
 // checker on whether a real commit broke its API? See benchmarks/feature-bench-3/contracts.
 //
-//   node scripts/evaluate-contracts.mjs --split development|held-out [--out <path>]
+//   node scripts/evaluate-contracts.mjs --split development|held-out|all [--set contracts|contracts-2] [--out <path>]
+//
+// --set picks the frozen case list under benchmarks/feature-bench-3/<set>/ (default: contracts).
+// The re-test set contracts-2 is judged whole: every case in it is held out.
 //
 // Needs `oasdiff` and `buf` on PATH (installed only inside the Linux bench workflow). File
 // contents come from raw.githubusercontent.com at the frozen commit SHAs. This is development
@@ -15,12 +18,14 @@ import { pathToFileURL } from "node:url";
 
 const args = process.argv.slice(2);
 const split = args.includes("--split") ? args[args.indexOf("--split") + 1] : undefined;
-if (split !== "development" && split !== "held-out") throw new Error("Pass --split development or --split held-out.");
-const casesPath = "benchmarks/feature-bench-3/contracts/cases.json";
-const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : `benchmarks/feature-bench-3/contracts/results-${split}.json`;
+if (!["development", "held-out", "all"].includes(split)) throw new Error("Pass --split development, held-out or all.");
+const set = args.includes("--set") ? args[args.indexOf("--set") + 1] : "contracts";
+if (!/^contracts(-\d+)?$/.test(set)) throw new Error(`Unknown contract set ${set}.`);
+const casesPath = `benchmarks/feature-bench-3/${set}/cases.json`;
+const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : `benchmarks/feature-bench-3/${set}/results-${split}.json`;
 const core = await import(pathToFileURL(join(process.cwd(), "packages/core/dist/index.js")).href);
 const frozen = JSON.parse(readFileSync(casesPath, "utf8"));
-const cases = frozen.cases.filter((entry) => entry.split === split);
+const cases = frozen.cases.filter((entry) => split === "all" || entry.split === split);
 
 async function raw(repo, sha, path) {
   for (let attempt = 1; attempt <= 4; attempt++) {
