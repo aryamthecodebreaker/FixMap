@@ -798,6 +798,39 @@ describe("scanRepo", () => {
     }
   });
 
+  it("does not reuse a shallow-history scan after git fetch --unshallow (#726)", { timeout: 60_000 }, async () => {
+    const origin = await mkdtemp(join(tmpdir(), "fixmap-shallow-origin-"));
+    const clone = await mkdtemp(join(tmpdir(), "fixmap-shallow-clone-"));
+    const cacheRoot = await mkdtemp(join(tmpdir(), "fixmap-shallow-cache-"));
+    const previousCache = process.env.FIXMAP_CACHE_DIR;
+    process.env.FIXMAP_CACHE_DIR = cacheRoot;
+    try {
+      await exec("git", ["init", "-b", "main"], { cwd: origin });
+      await exec("git", ["config", "user.email", "test@example.com"], { cwd: origin });
+      await exec("git", ["config", "user.name", "Test User"], { cwd: origin });
+      for (const value of ["one", "two", "three"]) {
+        await writeFile(join(origin, "login.ts"), `export const value = '${value}';\n`);
+        await exec("git", ["add", "."], { cwd: origin });
+        await exec("git", ["commit", "-m", value], { cwd: origin });
+      }
+      await exec("git", ["clone", "--quiet", "--depth", "1", `file://${origin.replaceAll("\\", "/")}`, clone]);
+
+      const shallow = await scanRepo({ repoRoot: clone, useCache: true, includeHistory: true });
+      expect(shallow.history?.shallow).toBe(true);
+      await exec("git", ["fetch", "--quiet", "--unshallow", "origin"], { cwd: clone });
+
+      const full = await scanRepo({ repoRoot: clone, useCache: true, includeHistory: true });
+      expect(full.diagnostics.map((entry) => entry.code)).not.toContain("cache-hit");
+      expect(full.history?.shallow).toBe(false);
+      expect((await scanRepo({ repoRoot: clone, useCache: true, includeHistory: true })).diagnostics.map((entry) => entry.code))
+        .toContain("cache-hit");
+    } finally {
+      if (previousCache === undefined) delete process.env.FIXMAP_CACHE_DIR;
+      else process.env.FIXMAP_CACHE_DIR = previousCache;
+      await rm(cacheRoot, { recursive: true, force: true });
+    }
+  });
+
   it("reuses an exact clean or dirty scan but invalidates when tracked contents change", { timeout: 30_000 }, async () => {
     const root = await mkdtemp(join(tmpdir(), "fixmap-cache-repo-"));
     const cacheRoot = await mkdtemp(join(tmpdir(), "fixmap-cache-store-"));

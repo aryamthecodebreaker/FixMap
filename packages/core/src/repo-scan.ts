@@ -270,6 +270,20 @@ function gitPathspec(internalPaths: ReadonlySet<string>): string[] {
     .map((path) => `:(exclude,literal)${path}`)];
 }
 
+/**
+ * How much history is visible: the shallow-boundary list Git keeps (empty for a full clone).
+ * `git fetch --unshallow` or `--deepen` changes it without touching HEAD or the worktree, so a
+ * cached history from the shallow clone is not reused after it (#726).
+ */
+async function historyExtentKey(root: string): Promise<string> {
+  const { stdout } = await exec("git", ["rev-parse", "--path-format=absolute", "--git-path", "shallow"], { cwd: root, maxBuffer: GIT_MAX_BUFFER });
+  try {
+    return `shallow\0${await readFile(stdout.trim(), "utf8")}`;
+  } catch {
+    return "complete";
+  }
+}
+
 async function buildScanCacheLocation(
   root: string,
   cacheRoot: string,
@@ -313,7 +327,7 @@ async function buildScanCacheLocation(
       head.trim(),
       status,
       dirtyDiff,
-      includeHistory ? "history" : "no-history",
+      includeHistory ? `history\0${await historyExtentKey(root)}` : "no-history",
       ...(registryIdentity ? [registryIdentity] : []),
       ...[...internalPaths].sort((a, b) => a.localeCompare(b))
     ].join("\0"));
