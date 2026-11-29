@@ -240,7 +240,8 @@ describe("sensitive-data evidence in verify", () => {
 
   it("marks a flow introduced by a new import as new", () => {
     const logger = file("src/auth/logger.ts", "export function write(message: string) { console.log(message); }\n");
-    const session = file("src/auth/session.ts", "import { write } from \"./logger\";\nconst password = readPassword();\nwrite(\"ok\");\n");
+    // The secret goes through the logging wrapper: write(password), not write("ok").
+    const session = file("src/auth/session.ts", "import { write } from \"./logger\";\nconst password = readPassword();\nwrite(password);\n");
     const diff = [
       "diff --git a/src/auth/session.ts b/src/auth/session.ts",
       "--- a/src/auth/session.ts",

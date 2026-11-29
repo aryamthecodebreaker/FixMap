@@ -6,7 +6,15 @@ export type SensitiveDataCategory = "credential" | "token" | "pii" | "payment";
 export type SensitiveSinkCategory = "logging" | "network" | "storage" | "analytics";
 
 type SignalRule<T extends string> = { id: string; category: T; pattern: RegExp };
-type ClassifiedFile = { file: RepoFile; sources: SensitiveDataCategory[]; sinks: SensitiveSinkCategory[] };
+type ClassifiedFile = {
+  file: RepoFile;
+  sources: SensitiveDataCategory[];
+  sinks: SensitiveSinkCategory[];
+  /** A log call in this file receives secret-named data in its arguments. */
+  logReceivesSecret: boolean;
+  /** Function names this file defines, for matching calls into a logging wrapper. */
+  functions: string[];
+};
 
 const MAX_ANALYZED_FILES = 5_000;
 const MAX_RELATIONSHIPS = 10_000;
@@ -74,6 +82,8 @@ export function collectSensitiveDataSignals(repo: Pick<RepoMap, "root" | "files"
   const relationshipIds = new Set<string>();
   for (const entry of exact) {
     for (const source of entry.sources) for (const sink of entry.sinks) {
+      // Logging counts within a file only when a log call itself receives secret-named data.
+      if (sink === "logging" && !entry.logReceivesSecret) continue;
       pushRelationship(relationships, relationshipIds, {
         from: itemId.get(key(entry.file.path, "source", source))!,
         to: itemId.get(key(entry.file.path, "sink", sink))!,
@@ -116,11 +126,60 @@ export function sensitiveSignalLine(text: string, ruleIds: readonly string[]): n
 }
 
 function classifyFile(file: RepoFile): ClassifiedFile {
+  const sinks = categories(file.textSample, SINK_RULES);
+  const logs = sinks.includes("logging");
   return {
     file,
     sources: categories(file.textSample, SOURCE_RULES),
-    sinks: categories(file.textSample, SINK_RULES)
+    sinks,
+    // Logging and secret vocabulary that merely share a file flagged 15% of each repository on the
+    // bench; relationships through logging require the secret to reach a log call (or a wrapper's).
+    logReceivesSecret: logs && logCallReceivesSecret(file.textSample),
+    functions: logs ? definedFunctions(file.textSample) : []
   };
+}
+
+const MAX_WRAPPER_FUNCTIONS = 50;
+const NOT_FUNCTION_NAMES = new Set(["if", "for", "while", "switch", "catch", "return", "new", "function", "async", "await"]);
+
+/** Function names a file defines, across the supported languages (lexical, bounded). */
+function definedFunctions(text: string): string[] {
+  const names = new Set<string>();
+  const pattern = /\bfunction\s+([A-Za-z_]\w*)|\bdef\s+([A-Za-z_]\w*)|\bfunc\s+(?:\([^)]*\)\s*)?([A-Za-z_]\w*)|\bfn\s+([A-Za-z_]\w*)|\b(?:const|let|var)\s+([A-Za-z_]\w*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_]\w*)\s*=>|\b(?:public|private|protected|internal|static)\s+(?:[\w<>[\],.?]+\s+)+([A-Za-z_]\w*)\s*\(/g;
+  for (const match of text.matchAll(pattern)) {
+    const name = match.slice(1).find(Boolean);
+    if (name && !NOT_FUNCTION_NAMES.has(name)) names.add(name);
+    if (names.size >= MAX_WRAPPER_FUNCTIONS) break;
+  }
+  return [...names];
+}
+
+/** Whether the text calls one of `names` with secret vocabulary in its arguments. */
+function callsWithSecret(text: string, names: readonly string[]): boolean {
+  if (names.length === 0) return false;
+  const lines = text.split("\n");
+  const call = new RegExp(`\\b(?:${names.map((name) => name.replace(/[$]/g, "\\$")).join("|")})\\s*\\(`);
+  return lines.some((line, index) => {
+    const match = call.exec(line);
+    if (!match) return false;
+    const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
+    return SOURCE_RULES.some((rule) => rule.pattern.test(argumentsText));
+  });
+}
+
+const LOG_RULE = SINK_RULES.find((rule) => rule.category === "logging")!;
+const LOG_ARGUMENT_LINES = 3;
+
+/** Whether any log call's arguments (its line and the next two, for wrapped calls) carry secret vocabulary. */
+function logCallReceivesSecret(text: string): boolean {
+  const lines = text.split("\n");
+  const call = new RegExp(LOG_RULE.pattern.source, "i");
+  return lines.some((line, index) => {
+    const match = call.exec(line);
+    if (!match) return false;
+    const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
+    return SOURCE_RULES.some((rule) => rule.pattern.test(argumentsText));
+  });
 }
 
 function categories<T extends string>(text: string, rules: readonly SignalRule<T>[]): T[] {
@@ -179,6 +238,9 @@ function connectAcrossImport(
   sinkEntry: ClassifiedFile
 ): void {
   for (const source of sourceEntry.sources) for (const sink of sinkEntry.sinks) {
+    // A logging file whose own log calls carry no secret is a wrapper at most: it counts only when
+    // the importer passes secret-named data into one of the functions it defines (write(password)).
+    if (sink === "logging" && !sinkEntry.logReceivesSecret && !callsWithSecret(sourceEntry.file.textSample, sinkEntry.functions)) continue;
     pushRelationship(relationships, relationshipIds, {
       from: ids.get(key(sourceEntry.file.path, "source", source))!,
       to: ids.get(key(sinkEntry.file.path, "sink", sink))!,

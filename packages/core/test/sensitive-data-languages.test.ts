@@ -38,3 +38,39 @@ describe("sensitive-data log sinks and secrets across languages", () => {
     expect(flagged("types.go", "type Credentials struct { Password string }")).toBe(false);
   });
 });
+
+// Development run 3: 15% of each repository was flagged against 6% for the baseline, mostly files
+// that name a secret somewhere and log something unrelated. Only a log call that receives
+// secret-named data makes a file a logging sink now.
+describe("log calls must receive the secret", () => {
+  it("does not flag a file that names a secret but logs something else", () => {
+    expect(flagged("auth.go", 'type Config struct { Password string }\nlog.Printf("listening on %s", addr)')).toBe(false);
+  });
+
+  it("flags a log call whose arguments wrap onto the next line", () => {
+    expect(flagged("audit.java", 'LOG.info(\n    "request from {} with {}", user,\n    credentials);')).toBe(true);
+  });
+
+  it("does not link a secret-naming file to an imported file whose logs carry no secret", () => {
+    const result = sensitiveDataFlowEvidenceProvider.collect({ repo: { root: "/r", files: [
+      file("src/config.ts", 'import { log } from "./log";\nexport const apiKey = process.env.API_KEY;'),
+      file("src/log.ts", 'export function log(message: string) { console.log(message); }')
+    ] } } as never) as { relationships: unknown[] };
+    expect(result.relationships).toEqual([]);
+  });
+});
+
+describe("logging wrappers", () => {
+  const wrapper = file("src/log.ts", "export function write(message: string) { console.log(message); }");
+  const linked = (caller: string) => (sensitiveDataFlowEvidenceProvider.collect({ repo: { root: "/r", files: [
+    wrapper, file("src/session.ts", `import { write } from "./log";\n${caller}`)
+  ] } } as never) as { relationships: unknown[] }).relationships.length > 0;
+
+  it("links a file that passes a secret into a wrapper's function", () => {
+    expect(linked("const password = read();\nwrite(password);")).toBe(true);
+  });
+
+  it("does not link a file that names a secret but passes something else", () => {
+    expect(linked('const password = read();\nwrite("ok");')).toBe(false);
+  });
+});
