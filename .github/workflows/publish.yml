@@ -308,29 +308,30 @@ jobs:
           set -euo pipefail
           REGISTRY_RESPONSE="${RUNNER_TEMP}/fixmap-mcp-registry.json"
 
+          # Ask for the exact version. The search listing is paginated (30 versions per page), so
+          # once the server had more than 30 versions the newest one was never on the first page
+          # and v0.9.18's verification and re-run skip check both failed.
+          SERVER_PATH=$(jq -rn --arg name "$MCP_SERVER_NAME" '$name | @uri')
           fetch_registry() {
+            rm -f "$REGISTRY_RESPONSE"
             curl --fail --silent --show-error --retry 3 \
-              --get \
-              --data-urlencode "search=${MCP_SERVER_NAME}" \
-              "$MCP_REGISTRY_URL" \
-              --output "$REGISTRY_RESPONSE"
+              "${MCP_REGISTRY_URL}/${SERVER_PATH}/versions/${VERSION}" \
+              --output "$REGISTRY_RESPONSE" || true
           }
 
           has_exact_registry_version() {
-            jq -e \
+            [[ -s "$REGISTRY_RESPONSE" ]] && jq -e \
               --arg name "$MCP_SERVER_NAME" \
               --arg version "$VERSION" \
-              'any(
-                .servers[]?;
-                .server.name == $name
-                and .server.version == $version
+              '(.server // .) as $server
+                | $server.name == $name
+                and $server.version == $version
                 and any(
-                  .server.packages[]?;
+                  $server.packages[]?;
                   .registryType == "npm"
                   and .identifier == "@aryam/fixmap"
                   and .version == $version
-                )
-              )' \
+                )' \
               "$REGISTRY_RESPONSE" >/dev/null
           }
 
