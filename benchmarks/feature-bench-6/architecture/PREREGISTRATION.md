@@ -84,3 +84,38 @@ without installing, and one `.d.ts` beside a `.js` file.
 
 Push `eval/architecture-development` (repeatable) and `eval/architecture-held-out` (once). The
 workflow runs `node scripts/evaluate-architecture.mjs --split development|held-out`.
+
+## Held-out result (2026-11-29, run once on Linux, recorded as measured)
+
+`results-held-out.json`: 137 cases, 125 scored, 12 unavailable (8.8%). **Bars 1 and 4 missed;
+architecture drift keeps the preview label.**
+
+| | Scored | Drift edges (reference) | Precision | Recall | Exact cases |
+| --- | --- | --- | --- | --- | --- |
+| All | 125 | 285 | 0.685 | 0.975 | 115 (92%) |
+| Go | 32 | 4 | 1.000 | 1.000 | 32 |
+| Python | 29 | 86 | 0.885 | 0.988 | 24 |
+| TypeScript | 36 | 139 | 0.532 | 0.957 | 31 |
+| JavaScript | 28 | 56 | 1.000 | 1.000 | 28 |
+
+Bar 1 (precision 0.95) missed at 0.685; bar 2 (recall) met; bar 3 (90% exact) met; bar 4 missed
+(TypeScript precision 0.532; Go has fewer than 10 reference edges and is reported, not judged);
+bar 5 (at most 15% unavailable) met.
+
+What the misses were, found after the run and not used to change this result:
+
+- 114 of the 128 extra edges come from one repository (sansan0/TrendRadar) whose `editor/` app
+  imports through an `@/` path alias declared in `editor/tsconfig.json`. The repository has no root
+  tsconfig, and the bench gave dependency-cruiser only the root one, so the reference could not
+  resolve those imports; FixMap's edges are the real ones. This is a limit of the bench.
+- 3 Python extra edges (fastapi/fastapi) were a real FixMap bug: for a file over 64 kB, imports were
+  read from search windows that start mid-file, here inside a docstring, so example code such as
+  `from fastapi import FastAPI` became an edge. Imports now come from the head sample, which starts
+  at the first byte.
+- 9 of the 12 unavailable cases are Python repositories whose packages sit deeper than the root or
+  `src/` (for example `packages/markitdown/src/markitdown`), which the bench's package discovery did
+  not look for; 3 are a JavaScript repository whose root tsconfig lists no files.
+
+These cases become development cases. The bench is corrected (nearest tsconfig per package for
+dependency-cruiser, deeper Python package discovery) and a new set of repositories no case has used
+decides: `../architecture-2/`.

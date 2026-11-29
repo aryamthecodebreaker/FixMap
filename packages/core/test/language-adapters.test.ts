@@ -22,20 +22,30 @@ describe("built-in language adapters", () => {
     expect(extractLanguageImports(sample('.py', 'from .real import Actual'))[0]?.specifier).toBe('.real');
   });
 
-  it("keys cached facts by the effective search sample, including an empty override", () => {
+  it("keys definitions by the effective search sample but always reads imports from the head sample", () => {
     const file: { extension: string; textSample: string; searchTextSample?: string } =
       sample('.py', 'from .base import Base\ndef base(): pass');
     expect(extractLanguageDefinitions(file)[0]?.name).toBe('base');
     expect(extractLanguageImports(file)[0]?.specifier).toBe('.base');
     file.searchTextSample = 'from .search import Search\ndef search(): pass';
     expect(extractLanguageDefinitions(file)[0]?.name).toBe('search');
-    expect(extractLanguageImports(file)[0]?.specifier).toBe('.search');
+    expect(extractLanguageImports(file)[0]?.specifier).toBe('.base');
     file.searchTextSample = '';
     expect(extractLanguageDefinitions(file)).toEqual([]);
-    expect(extractLanguageImports(file)).toEqual([]);
+    expect(extractLanguageImports(file)[0]?.specifier).toBe('.base');
     delete file.searchTextSample;
     expect(extractLanguageDefinitions(file)[0]?.name).toBe('base');
     expect(extractLanguageImports(file)[0]?.specifier).toBe('.base');
+  });
+
+  it("does not read imports from a search window that starts inside a docstring", () => {
+    // A window cut mid-docstring: the closing quotes come first, so masking would flip and the
+    // example code would look like real imports.
+    const file = {
+      ...sample('.py', 'import os\nclass App:\n    """\n    Example:\n'),
+      searchTextSample: 'import os\n    from app import FastAPI\n    """\n    def run(self): pass\n'
+    };
+    expect(extractLanguageImports(file).map((entry) => entry.specifier)).toEqual(['os']);
   });
 
   it("refreshes cached facts when the same file object changes content or language", () => {

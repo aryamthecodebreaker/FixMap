@@ -444,9 +444,13 @@ export function languageAdapterForFile(file: Pick<RepoFile, "extension">): Langu
   return ADAPTER_BY_EXTENSION.get(file.extension.toLowerCase());
 }
 
-export function extractLanguageImports(file: Pick<RepoFile, "extension" | "textSample" | "searchTextSample">): LanguageImport[] {
+export function extractLanguageImports(file: Pick<RepoFile, "extension" | "textSample">): LanguageImport[] {
   const cached = IMPORT_CACHE.get(file);
-  const text = file.searchTextSample ?? file.textSample;
+  // Imports come from the head sample, which starts at the first byte. The search windows of an
+  // oversized file start mid-file, often inside a docstring or template literal, which flips
+  // string and comment masking and turned example code into imports (feature bench 6: FastAPI's
+  // docstring `from fastapi import FastAPI` became an edge to fastapi/__init__.py).
+  const text = file.textSample;
   const extension = file.extension.toLowerCase();
   const imports = cached?.text === text && cached.extension === extension
     ? cached.facts : languageAdapterForFile(file)?.extractImports(text) ?? [];
