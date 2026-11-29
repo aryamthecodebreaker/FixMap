@@ -21,7 +21,8 @@ const args = process.argv.slice(2);
 const BENCHES = {
   "feature-bench": { results: "results.json", suites: ["heldout", "polyglot-heldout"] },
   "feature-bench-2": { results: "results-2.json", suites: ["polyglot-heldout-2", "polyglot-heldout-3"] },
-  "feature-bench-4": { results: "results-4.json", suites: ["polyglot-heldout-4"] }
+  "feature-bench-4": { results: "results-4.json", suites: ["polyglot-heldout-4"] },
+  "feature-bench-5": { results: "results-5.json", suites: ["polyglot-heldout-5"] }
 };
 const benchName = args.includes("--bench") ? args[args.indexOf("--bench") + 1] : "feature-bench";
 const bench = BENCHES[benchName];

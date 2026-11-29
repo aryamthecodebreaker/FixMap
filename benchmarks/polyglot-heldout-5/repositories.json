@@ -1,0 +1,848 @@
+{
+  "status": "held-out",
+  "targetPerLanguage": 15,
+  "modifiedFilesOnly": true,
+  "candidateRule": "For each language, GitHub repository search (language filter, sorted by stars, descending, first 300 results on 2026-11-29), skipping archived repositories, forks, every repository listed or used by any earlier FixMap cohort, and repositories whose name or description matches /awesome|tutorial|interview|course|book|roadmap|list of|collection|cheat|guide|learn|resources|example|leetcode|algorithm|exercise|demo|sample|homework|free |projects|system design|prompts?|papers/i. The first 30 survivors per language are listed in star order.",
+  "repositories": [
+    {
+      "slug": "pathwaycom/pathway",
+      "language": "python"
+    },
+    {
+      "slug": "Gathin23/cleanyourtv",
+      "language": "python"
+    },
+    {
+      "slug": "jamiepine/voicebox",
+      "language": "python"
+    },
+    {
+      "slug": "crewAIInc/crewAI",
+      "language": "python"
+    },
+    {
+      "slug": "karpathy/nanochat",
+      "language": "python"
+    },
+    {
+      "slug": "MemPalace/mempalace",
+      "language": "python"
+    },
+    {
+      "slug": "CorentinJ/Real-Time-Voice-Cloning",
+      "language": "python"
+    },
+    {
+      "slug": "meta-llama/llama",
+      "language": "python"
+    },
+    {
+      "slug": "FoundationAgents/OpenManus",
+      "language": "python"
+    },
+    {
+      "slug": "Imbad0202/academic-research-skills",
+      "language": "python"
+    },
+    {
+      "slug": "K-Dense-AI/scientific-agent-skills",
+      "language": "python"
+    },
+    {
+      "slug": "pathwaycom/serviette",
+      "language": "python"
+    },
+    {
+      "slug": "ultralytics/yolov5",
+      "language": "python"
+    },
+    {
+      "slug": "Textualize/rich",
+      "language": "python"
+    },
+    {
+      "slug": "zylon-ai/private-gpt",
+      "language": "python"
+    },
+    {
+      "slug": "deepfakes/faceswap",
+      "language": "python"
+    },
+    {
+      "slug": "microsoft/VibeVoice",
+      "language": "python"
+    },
+    {
+      "slug": "freqtrade/freqtrade",
+      "language": "python"
+    },
+    {
+      "slug": "Zie619/n8n-workflows",
+      "language": "python"
+    },
+    {
+      "slug": "ageitgey/face_recognition",
+      "language": "python"
+    },
+    {
+      "slug": "soimort/you-get",
+      "language": "python"
+    },
+    {
+      "slug": "odoo/odoo",
+      "language": "python"
+    },
+    {
+      "slug": "bmad-code-org/BMAD-METHOD",
+      "language": "python"
+    },
+    {
+      "slug": "Yuan1z0825/nature-skills",
+      "language": "python"
+    },
+    {
+      "slug": "run-llama/llama_index",
+      "language": "python"
+    },
+    {
+      "slug": "xai-org/grok-1",
+      "language": "python"
+    },
+    {
+      "slug": "roboflow/supervision",
+      "language": "python"
+    },
+    {
+      "slug": "pandas-dev/pandas",
+      "language": "python"
+    },
+    {
+      "slug": "HKUDS/nanobot",
+      "language": "python"
+    },
+    {
+      "slug": "Aider-AI/aider",
+      "language": "python"
+    },
+    {
+      "slug": "antlr/antlr4",
+      "language": "java"
+    },
+    {
+      "slug": "dianping/cat",
+      "language": "java"
+    },
+    {
+      "slug": "Baseflow/PhotoView",
+      "language": "java"
+    },
+    {
+      "slug": "LMAX-Exchange/disruptor",
+      "language": "java"
+    },
+    {
+      "slug": "APIJSON/APIJSON",
+      "language": "java"
+    },
+    {
+      "slug": "ben-manes/caffeine",
+      "language": "java"
+    },
+    {
+      "slug": "itwanger/toBeBetterJavaer",
+      "language": "java"
+    },
+    {
+      "slug": "questdb/questdb",
+      "language": "java"
+    },
+    {
+      "slug": "infinilabs/analysis-ik",
+      "language": "java"
+    },
+    {
+      "slug": "neo4j/neo4j",
+      "language": "java"
+    },
+    {
+      "slug": "material-components/material-components-android",
+      "language": "java"
+    },
+    {
+      "slug": "baomidou/mybatis-plus",
+      "language": "java"
+    },
+    {
+      "slug": "openzipkin/zipkin",
+      "language": "java"
+    },
+    {
+      "slug": "alibaba/DataX",
+      "language": "java"
+    },
+    {
+      "slug": "heibaiying/BigData-Notes",
+      "language": "java"
+    },
+    {
+      "slug": "Grasscutters/Grasscutter",
+      "language": "java"
+    },
+    {
+      "slug": "nostra13/Android-Universal-Image-Loader",
+      "language": "java"
+    },
+    {
+      "slug": "prestodb/presto",
+      "language": "java"
+    },
+    {
+      "slug": "shuzheng/zheng",
+      "language": "java"
+    },
+    {
+      "slug": "cryptomator/cryptomator",
+      "language": "java"
+    },
+    {
+      "slug": "zaproxy/zaproxy",
+      "language": "java"
+    },
+    {
+      "slug": "apache/doris",
+      "language": "java"
+    },
+    {
+      "slug": "android-hacker/VirtualXposed",
+      "language": "java"
+    },
+    {
+      "slug": "quarkusio/quarkus",
+      "language": "java"
+    },
+    {
+      "slug": "Konloch/bytecode-viewer",
+      "language": "java"
+    },
+    {
+      "slug": "apache/hadoop",
+      "language": "java"
+    },
+    {
+      "slug": "theonedev/onedev",
+      "language": "java"
+    },
+    {
+      "slug": "apache/pulsar",
+      "language": "java"
+    },
+    {
+      "slug": "supertokens/supertokens-core",
+      "language": "java"
+    },
+    {
+      "slug": "languagetool-org/languagetool",
+      "language": "java"
+    },
+    {
+      "slug": "beego/beego",
+      "language": "go"
+    },
+    {
+      "slug": "kubernetes/minikube",
+      "language": "go"
+    },
+    {
+      "slug": "dokku/dokku",
+      "language": "go"
+    },
+    {
+      "slug": "abiosoft/colima",
+      "language": "go"
+    },
+    {
+      "slug": "iawia002/lux",
+      "language": "go"
+    },
+    {
+      "slug": "gitleaks/gitleaks",
+      "language": "go"
+    },
+    {
+      "slug": "netbirdio/netbird",
+      "language": "go"
+    },
+    {
+      "slug": "opentofu/opentofu",
+      "language": "go"
+    },
+    {
+      "slug": "chubin/wttr.in",
+      "language": "go"
+    },
+    {
+      "slug": "spf13/viper",
+      "language": "go"
+    },
+    {
+      "slug": "helm/helm",
+      "language": "go"
+    },
+    {
+      "slug": "XIU2/CloudflareSpeedTest",
+      "language": "go"
+    },
+    {
+      "slug": "sipeed/picoclaw",
+      "language": "go"
+    },
+    {
+      "slug": "hashicorp/consul",
+      "language": "go"
+    },
+    {
+      "slug": "micro-editor/micro",
+      "language": "go"
+    },
+    {
+      "slug": "goharbor/harbor",
+      "language": "go"
+    },
+    {
+      "slug": "trufflesecurity/trufflehog",
+      "language": "go"
+    },
+    {
+      "slug": "authelia/authelia",
+      "language": "go"
+    },
+    {
+      "slug": "grafana/loki",
+      "language": "go"
+    },
+    {
+      "slug": "charmbracelet/crush",
+      "language": "go"
+    },
+    {
+      "slug": "gastownhall/beads",
+      "language": "go"
+    },
+    {
+      "slug": "cloudreve/cloudreve",
+      "language": "go"
+    },
+    {
+      "slug": "fyne-io/fyne",
+      "language": "go"
+    },
+    {
+      "slug": "charmbracelet/glow",
+      "language": "go"
+    },
+    {
+      "slug": "GopeedLab/gopeed",
+      "language": "go"
+    },
+    {
+      "slug": "Wox-launcher/Wox",
+      "language": "go"
+    },
+    {
+      "slug": "henrygd/beszel",
+      "language": "go"
+    },
+    {
+      "slug": "go-kit/kit",
+      "language": "go"
+    },
+    {
+      "slug": "openfaas/faas",
+      "language": "go"
+    },
+    {
+      "slug": "stretchr/testify",
+      "language": "go"
+    },
+    {
+      "slug": "jj-vcs/jj",
+      "language": "rust"
+    },
+    {
+      "slug": "emilk/egui",
+      "language": "rust"
+    },
+    {
+      "slug": "googleworkspace/cli",
+      "language": "rust"
+    },
+    {
+      "slug": "iced-rs/iced",
+      "language": "rust"
+    },
+    {
+      "slug": "linera-io/linera-protocol",
+      "language": "rust"
+    },
+    {
+      "slug": "nautechsystems/nautilus_trader",
+      "language": "rust"
+    },
+    {
+      "slug": "influxdata/influxdb",
+      "language": "rust"
+    },
+    {
+      "slug": "t8y2/dbx",
+      "language": "rust"
+    },
+    {
+      "slug": "vercel/turborepo",
+      "language": "rust"
+    },
+    {
+      "slug": "chroma-core/chroma",
+      "language": "rust"
+    },
+    {
+      "slug": "wezterm/wezterm",
+      "language": "rust"
+    },
+    {
+      "slug": "sharkdp/hyperfine",
+      "language": "rust"
+    },
+    {
+      "slug": "niri-wm/niri",
+      "language": "rust"
+    },
+    {
+      "slug": "BloopAI/vibe-kanban",
+      "language": "rust"
+    },
+    {
+      "slug": "cloudflare/pingora",
+      "language": "rust"
+    },
+    {
+      "slug": "GraphiteEditor/Graphite",
+      "language": "rust"
+    },
+    {
+      "slug": "tokio-rs/axum",
+      "language": "rust"
+    },
+    {
+      "slug": "xai-org/grok-build",
+      "language": "rust"
+    },
+    {
+      "slug": "tree-sitter/tree-sitter",
+      "language": "rust"
+    },
+    {
+      "slug": "Schniz/fnm",
+      "language": "rust"
+    },
+    {
+      "slug": "vercel-labs/agent-desktop",
+      "language": "rust"
+    },
+    {
+      "slug": "AprilNEA/OpenLogi",
+      "language": "rust"
+    },
+    {
+      "slug": "Wilfred/difftastic",
+      "language": "rust"
+    },
+    {
+      "slug": "rwf2/Rocket",
+      "language": "rust"
+    },
+    {
+      "slug": "CapSoftware/Cap",
+      "language": "rust"
+    },
+    {
+      "slug": "clockworklabs/SpacetimeDB",
+      "language": "rust"
+    },
+    {
+      "slug": "tursodatabase/turso",
+      "language": "rust"
+    },
+    {
+      "slug": "actix/actix-web",
+      "language": "rust"
+    },
+    {
+      "slug": "ayangweb/BongoCat",
+      "language": "rust"
+    },
+    {
+      "slug": "slint-ui/slint",
+      "language": "rust"
+    },
+    {
+      "slug": "ankane/chartkick",
+      "language": "ruby"
+    },
+    {
+      "slug": "alexreisner/geocoder",
+      "language": "ruby"
+    },
+    {
+      "slug": "hanami/hanami",
+      "language": "ruby"
+    },
+    {
+      "slug": "guard/guard",
+      "language": "ruby"
+    },
+    {
+      "slug": "norman/friendly_id",
+      "language": "ruby"
+    },
+    {
+      "slug": "ddollar/foreman",
+      "language": "ruby"
+    },
+    {
+      "slug": "zammad/zammad",
+      "language": "ruby"
+    },
+    {
+      "slug": "felixonmars/dnsmasq-china-list",
+      "language": "ruby"
+    },
+    {
+      "slug": "redmine/redmine",
+      "language": "ruby"
+    },
+    {
+      "slug": "vcr/vcr",
+      "language": "ruby"
+    },
+    {
+      "slug": "github/markup",
+      "language": "ruby"
+    },
+    {
+      "slug": "venmo/synx",
+      "language": "ruby"
+    },
+    {
+      "slug": "hartator/wayback-machine-downloader",
+      "language": "ruby"
+    },
+    {
+      "slug": "lostisland/faraday",
+      "language": "ruby"
+    },
+    {
+      "slug": "jnunemaker/httparty",
+      "language": "ruby"
+    },
+    {
+      "slug": "dependabot/dependabot-core",
+      "language": "ruby"
+    },
+    {
+      "slug": "activerecord-hackery/ransack",
+      "language": "ruby"
+    },
+    {
+      "slug": "ruby-concurrency/concurrent-ruby",
+      "language": "ruby"
+    },
+    {
+      "slug": "rack/rack-attack",
+      "language": "ruby"
+    },
+    {
+      "slug": "danger/danger",
+      "language": "ruby"
+    },
+    {
+      "slug": "coorasse/cancancan",
+      "language": "ruby"
+    },
+    {
+      "slug": "mislav/will_paginate",
+      "language": "ruby"
+    },
+    {
+      "slug": "Hackplayers/evil-winrm",
+      "language": "ruby"
+    },
+    {
+      "slug": "sferik/x-cli",
+      "language": "ruby"
+    },
+    {
+      "slug": "doorkeeper-gem/doorkeeper",
+      "language": "ruby"
+    },
+    {
+      "slug": "rmosolgo/graphql-ruby",
+      "language": "ruby"
+    },
+    {
+      "slug": "slim-template/slim",
+      "language": "ruby"
+    },
+    {
+      "slug": "solidusio/solidus",
+      "language": "ruby"
+    },
+    {
+      "slug": "rails-api/active_model_serializers",
+      "language": "ruby"
+    },
+    {
+      "slug": "rspec/rspec-rails",
+      "language": "ruby"
+    },
+    {
+      "slug": "kanboard/kanboard",
+      "language": "php"
+    },
+    {
+      "slug": "bobthecow/psysh",
+      "language": "php"
+    },
+    {
+      "slug": "googleapis/google-api-php-client",
+      "language": "php"
+    },
+    {
+      "slug": "symfony/console",
+      "language": "php"
+    },
+    {
+      "slug": "doctrine/dbal",
+      "language": "php"
+    },
+    {
+      "slug": "DenverCoder1/readme-typing-svg",
+      "language": "php"
+    },
+    {
+      "slug": "pterodactyl/panel",
+      "language": "php"
+    },
+    {
+      "slug": "crmeb/CRMEB",
+      "language": "php"
+    },
+    {
+      "slug": "linuxserver/Heimdall",
+      "language": "php"
+    },
+    {
+      "slug": "dingo/api",
+      "language": "php"
+    },
+    {
+      "slug": "RSS-Bridge/rss-bridge",
+      "language": "php"
+    },
+    {
+      "slug": "phpDocumentor/ReflectionDocBlock",
+      "language": "php"
+    },
+    {
+      "slug": "PrestaShop/PrestaShop",
+      "language": "php"
+    },
+    {
+      "slug": "api-platform/api-platform",
+      "language": "php"
+    },
+    {
+      "slug": "solidtime-io/solidtime",
+      "language": "php"
+    },
+    {
+      "slug": "phpDocumentor/TypeResolver",
+      "language": "php"
+    },
+    {
+      "slug": "reactphp/reactphp",
+      "language": "php"
+    },
+    {
+      "slug": "phpDocumentor/ReflectionCommon",
+      "language": "php"
+    },
+    {
+      "slug": "fuzzdb-project/fuzzdb",
+      "language": "php"
+    },
+    {
+      "slug": "ellite/Wallos",
+      "language": "php"
+    },
+    {
+      "slug": "myclabs/DeepCopy",
+      "language": "php"
+    },
+    {
+      "slug": "owncloud/core",
+      "language": "php"
+    },
+    {
+      "slug": "cakephp/cakephp",
+      "language": "php"
+    },
+    {
+      "slug": "PrivateBin/PrivateBin",
+      "language": "php"
+    },
+    {
+      "slug": "aimeos/aimeos-laravel",
+      "language": "php"
+    },
+    {
+      "slug": "symfony/http-foundation",
+      "language": "php"
+    },
+    {
+      "slug": "Sylius/Sylius",
+      "language": "php"
+    },
+    {
+      "slug": "symfony/event-dispatcher",
+      "language": "php"
+    },
+    {
+      "slug": "phpspec/prophecy",
+      "language": "php"
+    },
+    {
+      "slug": "symfony/finder",
+      "language": "php"
+    },
+    {
+      "slug": "mRemoteNG/mRemoteNG",
+      "language": "dotnet"
+    },
+    {
+      "slug": "JiaFeiMiao-K-Cat/DiscImageStudio",
+      "language": "dotnet"
+    },
+    {
+      "slug": "dotnet/eShop",
+      "language": "dotnet"
+    },
+    {
+      "slug": "dotnet/orleans",
+      "language": "dotnet"
+    },
+    {
+      "slug": "MathewSachin/Captura",
+      "language": "dotnet"
+    },
+    {
+      "slug": "MudBlazor/MudBlazor",
+      "language": "dotnet"
+    },
+    {
+      "slug": "studyzy/imewlconverter",
+      "language": "dotnet"
+    },
+    {
+      "slug": "TechnitiumSoftware/DnsServer",
+      "language": "dotnet"
+    },
+    {
+      "slug": "runcat-dev/RunCat365",
+      "language": "dotnet"
+    },
+    {
+      "slug": "0x7c13/Notepads",
+      "language": "dotnet"
+    },
+    {
+      "slug": "cefsharp/CefSharp",
+      "language": "dotnet"
+    },
+    {
+      "slug": "LuckyPennySoftware/AutoMapper",
+      "language": "dotnet"
+    },
+    {
+      "slug": "HangfireIO/Hangfire",
+      "language": "dotnet"
+    },
+    {
+      "slug": "unoplatform/uno",
+      "language": "dotnet"
+    },
+    {
+      "slug": "Humanizr/Humanizer",
+      "language": "dotnet"
+    },
+    {
+      "slug": "egametang/ET",
+      "language": "dotnet"
+    },
+    {
+      "slug": "Tianyu199509/DeskBox",
+      "language": "dotnet"
+    },
+    {
+      "slug": "AutoDarkMode/Windows-Auto-Night-Mode",
+      "language": "dotnet"
+    },
+    {
+      "slug": "MahApps/MahApps.Metro",
+      "language": "dotnet"
+    },
+    {
+      "slug": "restsharp/RestSharp",
+      "language": "dotnet"
+    },
+    {
+      "slug": "lepoco/wpfui",
+      "language": "dotnet"
+    },
+    {
+      "slug": "FluentValidation/FluentValidation",
+      "language": "dotnet"
+    },
+    {
+      "slug": "bchavez/Bogus",
+      "language": "dotnet"
+    },
+    {
+      "slug": "Perfare/Il2CppDumper",
+      "language": "dotnet"
+    },
+    {
+      "slug": "dotnet/yarp",
+      "language": "dotnet"
+    },
+    {
+      "slug": "felixse/FluentTerminal",
+      "language": "dotnet"
+    },
+    {
+      "slug": "reactiveui/refit",
+      "language": "dotnet"
+    },
+    {
+      "slug": "gibbed/SteamAchievementManager",
+      "language": "dotnet"
+    },
+    {
+      "slug": "litedb-org/LiteDB",
+      "language": "dotnet"
+    },
+    {
+      "slug": "git-ecosystem/git-credential-manager",
+      "language": "dotnet"
+    }
+  ]
+}
