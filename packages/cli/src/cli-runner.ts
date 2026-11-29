@@ -189,7 +189,7 @@ Options:
   --supply-chain <file> Preview: Attach findings from a normalized scanner/SBOM bundle for packages in manifests among the report's files
   --repo <source>     Local path or public GitHub HTTPS URL (defaults to current directory)
   --ref <branch|tag>  Branch or tag to scan when --repo is a remote GitHub URL
-  --at <git-ref>      Preview: Rank against a local committed ref, read from Git objects without checkout
+  --at <git-ref>      Rank against a local committed ref, read from Git objects without checkout
   --limit <n>         Maximum context files to report (default 8, max 20)
   --exclude <glob>    Path pattern to leave out of ranking (repeatable)
   --format <fmt>      Output format: markdown (default), json, or compact agent

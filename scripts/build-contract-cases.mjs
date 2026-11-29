@@ -17,8 +17,11 @@
 //   7. --wide splits every query into file-size slices (SIZE_SLICES) and reads up to 10 pages of
 //      each, because code search returns at most 1,000 results per query and the plain queries are
 //      exhausted by the first set.
+//   8. --more-names (implies --wide; used for the third set) also searches api.yaml/api.yml and
+//      swagger.yaml files whose content is OpenAPI 3, and protobuf files found by `message` or
+//      `rpc returns` rather than only `service`.
 //
-// Usage: node scripts/build-contract-cases.mjs [--out <path>] [--exclude <cases.json>]... [--wide]
+// Usage: node scripts/build-contract-cases.mjs [--out <path>] [--exclude <cases.json>]... [--wide] [--more-names]
 // This uses public GitHub data during development only; it adds nothing to the FixMap product.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -27,18 +30,21 @@ import { dirname } from "node:path";
 
 const args = process.argv.slice(2);
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : "benchmarks/feature-bench-3/contracts/cases.json";
-const wide = args.includes("--wide");
+const moreNames = args.includes("--more-names");
+const wide = args.includes("--wide") || moreNames;
 const SIZE_SLICES = ["size:<2000", "size:2000..8000", "size:8000..30000", "size:>30000"];
 const excluded = new Set(args.flatMap((arg, index) => arg === "--exclude" ? JSON.parse(readFileSync(args[index + 1], "utf8")).cases.map((entry) => entry.repo) : []));
 
 const KINDS = {
   openapi: {
     queries: ["filename:openapi.yaml openapi:", "filename:openapi.yml openapi:", "filename:openapi.json openapi"],
-    accepts: (path) => /(^|\/)openapi\.(ya?ml|json)$/i.test(path),
+    moreQueries: ["filename:api.yaml openapi: 3", "filename:api.yml openapi: 3", "filename:swagger.yaml openapi: 3"],
+    accepts: (path) => (moreNames ? /(^|\/)(openapi|api|swagger)\.(ya?ml|json)$/i : /(^|\/)openapi\.(ya?ml|json)$/i).test(path),
     selfContained: (text) => /^\s*["']?openapi["']?\s*:\s*["']?3\./m.test(text) && !/\$ref["']?\s*:\s*["'](?!#)/.test(text)
   },
   protobuf: {
     queries: ["extension:proto syntax proto3 service"],
+    moreQueries: ["extension:proto syntax proto3 message", "extension:proto syntax proto3 rpc returns"],
     accepts: (path) => path.endsWith(".proto"),
     selfContained: (text) => /^\s*syntax\s*=\s*["']proto3["']/m.test(text) &&
       [...text.matchAll(/^\s*import\s+(?:public\s+|weak\s+)?["']([^"']+)["']/gm)].every((match) => match[1].startsWith("google/protobuf/"))
@@ -71,7 +77,8 @@ const isDevelopment = (repo) => createHash("sha256").update(repo).digest()[0] % 
 const cases = [];
 for (const [kind, rule] of Object.entries(KINDS)) {
   const fileByRepo = new Map();
-  const queries = wide ? rule.queries.flatMap((query) => SIZE_SLICES.map((slice) => `${query} ${slice}`)) : rule.queries;
+  const baseQueries = moreNames ? [...rule.queries, ...rule.moreQueries] : rule.queries;
+  const queries = wide ? baseQueries.flatMap((query) => SIZE_SLICES.map((slice) => `${query} ${slice}`)) : baseQueries;
   for (const query of queries) {
     for (let page = 1; page <= (wide ? 10 : 5); page++) {
       const result = gh("search/code", { q: query, per_page: 100, page });
@@ -120,6 +127,7 @@ writeFileSync(out, `${JSON.stringify({
   rules: "scripts/build-contract-cases.mjs header",
   excludedRepositories: [...excluded].sort(),
   wide,
+  moreNames,
   counts: Object.fromEntries(["openapi", "protobuf"].map((kind) => [kind, {
     development: cases.filter((entry) => entry.kind === kind && entry.split === "development").length,
     heldOut: cases.filter((entry) => entry.kind === kind && entry.split === "held-out").length

@@ -34,3 +34,16 @@ is published as measured. Verify and change scope are recorded too, but judge no
 
 `node scripts/evaluate-features.mjs --bench feature-bench-5 --discard-checkouts` writes
 `results-5.json`, once, on Linux (`.github/workflows/heldout-eval.yml`, branch `eval/feature-bench-5`).
+
+## Result (2026-11-29, run once on Linux, recorded as measured)
+
+`results-5.json`: 105 cases, none unavailable.
+
+| Feature | Result | Bar | |
+| --- | --- | --- | --- |
+| Historical plans | 105 / 105 | every case | **met: leaves preview** |
+| Reviewer suggestions | 0.581 vs 0.661 over 62 cases (43 excluded) | strictly above busiest committers | missed |
+
+Reviewer suggestions did worse than the baseline on fresh cases; bench 4's reference lead (0.667 vs
+0.608) did not hold. They stay in preview. Recorded for reference: Verify 105/105, change scope
+0.449 vs 0.183.
