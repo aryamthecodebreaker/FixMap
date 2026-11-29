@@ -189,8 +189,12 @@ export async function scanRepo(
   const diff = input.workingTree
     ? await readWorkingTree(repoRoot, input.includeUntracked === true, diagnostics, internalPaths)
     : await readDiff(repoRoot, diffSpec, diagnostics, internalPaths);
+  // A failed --diff/--working-tree in a plain folder already names the missing checkout as
+  // the cause; the plain-directory scan note follows it rather than displacing it.
+  const trailing = (entry: RepoMap["diagnostics"][number]) => entry.code === "not-git-repository" || entry.code.startsWith("impact-history-");
   const orderedDiagnostics = [
-    ...diagnostics.filter((entry) => !entry.code.startsWith("impact-history-")),
+    ...diagnostics.filter((entry) => !trailing(entry)),
+    ...diagnostics.filter((entry) => entry.code === "not-git-repository"),
     ...diagnostics.filter((entry) => entry.code.startsWith("impact-history-"))
   ];
 
@@ -584,6 +588,18 @@ async function listFiles(
     const state: ScanState = { count: 0, limitReported: false, linkedPaths: [] };
     files = (await walkFiles(root, root, diagnostics, state, internalCacheRoot, internalPaths, languageRegistry))
       .sort((a, b) => a.path.localeCompare(b.path));
+    // Without this, a plain folder that matched nothing read as "vague task, 0 files" with no
+    // hint that the scan itself was the degraded part.
+    if (await describeGitCheckout(root) === "not-repository") {
+      diagnostics.push({
+        code: "not-git-repository",
+        severity: "warning",
+        message:
+          `This folder is not a Git repository, so FixMap scanned it as a plain directory: scanned ${files.length.toLocaleString()} ` +
+          `${files.length === 1 ? "file" : "files"}, skipping dependency and build folders such as node_modules, dist and build. ` +
+          ".gitignore is not applied, and Git history (co-change impact), --diff, --base/--head and --working-tree are unavailable."
+      });
+    }
     if (state.linkedPaths.length > 0) {
       const paths = [...new Set(state.linkedPaths)].sort();
       diagnostics.push({

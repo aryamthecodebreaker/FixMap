@@ -2568,7 +2568,7 @@ function rustPathDependency(project, identifier) {
 var DEPENDENCY_HEADING = /^(workspace\.)?(?:target\..+\.)?(?:dev-|build-)?dependencies(?:\.([A-Za-z0-9_-]+|"[A-Za-z0-9_-]+"))?$/;
 function parseManifest(file, manifestRoots, repoPaths) {
   const root = directoryOf5(file.path);
-  let section2 = "";
+  let section3 = "";
   let tableDependency;
   let name;
   let build;
@@ -2600,7 +2600,7 @@ function parseManifest(file, manifestRoots, repoPaths) {
     const heading = /^\[([^\[\]]+)\]$/.exec(line)?.[1]?.trim().replace(/\s*\.\s*/g, ".");
     if (heading) {
       flushTable();
-      section2 = heading.toLowerCase();
+      section3 = heading.toLowerCase();
       const dependencyHeading2 = DEPENDENCY_HEADING.exec(heading);
       if (dependencyHeading2?.[2]) {
         tableDependency = { alias: rustIdentifier(dependencyHeading2[2].replace(/"/g, "")), workspace: Boolean(dependencyHeading2[1]), fields: [] };
@@ -2611,7 +2611,7 @@ function parseManifest(file, manifestRoots, repoPaths) {
       tableDependency.fields.push(line);
       continue;
     }
-    if (section2 === "package") {
+    if (section3 === "package") {
       if (!name)
         name = /^name\s*=\s*["']([^"']+)["']\s*$/.exec(line)?.[1]?.trim() ?? name;
       const buildValue = /^build\s*=\s*(?:["']([^"']+)["']|(false|true))\s*$/.exec(line);
@@ -2619,7 +2619,7 @@ function parseManifest(file, manifestRoots, repoPaths) {
         build = buildValue[2] === "false" ? false : buildValue[1] ?? "build.rs";
       continue;
     }
-    const dependencyHeading = DEPENDENCY_HEADING.exec(section2);
+    const dependencyHeading = DEPENDENCY_HEADING.exec(section3);
     if (!dependencyHeading || dependencyHeading[2])
       continue;
     const isWorkspace = Boolean(dependencyHeading[1]);
@@ -3565,6 +3565,16 @@ function isRecord2(candidate) {
   return typeof candidate === "object" && candidate !== null && !Array.isArray(candidate);
 }
 
+// packages/core/dist/test-relations.js
+var GENERIC_TEST_TOKENS = /* @__PURE__ */ new Set(["test", "tests", "spec", "specs"]);
+function relationTokens(path) {
+  return new Set([...tokenizePath(path)].filter((token) => !GENERIC_TEST_TOKENS.has(token)));
+}
+function testSourceOverlap(testPath, sourcePath) {
+  const source = relationTokens(sourcePath);
+  return [...relationTokens(testPath)].filter((token) => source.has(token)).length;
+}
+
 // packages/core/dist/impact.js
 var DEFAULT_IMPACT_LIMIT = 12;
 var MAX_IMPACT_SEEDS = 3;
@@ -3603,10 +3613,11 @@ function buildImpactMap(repo, requestedSeeds, testRoutes = [], limit = DEFAULT_I
       });
     }
   }
+  const codeSeeds = seeds.filter((seed) => repo.files.find((file) => file.path === seed)?.kind === "code");
   for (const route of testRoutes.filter((entry2) => entry2.kind === "test")) {
     for (const path of route.relatedFiles) {
       const importedSeeds = [...graph.imports.get(path) ?? []].filter((imported) => seedSet.has(imported));
-      const seed = nearestSeed(path, importedSeeds) ?? nearestSeed(path, seeds) ?? seeds[0];
+      const seed = nearestSeed(path, importedSeeds) ?? relatedSeed(path, codeSeeds);
       if (!seed)
         continue;
       addEvidence(path, 7, {
@@ -3667,6 +3678,13 @@ function toImpactFile(candidate) {
     confidence,
     evidence: candidate.evidence.sort((left, right) => left.kind.localeCompare(right.kind) || left.seed.localeCompare(right.seed))
   };
+}
+function relatedSeed(testPath, seeds) {
+  const scored = seeds.map((seed) => ({ seed, overlap: testSourceOverlap(testPath, seed) }));
+  const best = Math.max(0, ...scored.map((entry2) => entry2.overlap));
+  if (best === 0)
+    return void 0;
+  return nearestSeed(testPath, scored.filter((entry2) => entry2.overlap === best).map((entry2) => entry2.seed));
 }
 function nearestSeed(path, seeds) {
   const pathParts = path.split("/");
@@ -6114,14 +6132,14 @@ function allowBreaking(value, index) {
     return { ...id ? { id } : {}, ...path ? { path } : {}, reason: reason(entry2.reason) };
   });
 }
-function ruleRecord(value, section2, index) {
+function ruleRecord(value, section3, index) {
   if (!isRecord6(value))
-    throw new Error(`${section2}[${index}] must be an object.`);
+    throw new Error(`${section3}[${index}] must be an object.`);
   return value;
 }
-function ruleId(value, section2, index) {
+function ruleId(value, section3, index) {
   if (typeof value !== "string" || !RULE_ID2.test(value))
-    throw new Error(`${section2}[${index}] has an invalid id.`);
+    throw new Error(`${section3}[${index}] has an invalid id.`);
   return value;
 }
 function reason(value) {
@@ -6300,7 +6318,7 @@ async function buildHybridReportFromRepo(repo, input) {
 }
 function assembleReport(repo, input, grounding, contextFiles, ranking, rankingDiagnostics = [], extraDiagnostics = [], retrieval, hybrid) {
   const contextPaths = contextFiles.map((file) => file.path);
-  const testRoutes = buildTestRoutes(repo, contextPaths);
+  const testRoutes = buildTestRoutes(repo, contextPaths, input.issueText ?? "");
   const routedTestPaths = [...new Set(testRoutes.flatMap((route) => route.relatedFiles))];
   const impact = buildImpactMap(repo, contextPaths, testRoutes, void 0, contextPaths, input.languageContext);
   const annotations = input.annotationAsOf ? buildReportAnnotations(repo, [...contextPaths, ...impact.inspectionOrder, ...repo.changedFiles], input.issueText ?? "", input.annotationAsOf) : void 0;
@@ -6497,6 +6515,16 @@ function findMissingTestRouteDiagnostics(repo, contextFiles, testRoutes) {
   }
   const { language, evidence } = detectPrimaryLanguage(repo);
   const runner = suggestedRunner(language, repo.files) ?? configuredJsRunner(repo.files);
+  const codeContextPaths = contextFiles.map((entry2) => entry2.path).filter((path) => repo.files.find((file) => file.path === path)?.kind === "code");
+  const gated = relevanceGatedPackages(repo.packageScripts);
+  const withheld = repo.packageScripts.filter((script) => classifyScript(script.name) && gated.has(script.packageDir) && packageProximity(script.packageDir, codeContextPaths) >= 0);
+  if (withheld.length > 0) {
+    return [{
+      code: "no-test-route",
+      severity: "warning",
+      message: `No test command was routed. FixMap found ${withheld.length} \`test:*\` scripts and no plain \`test\` script, but none matched the task or the ranked files, so it did not pick arbitrary ones. Choose the suite that covers this change before treating a green run as evidence.`
+    }];
+  }
   return [{
     code: "no-test-route",
     severity: "warning",
@@ -6629,7 +6657,7 @@ function classifyScript(name) {
     return { category: "test", exact: false };
   return void 0;
 }
-function buildTestRoutes(repo, contextPaths) {
+function buildTestRoutes(repo, contextPaths, taskText = "") {
   const codeContextPaths = contextPaths.filter((path) => repo.files.find((file) => file.path === path)?.kind === "code");
   if (codeContextPaths.length === 0) {
     return [];
@@ -6638,15 +6666,27 @@ function buildTestRoutes(repo, contextPaths) {
     const file = repo.files.find((entry2) => entry2.path === path);
     return file?.isTest === true && file.kind === "code";
   });
-  const candidates = repo.packageScripts.map((script) => ({ script, kind: classifyScript(script.name) })).filter((candidate) => candidate.kind !== void 0).map(({ script, kind }) => ({
-    script,
-    kind,
-    proximity: packageProximity(script.packageDir, codeContextPaths),
-    priority: kind.exact ? 0 : 1
-  })).filter((candidate) => candidate.proximity >= 0).sort((a, b) => b.proximity - a.proximity || a.priority - b.priority || a.script.packageDir.localeCompare(b.script.packageDir));
+  const gated = relevanceGatedPackages(repo.packageScripts);
+  const codePaths = new Set(repo.files.filter((file) => file.kind === "code").map((file) => file.path));
+  const signals = {
+    task: tokenizeText(taskText),
+    context: new Set(contextPaths.flatMap((path) => [...tokenizePath(path)])),
+    anchored: /* @__PURE__ */ new Set([...contextPaths, ...relatedTests])
+  };
+  const candidates = repo.packageScripts.map((script) => ({ script, kind: classifyScript(script.name) })).filter((candidate) => candidate.kind !== void 0).map(({ script, kind }) => {
+    const target = kind.exact ? void 0 : scriptTarget(codePaths, script);
+    return {
+      script,
+      target,
+      gated: gated.has(script.packageDir),
+      relevance: kind.exact ? 0 : scriptRelevance(script, target, signals),
+      proximity: packageProximity(script.packageDir, codeContextPaths),
+      priority: kind.exact ? 0 : 1
+    };
+  }).filter((candidate) => candidate.proximity >= 0 && (!candidate.gated || candidate.relevance > 0)).sort((a, b) => b.proximity - a.proximity || a.priority - b.priority || (a.gated && b.gated ? b.relevance - a.relevance : 0) || a.script.packageDir.localeCompare(b.script.packageDir));
   const commands = /* @__PURE__ */ new Set();
   const routes = [];
-  for (const { script } of candidates) {
+  for (const { script, target, gated: matched } of candidates) {
     const command = formatScriptCommand(repo.packageManager, script.packageDir, script.name, script.packageName);
     if (commands.has(command))
       continue;
@@ -6654,8 +6694,9 @@ function buildTestRoutes(repo, contextPaths) {
     routes.push({
       command,
       kind: "test",
-      reason: `${script.packageDir ? `nearest package (${script.packageDir})` : "repository root"} script named ${script.name}`,
-      relatedFiles: scopeToPackage(relatedTests, script.packageDir)
+      reason: `${script.packageDir ? `nearest package (${script.packageDir})` : "repository root"} script named ${script.name}` + (matched ? ", matching the task or ranked files" : ""),
+      // The file a script runs is what it tests; directory-name overlap is a guess.
+      relatedFiles: target ? [target] : scopeToPackage(relatedTests, script.packageDir)
     });
     if (routes.length === 3)
       break;
@@ -6667,6 +6708,39 @@ function buildTestRoutes(repo, contextPaths) {
     routes.push(route);
   }
   return routes;
+}
+var MAX_UNRANKED_PREFIXED_SCRIPTS = 3;
+function relevanceGatedPackages(scripts) {
+  const packages = /* @__PURE__ */ new Map();
+  for (const script of scripts) {
+    const kind = classifyScript(script.name);
+    if (!kind)
+      continue;
+    const entry2 = packages.get(script.packageDir) ?? { exact: false, prefixed: 0 };
+    if (kind.exact)
+      entry2.exact = true;
+    else
+      entry2.prefixed += 1;
+    packages.set(script.packageDir, entry2);
+  }
+  return new Set([...packages].filter(([, entry2]) => !entry2.exact && entry2.prefixed > MAX_UNRANKED_PREFIXED_SCRIPTS).map(([dir]) => dir));
+}
+function scriptTarget(paths, script) {
+  for (const raw of script.command.split(/\s+/)) {
+    const token = raw.replace(/^["']|["']$/g, "").replace(/\\/g, "/").replace(/^\.\//, "");
+    if (!token || token.startsWith("-"))
+      continue;
+    const path = script.packageDir ? `${script.packageDir}/${token}` : token;
+    if (paths.has(path))
+      return path;
+  }
+  return void 0;
+}
+function scriptRelevance(script, target, signals) {
+  const nameTokens = relationTokens(script.name.replace(/^tests?:/i, ""));
+  const targetTokens = target ? relationTokens(target.split("/").pop() ?? "") : /* @__PURE__ */ new Set();
+  const count3 = (tokens, against) => [...tokens].filter((token) => against.has(token)).length;
+  return (target && signals.anchored.has(target) ? 3 : 0) + count3(nameTokens, signals.task) + count3(nameTokens, signals.context) + count3(targetTokens, signals.task) + count3(targetTokens, signals.context);
 }
 function buildManifestTestRoutes(repo, codeContextPaths, relatedTests) {
   const { language } = detectPrimaryLanguage(repo);
@@ -6785,7 +6859,21 @@ function findRelatedTests(repo, contextPaths) {
     const overlap = [...testTokens].filter((token) => contextTokens.has(token)).length;
     return { path: file.path, score: overlap };
   }).filter((file) => file.score > 0).sort((a, b) => b.score - a.score || a.path.localeCompare(b.path)).map((file) => file.path);
-  return [...changedTests, ...overlapping].slice(0, 8);
+  const selected = [...changedTests, ...overlapping].slice(0, 8);
+  const owner = (path) => {
+    let rank = Number.POSITIVE_INFINITY;
+    let score = 0;
+    contextPaths.forEach((context, index) => {
+      const overlap = testSourceOverlap(path, context);
+      if (overlap > score) {
+        score = overlap;
+        rank = index;
+      }
+    });
+    return { rank, score };
+  };
+  const ownedTests = selected.slice(changedTests.length).map((path, order) => ({ path, order, ...owner(path) })).sort((a, b) => (a.rank === b.rank ? 0 : a.rank < b.rank ? -1 : 1) || b.score - a.score || a.order - b.order).map((entry2) => entry2.path);
+  return [...selected.slice(0, changedTests.length), ...ownedTests];
 }
 function buildSummary(contextFileCount, testRouteCount, impactFileCount = 0) {
   const files = contextFileCount === 1 ? "context file" : "context files";
@@ -6794,6 +6882,11 @@ function buildSummary(contextFileCount, testRouteCount, impactFileCount = 0) {
   return `FixMap found ${contextFileCount} ${files}, ${impactFileCount} ${impact}, and generated ${testRouteCount} ${routes}.`;
 }
 function renderMarkdownReport(report) {
+  const impactFiles = report.impact?.files ?? [];
+  const coChangeOnly = impactFiles.filter((file) => file.evidence.length > 0 && file.evidence.every((entry2) => entry2.kind === "co-change"));
+  const structuralImpact = impactFiles.filter((file) => !coChangeOnly.includes(file));
+  const impactLine = (file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, impact ${file.score}): ${shortReasons(file.evidence.map((entry2) => entry2.reason))}`;
+  const shortened = report.contextFiles.some((file) => file.reasons.length > SHORT_REASON_COUNT) || impactFiles.some((file) => file.evidence.length > SHORT_REASON_COUNT);
   const lines = [
     "# FixMap Report",
     "",
@@ -6801,36 +6894,31 @@ function renderMarkdownReport(report) {
     "",
     "## Context Files",
     "",
-    ...listOrEmpty(report.contextFiles.map((file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, score ${file.score}): ${file.reasons.join("; ")}`)),
-    "",
-    "## Impact Graph",
-    "",
-    ...listOrEmpty((report.impact?.files ?? []).map((file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, impact ${file.score}): ${file.evidence.map((entry2) => entry2.reason).join("; ")}`)),
+    ...listOrEmpty(report.contextFiles.map((file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, score ${file.score}): ${shortReasons(file.reasons)}`)),
     ...report.impact ? [
       "",
-      `Inspection order: ${report.impact.inspectionOrder.map(markdownCode).join(" \u2192 ") || "None"}.`,
+      "## Impact Graph",
+      ...structuralImpact.length > 0 ? ["", ...structuralImpact.map(impactLine)] : [],
+      ...coChangeOnly.length > 0 ? [
+        "",
+        "Co-change history only (often committed together with the context; no import or test link):",
+        "",
+        ...coChangeOnly.map(impactLine)
+      ] : [],
+      "",
+      ...report.impact.inspectionOrder.length > 0 ? [`Inspection order: ${report.impact.inspectionOrder.map(markdownCode).join(" \u2192 ")}.`] : [],
       `History evidence: ${report.impact.history.available ? `${report.impact.history.eligibleCommits.toLocaleString()} eligible ${report.impact.history.eligibleCommits === 1 ? "commit" : "commits"}${report.impact.history.shallow ? " (shallow)" : ""}${report.impact.history.truncated ? " (bounded)" : ""}` : "not available; import and test evidence only"}.`
     ] : [],
-    "",
-    "## Test Routes",
-    "",
-    ...listOrEmpty(report.testRoutes.map((route) => {
+    ...shortened ? ["", "Reasons are shortened to the leading two. `--format json` lists every reason; `--explain <path>` explains one file."] : [],
+    ...section2("Test Routes", report.testRoutes.map((route) => {
       const related = route.relatedFiles.length > 0 ? ` Related: ${route.relatedFiles.map(markdownCode).join(", ")}.` : "";
       return `- ${markdownCode(route.command)}: ${route.reason}.${related}`;
     })),
-    "",
-    "## Risk Map",
-    "",
-    ...listOrEmpty(report.risks.map((risk) => `- **${risk.severity}** ${risk.area}: ${risk.reason}`)),
-    ...report.annotations || report.decisions ? [
-      "",
-      "## Human Intent",
-      "",
-      ...listOrEmpty([
-        ...(report.decisions ?? []).map((decision) => `- **ADR ${decision.status}**${decision.authoredStatus ? ` (authored status: ${markdownCode(inlineProse(decision.authoredStatus))})` : ""} ${markdownCode(decision.path)} \u2014 ${decision.title}: ${inlineProse(decision.decision)}${decision.source ? ` (locally attributed to ${markdownCode(decision.source.url)}; remote source unverified)` : ""}`),
-        ...(report.annotations?.entries ?? []).map((assessment) => `- **annotation ${assessment.status}** ${describeAnnotationScope(assessment)}: ${assessment.annotation.note}`)
-      ])
-    ] : [],
+    ...section2("Risk Map", report.risks.map((risk) => `- **${risk.severity}** ${risk.area}: ${risk.reason}`)),
+    ...section2("Human Intent", [
+      ...(report.decisions ?? []).map((decision) => `- **ADR ${decision.status}**${decision.authoredStatus ? ` (authored status: ${markdownCode(inlineProse(decision.authoredStatus))})` : ""} ${markdownCode(decision.path)} \u2014 ${decision.title}: ${inlineProse(decision.decision)}${decision.source ? ` (locally attributed to ${markdownCode(decision.source.url)}; remote source unverified)` : ""}`),
+      ...(report.annotations?.entries ?? []).map((assessment) => `- **annotation ${assessment.status}** ${describeAnnotationScope(assessment)}: ${assessment.annotation.note}`)
+    ]),
     ...report.evidence ? [
       "",
       "## External Evidence",
@@ -6843,16 +6931,8 @@ function renderMarkdownReport(report) {
     ] : [],
     ...report.sensitiveData ? renderSensitiveDataMarkdown(report.sensitiveData) : [],
     ...report.supplyChain ? renderSupplyChainReportMarkdown(report.supplyChain) : [],
-    ...report.policy ? [
-      "",
-      "## Architecture Policy",
-      "",
-      ...listOrEmpty(report.policy.findings.map((finding) => `- **${finding.severity}** ${markdownCode(finding.ruleId)}: ${finding.message}`))
-    ] : [],
-    "",
-    "## Changed Files",
-    "",
-    ...listOrEmpty(report.changedFiles.map((path) => `- ${markdownCode(path)}`)),
+    ...section2("Architecture Policy", (report.policy?.findings ?? []).map((finding) => `- **${finding.severity}** ${markdownCode(finding.ruleId)}: ${finding.message}`)),
+    ...section2("Changed Files", report.changedFiles.map((path) => `- ${markdownCode(path)}`)),
     ...report.analysis ? [
       "",
       "## Analysis",
@@ -6862,10 +6942,7 @@ function renderMarkdownReport(report) {
       `- Ranking shape: **${report.analysis.ranking.clustered ? "clustered" : "separated"}**`,
       `- Next action: ${report.analysis.nextAction}`
     ] : [],
-    "",
-    "## Diagnostics",
-    "",
-    ...listOrEmpty(report.diagnostics.flatMap((diagnostic) => [
+    ...section2("Diagnostics", report.diagnostics.flatMap((diagnostic) => [
       `- **${diagnostic.severity}** ${diagnostic.message}`,
       ...(diagnostic.paths ?? []).slice(0, 8).map((path) => `  - ${markdownCode(path)}`)
     ]))
@@ -6886,6 +6963,14 @@ function describeAnnotationScope(assessment) {
   if (scope.kind === "service")
     return `service ${markdownCode(scope.name)}`;
   return `contract ${markdownCode(scope.name)}${scope.path ? ` in ${markdownCode(scope.path)}` : ""}`;
+}
+var SHORT_REASON_COUNT = 2;
+function shortReasons(reasons) {
+  const shown = reasons.slice(0, SHORT_REASON_COUNT).join("; ");
+  return reasons.length > SHORT_REASON_COUNT ? `${shown} (+${reasons.length - SHORT_REASON_COUNT} more)` : shown;
+}
+function section2(heading, entries) {
+  return entries.length > 0 ? ["", `## ${heading}`, "", ...entries] : [];
 }
 function listOrEmpty(lines) {
   return lines.length > 0 ? lines : ["- None found"];
@@ -7055,8 +7140,10 @@ async function scanRepo(input) {
   }
   const diffSpec = resolveDiffSpec(input);
   const diff = input.workingTree ? await readWorkingTree(repoRoot, input.includeUntracked === true, diagnostics, internalPaths) : await readDiff(repoRoot, diffSpec, diagnostics, internalPaths);
+  const trailing = (entry2) => entry2.code === "not-git-repository" || entry2.code.startsWith("impact-history-");
   const orderedDiagnostics = [
-    ...diagnostics.filter((entry2) => !entry2.code.startsWith("impact-history-")),
+    ...diagnostics.filter((entry2) => !trailing(entry2)),
+    ...diagnostics.filter((entry2) => entry2.code === "not-git-repository"),
     ...diagnostics.filter((entry2) => entry2.code.startsWith("impact-history-"))
   ];
   return {
@@ -7311,6 +7398,13 @@ async function listFiles(root, diagnostics, internalCacheRoot, internalPaths, in
   } else {
     const state = { count: 0, limitReported: false, linkedPaths: [] };
     files = (await walkFiles(root, root, diagnostics, state, internalCacheRoot, internalPaths, languageRegistry)).sort((a, b) => a.path.localeCompare(b.path));
+    if (await describeGitCheckout(root) === "not-repository") {
+      diagnostics.push({
+        code: "not-git-repository",
+        severity: "warning",
+        message: `This folder is not a Git repository, so FixMap scanned it as a plain directory: scanned ${files.length.toLocaleString()} ${files.length === 1 ? "file" : "files"}, skipping dependency and build folders such as node_modules, dist and build. .gitignore is not applied, and Git history (co-change impact), --diff, --base/--head and --working-tree are unavailable.`
+      });
+    }
     if (state.linkedPaths.length > 0) {
       const paths = [...new Set(state.linkedPaths)].sort();
       diagnostics.push({
@@ -10514,8 +10608,8 @@ function extractManifestDependencies(input) {
     const name = file.path.split("/").at(-1)?.toLowerCase() ?? "";
     if (name === "package.json") {
       const manifest = parseJson2(file.textSample);
-      for (const section2 of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
-        const dependencies = manifest?.[section2];
+      for (const section3 of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
+        const dependencies = manifest?.[section3];
         if (!isRecord11(dependencies))
           continue;
         for (const [dependency, version] of Object.entries(dependencies)) {
@@ -10526,7 +10620,7 @@ function extractManifestDependencies(input) {
             lookup: `node:${dependency}`,
             package: dependency,
             requestedVersion: version,
-            evidence: { kind: "manifest", path: file.path, detail: `${section2} declares ${dependency}@${version}` }
+            evidence: { kind: "manifest", path: file.path, detail: `${section3} declares ${dependency}@${version}` }
           });
         }
       }
@@ -10804,9 +10898,9 @@ function javaPackages(files, directory) {
   }))];
 }
 function tomlProject(text2) {
-  const section2 = sectionText(text2, "project") || sectionText(text2, "tool.poetry");
-  const name = tomlScalar(section2, "name");
-  const version = tomlScalar(section2, "version");
+  const section3 = sectionText(text2, "project") || sectionText(text2, "tool.poetry");
+  const name = tomlScalar(section3, "name");
+  const version = tomlScalar(section3, "version");
   return { ...name ? { name } : {}, ...version ? { version } : {} };
 }
 function tomlDependencies(text2) {
@@ -10851,12 +10945,12 @@ function mavenDependencies(text2) {
     return [{ groupId, artifactId, ...version ? { version } : {} }];
   });
 }
-function sectionText(text2, section2) {
-  const escaped = section2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function sectionText(text2, section3) {
+  const escaped = section3.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return text2.match(new RegExp(`(?:^|\\n)\\s*\\[${escaped}\\]\\s*\\n([\\s\\S]*?)(?=\\n\\s*\\[|$)`, "i"))?.[1] ?? "";
 }
-function tomlScalar(section2, key2) {
-  return section2.match(new RegExp(`(?:^|\\n)\\s*${key2}\\s*=\\s*["']([^"']+)["']`, "i"))?.[1]?.trim();
+function tomlScalar(section3, key2) {
+  return section3.match(new RegExp(`(?:^|\\n)\\s*${key2}\\s*=\\s*["']([^"']+)["']`, "i"))?.[1]?.trim();
 }
 function xmlValue(text2, tag) {
   return text2.match(new RegExp(`<${tag}\\b[^>]*>\\s*([^<]+?)\\s*</${tag}>`, "i"))?.[1]?.trim();

@@ -2,6 +2,7 @@ import { buildImportGraph } from "./import-graph.js";
 import type { createCustomLanguageContext } from "./custom-language-context.js";
 import { isFixMapArtifact } from "./artifacts.js";
 import { isBackupPath, isGeneratedPath } from "./paths.js";
+import { testSourceOverlap } from "./test-relations.js";
 import type {
   ImpactEvidence,
   ImpactFile,
@@ -76,10 +77,15 @@ export function buildImpactMap(
     }
   }
 
+  // A route's related test is high-confidence evidence for a seed only when it imports the
+  // seed or shares its name or folder. Falling back to the nearest or first seed labelled
+  // package-wide tests "routed test for .dockerignore" (#702) and handed an auth test to a
+  // billing file (#693). Config and other non-code seeds are not something a test exercises.
+  const codeSeeds = seeds.filter((seed) => repo.files.find((file) => file.path === seed)?.kind === "code");
   for (const route of testRoutes.filter((entry) => entry.kind === "test")) {
     for (const path of route.relatedFiles) {
       const importedSeeds = [...(graph.imports.get(path) ?? [])].filter((imported) => seedSet.has(imported));
-      const seed = nearestSeed(path, importedSeeds) ?? nearestSeed(path, seeds) ?? seeds[0];
+      const seed = nearestSeed(path, importedSeeds) ?? relatedSeed(path, codeSeeds);
       if (!seed) continue;
       addEvidence(path, 7, {
         kind: "test-route",
@@ -154,6 +160,13 @@ function toImpactFile(candidate: Candidate): ImpactFile {
     confidence,
     evidence: candidate.evidence.sort((left, right) => left.kind.localeCompare(right.kind) || left.seed.localeCompare(right.seed))
   };
+}
+
+function relatedSeed(testPath: string, seeds: string[]): string | undefined {
+  const scored = seeds.map((seed) => ({ seed, overlap: testSourceOverlap(testPath, seed) }));
+  const best = Math.max(0, ...scored.map((entry) => entry.overlap));
+  if (best === 0) return undefined;
+  return nearestSeed(testPath, scored.filter((entry) => entry.overlap === best).map((entry) => entry.seed));
 }
 
 function nearestSeed(path: string, seeds: string[]): string | undefined {

@@ -65,6 +65,7 @@ export type ScanDiagnostic = {
     | "remote-repo-fetched"
     | "remote-checkout-cleanup-failed"
     | "historical-plan"
+    | "not-git-repository"
     | "no-task-terms"
     | "no-context-match"
     | "unresolved-identifier"

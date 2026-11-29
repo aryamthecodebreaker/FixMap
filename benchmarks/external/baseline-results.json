@@ -2174,9 +2174,19 @@
             "fusionScore": 70
           },
           {
-            "path": "source/vendor/supports-color/browser.js",
+            "path": "source/vendor/supports-color/index.d.ts",
             "tier": "direct",
             "structuralRank": 2,
+            "structuralScore": 62,
+            "lexicalRank": 2,
+            "symbolRank": 2,
+            "symbol": "Options",
+            "fusionScore": 67.9
+          },
+          {
+            "path": "source/vendor/supports-color/browser.js",
+            "tier": "direct",
+            "structuralRank": 3,
             "structuralScore": 54,
             "lexicalRank": 3,
             "symbolRank": 3,
@@ -2184,24 +2194,14 @@
             "fusionScore": 59.8
           },
           {
-            "path": "source/vendor/supports-color/index.d.ts",
-            "tier": "direct",
-            "structuralRank": 3,
-            "structuralScore": 38,
-            "lexicalRank": 2,
-            "symbolRank": 2,
-            "symbol": "Options",
-            "fusionScore": 43.9
-          },
-          {
             "path": "source/index.d.ts",
             "tier": "direct",
             "structuralRank": 4,
-            "structuralScore": 26,
+            "structuralScore": 50,
             "lexicalRank": 5,
             "symbolRank": 4,
             "symbol": "Options",
-            "fusionScore": 31.64
+            "fusionScore": 55.64
           },
           {
             "path": "examples/rainbow.js",
@@ -4655,8 +4655,8 @@
         "fixmap": {
           "top5Paths": [
             "source/vendor/supports-color/index.js",
-            "source/vendor/supports-color/browser.js",
             "source/vendor/supports-color/index.d.ts",
+            "source/vendor/supports-color/browser.js",
             "source/index.d.ts",
             "examples/rainbow.js"
           ],

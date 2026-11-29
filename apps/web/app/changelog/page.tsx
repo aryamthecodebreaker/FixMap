@@ -36,9 +36,39 @@ type Release = {
 
 const releases: Release[] = [
   {
+    version: "0.9.16",
+    date: "November 29, 2026",
+    label: "Latest release",
+    summary: "A fresh test of four features on 133 fixes they had never seen: change scope passed and leaves preview; the other three missed and stay in preview. Every miss was a real bug, now fixed. This release also fixes all 12 open GitHub issues.",
+    groups: [
+      {
+        label: "Evidence",
+        items: [
+          "Change scope found 48% of the other files a real fix changed, against 19% for listing the same folder. It met the bar written down before the run and is no longer a preview.",
+          "Verify passed 131 of 132 cases, plans at an older commit matched a checkout in 130 of 132, and reviewer suggestions tied the busiest-committer baseline (68% each). All three stay in preview until a new fresh set passes."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "Plans at an older commit order tied files the same way as a checkout, and read the same text on Windows.",
+          "Test scripts are picked by what the task is about, not by their order in package.json; tests stay with the file they relate to.",
+          "Verify no longer labels a whole-project test command as a test for a config file, and keeps each sentence within its length limit.",
+          "Pasted code with escapes such as \\t no longer produces made-up identifiers; a missing semantic model folder gets a clear message.",
+          "The website's check results and comparison words are computed from the recorded data, so the text cannot contradict the numbers."
+        ]
+      },
+      {
+        label: "Improved",
+        items: [
+          "Shorter fixmap --help, a clearer default report, a warning when the folder is not a Git repository, and fixmap graph --report to draw the graph from a saved plan."
+        ]
+      }
+    ]
+  },
+  {
     version: "0.9.15",
     date: "November 25, 2026",
-    label: "Latest release",
     summary: "A bigger, fairer test against keyword search on 105 fixes FixMap had never seen. The bar we set beforehand was not met: FixMap is about as good as keyword search there, not clearly better.",
     groups: [
       {

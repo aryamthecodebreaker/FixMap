@@ -37,7 +37,9 @@ const CONFIDENCE_RANK = { low: 0, medium: 1, high: 2 };
 // Linux CI. Recording them would make `--check-recorded` fail on whichever platform the
 // results were not recorded on, turning a regression gate into a platform check. They stay
 // on the report, where they are useful; they just are not benchmark evidence.
-const CHECKOUT_ENVIRONMENT_CODES = new Set(["tracked-paths-absent", "duplicate-real-path"]);
+// `not-git-repository` is the same kind of fact: inline fixtures are materialized as plain
+// temporary directories, so it says how the case was laid out on disk, not what FixMap ranked.
+const CHECKOUT_ENVIRONMENT_CODES = new Set(["tracked-paths-absent", "duplicate-real-path", "not-git-repository"]);
 
 const results = [];
 for (const testCase of dataset.cases) {

@@ -28,6 +28,7 @@ import { clarifyMissingPath } from "./explain-path.js";
 import type { RepositoryBenchmark } from "./benchmark.js";
 import type { WatchRepositoryInput, WatchUpdate } from "./watch.js";
 import { decodeInputText, describeInputReadError, readDecodedTextFile } from "./decode-input.js";
+import { SHORT_USAGE } from "./short-usage.js";
 import {
   buildReportForRepository,
   isSafeGitRefName,
@@ -117,6 +118,7 @@ Usage:
   fixmap capabilities
   fixmap context --issue "Fix login" --budget 10000
   fixmap graph --issue "Fix login" --format mermaid
+  fixmap graph --report plan.json --format mermaid
   fixmap workspace --config .fixmap/workspace.json --seed auth --format json
   fixmap ask --report plan.json --question "Which tests should I run?"
   fixmap migrate --input migration.json --format markdown
@@ -132,6 +134,7 @@ Usage:
   fixmap outcome record --report plan.json --working-tree --assessment agent --status succeeded
   fixmap dossier create --report plan.json --task "Fix login" --diff main...HEAD --pr <url>
   fixmap features
+  fixmap help --all
   fixmap setup [--agent claude|cursor|copilot|agents|all] [--repo <path>]
   fixmap mcp [--repo <path>]
 
@@ -195,7 +198,7 @@ Options:
   --compare <file>    Compare this plan against an earlier JSON report
   --report <file>     Verify command only: the JSON report the change was planned from
   --fail-on <level>   Verify exit policy: error (default) or warning
-  --help, -h          Show this help
+  --help, -h          Show the short help; add --all (or run fixmap help --all) for this full reference
   --version, -v       Show the FixMap version
 
 A repository may also list exclusion patterns in .fixmapignore, one per line. Supported
@@ -219,11 +222,11 @@ export async function runCli(args: string[], dependencies: CliDependencies = {})
   args = expandIssueShorthand(args);
 
   if (args.length === 0) {
-    stdout(USAGE);
+    stdout(SHORT_USAGE);
     return 1;
   }
   if (args[0] === "help" || args[0] === "--help" || args[0] === "-h") {
-    stdout(USAGE);
+    stdout(args.slice(1).includes("--all") ? USAGE : SHORT_USAGE);
     return 0;
   }
   if (args[0] === "version" || args[0] === "--version" || args[0] === "-v") {
@@ -1084,7 +1087,7 @@ function nextCommandHint(options: CliOptions, report: FixMapReport): string | un
 function withUsageHint(message: string): string {
   return progressRequested(process.env.FIXMAP_VERBOSE_USAGE)
     ? `${message}\n\n${USAGE}`
-    : `${message}\n\nRun "fixmap --help" for the full usage, or set FIXMAP_VERBOSE_USAGE=1 to print it with every error.\n`;
+    : `${message}\n\nRun "fixmap help --all" for the full usage, or set FIXMAP_VERBOSE_USAGE=1 to print it with every error.\n`;
 }
 
 /**

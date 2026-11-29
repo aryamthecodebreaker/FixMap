@@ -8,8 +8,9 @@ import { detectPrimaryLanguage, dotnetTestCommandForPath, manifestTestCommand, p
 import { buildGoModules, goModuleForPath, type GoModule } from "./go-projects.js";
 import { buildImpactMap } from "./impact.js";
 import { DEFAULT_CONTEXT_FILE_LIMIT, rankContextFiles, rankContextFilesEvidenceDetailed } from "./rank.js";
-import { extractTaskSignals, tokenizePath } from "./signals.js";
+import { extractTaskSignals, tokenizePath, tokenizeText } from "./signals.js";
 import { findGatedTestDiagnostics } from "./test-gates.js";
+import { relationTokens, testSourceOverlap } from "./test-relations.js";
 import { inlineProse, markdownCode } from "./markdown.js";
 import { renderSensitiveDataMarkdown } from "./report-sensitive-data.js";
 import { renderSupplyChainReportMarkdown } from "./report-supply-chain.js";
@@ -18,7 +19,7 @@ import { rankContextFilesHybrid } from "./semantic.js";
 import type { createCustomLanguageContext } from "./custom-language-context.js";
 type CustomContext = ReturnType<typeof createCustomLanguageContext>;
 import type { EmbeddingProvider, HybridRankingResult } from "./semantic.js";
-import type { FixMapReport, PackageScript, RankedFile, RepoFile, RepoMap, ReportRetrieval, RiskNote, ScanDiagnostic, TestRoute } from "./types.js";
+import type { FixMapReport, ImpactFile, PackageScript, RankedFile, RepoFile, RepoMap, ReportRetrieval, RiskNote, ScanDiagnostic, TestRoute } from "./types.js";
 import { assessAnnotations, validateAnnotationStore } from "./annotations.js";
 import type { AnnotationAssessment, AnnotationRename } from "./annotations.js";
 import { inventoryDecisionRecords, selectDecisionRecords } from "./decisions.js";
@@ -125,7 +126,7 @@ function assembleReport(
   hybrid?: HybridRankingResult
 ): FixMapReport {
   const contextPaths = contextFiles.map((file) => file.path);
-  const testRoutes = buildTestRoutes(repo, contextPaths);
+  const testRoutes = buildTestRoutes(repo, contextPaths, input.issueText ?? "");
   const routedTestPaths = [...new Set(testRoutes.flatMap((route) => route.relatedFiles))];
   const impact = buildImpactMap(repo, contextPaths, testRoutes, undefined, contextPaths, input.languageContext);
   const annotations = input.annotationAsOf
@@ -358,6 +359,25 @@ function findMissingTestRouteDiagnostics(
   // the runner as squarely as pyproject.toml names pytest.
   const runner = suggestedRunner(language, repo.files) ?? configuredJsRunner(repo.files);
 
+  const codeContextPaths = contextFiles
+    .map((entry) => entry.path)
+    .filter((path) => repo.files.find((file) => file.path === path)?.kind === "code");
+  const gated = relevanceGatedPackages(repo.packageScripts);
+  const withheld = repo.packageScripts.filter((script) =>
+    classifyScript(script.name) && gated.has(script.packageDir) &&
+    packageProximity(script.packageDir, codeContextPaths) >= 0
+  );
+  if (withheld.length > 0) {
+    return [{
+      code: "no-test-route",
+      severity: "warning",
+      message:
+        `No test command was routed. FixMap found ${withheld.length} \`test:*\` scripts and no plain \`test\` script, ` +
+        "but none matched the task or the ranked files, so it did not pick arbitrary ones. " +
+        "Choose the suite that covers this change before treating a green run as evidence."
+    }];
+  }
+
   return [{
     code: "no-test-route",
     severity: "warning",
@@ -566,7 +586,7 @@ function classifyScript(name: string): ScriptKind | undefined {
   return undefined;
 }
 
-export function buildTestRoutes(repo: RepoMap, contextPaths: string[]): TestRoute[] {
+export function buildTestRoutes(repo: RepoMap, contextPaths: string[], taskText = ""): TestRoute[] {
   const codeContextPaths = contextPaths.filter((path) => repo.files.find((file) => file.path === path)?.kind === "code");
   if (codeContextPaths.length === 0) {
     return [];
@@ -576,29 +596,50 @@ export function buildTestRoutes(repo: RepoMap, contextPaths: string[]): TestRout
     const file = repo.files.find((entry) => entry.path === path);
     return file?.isTest === true && file.kind === "code";
   });
+  const gated = relevanceGatedPackages(repo.packageScripts);
+  const codePaths = new Set(repo.files.filter((file) => file.kind === "code").map((file) => file.path));
+  const signals = {
+    task: tokenizeText(taskText),
+    context: new Set(contextPaths.flatMap((path) => [...tokenizePath(path)])),
+    anchored: new Set([...contextPaths, ...relatedTests])
+  };
   const candidates = repo.packageScripts
     .map((script) => ({ script, kind: classifyScript(script.name) }))
     .filter((candidate): candidate is { script: PackageScript; kind: ScriptKind } => candidate.kind !== undefined)
-    .map(({ script, kind }) => ({
-      script,
-      kind,
-      proximity: packageProximity(script.packageDir, codeContextPaths),
-      priority: kind.exact ? 0 : 1
-    }))
-    .filter((candidate) => candidate.proximity >= 0)
-    .sort((a, b) => b.proximity - a.proximity || a.priority - b.priority || a.script.packageDir.localeCompare(b.script.packageDir));
+    .map(({ script, kind }) => {
+      const target = kind.exact ? undefined : scriptTarget(codePaths, script);
+      return {
+        script,
+        target,
+        gated: gated.has(script.packageDir),
+        relevance: kind.exact ? 0 : scriptRelevance(script, target, signals),
+        proximity: packageProximity(script.packageDir, codeContextPaths),
+        priority: kind.exact ? 0 : 1
+      };
+    })
+    // A package with many `test:<topic>` scripts and no plain `test` has no default suite,
+    // and taking them in declaration order routed three unrelated suites whose green run an
+    // agent would read as evidence (#718). There, only scripts that match the task count.
+    .filter((candidate) => candidate.proximity >= 0 && (!candidate.gated || candidate.relevance > 0))
+    .sort((a, b) =>
+      b.proximity - a.proximity ||
+      a.priority - b.priority ||
+      (a.gated && b.gated ? b.relevance - a.relevance : 0) ||
+      a.script.packageDir.localeCompare(b.script.packageDir));
 
   const commands = new Set<string>();
   const routes: TestRoute[] = [];
-  for (const { script } of candidates) {
+  for (const { script, target, gated: matched } of candidates) {
     const command = formatScriptCommand(repo.packageManager, script.packageDir, script.name, script.packageName);
     if (commands.has(command)) continue;
     commands.add(command);
     routes.push({
       command,
       kind: "test",
-      reason: `${script.packageDir ? `nearest package (${script.packageDir})` : "repository root"} script named ${script.name}`,
-      relatedFiles: scopeToPackage(relatedTests, script.packageDir)
+      reason: `${script.packageDir ? `nearest package (${script.packageDir})` : "repository root"} script named ${script.name}` +
+        (matched ? ", matching the task or ranked files" : ""),
+      // The file a script runs is what it tests; directory-name overlap is a guess.
+      relatedFiles: target ? [target] : scopeToPackage(relatedTests, script.packageDir)
     });
     if (routes.length === 3) break;
   }
@@ -613,6 +654,48 @@ export function buildTestRoutes(repo: RepoMap, contextPaths: string[]): TestRout
   }
 
   return routes;
+}
+
+/** More `test:*` scripts than this, with no plain `test`, and declaration order means nothing. */
+const MAX_UNRANKED_PREFIXED_SCRIPTS = 3;
+
+function relevanceGatedPackages(scripts: PackageScript[]): Set<string> {
+  const packages = new Map<string, { exact: boolean; prefixed: number }>();
+  for (const script of scripts) {
+    const kind = classifyScript(script.name);
+    if (!kind) continue;
+    const entry = packages.get(script.packageDir) ?? { exact: false, prefixed: 0 };
+    if (kind.exact) entry.exact = true;
+    else entry.prefixed += 1;
+    packages.set(script.packageDir, entry);
+  }
+  return new Set([...packages]
+    .filter(([, entry]) => !entry.exact && entry.prefixed > MAX_UNRANKED_PREFIXED_SCRIPTS)
+    .map(([dir]) => dir));
+}
+
+/** The code file a script's command runs (not a runner config), e.g. `scripts/test-stream-idle.ts` for `ts-node scripts/test-stream-idle.ts`. */
+function scriptTarget(paths: ReadonlySet<string>, script: PackageScript): string | undefined {
+  for (const raw of script.command.split(/\s+/)) {
+    const token = raw.replace(/^["']|["']$/g, "").replace(/\\/g, "/").replace(/^\.\//, "");
+    if (!token || token.startsWith("-")) continue;
+    const path = script.packageDir ? `${script.packageDir}/${token}` : token;
+    if (paths.has(path)) return path;
+  }
+  return undefined;
+}
+
+function scriptRelevance(
+  script: PackageScript,
+  target: string | undefined,
+  signals: { task: Set<string>; context: Set<string>; anchored: Set<string> }
+): number {
+  const nameTokens = relationTokens(script.name.replace(/^tests?:/i, ""));
+  const targetTokens = target ? relationTokens(target.split("/").pop() ?? "") : new Set<string>();
+  const count = (tokens: Set<string>, against: Set<string>): number => [...tokens].filter((token) => against.has(token)).length;
+  return (target && signals.anchored.has(target) ? 3 : 0) +
+    count(nameTokens, signals.task) + count(nameTokens, signals.context) +
+    count(targetTokens, signals.task) + count(targetTokens, signals.context);
 }
 
 function buildManifestTestRoutes(
@@ -801,6 +884,7 @@ function findRelatedTests(repo: RepoMap, contextPaths: string[]): string[] {
     .map((file) => file.path)
     .sort((a, b) => a.localeCompare(b));
   const changedTestSet = new Set(changedTests);
+
   const contextTokens = new Set(contextPaths.flatMap((path) => [...tokenizePath(path)]));
 
   const overlapping = repo.files
@@ -814,7 +898,30 @@ function findRelatedTests(repo: RepoMap, contextPaths: string[]): string[] {
     .sort((a, b) => b.score - a.score || a.path.localeCompare(b.path))
     .map((file) => file.path);
 
-  return [...changedTests, ...overlapping].slice(0, 8);
+  const selected = [...changedTests, ...overlapping].slice(0, 8);
+  // The pooled overlap above decides which tests are related; it cannot decide which file
+  // each belongs to, and ordering by it put `test/auth/reset-password.test.ts` first for an
+  // invoice task because an auth file ranked second (#693). Each selected test is listed
+  // under the context file it shares the most name or folder tokens with, in context order,
+  // so the first related test belongs to the top file whenever that file has one.
+  const owner = (path: string): { rank: number; score: number } => {
+    let rank = Number.POSITIVE_INFINITY;
+    let score = 0;
+    contextPaths.forEach((context, index) => {
+      const overlap = testSourceOverlap(path, context);
+      if (overlap > score) {
+        score = overlap;
+        rank = index;
+      }
+    });
+    return { rank, score };
+  };
+  const ownedTests = selected
+    .slice(changedTests.length)
+    .map((path, order) => ({ path, order, ...owner(path) }))
+    .sort((a, b) => (a.rank === b.rank ? 0 : a.rank < b.rank ? -1 : 1) || b.score - a.score || a.order - b.order)
+    .map((entry) => entry.path);
+  return [...selected.slice(0, changedTests.length), ...ownedTests];
 }
 
 export function buildSummary(contextFileCount: number, testRouteCount: number, impactFileCount = 0): string {
@@ -824,7 +931,19 @@ export function buildSummary(contextFileCount: number, testRouteCount: number, i
   return `FixMap found ${contextFileCount} ${files}, ${impactFileCount} ${impact}, and generated ${testRouteCount} ${routes}.`;
 }
 
+/**
+ * The default reader is a person, often on a first run (#714): sections with nothing to say
+ * are left out, each file shows its two leading reasons, and files linked only by Git
+ * co-change sit below the import and test evidence. JSON and agent output keep everything.
+ */
 export function renderMarkdownReport(report: FixMapReport): string {
+  const impactFiles = report.impact?.files ?? [];
+  const coChangeOnly = impactFiles.filter((file) => file.evidence.length > 0 && file.evidence.every((entry) => entry.kind === "co-change"));
+  const structuralImpact = impactFiles.filter((file) => !coChangeOnly.includes(file));
+  const impactLine = (file: ImpactFile) =>
+    `- ${markdownCode(file.path)} (${file.confidence} confidence, impact ${file.score}): ${shortReasons(file.evidence.map((entry) => entry.reason))}`;
+  const shortened = report.contextFiles.some((file) => file.reasons.length > SHORT_REASON_COUNT) ||
+    impactFiles.some((file) => file.evidence.length > SHORT_REASON_COUNT);
   const lines = [
     "# FixMap Report",
     "",
@@ -832,44 +951,37 @@ export function renderMarkdownReport(report: FixMapReport): string {
     "",
     "## Context Files",
     "",
-    ...listOrEmpty(report.contextFiles.map((file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, score ${file.score}): ${file.reasons.join("; ")}`)),
-    "",
-    "## Impact Graph",
-    "",
-    ...listOrEmpty((report.impact?.files ?? []).map((file) =>
-      `- ${markdownCode(file.path)} (${file.confidence} confidence, impact ${file.score}): ${file.evidence.map((entry) => entry.reason).join("; ")}`
-    )),
+    ...listOrEmpty(report.contextFiles.map((file) => `- ${markdownCode(file.path)} (${file.confidence} confidence, score ${file.score}): ${shortReasons(file.reasons)}`)),
     ...(report.impact ? [
       "",
-      `Inspection order: ${report.impact.inspectionOrder.map(markdownCode).join(" → ") || "None"}.`,
+      "## Impact Graph",
+      ...(structuralImpact.length > 0 ? ["", ...structuralImpact.map(impactLine)] : []),
+      ...(coChangeOnly.length > 0 ? [
+        "",
+        "Co-change history only (often committed together with the context; no import or test link):",
+        "",
+        ...coChangeOnly.map(impactLine)
+      ] : []),
+      "",
+      ...(report.impact.inspectionOrder.length > 0 ? [`Inspection order: ${report.impact.inspectionOrder.map(markdownCode).join(" → ")}.`] : []),
       `History evidence: ${report.impact.history.available
         ? `${report.impact.history.eligibleCommits.toLocaleString()} eligible ${report.impact.history.eligibleCommits === 1 ? "commit" : "commits"}${report.impact.history.shallow ? " (shallow)" : ""}${report.impact.history.truncated ? " (bounded)" : ""}`
         : "not available; import and test evidence only"}.`
     ] : []),
-    "",
-    "## Test Routes",
-    "",
-    ...listOrEmpty(report.testRoutes.map((route) => {
+    ...(shortened ? ["", "Reasons are shortened to the leading two. `--format json` lists every reason; `--explain <path>` explains one file."] : []),
+    ...section("Test Routes", report.testRoutes.map((route) => {
       const related = route.relatedFiles.length > 0 ? ` Related: ${route.relatedFiles.map(markdownCode).join(", ")}.` : "";
       return `- ${markdownCode(route.command)}: ${route.reason}.${related}`;
     })),
-    "",
-    "## Risk Map",
-    "",
-    ...listOrEmpty(report.risks.map((risk) => `- **${risk.severity}** ${risk.area}: ${risk.reason}`)),
-    ...(report.annotations || report.decisions ? [
-      "",
-      "## Human Intent",
-      "",
-      ...listOrEmpty([
+    ...section("Risk Map", report.risks.map((risk) => `- **${risk.severity}** ${risk.area}: ${risk.reason}`)),
+    ...section("Human Intent", [
         ...(report.decisions ?? []).map((decision) =>
           `- **ADR ${decision.status}**${decision.authoredStatus ? ` (authored status: ${markdownCode(inlineProse(decision.authoredStatus))})` : ""} ${markdownCode(decision.path)} — ${decision.title}: ${inlineProse(decision.decision)}${decision.source ? ` (locally attributed to ${markdownCode(decision.source.url)}; remote source unverified)` : ""}`
         ),
         ...(report.annotations?.entries ?? []).map((assessment) =>
           `- **annotation ${assessment.status}** ${describeAnnotationScope(assessment)}: ${assessment.annotation.note}`
         )
-      ])
-    ] : []),
+    ]),
     ...(report.evidence ? [
       "",
       "## External Evidence",
@@ -884,18 +996,10 @@ export function renderMarkdownReport(report: FixMapReport): string {
     ] : []),
     ...(report.sensitiveData ? renderSensitiveDataMarkdown(report.sensitiveData) : []),
     ...(report.supplyChain ? renderSupplyChainReportMarkdown(report.supplyChain) : []),
-    ...(report.policy ? [
-      "",
-      "## Architecture Policy",
-      "",
-      ...listOrEmpty(report.policy.findings.map((finding) =>
-        `- **${finding.severity}** ${markdownCode(finding.ruleId)}: ${finding.message}`
-      ))
-    ] : []),
-    "",
-    "## Changed Files",
-    "",
-    ...listOrEmpty(report.changedFiles.map((path) => `- ${markdownCode(path)}`)),
+    ...section("Architecture Policy", (report.policy?.findings ?? []).map((finding) =>
+      `- **${finding.severity}** ${markdownCode(finding.ruleId)}: ${finding.message}`
+    )),
+    ...section("Changed Files", report.changedFiles.map((path) => `- ${markdownCode(path)}`)),
     ...(report.analysis ? [
       "",
       "## Analysis",
@@ -905,10 +1009,7 @@ export function renderMarkdownReport(report: FixMapReport): string {
       `- Ranking shape: **${report.analysis.ranking.clustered ? "clustered" : "separated"}**`,
       `- Next action: ${report.analysis.nextAction}`
     ] : []),
-    "",
-    "## Diagnostics",
-    "",
-    ...listOrEmpty(report.diagnostics.flatMap((diagnostic) => [
+    ...section("Diagnostics", report.diagnostics.flatMap((diagnostic) => [
       `- **${diagnostic.severity}** ${diagnostic.message}`,
       ...(diagnostic.paths ?? []).slice(0, 8).map((path) => `  - ${markdownCode(path)}`)
     ]))
@@ -983,6 +1084,18 @@ function describeAnnotationScope(assessment: AnnotationAssessment): string {
   if (scope.kind === "symbol") return `${markdownCode(scope.symbol)} in ${markdownCode(scope.path)}`;
   if (scope.kind === "service") return `service ${markdownCode(scope.name)}`;
   return `contract ${markdownCode(scope.name)}${scope.path ? ` in ${markdownCode(scope.path)}` : ""}`;
+}
+
+const SHORT_REASON_COUNT = 2;
+
+function shortReasons(reasons: string[]): string {
+  const shown = reasons.slice(0, SHORT_REASON_COUNT).join("; ");
+  return reasons.length > SHORT_REASON_COUNT ? `${shown} (+${reasons.length - SHORT_REASON_COUNT} more)` : shown;
+}
+
+/** A Markdown section, or nothing when it has no entries to show. */
+function section(heading: string, entries: string[]): string[] {
+  return entries.length > 0 ? ["", `## ${heading}`, "", ...entries] : [];
 }
 
 function listOrEmpty(lines: string[]): string[] {
