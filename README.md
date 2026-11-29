@@ -51,6 +51,12 @@ FixMap fetches a public task, infers its repository, scans a temporary isolated 
 
 ## Everyday workflow
 
+Start with the compact view: one edit candidate, the files to inspect, the tests to run, and open risks:
+
+```bash
+fixmap plan --issue "password reset emails fail" --format agent
+```
+
 Save a plan before editing:
 
 ```bash
@@ -87,12 +93,6 @@ Export the evidence graph for a pull request, issue, or design note:
 
 ```bash
 fixmap graph --issue "password reset emails fail" --format mermaid
-```
-
-Use compact headings in an agent context window:
-
-```bash
-fixmap plan --issue "password reset emails fail" --format agent
 ```
 
 Ask why an expected path is missing:
@@ -430,7 +430,7 @@ Preview: agents sharing one checkout can coordinate. `fixmap intent record --age
 
 ## What the report contains
 
-- Ranked context files with scores, confidence, and evidence.
+- Ranked context files with scores, confidence, and evidence. The default Markdown shows each file's two leading reasons and leaves out sections with nothing to report; `--format json` keeps every reason.
 - Likely impact files with relationship-specific evidence, confidence, history coverage, and inspection order.
 - Test routes that correspond to commands the repository actually declares.
 - Six bounded risk areas: authentication, billing, automation, data, public API, and dependencies.
