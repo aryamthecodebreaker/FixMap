@@ -28,6 +28,10 @@ is held out: run once, published as measured.** No case is added, removed or edi
 - FixMap: `fixmap policy init --from-import-linter` on the same configuration file, then the
   boundary violations in FixMap's architecture snapshot at that commit.
 - A violation is an importing file and an imported file.
+- Scope: a violation is scored only when both files are ones import-linter can see, i.e. every
+  folder from the root package down to the file holds an `__init__.py`. grimp skips a folder
+  without one even inside a package (Python still imports it as an implicit namespace package),
+  so FixMap violations outside that scope are reported as a count and not scored.
 
 Two modes per case: **drop** (ignore_imports removed from the configuration before either tool
 reads it; the main measure) and **keep** (the configuration as committed; both tools should honour

@@ -70,6 +70,22 @@ def package_bases(root, names):
     return bases
 
 
+def analysed_files(bases, root):
+    """Files import-linter (grimp) can see: under each root package, following only folders that
+    hold an __init__.py. grimp skips a folder without one even inside a package, although Python
+    imports it as an implicit namespace package, so FixMap violations there cannot be checked."""
+    files = set()
+    for name, base in bases.items():
+        top = os.path.join(base, name)
+        if os.path.isfile(top + ".py"):
+            files.add(os.path.relpath(top + ".py", root).replace(os.sep, "/"))
+            continue
+        for current, folders, names in os.walk(top):
+            folders[:] = [folder for folder in folders if os.path.isfile(os.path.join(current, folder, "__init__.py"))]
+            files.update(os.path.relpath(os.path.join(current, entry), root).replace(os.sep, "/") for entry in names if entry.endswith(".py"))
+    return sorted(files)
+
+
 def module_file(module, bases, root):
     base = bases.get(module.split(".")[0])
     if base is None:
@@ -124,7 +140,7 @@ def main():
     skipped = [f"root package {name} not found" for name in roots if name.split(".")[0] not in bases]
     restated = [entry for contract in contracts for entry in restate(contract, bases, root, mode == "keep", skipped)]
     if not restated:
-        print(json.dumps({"violations": [], "contracts": 0, "skipped": skipped}))
+        print(json.dumps({"violations": [], "contracts": 0, "skipped": skipped, "scope": analysed_files(bases, root)}))
         return
     exclude_type_checking = str(main_options.get("exclude_type_checking_imports", "false")).strip().lower() == "true"
     lines = ["[importlinter]", "root_packages =", *[f"    {name}" for name in roots if name.split(".")[0] in bases],
@@ -161,7 +177,7 @@ def main():
         source, target = module_file(importer, bases, root), module_file(imported, bases, root)
         if source and target:
             violations.add((source, target))
-    print(json.dumps({"violations": sorted(violations), "contracts": len(restated), "skipped": skipped,
+    print(json.dumps({"violations": sorted(violations), "contracts": len(restated), "skipped": skipped, "scope": analysed_files(bases, root),
                       "unmapped": sorted({f"{a} -> {b}" for a, b in pattern.findall(output)
                                           if not module_file(a, bases, root) or not module_file(b, bases, root)})[:20],
                       "rawTail": output[-6000:]}))

@@ -82,7 +82,7 @@ function referenceViolations(dir, entry, mode) {
   if (result.status !== 0) throw new Error(`import-linter reference failed: ${firstLine(result)}`);
   const parsed = JSON.parse(result.stdout);
   if (parsed.error) throw new Error(`import-linter: ${parsed.error}`);
-  return { pairs: new Set(parsed.violations.map(([from, to]) => `${from}\t${to}`)), contracts: parsed.contracts, skipped: parsed.skipped, unmapped: parsed.unmapped ?? [], rawTail: parsed.rawTail ?? "" };
+  return { pairs: new Set(parsed.violations.map(([from, to]) => `${from}\t${to}`)), contracts: parsed.contracts, skipped: parsed.skipped, unmapped: parsed.unmapped ?? [], rawTail: parsed.rawTail ?? "", scope: new Set(parsed.scope ?? []) };
 }
 
 const results = [];
@@ -100,10 +100,15 @@ for (const entry of cases) {
       git(dir, "clean", "-fdxq");
       const reference = referenceViolations(dir, entry, mode);
       git(dir, "checkout", "--force", "--quiet", entry.commit);
-      const fixmap = fixmapViolations(dir, entry, mode);
+      const everything = fixmapViolations(dir, entry, mode);
+      // Score only files import-linter can see (grimp skips folders without __init__.py even inside
+      // a package); FixMap violations outside that scope are counted, not scored.
+      const inScope = (pair) => pair.split("\t").every((path) => reference.scope.has(path));
+      const fixmap = new Set([...everything].filter(inScope));
       const tp = [...fixmap].filter((pair) => reference.pairs.has(pair)).length;
       record[mode] = {
         reference: reference.pairs.size, fixmap: fixmap.size, tp, fp: fixmap.size - tp, fn: reference.pairs.size - tp,
+        outOfScopeFixmap: everything.size - fixmap.size,
         exact: tp === fixmap.size && tp === reference.pairs.size, restatedContracts: reference.contracts,
         missed: [...reference.pairs].filter((pair) => !fixmap.has(pair)).sort().slice(0, 25),
         extra: [...fixmap].filter((pair) => !reference.pairs.has(pair)).sort().slice(0, 25),
