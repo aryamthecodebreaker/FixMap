@@ -33,10 +33,31 @@ Run only inside `.github/workflows/heldout-eval.yml`, at pinned versions:
 FixMap's verdict: `breaking` if any change from `compareContractInventories` is breaking,
 `unknown` if none is breaking but some are unknown, otherwise `compatible`.
 
+## Development run (2026-11-29)
+
+`results-development.json`: 14 OpenAPI cases, none unavailable. FixMap agreed with oasdiff on 13.
+Only one change was breaking per oasdiff, and FixMap called it breaking. The one disagreement
+(mozilla/blurts-server a3fdfaca) is a definition difference, not tuned away: FixMap calls removing
+a schema type or one of its required fields breaking even when no operation references it, while
+oasdiff judges only what operations expose.
+
+That run shows why agreement alone is no bar: answering "compatible" every time would also have
+agreed on 13 of 14. The bars therefore measure breaking changes caught and false alarms.
+
 ## Bars
 
-_To be set from the development run and committed before the held-out run. Until then this
-section is empty, and no held-out case has been evaluated._
+Committed before any held-out case is evaluated. On the held-out cases (OpenAPI and protobuf
+together; each kind is also reported on its own):
+
+1. **Breaking changes caught**: FixMap calls breaking at least 80% of the cases the checker calls
+   breaking. This bar is only judged with at least 5 checker-breaking cases; with fewer the result
+   is reported as inconclusive and the feature stays in preview.
+2. **False alarms**: at most 15% of the cases the checker calls compatible are called breaking.
+3. **Better than the trivial answer**: FixMap's agreement is strictly higher than answering
+   "compatible" for every case.
+
+All three met: API contract checks may leave preview. Otherwise they keep the preview label and
+the result is published as measured. `scripts/evaluate-contracts.mjs` computes these verdicts.
 
 ## How it runs
 

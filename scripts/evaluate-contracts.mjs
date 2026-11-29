@@ -99,9 +99,24 @@ const summarize = (rows) => {
     missedBreaking: checkerBreaking.filter((entry) => entry.fixmap.verdict === "compatible").length,
     breakingUnknown: checkerBreaking.filter((entry) => entry.fixmap.verdict === "unknown" || entry.fixmap.verdict === "error").length,
     falseAlarms: rows.filter((entry) => entry.checker.verdict === "compatible" && entry.fixmap.verdict === "breaking").length,
-    unknown: rows.filter((entry) => entry.fixmap.verdict === "unknown" || entry.fixmap.verdict === "error").length
+    unknown: rows.filter((entry) => entry.fixmap.verdict === "unknown" || entry.fixmap.verdict === "error").length,
+    ...bars(rows, agree, checkerBreaking)
   };
 };
+// Bars from PREREGISTRATION.md (committed after the development run, before the held-out run).
+function bars(rows, agree, checkerBreaking) {
+  const compatible = rows.filter((entry) => entry.checker.verdict === "compatible");
+  const caught = checkerBreaking.filter((entry) => entry.fixmap.verdict === "breaking").length;
+  const falseAlarms = compatible.filter((entry) => entry.fixmap.verdict === "breaking").length;
+  const breakingRecall = checkerBreaking.length ? caught / checkerBreaking.length : null;
+  const falseAlarmRate = compatible.length ? falseAlarms / compatible.length : null;
+  const agreementRate = rows.length ? agree / rows.length : null;
+  const alwaysCompatible = rows.length ? compatible.length / rows.length : null;
+  const conclusive = checkerBreaking.length >= 5;
+  const meetsBar = conclusive && breakingRecall >= 0.8 && falseAlarmRate !== null && falseAlarmRate <= 0.15 && agreementRate > alwaysCompatible;
+  const round = (value) => (value === null ? null : Number(value.toFixed(3)));
+  return { breakingRecall: round(breakingRecall), falseAlarmRate: round(falseAlarmRate), alwaysCompatibleAgreement: round(alwaysCompatible), conclusive, meetsBar };
+}
 const summary = { split, cases: results.length, unavailable: results.length - scored.length, all: summarize(by("all")), openapi: summarize(by("openapi")), protobuf: summarize(by("protobuf")) };
 mkdirSync(join(out, ".."), { recursive: true });
 writeFileSync(out, `${JSON.stringify({ recordedAt: new Date().toISOString(), summary, results }, null, 2)}\n`);
