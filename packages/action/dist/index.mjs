@@ -114,10 +114,80 @@ function inlineProse(value) {
 var IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
 var JAVA_CONTROL_WORDS = /* @__PURE__ */ new Set(["catch", "do", "else", "for", "if", "new", "return", "switch", "synchronized", "throw", "while"]);
 var CSHARP_CONTROL_WORDS = /* @__PURE__ */ new Set(["catch", "do", "else", "for", "foreach", "if", "lock", "return", "switch", "throw", "using", "while"]);
+var REGEX_PRECEDER = /[(,=:[!&|?{};+\-*%<>~^]/;
+var REGEX_KEYWORDS = /\b(?:return|typeof|case|do|else|in|of|void|yield|await|delete|throw)$/;
+function blankJavaScriptComments(text2) {
+  const out = text2.split("");
+  let index = 0;
+  let previous = "";
+  const blank = (from, to) => {
+    for (let position = from; position < to; position++)
+      if (out[position] !== "\n")
+        out[position] = " ";
+  };
+  while (index < text2.length) {
+    const char = text2[index];
+    const next = text2[index + 1];
+    if (char === "/" && next === "/") {
+      const end = text2.indexOf("\n", index);
+      const stop = end === -1 ? text2.length : end;
+      blank(index, stop);
+      index = stop;
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      const end = text2.indexOf("*/", index + 2);
+      const stop = end === -1 ? text2.length : end + 2;
+      blank(index, stop);
+      index = stop;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === "`") {
+      index++;
+      while (index < text2.length && text2[index] !== char) {
+        if (text2[index] === "\\")
+          index++;
+        else if (char !== "`" && text2[index] === "\n")
+          break;
+        index++;
+      }
+      index++;
+      previous = char;
+      continue;
+    }
+    if (char === "/") {
+      const before = text2.slice(Math.max(0, index - 12), index).trimEnd();
+      if (previous === "" || REGEX_PRECEDER.test(previous) || REGEX_KEYWORDS.test(before)) {
+        index++;
+        let inClass = false;
+        while (index < text2.length && text2[index] !== "\n") {
+          const current2 = text2[index];
+          if (current2 === "\\")
+            index++;
+          else if (current2 === "[")
+            inClass = true;
+          else if (current2 === "]")
+            inClass = false;
+          else if (current2 === "/" && !inClass)
+            break;
+          index++;
+        }
+        index++;
+        previous = "/";
+        continue;
+      }
+    }
+    if (char !== void 0 && !/\s/.test(char))
+      previous = char;
+    index++;
+  }
+  return out.join("");
+}
 var javascriptAdapter = {
   id: "javascript-typescript",
   extensions: [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".svelte", ".ts", ".tsx", ".vue"],
-  extractImports(text2) {
+  extractImports(source) {
+    const text2 = blankJavaScriptComments(source);
     const patterns2 = [
       /\bimport\s+[^'"()]*?from\s*["']([^"'\n]+)["']/g,
       /\bimport\s*["']([^"'\n]+)["']/g,
@@ -447,7 +517,7 @@ function languageAdapterForFile(file) {
 }
 function extractLanguageImports(file) {
   const cached = IMPORT_CACHE.get(file);
-  const text2 = file.searchTextSample ?? file.textSample;
+  const text2 = file.textSample;
   const extension = file.extension.toLowerCase();
   const imports = cached?.text === text2 && cached.extension === extension ? cached.facts : languageAdapterForFile(file)?.extractImports(text2) ?? [];
   if (imports !== cached?.facts)
@@ -2741,9 +2811,10 @@ function depth4(path) {
 }
 
 // packages/core/dist/import-graph.js
-var RESOLVE_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte"];
+var RESOLVE_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".d.ts"];
 var COMPILED_TO_SOURCE = {
   ".js": [".ts", ".tsx"],
+  ".jsx": [".tsx"],
   ".mjs": [".mts"],
   ".cjs": [".cts"]
 };
@@ -2965,23 +3036,44 @@ function resolvePythonImport(fromPath, imported, resolverIndex) {
     const modulePath = imported.specifier.replace(/\./g, "/");
     roots = [modulePath, `src/${modulePath}`];
   }
-  const memberRoots = imported.importedNames.filter((name) => name !== "*").flatMap((name) => roots.map((root) => root ? `${root}/${name}` : name));
   const targets = /* @__PURE__ */ new Set();
-  for (const root of [...memberRoots, ...roots]) {
-    for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch)) {
+  let needsPackage = imported.importedNames.length === 0;
+  for (const name of imported.importedNames) {
+    const memberTargets = name === "*" ? [] : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, !relativeMatch, fromPath));
+    if (memberTargets.length === 0)
+      needsPackage = true;
+    for (const candidate of memberTargets)
       targets.add(candidate);
+  }
+  if (needsPackage) {
+    for (const root of roots) {
+      for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch, fromPath))
+        targets.add(candidate);
     }
   }
   return [...targets].sort((a, b) => a.localeCompare(b));
 }
-function pythonCandidates(root, resolverIndex, allowSuffix) {
+function pythonCandidates(root, resolverIndex, allowSuffix, fromPath) {
   if (!root)
     return [];
   const suffixes = [`${root}.py`, `${root}.pyi`, `${root}/__init__.py`, `${root}/__init__.pyi`];
   const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate));
   if (exact.length > 0 || !allowSuffix)
     return exact;
-  return [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))].sort(shortestPathFirst).slice(0, 8);
+  const matches = [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))];
+  if (matches.length <= 1)
+    return matches;
+  const closeness = (candidate) => sharedLeadingFolders(candidate, fromPath);
+  const best = Math.max(...matches.map(closeness));
+  return matches.filter((candidate) => closeness(candidate) === best).sort(shortestPathFirst).slice(0, 8);
+}
+function sharedLeadingFolders(left, right) {
+  const a = left.split("/").slice(0, -1);
+  const b = right.split("/").slice(0, -1);
+  let count3 = 0;
+  while (count3 < a.length && count3 < b.length && a[count3] === b[count3])
+    count3++;
+  return count3;
 }
 function resolveJavaImport(imported, resolverIndex) {
   const modulePath = imported.specifier.replace(/\./g, "/");
@@ -3420,10 +3512,8 @@ function resolveCandidate(joined, repoPaths) {
   for (const sourceExtension of COMPILED_TO_SOURCE[extension] ?? []) {
     candidates.push(`${joined.slice(0, -extension.length)}${sourceExtension}`);
   }
-  if (!extension) {
-    for (const resolveExtension of RESOLVE_EXTENSIONS) {
-      candidates.push(`${joined}${resolveExtension}`);
-    }
+  for (const resolveExtension of RESOLVE_EXTENSIONS) {
+    candidates.push(`${joined}${resolveExtension}`);
   }
   for (const resolveExtension of RESOLVE_EXTENSIONS) {
     candidates.push(`${joined}/index${resolveExtension}`);
@@ -3452,7 +3542,7 @@ function buildAliases(files) {
   const aliases = [];
   for (const file of files.filter((entry2) => /(^|\/)(?:tsconfig|jsconfig)(?:\.[^/]*)?\.json$/i.test(entry2.path))) {
     try {
-      const config = JSON.parse(file.textSample);
+      const config = parseJsonWithComments(file.textSample);
       const paths = config.compilerOptions?.paths;
       if (!paths || typeof paths !== "object" || Array.isArray(paths))
         continue;
@@ -3473,6 +3563,28 @@ function buildAliases(files) {
     }
   }
   return aliases;
+}
+function parseJsonWithComments(text2) {
+  const withoutComments = blankJavaScriptComments(text2);
+  let out = "";
+  let inString = false;
+  for (let index = 0; index < withoutComments.length; index++) {
+    const char = withoutComments[index];
+    if (inString) {
+      out += char;
+      if (char === "\\")
+        out += withoutComments[++index] ?? "";
+      else if (char === '"')
+        inString = false;
+      continue;
+    }
+    if (char === '"')
+      inString = true;
+    else if (char === "," && /^\s*[}\]]/.test(withoutComments.slice(index + 1)))
+      continue;
+    out += char;
+  }
+  return JSON.parse(out);
 }
 function normalizeSegments(path) {
   const segments = [];
