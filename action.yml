@@ -107,7 +107,7 @@ inputs:
     required: false
   contracts:
     description: >-
-      Preview. Plan and verify modes. On pull requests with both base and head refs fetched,
+      Plan and verify modes. On pull requests with both base and head refs fetched,
       compares OpenAPI, AsyncAPI, GraphQL, Protobuf, JSON Schema, and SQL migration contracts at
       the two exact commits from Git objects without a checkout, with the same Core engine as
       fixmap contracts diff, and adds a bounded "Contract changes" section (breaking, unknown, and
@@ -153,7 +153,7 @@ outputs:
   change-scope-affected-count:
     description: Preview. Number of affected paths in the change scope. Set only when change-scope-touch or change-scope-add is used.
   breaking-contract-count:
-    description: Preview. Number of breaking contract changes between base and head. Set only when contracts is true and both refs were compared.
+    description: Number of breaking contract changes between base and head. Set only when contracts is true and both refs were compared.
 branding:
   icon: map
   color: green

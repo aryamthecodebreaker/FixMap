@@ -36,9 +36,32 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "0.9.16",
+    version: "0.9.17",
     date: "November 29, 2026",
     label: "Latest release",
+    summary: "Three features passed fresh tests and leave preview: plain-English Verify, plans at an older commit, and API contract checks. Reviewer suggestions and sensitive-data flows missed and stay in preview, published as measured.",
+    groups: [
+      {
+        label: "Evidence",
+        items: [
+          "Verify passed all 104 fresh fixes; plans at an older commit matched a checkout in all 105.",
+          "Contract checks caught 88% of breaking changes in 160 real commits, with 7% false alarms, judged against oasdiff and buf. Protobuf is near-perfect; OpenAPI catches 72%.",
+          "Sensitive-data flows flagged far less noise than keyword search but found fewer real leak fixes (41% against 79%). Reviewer suggestions scored below naming the busiest committers. Both stay in preview."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "Protobuf contracts are read with nesting, oneof, maps and options; one file can no longer crash the contract list.",
+          "OpenAPI contracts check success responses and request bodies, read more YAML, and stop flagging inputs of brand-new endpoints.",
+          "Plans at an older commit skip vendored node_modules folders, as a checkout does."
+        ]
+      }
+    ]
+  },
+  {
+    version: "0.9.16",
+    date: "November 29, 2026",
     summary: "A fresh test of four features on 133 fixes they had never seen: change scope passed and leaves preview; the other three missed and stay in preview. Every miss was a real bug, now fixed. This release also fixes all 12 open GitHub issues.",
     groups: [
       {
