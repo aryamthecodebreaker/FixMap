@@ -1,4 +1,4 @@
-import { argumentsCarrySecret, argumentsLogWholeObject } from "./sensitive-identifiers.js";
+import { argumentsCarrySecret, argumentsLogWholeObject, taintedNames } from "./sensitive-identifiers.js";
 import { buildImportGraph } from "./import-graph.js";
 import type { EvidenceItem, EvidenceProvider, EvidenceProviderResult, EvidenceRelationship } from "./evidence.js";
 import type { RepoFile, RepoMap } from "./types.js";
@@ -34,9 +34,10 @@ const SOURCE_RULES: readonly SignalRule<SensitiveDataCategory>[] = [
 const SINK_RULES: readonly SignalRule<SensitiveSinkCategory>[] = [
   // Log calls in every supported language: JS console, Python logging, Go log/slog, Java and Kotlin
   // loggers and System.out, C# ILogger and Console, Rust print/tracing macros, PHP error_log and PSR-3
-  // loggers. Bare print( and fmt.Print are left out: on development cases they flagged 18% of each
+  // loggers, and a logging-style method on any receiver (terminal.Infof); a sink counts only when its
+  // call receives secret data, so the wide match adds no noise by itself. Bare print( and fmt.Print are left out: on development cases they flagged 18% of each
   // repository (mostly CLI output), not logging.
-  { id: "sink-log", category: "logging", pattern: /(?:\bconsole\.(?:log|info|warn|error|debug)\s*\(|(?:\b|\$this->|_)(?:logger|log|logging|slog|zap|tracing)\s*(?:\.|::|->)\s*(?:debug|info|infof|warn|warnf|warning|error|errorf|trace|fatal|critical|printf|println|print|log\w*)\s*!?\s*\(|\b(?:println|eprintln|print|info|debug|warn|error|trace)!\s*\(|\bConsole\.Write(?:Line)?\s*\(|\bSystem\.(?:out|err)\.print(?:ln|f)?\s*\(|\berror_log\s*\()/i },
+  { id: "sink-log", category: "logging", pattern: /(?:\bconsole\.(?:log|info|warn|error|debug)\s*\(|(?:\b|\$this->|_)(?:logger|log|logging|slog|zap|tracing)\s*(?:\.|::|->)\s*(?:debug|info|infof|warn|warnf|warning|error|errorf|trace|fatal|critical|printf|println|print|log\w*)\s*!?\s*\(|\b(?:println|eprintln|print|info|debug|warn|error|trace)!\s*\(|\bConsole\.Write(?:Line)?\s*\(|\bSystem\.(?:out|err)\.print(?:ln|f)?\s*\(|\berror_log\s*\(|\b[A-Za-z_]\w*\s*(?:\.|::|->)\s*(?:infof|debugf|warnf|warningf|errorf|tracef|fatalf|info|debug|warn|warning|error|trace|fatal)\s*\()/i },
   { id: "sink-network", category: "network", pattern: /\b(?:fetch|axios\.(?:get|post|put|patch)|requests\.(?:get|post|put|patch)|httpClient\.(?:get|post|put|patch)|sendRequest)\s*\(/i },
   { id: "sink-storage", category: "storage", pattern: /\b(?:writeFile|localStorage\.setItem|sessionStorage\.setItem|\.save|\.persist|INSERT\s+INTO|UPDATE\s+[^\s]+\s+SET)\b/i },
   { id: "sink-analytics", category: "analytics", pattern: /\b(?:analytics\.(?:track|identify)|telemetry\.(?:track|capture)|captureEvent|trackEvent)\s*\(/i }
@@ -135,7 +136,7 @@ function classifyFile(file: RepoFile): ClassifiedFile {
     sinks,
     // A sink and secret vocabulary that merely share a file flagged 15% of each repository on the
     // bench. A relationship needs the secret to reach that sink's call (or a wrapper's, via imports).
-    secretSinks: SINK_RULES.filter((rule) => sinks.includes(rule.category) && sinkCallReceivesSecret(file.textSample, rule)).map((rule) => rule.category),
+    secretSinks: secretSinkCategories(file.textSample, sinks),
     functions: sinks.length > 0 ? definedFunctions(file.textSample) : []
   };
 }
@@ -158,13 +159,14 @@ function definedFunctions(text: string): string[] {
 /** Whether the text calls one of `names` with secret vocabulary in its arguments. */
 function callsWithSecret(text: string, names: readonly string[]): boolean {
   if (names.length === 0) return false;
+  const tainted = taintedNames(text);
   const lines = text.split("\n");
   const call = new RegExp(`\\b(?:${names.map((name) => name.replace(/[$]/g, "\\$")).join("|")})\\s*\\(`);
   return lines.some((line, index) => {
     const match = call.exec(line);
     if (!match) return false;
     const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
-    return argumentsCarrySecret(argumentsText) || argumentsLogWholeObject(argumentsText);
+    return argumentsCarrySecret(argumentsText, tainted) || argumentsLogWholeObject(argumentsText);
   });
 }
 
@@ -174,15 +176,22 @@ const LOG_ARGUMENT_LINES = 3;
  * Whether any call matching `rule` receives secret data in its arguments (its line and the next
  * two, for wrapped calls). Logging also counts a whole credential-carrying object (req, config, env).
  */
-function sinkCallReceivesSecret(text: string, rule: SignalRule<SensitiveSinkCategory>): boolean {
+function sinkCallReceivesSecret(text: string, rule: SignalRule<SensitiveSinkCategory>, tainted: ReadonlySet<string>): boolean {
   const lines = text.split("\n");
   const call = new RegExp(rule.pattern.source, "i");
   return lines.some((line, index) => {
     const match = call.exec(line);
     if (!match) return false;
     const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
-    return argumentsCarrySecret(argumentsText) || (rule.category === "logging" && argumentsLogWholeObject(argumentsText));
+    return argumentsCarrySecret(argumentsText, tainted) || (rule.category === "logging" && argumentsLogWholeObject(argumentsText));
   });
+}
+
+/** Sink categories whose calls in `text` receive secret data, directly or through an earlier assignment. */
+function secretSinkCategories(text: string, sinks: readonly SensitiveSinkCategory[]): SensitiveSinkCategory[] {
+  if (sinks.length === 0) return [];
+  const tainted = taintedNames(text);
+  return SINK_RULES.filter((rule) => sinks.includes(rule.category) && sinkCallReceivesSecret(text, rule, tainted)).map((rule) => rule.category);
 }
 
 function categories<T extends string>(text: string, rules: readonly SignalRule<T>[]): T[] {

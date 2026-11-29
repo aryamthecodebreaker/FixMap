@@ -51,21 +51,45 @@ export function isSensitiveIdentifier(identifier: string): boolean {
 const SECRET_WORD = String.raw`(?:password|passwd|passphrase|secret|api[_ -]?key|private[_ -]?key|access[_ -]?key|auth[_ -]?token|access[_ -]?token|credentials?|card[_ -]?number|ssn)`;
 const LITERAL_SECRET_FIELD = new RegExp(String.raw`${SECRET_WORD}\s*(?:[=:]|\{|%[sdvrq]|\$\{?\w)|\{\s*${SECRET_WORD}\s*\}`, "i");
 
+const STRING_LITERAL = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
+const NO_TAINT: ReadonlySet<string> = new Set();
+
 /**
  * Whether a call's argument text carries secret data: a sensitive identifier among the arguments
- * (outside string literals), or a literal that formats a secret field. Prose about a secret
- * ("no saved password") does not count.
+ * (outside string literals), a name earlier assigned from secret data (`tainted`), or a literal that
+ * formats a secret field. Prose about a secret ("no saved password") does not count.
  */
-const STRING_LITERAL = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
-
-export function argumentsCarrySecret(argumentsText: string): boolean {
+export function argumentsCarrySecret(argumentsText: string, tainted: ReadonlySet<string> = NO_TAINT): boolean {
   const literals: string[] = [];
   const code = argumentsText.replace(STRING_LITERAL, (literal) => {
     literals.push(literal);
     return " ";
   });
   if (literals.some((literal) => LITERAL_SECRET_FIELD.test(literal))) return true;
-  return (code.match(/[A-Za-z_$][\w$]*/g) ?? []).some(isSensitiveIdentifier);
+  return (code.match(/[A-Za-z_$][\w$]*/g) ?? []).some((name) => isSensitiveIdentifier(name) || tainted.has(name));
+}
+
+const MAX_TAINTED = 100;
+const ASSIGNMENT = /^\s*(?:(?:const|let|var|val|final|my|auto)\s+)?([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)*)\s*:?=(?!=)\s*(.+)$/;
+
+/**
+ * Names assigned from secret data or a credential-carrying object within one file, followed for two
+ * assignments (published leak flows are short: 2-4 statements, Zhao et al., SANER 2026). Lexical and
+ * file-local: no scopes, no calls.
+ */
+export function taintedNames(text: string): Set<string> {
+  const tainted = new Set<string>();
+  const assignments = text.split("\n").flatMap((line) => {
+    const match = ASSIGNMENT.exec(line);
+    return match ? [{ names: match[1]!.split(",").map((name) => name.trim()).filter(Boolean), value: match[2]! }] : [];
+  });
+  for (let pass = 0; pass < 2 && tainted.size < MAX_TAINTED; pass += 1) {
+    for (const { names, value } of assignments) {
+      if (!argumentsCarrySecret(value, tainted) && !argumentsLogWholeObject(value)) continue;
+      for (const name of names) if (tainted.size < MAX_TAINTED) tainted.add(name);
+    }
+  }
+  return tainted;
 }
 
 /**

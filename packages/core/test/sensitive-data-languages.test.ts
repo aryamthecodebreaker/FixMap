@@ -80,3 +80,19 @@ describe("whole-object logging reaches the detector", () => {
     expect(flagged("handler.ts", 'const apiKey = req.headers["x-api-key"];\nlogger.debug("incoming", req.headers);')).toBe(true);
   });
 });
+
+// Development run 7 lost two genuine cases (now development cases): superfly/flyctl#5603 logged
+// through terminal.Infof, and openstates-scrapers#5868 built msg_args from resp.headers first.
+describe("any logging method and one-step assignments", () => {
+  it("flags a logging-style method on any receiver when it receives a secret", () => {
+    expect(flagged("proxy.go", 'params, password, err := getParams(ctx)\nterminal.Infof("Proxying redis to %s with password %s", port, password)')).toBe(true);
+  });
+
+  it("still ignores an Error() call that receives nothing secret", () => {
+    expect(flagged("client.go", 'password := cfg.Password\nreturn fmt.Errorf("dial: %w", err.Error())')).toBe(false);
+  });
+
+  it("follows a value through an assignment into a log call", () => {
+    expect(flagged("apiclient.py", 'self.apikey = os.environ["API_KEY"]\nmsg_args = (resp, resp.text, resp.headers)\nself.logger.info("bad response %s %s %s", *msg_args)')).toBe(true);
+  });
+});
