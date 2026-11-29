@@ -18,7 +18,7 @@ describe("sensitive-data log sinks and secrets across languages", () => {
   it.each([
     ["Go log", "events.go", 'log.Printf("sending event with credentials %v", event.Credentials)'],
     ["Go slog", "config.go", 'slog.Info("download", "apiKey", cfg.APIKey)'],
-    ["C# ILogger", "Conn.cs", '_logger.LogInformation("Server {Name} has no saved password", name);'],
+    ["C# ILogger", "Conn.cs", '_logger.LogInformation("Connecting with {Password}", connection.Password);'],
     ["C# Console", "Mask.cs", 'Console.WriteLine($"target url secret: {url}");'],
     ["Rust tracing", "remote.rs", 'tracing::debug!("sudo password: {}", password);'],
     ["Rust println", "credential.rs", 'println!("has_password={}", credential.secret);'],

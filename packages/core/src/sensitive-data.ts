@@ -1,3 +1,4 @@
+import { argumentsCarrySecret } from "./sensitive-identifiers.js";
 import { buildImportGraph } from "./import-graph.js";
 import type { EvidenceItem, EvidenceProvider, EvidenceProviderResult, EvidenceRelationship } from "./evidence.js";
 import type { RepoFile, RepoMap } from "./types.js";
@@ -163,7 +164,7 @@ function callsWithSecret(text: string, names: readonly string[]): boolean {
     const match = call.exec(line);
     if (!match) return false;
     const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
-    return SOURCE_RULES.some((rule) => rule.pattern.test(argumentsText));
+    return argumentsCarrySecret(argumentsText);
   });
 }
 
@@ -178,7 +179,7 @@ function logCallReceivesSecret(text: string): boolean {
     const match = call.exec(line);
     if (!match) return false;
     const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
-    return SOURCE_RULES.some((rule) => rule.pattern.test(argumentsText));
+    return argumentsCarrySecret(argumentsText);
   });
 }
 
