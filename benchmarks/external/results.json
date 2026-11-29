@@ -317,8 +317,8 @@
         "lib/request.js",
         "fastify.js",
         "lib/server.js",
-        "lib/handle-request.js",
-        "types/request.d.ts"
+        "types/request.d.ts",
+        "lib/handle-request.js"
       ],
       "topConfidence": "medium",
       "top1Hit": true,
@@ -359,7 +359,7 @@
         "packages/vitest/src/integrations/env/jsdom-keys.ts",
         "packages/browser/src/client/tester/dialog.ts",
         "packages/vitest/src/runtime/runners/test.ts",
-        "packages/vitest/src/node/types/config.ts",
+        "packages/vitest/src/runtime/runner/suite.ts",
         "packages/spy/src/types.ts"
       ],
       "topConfidence": "low",

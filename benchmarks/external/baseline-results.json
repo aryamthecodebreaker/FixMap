@@ -2031,6 +2031,16 @@
             "fusionScore": 26.46
           },
           {
+            "path": "types/request.d.ts",
+            "tier": "single-source",
+            "structuralRank": 3,
+            "structuralScore": 25,
+            "lexicalRank": null,
+            "symbolRank": null,
+            "symbol": null,
+            "fusionScore": 25
+          },
+          {
             "path": "lib/handle-request.js",
             "tier": "corroborated",
             "structuralRank": 6,
@@ -2039,16 +2049,6 @@
             "symbolRank": 1,
             "symbol": "isEmptyBody",
             "fusionScore": 23.32
-          },
-          {
-            "path": "types/request.d.ts",
-            "tier": "single-source",
-            "structuralRank": 3,
-            "structuralScore": 23,
-            "lexicalRank": null,
-            "symbolRank": null,
-            "symbol": null,
-            "fusionScore": 23
           },
           {
             "path": "lib/reply.js",
@@ -2362,16 +2362,6 @@
             "fusionScore": 36.64
           },
           {
-            "path": "packages/vitest/src/node/types/config.ts",
-            "tier": "corroborated",
-            "structuralRank": 8,
-            "structuralScore": 28,
-            "lexicalRank": 3,
-            "symbolRank": 14,
-            "symbol": "form",
-            "fusionScore": 33.36
-          },
-          {
             "path": "packages/vitest/src/runtime/runner/suite.ts",
             "tier": "corroborated",
             "structuralRank": 7,
@@ -2402,6 +2392,16 @@
             "fusionScore": 31.36
           },
           {
+            "path": "packages/vitest/src/node/types/config.ts",
+            "tier": "corroborated",
+            "structuralRank": 20,
+            "structuralScore": 26,
+            "lexicalRank": 3,
+            "symbolRank": 14,
+            "symbol": "form",
+            "fusionScore": 31.36
+          },
+          {
             "path": "packages/vitest/src/runtime/config.ts",
             "tier": "corroborated",
             "structuralRank": 21,
@@ -2414,7 +2414,7 @@
           {
             "path": "packages/vitest/src/node/cli/cli-config.ts",
             "tier": "corroborated",
-            "structuralRank": 17,
+            "structuralRank": 16,
             "structuralScore": 26,
             "lexicalRank": 4,
             "symbolRank": 23,
@@ -2424,7 +2424,7 @@
           {
             "path": "packages/pretty-format/src/index.ts",
             "tier": "corroborated",
-            "structuralRank": 15,
+            "structuralRank": 14,
             "structuralScore": 26,
             "lexicalRank": 9,
             "symbolRank": 26,
@@ -2582,7 +2582,7 @@
           {
             "path": "lib/linter/linter.js",
             "tier": "corroborated",
-            "structuralRank": 10,
+            "structuralRank": 9,
             "structuralScore": 38,
             "lexicalRank": 3,
             "symbolRank": 5,
@@ -2592,7 +2592,7 @@
           {
             "path": "lib/linter/apply-disable-directives.js",
             "tier": "corroborated",
-            "structuralRank": 9,
+            "structuralRank": 8,
             "structuralScore": 38,
             "lexicalRank": 12,
             "symbolRank": null,
@@ -2602,7 +2602,7 @@
           {
             "path": "lib/rule-tester/rule-tester.js",
             "tier": "corroborated",
-            "structuralRank": 11,
+            "structuralRank": 10,
             "structuralScore": 38,
             "lexicalRank": 21,
             "symbolRank": null,
@@ -2795,7 +2795,7 @@
           {
             "path": "lib/DotenvPlugin.js",
             "tier": "corroborated",
-            "structuralRank": 42,
+            "structuralRank": 40,
             "structuralScore": 25,
             "lexicalRank": 1,
             "symbolRank": 2,
@@ -4544,8 +4544,8 @@
             "lib/request.js",
             "fastify.js",
             "lib/server.js",
-            "lib/handle-request.js",
-            "types/request.d.ts"
+            "types/request.d.ts",
+            "lib/handle-request.js"
           ],
           "top1Hit": true,
           "top3Hit": true,
@@ -4770,7 +4770,7 @@
             "packages/vitest/src/integrations/env/jsdom-keys.ts",
             "packages/browser/src/client/tester/dialog.ts",
             "packages/vitest/src/runtime/runners/test.ts",
-            "packages/vitest/src/node/types/config.ts",
+            "packages/vitest/src/runtime/runner/suite.ts",
             "packages/spy/src/types.ts"
           ],
           "top1Hit": false,
