@@ -43,10 +43,78 @@ const IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
 const JAVA_CONTROL_WORDS = new Set(["catch", "do", "else", "for", "if", "new", "return", "switch", "synchronized", "throw", "while"]);
 const CSHARP_CONTROL_WORDS = new Set(["catch", "do", "else", "for", "foreach", "if", "lock", "return", "switch", "throw", "using", "while"]);
 
+const REGEX_PRECEDER = /[(,=:[!&|?{};+\-*%<>~^]/;
+const REGEX_KEYWORDS = /\b(?:return|typeof|case|do|else|in|of|void|yield|await|delete|throw)$/;
+
+/**
+ * Replaces JavaScript/TypeScript comments with spaces (newlines kept, so offsets and line numbers
+ * do not move). Strings, template literals and regex literals are skipped, so `//` inside
+ * "https://..." or a `"` inside /["']/ is not mistaken for a comment or a string.
+ */
+export function blankJavaScriptComments(text: string): string {
+  const out = text.split("");
+  let index = 0;
+  let previous = "";
+  const blank = (from: number, to: number): void => {
+    for (let position = from; position < to; position++) if (out[position] !== "\n") out[position] = " ";
+  };
+  while (index < text.length) {
+    const char = text[index];
+    const next = text[index + 1];
+    if (char === "/" && next === "/") {
+      const end = text.indexOf("\n", index);
+      const stop = end === -1 ? text.length : end;
+      blank(index, stop);
+      index = stop;
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      const end = text.indexOf("*/", index + 2);
+      const stop = end === -1 ? text.length : end + 2;
+      blank(index, stop);
+      index = stop;
+      continue;
+    }
+    if (char === "\"" || char === "'" || char === "`") {
+      index++;
+      while (index < text.length && text[index] !== char) {
+        if (text[index] === "\\") index++;
+        else if (char !== "`" && text[index] === "\n") break;
+        index++;
+      }
+      index++;
+      previous = char;
+      continue;
+    }
+    if (char === "/") {
+      const before = text.slice(Math.max(0, index - 12), index).trimEnd();
+      if (previous === "" || REGEX_PRECEDER.test(previous) || REGEX_KEYWORDS.test(before)) {
+        index++;
+        let inClass = false;
+        while (index < text.length && text[index] !== "\n") {
+          const current = text[index];
+          if (current === "\\") index++;
+          else if (current === "[") inClass = true;
+          else if (current === "]") inClass = false;
+          else if (current === "/" && !inClass) break;
+          index++;
+        }
+        index++;
+        previous = "/";
+        continue;
+      }
+    }
+    if (char !== undefined && !/\s/.test(char)) previous = char;
+    index++;
+  }
+  return out.join("");
+}
+
 const javascriptAdapter: LanguageAdapter = {
   id: "javascript-typescript",
   extensions: [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".svelte", ".ts", ".tsx", ".vue"],
-  extractImports(text) {
+  extractImports(source) {
+    const text = blankJavaScriptComments(source);
     const patterns = [
       /\bimport\s+[^'"()]*?from\s*["']([^"'\n]+)["']/g,
       /\bimport\s*["']([^"'\n]+)["']/g,

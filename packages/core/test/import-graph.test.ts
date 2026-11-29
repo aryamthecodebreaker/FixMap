@@ -8,6 +8,27 @@ function codeFile(path: string, textSample: string): RepoFile {
 }
 
 describe("buildImportGraph", () => {
+  it("ignores commented-out JavaScript imports but keeps imports after URLs, regexes and quotes", () => {
+    const graph = buildImportGraph([
+      codeFile("test/logout.test.ts", [
+        "// import { describe } from \"./baseFixture\"",
+        "/* import { legacy } from \"./legacy\"",
+        "   require(\"./alsoLegacy\") */",
+        "const url = \"https://example.com//path\";",
+        "const quote = /[\"']/g;",
+        "const ratio = total / count; const other = 4 / 2;",
+        "import { real } from \"./real\";",
+        "const later = () => import(\"./lazy\");"
+      ].join("\n")),
+      codeFile("test/baseFixture.ts", "export const describe = 1;\n"),
+      codeFile("test/legacy.ts", "export const legacy = 1;\n"),
+      codeFile("test/alsoLegacy.ts", "export const x = 1;\n"),
+      codeFile("test/real.ts", "export const real = 1;\n"),
+      codeFile("test/lazy.ts", "export const lazy = 1;\n")
+    ]);
+    expect([...(graph.imports.get("test/logout.test.ts") ?? [])].sort()).toEqual(["test/lazy.ts", "test/real.ts"]);
+  });
+
   it("does not connect Python docstring imports to existing repository modules", () => {
     const graph = buildImportGraph([
       codeFile("app/service.py", '"""\nfrom . import decoy\n"""\nfrom . import actual\n'),
@@ -16,6 +37,25 @@ describe("buildImportGraph", () => {
     ]);
     expect([...(graph.imports.get("app/service.py") ?? [])]).toEqual(["app/actual.py"]);
     expect(graph.importedBy.get("app/decoy.py")).toBeUndefined();
+  });
+
+  it("resolves dotted module names, .jsx specifiers of .tsx files, *.css.ts styles and declaration-only modules", () => {
+    const graph = buildImportGraph([
+      codeFile("src/app.ts", [
+        "import { AppModule } from \"./app.module\";",
+        "import config from \"../vite.config\";",
+        "export * from \"./draw-window.jsx\";",
+        "import type { Api } from \"./api\";",
+        "import styles from \"./theme.css\";"
+      ].join("\n")),
+      codeFile("src/app.module.ts", "export class AppModule {}\n"),
+      codeFile("vite.config.ts", "export default {};\n"),
+      codeFile("src/draw-window.tsx", "export const DrawWindow = () => null;\n"),
+      codeFile("src/api.d.ts", "export type Api = {};\n"),
+      codeFile("src/theme.css.ts", "export default {};\n")
+    ]);
+    expect([...(graph.imports.get("src/app.ts") ?? [])].sort())
+      .toEqual(["src/api.d.ts", "src/app.module.ts", "src/draw-window.tsx", "src/theme.css.ts", "vite.config.ts"]);
   });
 
   it("resolves relative imports including compiled .js specifiers and index files", () => {

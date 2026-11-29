@@ -7,9 +7,10 @@ import { buildRubyProjects, rubyProjectForPath, type RubyProject } from "./ruby-
 import type { RepoFile } from "./types.js";
 import type { createCustomLanguageContext } from "./custom-language-context.js";
 
-const RESOLVE_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte"];
+const RESOLVE_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".d.ts"];
 const COMPILED_TO_SOURCE: Record<string, string[]> = {
   ".js": [".ts", ".tsx"],
+  ".jsx": [".tsx"],
   ".mjs": [".mts"],
   ".cjs": [".cts"]
 };
@@ -785,10 +786,11 @@ function resolveCandidate(joined: string, repoPaths: Set<string>): string | unde
   for (const sourceExtension of COMPILED_TO_SOURCE[extension] ?? []) {
     candidates.push(`${joined.slice(0, -extension.length)}${sourceExtension}`);
   }
-  if (!extension) {
-    for (const resolveExtension of RESOLVE_EXTENSIONS) {
-      candidates.push(`${joined}${resolveExtension}`);
-    }
+  // A dot does not mean the specifier names a file: `./vite.config`, `./app.module` and
+  // vanilla-extract's `./theme.css` (theme.css.ts) all resolve by appending an extension, as
+  // TypeScript and bundlers do once no file has the exact name.
+  for (const resolveExtension of RESOLVE_EXTENSIONS) {
+    candidates.push(`${joined}${resolveExtension}`);
   }
   for (const resolveExtension of RESOLVE_EXTENSIONS) {
     candidates.push(`${joined}/index${resolveExtension}`);
