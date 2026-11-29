@@ -550,7 +550,7 @@ const CONTRACTS_TOOL = {
   name: "fixmap_contracts",
   title: "FixMap contracts",
   description:
-    "Preview (may change before v0.10.0): List OpenAPI, AsyncAPI, GraphQL, Protobuf, JSON Schema, and SQL migration contracts in the working tree (action list), " +
+    "List OpenAPI, AsyncAPI, GraphQL, Protobuf, JSON Schema, and SQL migration contracts in the working tree (action list), " +
     "or compare them at two exact Git refs through Git objects without checking out either ref or changing the worktree (action diff). " +
     "Each change is breaking, unknown, or compatible with before/after fingerprints; unparseable contracts are reported as diagnostics.",
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },

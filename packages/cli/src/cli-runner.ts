@@ -157,7 +157,7 @@ Commands:
   alternatives        Preview: Compare alternative plans side by side without picking a winner
   reverse-docs        Preview: Draft review-only documentation from exact structural evidence
   history             Preview: Compare architecture at two committed Git refs without checkout
-  contracts           Preview: List API/schema contracts or diff them across Git refs without checkout
+  contracts           List API/schema contracts or diff them across Git refs without checkout
   supply-chain        Preview: Import normalized external scanner and SBOM evidence
   policy              Preview: Write, check, and explain the architecture policy (.fixmap/policy.json)
   intent              Preview: Record, list, or release what an agent plans to edit (.fixmap/intents/)
