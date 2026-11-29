@@ -127,7 +127,7 @@ function pythonReference(dir) {
 }
 
 function jsReference(dir) {
-  const bin = join(TOOLS, "node_modules", "dependency-cruiser", "bin", "dependency-cruise.mjs");
+  const bin = join(TOOLS, "node_modules", "dependency-cruiser", "bin", "dependency-cruiser.mjs");
   const tsconfig = existsSync(join(dir, "tsconfig.json")) ? ["--ts-config", "tsconfig.json"] : [];
   const result = run(process.execPath, [bin, "--no-config", "--output-type", "json", "--ts-pre-compilation-deps",
     "--exclude", DEPCRUISE_EXCLUDE, "--do-not-follow", "node_modules", ...tsconfig, "."], { cwd: dir });
