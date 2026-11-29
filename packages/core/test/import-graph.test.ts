@@ -8,6 +8,41 @@ function codeFile(path: string, textSample: string): RepoFile {
 }
 
 describe("buildImportGraph", () => {
+  it("resolves a Python absolute import to the package copy beside the importer", () => {
+    const graph = buildImportGraph([
+      codeFile("skills/docx/scripts/comment.py", "from office.helpers import rezip\n"),
+      codeFile("skills/docx/scripts/office/__init__.py", ""),
+      codeFile("skills/docx/scripts/office/helpers/__init__.py", "def rezip(): pass\n"),
+      codeFile("skills/pptx/scripts/office/__init__.py", ""),
+      codeFile("skills/pptx/scripts/office/helpers/__init__.py", "def rezip(): pass\n"),
+      codeFile("skills/xlsx/scripts/office/__init__.py", ""),
+      codeFile("skills/xlsx/scripts/office/helpers/__init__.py", "def rezip(): pass\n")
+    ]);
+    expect([...(graph.imports.get("skills/docx/scripts/comment.py") ?? [])])
+      .toEqual(["skills/docx/scripts/office/helpers/__init__.py"]);
+  });
+
+  it("reads path aliases from a tsconfig with comments and trailing commas", () => {
+    const tsconfig = [
+      "{",
+      "  // App aliases",
+      "  \"compilerOptions\": {",
+      "    \"paths\": {",
+      "      \"#/*\": [\"./src/*\"],",
+      "      \"@/*\": [\"./src/*\"], /* both point at src */",
+      "    },",
+      "  },",
+      "}"
+    ].join("\n");
+    const graph = buildImportGraph([
+      { ...codeFile("apps/web/tsconfig.json", tsconfig), extension: ".json", kind: "config", isSource: false },
+      codeFile("apps/web/src/components/ui/aspect-ratio.tsx", "import { cn } from \"#/lib/utils.ts\";\nimport { Button } from \"@/components/ui/button\";\n"),
+      codeFile("apps/web/src/lib/utils.ts", "export const cn = 1;\n"),
+      codeFile("apps/web/src/components/ui/button.tsx", "export const Button = 1;\n")
+    ]);
+    expect([...(graph.imports.get("apps/web/src/components/ui/aspect-ratio.tsx") ?? [])].sort())
+      .toEqual(["apps/web/src/components/ui/button.tsx", "apps/web/src/lib/utils.ts"]);
+  });
   it("ignores commented-out JavaScript imports but keeps imports after URLs, regexes and quotes", () => {
     const graph = buildImportGraph([
       codeFile("test/logout.test.ts", [

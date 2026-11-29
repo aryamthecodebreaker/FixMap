@@ -1,4 +1,4 @@
-import { extractLanguageDefinitions, extractLanguageImports, languageAdapterForFile, type LanguageImport } from "./language-adapters.js";
+import { blankJavaScriptComments, extractLanguageDefinitions, extractLanguageImports, languageAdapterForFile, type LanguageImport } from "./language-adapters.js";
 import { buildComposerProjects, composerDependencyClosure, resolveComposerSymbol, type ComposerProject } from "./composer-projects.js";
 import { buildDotnetProjects, dotnetLinkingProject, dotnetReferenceClosure, type DotnetProject } from "./dotnet-projects.js";
 import { buildRustProjects, rustPathDependency, rustProjectForPath, type RustProject } from "./rust-projects.js";
@@ -296,26 +296,39 @@ function resolvePythonImport(fromPath: string, imported: LanguageImport, resolve
   for (const name of imported.importedNames) {
     const memberTargets = name === "*"
       ? []
-      : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, !relativeMatch));
+      : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, !relativeMatch, fromPath));
     if (memberTargets.length === 0) needsPackage = true;
     for (const candidate of memberTargets) targets.add(candidate);
   }
   if (needsPackage) {
     for (const root of roots) {
-      for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch)) targets.add(candidate);
+      for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch, fromPath)) targets.add(candidate);
     }
   }
   return [...targets].sort((a, b) => a.localeCompare(b));
 }
 
-function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffix: boolean): string[] {
+function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffix: boolean, fromPath: string): string[] {
   if (!root) return [];
   const suffixes = [`${root}.py`, `${root}.pyi`, `${root}/__init__.py`, `${root}/__init__.pyi`];
   const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate));
   if (exact.length > 0 || !allowSuffix) return exact;
-  return [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))]
-    .sort(shortestPathFirst)
-    .slice(0, 8);
+  const matches = [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))];
+  if (matches.length <= 1) return matches;
+  // Several copies of the same package (skills/docx/scripts/office and skills/xlsx/scripts/office):
+  // Python finds the one beside the importing script first, so keep only the copies that share the
+  // most leading folders with the importer. Equally close copies all stay, as before.
+  const closeness = (candidate: string): number => sharedLeadingFolders(candidate, fromPath);
+  const best = Math.max(...matches.map(closeness));
+  return matches.filter((candidate) => closeness(candidate) === best).sort(shortestPathFirst).slice(0, 8);
+}
+
+function sharedLeadingFolders(left: string, right: string): number {
+  const a = left.split("/").slice(0, -1);
+  const b = right.split("/").slice(0, -1);
+  let count = 0;
+  while (count < a.length && count < b.length && a[count] === b[count]) count++;
+  return count;
 }
 
 function resolveJavaImport(imported: LanguageImport, resolverIndex: ResolverIndex): string[] {
@@ -823,7 +836,7 @@ function buildAliases(files: RepoFile[]): Alias[] {
   const aliases: Alias[] = [];
   for (const file of files.filter((entry) => /(^|\/)(?:tsconfig|jsconfig)(?:\.[^/]*)?\.json$/i.test(entry.path))) {
     try {
-      const config = JSON.parse(file.textSample) as { compilerOptions?: { baseUrl?: unknown; paths?: unknown } };
+      const config = parseJsonWithComments(file.textSample) as { compilerOptions?: { baseUrl?: unknown; paths?: unknown } };
       const paths = config.compilerOptions?.paths;
       if (!paths || typeof paths !== "object" || Array.isArray(paths)) continue;
       const dir = file.path.split("/").slice(0, -1).join("/");
@@ -841,6 +854,29 @@ function buildAliases(files: RepoFile[]): Alias[] {
     } catch { /* Ignore configs that are not strict JSON. */ }
   }
   return aliases;
+}
+
+/**
+ * tsconfig.json and jsconfig.json are JSON with comments and trailing commas, which TypeScript
+ * accepts; strict JSON.parse rejected them, so every alias in a commented config was dropped.
+ */
+export function parseJsonWithComments(text: string): unknown {
+  const withoutComments = blankJavaScriptComments(text);
+  let out = "";
+  let inString = false;
+  for (let index = 0; index < withoutComments.length; index++) {
+    const char = withoutComments[index]!;
+    if (inString) {
+      out += char;
+      if (char === "\\") out += withoutComments[++index] ?? "";
+      else if (char === "\"") inString = false;
+      continue;
+    }
+    if (char === "\"") inString = true;
+    else if (char === "," && /^\s*[}\]]/.test(withoutComments.slice(index + 1))) continue;
+    out += char;
+  }
+  return JSON.parse(out);
 }
 
 function normalizeSegments(path: string): string | undefined {
