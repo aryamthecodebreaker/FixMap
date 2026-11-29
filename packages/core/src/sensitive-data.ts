@@ -23,10 +23,11 @@ const SOURCE_RULES: readonly SignalRule<SensitiveDataCategory>[] = [
 ];
 
 const SINK_RULES: readonly SignalRule<SensitiveSinkCategory>[] = [
-  // Log calls in every supported language: JS console, Python logging/print, Go log/slog/fmt, Java and
-  // Kotlin loggers and System.out, C# ILogger and Console, Rust print/tracing macros, PHP error_log
-  // and PSR-3 loggers.
-  { id: "sink-log", category: "logging", pattern: /(?:\bconsole\.(?:log|info|warn|error|debug)\s*\(|(?:\b|\$this->|_)(?:logger|log|logging|slog|zap|tracing)\s*(?:\.|::|->)\s*(?:debug|info|infof|warn|warnf|warning|error|errorf|trace|fatal|critical|printf|println|print|log\w*)\s*!?\s*\(|\b(?:println|eprintln|print|info|debug|warn|error|trace)!\s*\(|\bConsole\.Write(?:Line)?\s*\(|\bSystem\.(?:out|err)\.print(?:ln|f)?\s*\(|\berror_log\s*\(|\bprint\s*\(|\bfmt\.(?:Print|Printf|Println|Fprintf|Fprintln)\s*\()/i },
+  // Log calls in every supported language: JS console, Python logging, Go log/slog, Java and Kotlin
+  // loggers and System.out, C# ILogger and Console, Rust print/tracing macros, PHP error_log and PSR-3
+  // loggers. Bare print( and fmt.Print are left out: on development cases they flagged 18% of each
+  // repository (mostly CLI output), not logging.
+  { id: "sink-log", category: "logging", pattern: /(?:\bconsole\.(?:log|info|warn|error|debug)\s*\(|(?:\b|\$this->|_)(?:logger|log|logging|slog|zap|tracing)\s*(?:\.|::|->)\s*(?:debug|info|infof|warn|warnf|warning|error|errorf|trace|fatal|critical|printf|println|print|log\w*)\s*!?\s*\(|\b(?:println|eprintln|print|info|debug|warn|error|trace)!\s*\(|\bConsole\.Write(?:Line)?\s*\(|\bSystem\.(?:out|err)\.print(?:ln|f)?\s*\(|\berror_log\s*\()/i },
   { id: "sink-network", category: "network", pattern: /\b(?:fetch|axios\.(?:get|post|put|patch)|requests\.(?:get|post|put|patch)|httpClient\.(?:get|post|put|patch)|sendRequest)\s*\(/i },
   { id: "sink-storage", category: "storage", pattern: /\b(?:writeFile|localStorage\.setItem|sessionStorage\.setItem|\.save|\.persist|INSERT\s+INTO|UPDATE\s+[^\s]+\s+SET)\b/i },
   { id: "sink-analytics", category: "analytics", pattern: /\b(?:analytics\.(?:track|identify)|telemetry\.(?:track|capture)|captureEvent|trackEvent)\s*\(/i }

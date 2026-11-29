@@ -24,7 +24,7 @@ describe("sensitive-data log sinks and secrets across languages", () => {
     ["Rust println", "credential.rs", 'println!("has_password={}", credential.secret);'],
     ["Java logger", "AuditLog.java", 'LOG.info("S3 request credentials={}", credentials);'],
     ["PHP error_log", "MailSendJob.php", 'error_log("sending mail with password " . $password);'],
-    ["Python print", "arguments.py", 'print(f"netplay password {args.netplaypass}")'],
+    ["Python logging", "arguments.py", 'logging.debug(f"netplay password {args.netplaypass}")'],
     ["Python private key", "account.py", 'logger.debug("private_key=%s", private_key)']
   ])("flags a file with a secret and a %s call", (_name, path, text) => {
     expect(flagged(path, text)).toBe(true);
