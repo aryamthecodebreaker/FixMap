@@ -57,14 +57,23 @@ for (const [index, entry] of cases.entries()) {
   }
 }
 
-const ok = results.filter((entry) => entry.status === "ok");
+// Bars are judged on cases labeled genuine (LABELING.md, labels.json), blind to these results.
+const labels = new Map(JSON.parse(readFileSync("benchmarks/feature-bench-3/sensitive-data/labels.json", "utf8")).labels.map((entry) => [`${entry.repo}#${entry.pullRequest}`, entry.label]));
+const allOk = results.filter((entry) => entry.status === "ok");
+const ok = allOk.filter((entry) => labels.get(`${entry.repo}#${entry.pullRequest}`) === "genuine");
 const median = (values) => { const sorted = [...values].sort((a, b) => a - b); return sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : null; };
 const arm = (name) => ({
   recall: ok.length ? Number((ok.filter((entry) => entry[name].hit).length / ok.length).toFixed(3)) : null,
   hits: ok.filter((entry) => entry[name].hit).length,
   medianShare: median(ok.map((entry) => entry[name].share))
 });
-const summary = { split, cases: results.length, available: ok.length, unavailable: results.length - ok.length, fixmap: arm("fixmap"), baseline: arm("baseline") };
+const fixmap = arm("fixmap"), baseline = arm("baseline");
+const summary = {
+  split, cases: results.length, available: allOk.length, genuineAvailable: ok.length, unavailable: results.length - allOk.length,
+  fixmap, baseline,
+  bars: { hitRateAtLeastBaseline: fixmap.recall !== null && fixmap.recall >= baseline.recall, shareAtMostBaseline: fixmap.medianShare !== null && fixmap.medianShare <= baseline.medianShare }
+};
+summary.bars.meetsBar = summary.bars.hitRateAtLeastBaseline && summary.bars.shareAtMostBaseline;
 mkdirSync(join(out, ".."), { recursive: true });
 writeFileSync(out, `${JSON.stringify({ recordedAt: new Date().toISOString(), summary, results }, null, 2)}\n`);
 console.log(JSON.stringify(summary, null, 2));

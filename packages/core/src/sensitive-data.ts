@@ -11,9 +11,9 @@ type ClassifiedFile = {
   file: RepoFile;
   sources: SensitiveDataCategory[];
   sinks: SensitiveSinkCategory[];
-  /** A log call in this file receives secret-named data in its arguments. */
-  logReceivesSecret: boolean;
-  /** Function names this file defines, for matching calls into a logging wrapper. */
+  /** Sink categories whose calls in this file receive secret data in their arguments. */
+  secretSinks: SensitiveSinkCategory[];
+  /** Function names this file defines, for matching calls into it from importers (wrappers). */
   functions: string[];
 };
 
@@ -83,8 +83,8 @@ export function collectSensitiveDataSignals(repo: Pick<RepoMap, "root" | "files"
   const relationshipIds = new Set<string>();
   for (const entry of exact) {
     for (const source of entry.sources) for (const sink of entry.sinks) {
-      // Logging counts within a file only when a log call itself receives secret-named data.
-      if (sink === "logging" && !entry.logReceivesSecret) continue;
+      // Within a file, a sink counts only when its own call receives secret data.
+      if (!entry.secretSinks.includes(sink)) continue;
       pushRelationship(relationships, relationshipIds, {
         from: itemId.get(key(entry.file.path, "source", source))!,
         to: itemId.get(key(entry.file.path, "sink", sink))!,
@@ -102,8 +102,9 @@ export function collectSensitiveDataSignals(repo: Pick<RepoMap, "root" | "files"
     for (const toPath of targets) {
       const to = byPath.get(toPath);
       if (!to) continue;
-      connectAcrossImport(relationships, relationshipIds, itemId, from, to);
-      connectAcrossImport(relationships, relationshipIds, itemId, to, from);
+      // `from` imports `to`: a secret pushed into `to`'s functions, or pulled from `to` into a sink in `from`.
+      connectAcrossImport(relationships, relationshipIds, itemId, from, to, false);
+      connectAcrossImport(relationships, relationshipIds, itemId, to, from, true);
     }
   }
   return {
@@ -128,15 +129,14 @@ export function sensitiveSignalLine(text: string, ruleIds: readonly string[]): n
 
 function classifyFile(file: RepoFile): ClassifiedFile {
   const sinks = categories(file.textSample, SINK_RULES);
-  const logs = sinks.includes("logging");
   return {
     file,
     sources: categories(file.textSample, SOURCE_RULES),
     sinks,
-    // Logging and secret vocabulary that merely share a file flagged 15% of each repository on the
-    // bench; relationships through logging require the secret to reach a log call (or a wrapper's).
-    logReceivesSecret: logs && logCallReceivesSecret(file.textSample),
-    functions: logs ? definedFunctions(file.textSample) : []
+    // A sink and secret vocabulary that merely share a file flagged 15% of each repository on the
+    // bench. A relationship needs the secret to reach that sink's call (or a wrapper's, via imports).
+    secretSinks: SINK_RULES.filter((rule) => sinks.includes(rule.category) && sinkCallReceivesSecret(file.textSample, rule)).map((rule) => rule.category),
+    functions: sinks.length > 0 ? definedFunctions(file.textSample) : []
   };
 }
 
@@ -168,18 +168,20 @@ function callsWithSecret(text: string, names: readonly string[]): boolean {
   });
 }
 
-const LOG_RULE = SINK_RULES.find((rule) => rule.category === "logging")!;
 const LOG_ARGUMENT_LINES = 3;
 
-/** Whether any log call's arguments (its line and the next two, for wrapped calls) carry secret vocabulary. */
-function logCallReceivesSecret(text: string): boolean {
+/**
+ * Whether any call matching `rule` receives secret data in its arguments (its line and the next
+ * two, for wrapped calls). Logging also counts a whole credential-carrying object (req, config, env).
+ */
+function sinkCallReceivesSecret(text: string, rule: SignalRule<SensitiveSinkCategory>): boolean {
   const lines = text.split("\n");
-  const call = new RegExp(LOG_RULE.pattern.source, "i");
+  const call = new RegExp(rule.pattern.source, "i");
   return lines.some((line, index) => {
     const match = call.exec(line);
     if (!match) return false;
     const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
-    return argumentsCarrySecret(argumentsText) || argumentsLogWholeObject(argumentsText);
+    return argumentsCarrySecret(argumentsText) || (rule.category === "logging" && argumentsLogWholeObject(argumentsText));
   });
 }
 
@@ -236,12 +238,17 @@ function connectAcrossImport(
   relationshipIds: Set<string>,
   ids: ReadonlyMap<string, string>,
   sourceEntry: ClassifiedFile,
-  sinkEntry: ClassifiedFile
+  sinkEntry: ClassifiedFile,
+  sinkImportsSource: boolean
 ): void {
   for (const source of sourceEntry.sources) for (const sink of sinkEntry.sinks) {
-    // A logging file whose own log calls carry no secret is a wrapper at most: it counts only when
-    // the importer passes secret-named data into one of the functions it defines (write(password)).
-    if (sink === "logging" && !sinkEntry.logReceivesSecret && !callsWithSecret(sourceEntry.file.textSample, sinkEntry.functions)) continue;
+    // Across an import, secret data must move: pushed into one of the sink file's functions
+    // (write(password)), or pulled from the source by a sink file whose own sink call receives secret
+    // data (import { emailAddress } ... analytics.track(emailAddress)). Naming a secret and importing
+    // a module that logs or sends is not a flow.
+    const pushed = !sinkImportsSource && callsWithSecret(sourceEntry.file.textSample, sinkEntry.functions);
+    const pulled = sinkImportsSource && sinkEntry.secretSinks.includes(sink);
+    if (!pushed && !pulled) continue;
     pushRelationship(relationships, relationshipIds, {
       from: ids.get(key(sourceEntry.file.path, "source", source))!,
       to: ids.get(key(sinkEntry.file.path, "sink", sink))!,
