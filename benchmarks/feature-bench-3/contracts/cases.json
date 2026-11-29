@@ -1,0 +1,800 @@
+{
+  "benchmark": "feature-bench-3/contracts",
+  "frozenAt": "2026-11-29T05:08:28.337Z",
+  "rules": "scripts/build-contract-cases.mjs header",
+  "counts": {
+    "openapi": {
+      "development": 14,
+      "heldOut": 34
+    },
+    "protobuf": {
+      "development": 0,
+      "heldOut": 39
+    }
+  },
+  "cases": [
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "d4c85ba79d20c77d2011d4fecdd52ae0ca3d68c7",
+      "after": "1744e301ff3706c055439e7b77e17cfd5cb71e23",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "59535e2ed469a723c45c6e47d1366ee4236e026b",
+      "after": "570909dea0dc464f2f975387d15fe3c42233c1b9",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "3cfd53416fa0099b528d65a40863e397537cc340",
+      "after": "c33213f92e204edbc41d36fe51f93a22fe642fdb",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "6c32b797b3c0fb4b7bbb48c46d37741f28dfca2a",
+      "after": "443e7d443a0653b6520afcd4f8faed4df663c7d4",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "octobox/octobox",
+      "path": "openapi.yaml",
+      "stars": 4494,
+      "before": "5c57ed0f24a9b317b630ed29553e1a982377e381",
+      "after": "f838afb23ffa737ffb80e861ec0dd6a2454286cc",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "octobox/octobox",
+      "path": "openapi.yaml",
+      "stars": 4494,
+      "before": "f4fb59069e1c617cec0c9417bef19969f55a97e6",
+      "after": "31e522e01ae7d40ba8b7654e5383a7b476f1eb10",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "octobox/octobox",
+      "path": "openapi.yaml",
+      "stars": 4494,
+      "before": "b9504f6aa74a5d9baa9f037d987118dbc51cdab8",
+      "after": "f4fb59069e1c617cec0c9417bef19969f55a97e6",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "octobox/octobox",
+      "path": "openapi.yaml",
+      "stars": 4494,
+      "before": "ea9e59c0fb6465cba064dca26582c2cd7ba37c46",
+      "after": "b9504f6aa74a5d9baa9f037d987118dbc51cdab8",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "fern-api/fern",
+      "path": "test-definitions/fern/apis/empty-clients/openapi.yml",
+      "stars": 3844,
+      "before": "37e52ab5e11fa100b92992eaa15c7cc9505a4524",
+      "after": "277d95cbf34c4753e805ae38c3eb795835c9f68c",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "kuberhealthy/kuberhealthy",
+      "path": "openapi.yaml",
+      "stars": 2280,
+      "before": "ef53a64434bc40e8243ef4ebed0a00a6031c0aef",
+      "after": "6dc0d0e6c3066d634ab6f1d59baf79427143bb8a",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "kuberhealthy/kuberhealthy",
+      "path": "openapi.yaml",
+      "stars": 2280,
+      "before": "d24152f857271f1474cc9a1fa1744cd71a6a54fc",
+      "after": "ef53a64434bc40e8243ef4ebed0a00a6031c0aef",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "kuberhealthy/kuberhealthy",
+      "path": "openapi.yaml",
+      "stars": 2280,
+      "before": "cc3c75d0e995519fc5ac0882714b90fbb08f2609",
+      "after": "76307ee836a558b13fce42e7935c9edcbfc5912b",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "kuberhealthy/kuberhealthy",
+      "path": "openapi.yaml",
+      "stars": 2280,
+      "before": "f3f9f6fd51651a4bae1885d800faa5e1cfdcab0a",
+      "after": "ca14dba01ed8e1a83a6adef9325f99545aa234c8",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "36ff5413afcc7f3a7407dcccb3727a533e3c02c7",
+      "after": "0f9eefd2691b47e5e77a8251aa8256b36ce869b2",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "5fa9e0ab2ab74c6612c424a0f953861bb21628bc",
+      "after": "f888c5672b40ae5146aa8b1e84c7b61f4f474af4",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "504b68bf956eed401db6348d8c962ab922e531fd",
+      "after": "2cab5f18df3bc96d11758f37238cbc04e41ed98e",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "929310a241650aec408e60d4c45eb5f5027b2a22",
+      "after": "504b68bf956eed401db6348d8c962ab922e531fd",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "5494aab8ec2ce75cc5efa53c78e8d3bb5ced6401",
+      "after": "e3ccc8506c765371efc3594c92cefbd3328e8cc4",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "b8c4df9cb2a9ed3acd11a529398402c2e96275ef",
+      "after": "5494aab8ec2ce75cc5efa53c78e8d3bb5ced6401",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "fca39c1c01660ecc5495eb1551145ee661334a89",
+      "after": "a3fdfacae911d6515618ce44195bda45e69cb9cc",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "e35147b52df816336b4a8a977812605dcb43b2ce",
+      "after": "1a5d0d9caa0fa788b1d4e9dda77beb16386e2e74",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "dsx-ai-factory/run-ai",
+      "path": "control-plane/datavolumes-service/internal/generated/api/openapi.yaml",
+      "stars": 787,
+      "before": "35fb5f38b7563d5a1c0e75dfda8c8af9a71793f6",
+      "after": "ae743cc21bae1f259a5db70c28ffedb5cfa0bc62",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "nextcloud/maps",
+      "path": "openapi.yml",
+      "stars": 601,
+      "before": "210a8efa6317b404638f55b44068f38474a95e48",
+      "after": "117b534090cb31390b949d2ef8f1cf548cc38dd9",
+      "split": "development"
+    },
+    {
+      "kind": "openapi",
+      "repo": "agentregistry-dev/agentregistry",
+      "path": "openapi.yaml",
+      "stars": 548,
+      "before": "6faf50363a3cb6c08df594a7452ee3bfab9bbf1d",
+      "after": "c2340490ae7cbadfe571dde799f8511a29d3e6dc",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "agentregistry-dev/agentregistry",
+      "path": "openapi.yaml",
+      "stars": 548,
+      "before": "db0af69626c142b6e37dff4d147825468784619a",
+      "after": "c8a694b6549abef071762666ee29bf8cc099c377",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "agentregistry-dev/agentregistry",
+      "path": "openapi.yaml",
+      "stars": 548,
+      "before": "6dfd06b6cb1bd629c26da280f42673ace16b206e",
+      "after": "1760a918b3f1633884dce53c7768a1abf321f5bf",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "agentregistry-dev/agentregistry",
+      "path": "openapi.yaml",
+      "stars": 548,
+      "before": "c4d2518d1bbed89af25880494d2e1f8d798419fb",
+      "after": "73538ded64713867f076cb3747fcaff4a5951b86",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "ncanode-kz/NCANode",
+      "path": "openapi.yml",
+      "stars": 328,
+      "before": "12dfa72a1c6d9275d18b0bfc69d1e09b1e9198c5",
+      "after": "8ad434a4e370098a15042c2cf21e44fb121a1b1f",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "ncanode-kz/NCANode",
+      "path": "openapi.yml",
+      "stars": 328,
+      "before": "91990dd0246ec40489296cd077727e854bdf4894",
+      "after": "a36c20b0d0b7a1ccb817171675dff9e7acfb8e19",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "ncanode-kz/NCANode",
+      "path": "openapi.yml",
+      "stars": 328,
+      "before": "35367459d6250ac6e9f11a5b90f72293760a58e3",
+      "after": "44ba29fbeae4bcb0824a12159df12cbbed5f52dd",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "ncanode-kz/NCANode",
+      "path": "openapi.yml",
+      "stars": 328,
+      "before": "db6fa69800b7f2661ce8510d2e71cc46f5626140",
+      "after": "3d3145e7231045b84f2d816659d867de7fb84fff",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "webhookx-io/webhookx",
+      "path": "openapi.yml",
+      "stars": 301,
+      "before": "0d719214befc7d184dfce2c1118571439b8e15c1",
+      "after": "83fa1c649ebda6d94f82aebf582470ddd6d6abb7",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "webhookx-io/webhookx",
+      "path": "openapi.yml",
+      "stars": 301,
+      "before": "d2798a247b535b5d68634fca2efb50f83ba4b841",
+      "after": "0d719214befc7d184dfce2c1118571439b8e15c1",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "webhookx-io/webhookx",
+      "path": "openapi.yml",
+      "stars": 301,
+      "before": "87dc39029f3aadd7823bbc8b41a28a5b3e8b969d",
+      "after": "f8ec0091276291c578c5a9727b2e58c1a6f242f6",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "webhookx-io/webhookx",
+      "path": "openapi.yml",
+      "stars": 301,
+      "before": "5b881d86f27cc53f369fb2fa90db39097a20a14f",
+      "after": "eddc63e75cf81a17d0f19de110e5c6164ea52f3d",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "jentic/jentic-public-apis",
+      "path": "apis/openapi/agendor.com.br/agendor/v3/openapi.json",
+      "stars": 275,
+      "before": "0bda562a9b70a280c189e8861d26013edf48eb0f",
+      "after": "f2f9bdb7ecdba9f760e56437e99483f7be56ad5b",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "derpibooru/philomena",
+      "path": "openapi.yaml",
+      "stars": 268,
+      "before": "f9a78c66066c291358c6b4e041e6c148212d9c57",
+      "after": "1616631d1259a0807d49aa4e83d6b22ea68ab0dd",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "derpibooru/philomena",
+      "path": "openapi.yaml",
+      "stars": 268,
+      "before": "8490fb69a0ccadf4ad8c249035ca025245ae1d8c",
+      "after": "665399d072d21cedd3ff317e328d5edc87a33189",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "derpibooru/philomena",
+      "path": "openapi.yaml",
+      "stars": 268,
+      "before": "c4137f38671052785f3c39747fcf566576ead9e9",
+      "after": "a09d80d2160950cd4ac4c3b02eb2e7205a1ed749",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "derpibooru/philomena",
+      "path": "openapi.yaml",
+      "stars": 268,
+      "before": "8151e883e5c4fe4af8e77a6f2be6eb87bb282777",
+      "after": "087b020f9fd07f3dc5896aab3baaef3f1ed23e62",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "withqwerty/reep",
+      "path": "openapi.yaml",
+      "stars": 245,
+      "before": "1cb2959319b2190bc4b0ebd5e33b9a6b411f7f7b",
+      "after": "342b824e9053d6bee04775781d69301aa3307d5e",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "withqwerty/reep",
+      "path": "openapi.yaml",
+      "stars": 245,
+      "before": "0359a553e177beaa93b642265913f20ec87d2b8c",
+      "after": "405ebbc4f2d5e189adfefd8ff82ba3a98ed93b47",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "withqwerty/reep",
+      "path": "openapi.yaml",
+      "stars": 245,
+      "before": "75738e214b19d9ac3c763d18247c7bc62c9f60b4",
+      "after": "0359a553e177beaa93b642265913f20ec87d2b8c",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "withqwerty/reep",
+      "path": "openapi.yaml",
+      "stars": 245,
+      "before": "2e4fba4527cb8dcdaa5913c931931f73bb10e803",
+      "after": "75738e214b19d9ac3c763d18247c7bc62c9f60b4",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "amamenko/owen-wilson-wow-api",
+      "path": "openapi.yml",
+      "stars": 224,
+      "before": "e7cfaba2eab45efa69ba7f9e894ebbde7402c3ad",
+      "after": "3f62509cb6422a3639d23a084d4df524fefa4f4e",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "amamenko/owen-wilson-wow-api",
+      "path": "openapi.yml",
+      "stars": 224,
+      "before": "58b621678bacb29cdddb9372b663119c6878dc7f",
+      "after": "828e505117c38031d2c6028c90e7f571980571df",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "mswjs/source",
+      "path": "openapi.json",
+      "stars": 221,
+      "before": "2658716b0f3f96783bad392cbfb84326931749fe",
+      "after": "cbbd0c81493929857419d9c25e4560c7f382efb9",
+      "split": "held-out"
+    },
+    {
+      "kind": "openapi",
+      "repo": "minhlucvan/n8n-nodes-browserless",
+      "path": "openapi.yml",
+      "stars": 220,
+      "before": "767c7b02eccacac8fab5dd86e626ed8930cdaa88",
+      "after": "4982522d089b395a693edb5d6b28354ab4258bd6",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "container-storage-interface/spec",
+      "path": "csi.proto",
+      "stars": 1500,
+      "before": "f46eaa40509f2390e5a16fbe7966771bcb4c7e66",
+      "after": "befd431cf166ee94cb3aadc0f9ce41209d17754d",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "container-storage-interface/spec",
+      "path": "csi.proto",
+      "stars": 1500,
+      "before": "8a4498a8994e85648f276068188fe046e4f93f14",
+      "after": "41df35884adbf68fec1d72c97aa231436059c0ce",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "container-storage-interface/spec",
+      "path": "csi.proto",
+      "stars": 1500,
+      "before": "b397ce0bec4b7ea1395d84b8068714ccf679034f",
+      "after": "8a4498a8994e85648f276068188fe046e4f93f14",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "container-storage-interface/spec",
+      "path": "csi.proto",
+      "stars": 1500,
+      "before": "4ca188e899e9f99e750b247fc8cded2c8acc7c88",
+      "after": "b397ce0bec4b7ea1395d84b8068714ccf679034f",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nats-rpc/nrpc",
+      "path": "nrpc.proto",
+      "stars": 704,
+      "before": "dcc9f7c2a7e4f6b0855dfdcd885267a8268b9013",
+      "after": "3fcc67ca423ec74bd6bfa63fe6fd8bec05c0edfa",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nats-rpc/nrpc",
+      "path": "nrpc.proto",
+      "stars": 704,
+      "before": "c36e2bef095d465aba45334a56b4ecb56844d37b",
+      "after": "fcce55ef390764805b2bbec764e939e8cc16a854",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nats-rpc/nrpc",
+      "path": "nrpc.proto",
+      "stars": 704,
+      "before": "11c01e46120d5024862bb9c40ee49faddbd1ed57",
+      "after": "e583c6338f9ca3ef5dc1f493a66ce3c607763861",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nats-rpc/nrpc",
+      "path": "nrpc.proto",
+      "stars": 704,
+      "before": "d8efb72d0676fcd0770ce85082c594eb44c77081",
+      "after": "a8b51d0e49ec7825a19643a45f5827c4443e23e5",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "avinassh/grpc-errors",
+      "path": "hello.proto",
+      "stars": 585,
+      "before": "b84393d1d7fd97e1d6d82bfdd6b9f154171475ee",
+      "after": "3494f846416668dd5b813bbae1ff73fbaa2b08e7",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "avinassh/grpc-errors",
+      "path": "hello.proto",
+      "stars": 585,
+      "before": "7d403ca5dac52acf4abf2c43fe1295e032a1571a",
+      "after": "5e0e5c7bb8f6356e2b3df62581688bba760fc66c",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "avinassh/grpc-errors",
+      "path": "hello.proto",
+      "stars": 585,
+      "before": "8fc18a18cd83fc567238daaef175e7e9c7f040fa",
+      "after": "12fa4e5d0997aa8c37f6c0ed725d5e34b207263e",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "avinassh/grpc-errors",
+      "path": "hello.proto",
+      "stars": 585,
+      "before": "309b77cb55f895c3bff010e52fccdc1173a3b7c1",
+      "after": "8fc18a18cd83fc567238daaef175e7e9c7f040fa",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "cloudwego/kitex-examples",
+      "path": "echo.proto",
+      "stars": 412,
+      "before": "efeabae7a6ffe2281b94511f5bea7a25565efb6a",
+      "after": "a23fed3fff0bb80651d31073e080cee462e09b1f",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "cloudwego/kitex-examples",
+      "path": "echo.proto",
+      "stars": 412,
+      "before": "1170baafb6190b2033ac10f1a315e63231d3afb8",
+      "after": "01efdbae9607fcb7332b34115812674d6be2a158",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "cloudwego/kitex-examples",
+      "path": "echo.proto",
+      "stars": 412,
+      "before": "92745dafdeaddf75f191f2afc95db7c370bebc39",
+      "after": "5376895ecb8db1e854b51005bf50a9fe42bedb52",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "gonet2/game",
+      "path": "game.proto",
+      "stars": 379,
+      "before": "41fa0108e74785ae87f6f71cdd55393d26558832",
+      "after": "a7f2060e127bc0c13fe2ae0a606ba70db7a81c06",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "gonet2/game",
+      "path": "game.proto",
+      "stars": 379,
+      "before": "386ff28a97dd140cecbc23c41a3c24e825ec4fd4",
+      "after": "94e27ea1bbd74a9abd00c1456585bbbcb14c4b1d",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "gonet2/game",
+      "path": "game.proto",
+      "stars": 379,
+      "before": "45564e2fdf2fd40c25bfdde8cfaaec9c8260f292",
+      "after": "c6415a90d1c3f1a9b177fc208b4383a7bb202e71",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "shuigedeng/taotao-cloud-project",
+      "path": "taotao-cloud-microservice/taotao-cloud-business/taotao-cloud-customer/taotao-cloud-customer-api/src/main/proto/Customer.proto",
+      "stars": 378,
+      "before": "fe0760c083987132fc3de44f379d2cc09e05740e",
+      "after": "e28794f35f6e09399d80547bcd01f0e18888883d",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/zsys",
+      "path": "zsys.proto",
+      "stars": 301,
+      "before": "2b70d82760c8da5b9f38afa4844bce22a4b4f2f0",
+      "after": "7634ccd923acaa5b533c2bed01bf349ce88e6736",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/zsys",
+      "path": "zsys.proto",
+      "stars": 301,
+      "before": "c0e7109f9fa8022049bc0267132621f23fc87c69",
+      "after": "8139fd606e282b1e7707ba31b51a97f776c3f3e9",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/zsys",
+      "path": "zsys.proto",
+      "stars": 301,
+      "before": "3fadfb60a86bed12d949f3b2f51366290d6ab6dc",
+      "after": "ea29b570005e4fc7b828ae3b079eb10b94ed30d1",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/zsys",
+      "path": "zsys.proto",
+      "stars": 301,
+      "before": "0560bcceb78abec0e9e2b66ad317cccb1fbdef04",
+      "after": "eb35d68e6a34ee476d868a24d98ab1b5251f97e8",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "perlin-network/wavelet",
+      "path": "rpc.proto",
+      "stars": 261,
+      "before": "f851742b036b9ea2e167b744e9d6cab09550cd69",
+      "after": "1fddc0e42c08d81da2e9df0b52b3c91870e234ed",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "perlin-network/wavelet",
+      "path": "rpc.proto",
+      "stars": 261,
+      "before": "98e13ae787a3baa42ff90ad118e886ca97688249",
+      "after": "1cd4b67e2e8e406fa3529563e1882f81302912ba",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "perlin-network/wavelet",
+      "path": "rpc.proto",
+      "stars": 261,
+      "before": "411f82a9acfde0104af0f8c4d8ee0d9a03dc0a9d",
+      "after": "b4a57bc1c274b8e65a063f139d01d8b4b2e29657",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "perlin-network/wavelet",
+      "path": "rpc.proto",
+      "stars": 261,
+      "before": "d1a4ea847cd003cc4e0c566f20f744331b1417c8",
+      "after": "61649f7631440b36e0d54dba1a3b40727f63fda5",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/adsys",
+      "path": "adsys.proto",
+      "stars": 255,
+      "before": "59e00ef28ee24a3882e243c01a719e2c8ffa922f",
+      "after": "38385294892592a83628aa366f41e65cd31a4b6d",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/adsys",
+      "path": "adsys.proto",
+      "stars": 255,
+      "before": "cd9cd7c0dfe24d7d764b3784bb57fbebac898d9e",
+      "after": "4cbc785c04b268675c574fe9dfc4e6af66b48701",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/adsys",
+      "path": "adsys.proto",
+      "stars": 255,
+      "before": "8f197dfa9777249765beb5b42ad62d640763b129",
+      "after": "63e6558a36219f80b29182d1fc6b024be84887c3",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "ubuntu/adsys",
+      "path": "adsys.proto",
+      "stars": 255,
+      "before": "4ff12e1e7c0923561e9e515bd289b47545a728d0",
+      "after": "170bcfd20c33ecef71a2a628059b6308f927a5e2",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chef/automate",
+      "path": "api/interservice/infra_proxy/response/cookbooks.proto",
+      "stars": 244,
+      "before": "3d52b5206b306c781adcfc9505f96984fdabfb65",
+      "after": "0fb9978fe0763132dc54c068cc2e80e046653826",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chef/automate",
+      "path": "api/interservice/infra_proxy/response/cookbooks.proto",
+      "stars": 244,
+      "before": "02011e99c1e79900953ac034c9a0927513b7ce45",
+      "after": "440ba7acffd0744746b0da38535710340684d522",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chef/automate",
+      "path": "api/interservice/infra_proxy/response/cookbooks.proto",
+      "stars": 244,
+      "before": "b5a1b57d0691f4ee471d7e5d178098722eaf8a7d",
+      "after": "9ab1c2b41243392aa6642d2e601be4d2c7f6a082",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chef/automate",
+      "path": "api/interservice/infra_proxy/response/cookbooks.proto",
+      "stars": 244,
+      "before": "d2526e83137933498b612900d74d78e4717cf1c1",
+      "after": "76ed2e83b7f88e7e813c0e5f551aac38d8c8acdf",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "tjjh89017/ezio",
+      "path": "ezio.proto",
+      "stars": 228,
+      "before": "7a2ef37f9783048d446789c22e78b37d3857d99b",
+      "after": "e3e03d8011e6a6fce34cf632d0c5ef54a3e8335d",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "tjjh89017/ezio",
+      "path": "ezio.proto",
+      "stars": 228,
+      "before": "1dac1987bad3cb6c852ee55665d9bf8333a5526f",
+      "after": "e5736d9563b42b13d4dd5ce454d59416f3f8a3a5",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "tjjh89017/ezio",
+      "path": "ezio.proto",
+      "stars": 228,
+      "before": "d49acfa44645c685f51dbf85819e4579067c0a79",
+      "after": "12437898f80c403f550d88960bb9d64a04eeedde",
+      "split": "held-out"
+    },
+    {
+      "kind": "protobuf",
+      "repo": "tjjh89017/ezio",
+      "path": "ezio.proto",
+      "stars": 228,
+      "before": "3736f0b459ef9485b5d7f710194cb0b0fd0884db",
+      "after": "351756a04ba4d202ffa298f7462a9f9b4b0cf6b7",
+      "split": "held-out"
+    }
+  ]
+}

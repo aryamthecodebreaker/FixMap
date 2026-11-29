@@ -1,3 +1,4 @@
+import { isInAlwaysIgnoredDir } from "./paths.js";
 import { execFile, spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, rename, stat, unlink, writeFile } from "node:fs/promises";
@@ -90,7 +91,8 @@ async function scanCommit(repoRoot: string, requestedRef: string, commit: string
     encoding: "utf8",
     maxBuffer: MAX_TREE_BYTES
   });
-  const allEntries = parseTree(stdout).filter((entry) => entry.mode !== "120000");
+  // Same folders a checkout scan leaves out (committed node_modules under .github/actions, .venv, ...).
+  const allEntries = parseTree(stdout).filter((entry) => entry.mode !== "120000" && !isInAlwaysIgnoredDir(entry.path));
   const entries = allEntries.slice(0, MAX_FILES);
   const diagnostics: ScanDiagnostic[] = [];
   if (allEntries.length > entries.length) diagnostics.push({

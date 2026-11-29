@@ -310,6 +310,14 @@ contract, decision, test-association, reviewer, and architecture evidence.
 - `--seed <repository-id>` traverses package providers to downstream consumers and reports distance plus the exact manifest/import paths that justify every link. Repeat the flag for multiple seeds.
 - Paths are relative to the config file; canonical real-path checks prevent one checkout from being entered twice through aliases. Submodules require an explicit parent relationship, and duplicate package providers remain unresolved with diagnostics.
 
+### API contract checks
+
+- `fixmap contracts` lists the OpenAPI, AsyncAPI, GraphQL, Protobuf, JSON Schema and SQL migration contracts in the repository; `fixmap contracts diff <from>..<to>` compares them between two commits, read from Git objects without a checkout, and labels each change breaking, compatible or unknown with the reason and both fingerprints.
+- Breaking: removed operations, paths, success responses, fields, enum values and RPCs; new required parameters, request-body properties or fields on existing operations and types; changed types; a request body that became required; for protobuf, changed field numbers, names, `json_name`, the package or `go_package`. Required inputs of a brand-new operation or schema are compatible.
+- A contract FixMap cannot read on either side is reported as unknown, never as "no change". YAML anchors and aliases are not read.
+- Measured on 160 real commits that changed a contract, against oasdiff (OpenAPI) and buf (protobuf): 88% of breaking changes caught with 7% false alarms (protobuf 97% and 0%; OpenAPI 72% and 14%). See [Evidence](https://fixmap.aryam.me/evidence).
+- Also in MCP (`fixmap_contracts`) and the GitHub Action (`contracts: true`, which adds a "Contract changes" section and a `breaking-contract-count` output).
+
 ### Context packs and graph export
 
 - `fixmap context` selects deterministic line ranges from primary and impact files, labels each snippet as primary or impact, and records its reason, confidence, line range, estimated token cost, source truncation, and omitted-file reason.
@@ -480,7 +488,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aryamthecodebreaker/FixMap@v0.9.16
+      - uses: aryamthecodebreaker/FixMap@v0.9.17
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```

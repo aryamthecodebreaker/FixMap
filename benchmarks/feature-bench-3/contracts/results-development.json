@@ -1,0 +1,305 @@
+{
+  "recordedAt": "2026-11-29T05:15:00.663Z",
+  "summary": {
+    "split": "development",
+    "cases": 14,
+    "unavailable": 0,
+    "all": {
+      "cases": 14,
+      "agreement": 0.929,
+      "checkerBreaking": 1,
+      "missedBreaking": 0,
+      "breakingUnknown": 0,
+      "falseAlarms": 1,
+      "unknown": 0
+    },
+    "openapi": {
+      "cases": 14,
+      "agreement": 0.929,
+      "checkerBreaking": 1,
+      "missedBreaking": 0,
+      "breakingUnknown": 0,
+      "falseAlarms": 1,
+      "unknown": 0
+    },
+    "protobuf": {
+      "cases": 0,
+      "agreement": null,
+      "checkerBreaking": 0,
+      "missedBreaking": 0,
+      "breakingUnknown": 0,
+      "falseAlarms": 0,
+      "unknown": 0
+    }
+  },
+  "results": [
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "d4c85ba79d20c77d2011d4fecdd52ae0ca3d68c7",
+      "after": "1744e301ff3706c055439e7b77e17cfd5cb71e23",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "59535e2ed469a723c45c6e47d1366ee4236e026b",
+      "after": "570909dea0dc464f2f975387d15fe3c42233c1b9",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "14 changes: 2 error, 12 warning, 0 info",
+          "error\t[request-body-type-changed] at /tmp/fixmap-contract-N6Fvoq/after.yml\t",
+          "\tin API POST /api/public/scores",
+          "\t\tthe request's body type/format changed from 'object'/'' to ''/''",
+          "error\t[response-success-status-removed] at /tmp/fixmap-contract-N6Fvoq/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 13,
+        "breaking": [
+          "Added required field field:CreateScoreBatchError.message as required.",
+          "Added required field field:CreateScoreBatchResponse.message as required.",
+          "Added required field field:CreateScoreBatchResults.accepted as required.",
+          "Added required field field:CreateScoreBatchResults.errors as required.",
+          "Added required field field:CreateScoreBatchResults.rejected as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "3cfd53416fa0099b528d65a40863e397537cc340",
+      "after": "c33213f92e204edbc41d36fe51f93a22fe642fdb",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "langfuse/langfuse",
+      "path": "web/public/generated/api-client/openapi.yml",
+      "stars": 37960,
+      "before": "6c32b797b3c0fb4b7bbb48c46d37741f28dfca2a",
+      "after": "443e7d443a0653b6520afcd4f8faed4df663c7d4",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "fern-api/fern",
+      "path": "test-definitions/fern/apis/empty-clients/openapi.yml",
+      "stars": 3844,
+      "before": "37e52ab5e11fa100b92992eaa15c7cc9505a4524",
+      "after": "277d95cbf34c4753e805ae38c3eb795835c9f68c",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "36ff5413afcc7f3a7407dcccb3727a533e3c02c7",
+      "after": "0f9eefd2691b47e5e77a8251aa8256b36ce869b2",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "5fa9e0ab2ab74c6612c424a0f953861bb21628bc",
+      "after": "f888c5672b40ae5146aa8b1e84c7b61f4f474af4",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "504b68bf956eed401db6348d8c962ab922e531fd",
+      "after": "2cab5f18df3bc96d11758f37238cbc04e41ed98e",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "karust/openserp",
+      "path": "docs/openapi.yaml",
+      "stars": 1629,
+      "before": "929310a241650aec408e60d4c45eb5f5027b2a22",
+      "after": "504b68bf956eed401db6348d8c962ab922e531fd",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "5494aab8ec2ce75cc5efa53c78e8d3bb5ced6401",
+      "after": "e3ccc8506c765371efc3594c92cefbd3328e8cc4",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "b8c4df9cb2a9ed3acd11a529398402c2e96275ef",
+      "after": "5494aab8ec2ce75cc5efa53c78e8d3bb5ced6401",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "fca39c1c01660ecc5495eb1551145ee661334a89",
+      "after": "a3fdfacae911d6515618ce44195bda45e69cb9cc",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "Removed required field field:BreachResolution.dataClasses.",
+          "Removed type type:DataClass."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "mozilla/blurts-server",
+      "path": "openapi.yml",
+      "stars": 952,
+      "before": "e35147b52df816336b4a8a977812605dcb43b2ce",
+      "after": "1a5d0d9caa0fa788b1d4e9dda77beb16386e2e74",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "nextcloud/maps",
+      "path": "openapi.yml",
+      "stars": 601,
+      "before": "210a8efa6317b404638f55b44068f38474a95e48",
+      "after": "117b534090cb31390b949d2ef8f1cf548cc38dd9",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    }
+  ]
+}

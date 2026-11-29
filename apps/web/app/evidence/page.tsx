@@ -107,9 +107,9 @@ export default function EvidencePage() {
 
             <h2 id="features">Features against simple baselines</h2>
             <p>
-              Measured on {siteStats.featureBench.available} real fixes from seven languages that these features had never been tested on, with the bars written
-              down before the run (the second feature bench; the first one&apos;s cases are now practice cases). A feature that meets its bar leaves preview; one that
-              misses keeps its preview label until a fresh test passes.
+              Each feature is judged on real fixes it had never been tested on, with the bar written down before the run. The first four rows are the latest
+              feature bench ({siteStats.featureBench.available} fixes in seven languages); contract checks and sensitive data have their own benches. A feature that
+              meets its bar leaves preview; one that misses keeps its preview label until a new fresh set passes.
             </p>
             <div className="table-wrap">
               <table className="data-table">
@@ -119,14 +119,18 @@ export default function EvidencePage() {
                   <tr><td>Change scope finds the other changed files</td><td className="num">{rate(bench.changeScope.fixmapRecall)}</td><td>above same-folder listing ({rate(bench.changeScope.baselineRecall)})</td><td>{bench.changeScope.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Reviewer suggestions include the fix&apos;s author</td><td className="num">{rate(bench.reviewers.fixmapHitRate)}</td><td>above busiest committers ({rate(bench.reviewers.baselineHitRate)})</td><td>{bench.reviewers.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Plans for an older commit match a checkout</td><td className="num">{bench.historicalPlans.passed}/{bench.historicalPlans.of}</td><td>every case</td><td>{bench.historicalPlans.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Contract checks call a breaking change breaking (vs oasdiff and buf)</td><td className="num">{rate(siteStats.contracts.all.breakingRecall)} caught, {rate(siteStats.contracts.all.falseAlarmRate)} false alarms</td><td>at least 80% caught, at most 15% false alarms</td><td>{siteStats.contracts.all.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Sensitive-data flows point at real leak fixes</td><td className="num">{rate(siteStats.sensitiveData.fixmap.recall)}</td><td>at least keyword search ({rate(siteStats.sensitiveData.baseline.recall)})</td><td>{siteStats.sensitiveData.bars.meetsBar ? "Met" : "Missed"}</td></tr>
                 </tbody>
               </table>
             </div>
             <p>
-              Every miss here traced to a specific bug, each now fixed with a test: plans at an older commit listed tied files in a different order, and one Verify
-              sentence ran past its length limit. Reviewer suggestions tied with the baseline instead of beating it. Because the cases above revealed these bugs,
-              they cannot also prove the fixes; the missed features stay in preview until a new fresh set passes.{" "}
-              <a href={`${repoUrl}/blob/main/benchmarks/feature-bench/PREREGISTRATION-2.md`}>Read the bars</a>.
+              Contract checks: on OpenAPI alone they catch {rate(siteStats.contracts.openapi.breakingRecall)} of breaking changes, below the bar; protobuf
+              carries the overall result ({rate(siteStats.contracts.protobuf.breakingRecall)}). Sensitive data: FixMap flags far less of each repository than
+              keyword search ({rate(siteStats.sensitiveData.fixmap.medianShare)} against {rate(siteStats.sensitiveData.baseline.medianShare)}) but finds fewer
+              of the real leak fixes, which were labeled by hand without seeing either result.{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench`}>Feature bench bars</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-3`}>contract and sensitive-data bars</a>.
             </p>
 
             <h2 id="labels">Confidence labels</h2>

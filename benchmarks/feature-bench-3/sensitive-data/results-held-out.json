@@ -1,0 +1,2032 @@
+{
+  "recordedAt": "2026-11-29T11:30:54.626Z",
+  "summary": {
+    "split": "held-out",
+    "cases": 75,
+    "available": 73,
+    "unavailable": 2,
+    "judged": {
+      "cases": 39,
+      "fixmap": {
+        "recall": 0.41,
+        "hits": 16,
+        "medianShare": 0.0162
+      },
+      "baseline": {
+        "recall": 0.795,
+        "hits": 31,
+        "medianShare": 0.0519
+      },
+      "bars": {
+        "hitRateAtLeastBaseline": false,
+        "shareAtMostBaseline": true,
+        "meetsBar": false
+      }
+    },
+    "allGenuine": {
+      "cases": 42,
+      "fixmap": {
+        "recall": 0.381,
+        "hits": 16,
+        "medianShare": 0.0162
+      },
+      "baseline": {
+        "recall": 0.81,
+        "hits": 34,
+        "medianShare": 0.0519
+      },
+      "bars": {
+        "hitRateAtLeastBaseline": false,
+        "shareAtMostBaseline": true,
+        "meetsBar": false
+      }
+    }
+  },
+  "results": [
+    {
+      "repo": "huggingface/dataset-viewer",
+      "pullRequest": 3583,
+      "title": "fix(chart): stop logging AWS session tokens from the backfill cron jobs",
+      "stars": 913,
+      "language": "Python",
+      "before": "c22563c89ab2116035cc4b95a3fc3b53ee789c21",
+      "mergeCommit": "a7745c09ce835b318d093ea5132947533af21dab",
+      "changedSource": [
+        "libs/libcommon/src/libcommon/log.py",
+        "libs/libcommon/tests/test_log.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 437,
+      "fixmap": {
+        "hit": false,
+        "flagged": 9,
+        "share": 0.0206
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 32,
+        "share": 0.0732
+      }
+    },
+    {
+      "repo": "DIYgod/pinky",
+      "pullRequest": 249,
+      "title": "fix(ios): mask a password on an iPhone while it is shown",
+      "stars": 2871,
+      "language": "Go",
+      "before": "8c3cc1d47d6bc7f63cfa3dfbe258454fa97bbed2",
+      "mergeCommit": "404d889a3639b989263a685e528c249068874fa2",
+      "changedSource": [
+        "internal/driver/ios/observe_rax.go",
+        "internal/driver/ios/rax_test.go",
+        "internal/driver/ios/wda_observe.go",
+        "internal/screen/screen.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1233,
+      "fixmap": {
+        "hit": true,
+        "flagged": 115,
+        "share": 0.0933
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 73,
+        "share": 0.0592
+      }
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "pullRequest": 20067,
+      "title": "DPO fused loss: take entropy and token accuracy from the log-prob pass",
+      "stars": 80450,
+      "language": "Python",
+      "before": "1cc42bc545cd6c8e13e86e246c8feae6176274da",
+      "mergeCommit": "548fab9827d0fd341cfc74db476004aae9b407e0",
+      "changedSource": [
+        "unsloth/models/dpo.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 11628,
+      "fixmap": {
+        "hit": false,
+        "flagged": 59,
+        "share": 0.0051
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 842,
+        "share": 0.0724
+      }
+    },
+    {
+      "repo": "rgerum/unofficial-duolingo-stories",
+      "pullRequest": 734,
+      "title": "Let locked-out users find their username and log in with email after a password reset",
+      "stars": 215,
+      "language": "TypeScript",
+      "before": "f0317cef5999f79c3a4ee1faf503afcc76a8dca0",
+      "mergeCommit": "c49a9e7647f9ba1df56be2b6e953eeb7b2ed08f5",
+      "changedSource": [
+        "convex/betterAuth/auth.ts",
+        "src/app/auth/register/register.tsx",
+        "src/app/auth/reset_pw/reset_pw.tsx",
+        "src/app/auth/signin/login_options.tsx"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 636,
+      "fixmap": {
+        "hit": false,
+        "flagged": 8,
+        "share": 0.0126
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 22,
+        "share": 0.0346
+      }
+    },
+    {
+      "repo": "spacedriveapp/spacedrive",
+      "pullRequest": 3323,
+      "title": "Keep credentials out of logs and job records (threat model F4)",
+      "stars": 39634,
+      "language": "Rust",
+      "before": "afa675eb2183e6d274b124504de2de59470c55d0",
+      "mergeCommit": "9efc6130041e7f15cc59704b03d02885d4239889",
+      "changedSource": [
+        "core/src/infra/action/context.rs",
+        "core/tests/rpc_security_test.rs",
+        "crates/crypto/src/cookie.rs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1905,
+      "fixmap": {
+        "hit": false,
+        "flagged": 15,
+        "share": 0.0079
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 42,
+        "share": 0.022
+      }
+    },
+    {
+      "repo": "miniflux/v2",
+      "pullRequest": 4703,
+      "title": "fix(rssbridge): redact the token in logs and errors",
+      "stars": 9987,
+      "language": "Go",
+      "before": "a7205cd95db297b5a09f03f4ab0d047d4b578dba",
+      "mergeCommit": "bc7c901063ca932c6adcfb11eb21419c6982d913",
+      "changedSource": [
+        "internal/integration/rssbridge/rssbridge.go",
+        "internal/reader/subscription/finder.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 498,
+      "fixmap": {
+        "hit": false,
+        "flagged": 41,
+        "share": 0.0823
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 31,
+        "share": 0.0622
+      }
+    },
+    {
+      "repo": "ChatbotXIO/ChatbotX",
+      "pullRequest": 1797,
+      "title": "fix(sdk): log when a rejected access token is refreshed on demand",
+      "stars": 1284,
+      "language": "TypeScript",
+      "before": "ed71aff43a0a7d8fe56e5dd93b2abc1b1ebfa5c0",
+      "mergeCommit": "7e84098e087ff58885134a2dc319396dc6072e2d",
+      "changedSource": [
+        "packages/sdk/__tests__/ensure-fresh-auth.test.ts",
+        "packages/sdk/src/lib/integration.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 12434,
+      "fixmap": {
+        "hit": false,
+        "flagged": 5,
+        "share": 0.0004
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 766,
+        "share": 0.0616
+      }
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "pullRequest": 19742,
+      "title": "DPO chunked path: log TRL <= 1.14's half-logit token accuracy",
+      "stars": 80450,
+      "language": "Python",
+      "before": "70727556108723758c8ddcc669ed8650d0d700f5",
+      "mergeCommit": "f701df2d8d1927cdb71cbe9f05c91e10d3c2fe47",
+      "changedSource": [
+        "unsloth/models/rl_replacements.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 11376,
+      "fixmap": {
+        "hit": false,
+        "flagged": 58,
+        "share": 0.0051
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 834,
+        "share": 0.0733
+      }
+    },
+    {
+      "repo": "zenmoney/ZenPlugins",
+      "pullRequest": 1276,
+      "title": "[tbc-ge] log in with the password when TBC rejects the saved passcode",
+      "stars": 371,
+      "language": "TypeScript",
+      "before": "9d62b5928b9d4eec5c2692e128dc866582e43438",
+      "mergeCommit": "2be2b8eb8e464f99f058e71d664168d30cb92515",
+      "changedSource": [
+        "src/plugins/tbc-ge/fetchApi.ts",
+        "src/plugins/tbc-ge/models.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1689,
+      "fixmap": {
+        "hit": false,
+        "flagged": 38,
+        "share": 0.0225
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 112,
+        "share": 0.0663
+      }
+    },
+    {
+      "repo": "vllm-project/aibrix",
+      "pullRequest": 3617,
+      "title": "[Bug][Gateway] Log token counts instead of detokenized prompt in prefix-cache-preble",
+      "stars": 5213,
+      "language": "Go",
+      "before": "4e5d3bb28934927a776e76ef0c800fb3e89dba89",
+      "mergeCommit": "7521cf47343b286cf706525669eecd24d581bcb5",
+      "changedSource": [
+        "pkg/plugins/gateway/algorithms/prefixcache/preble.go",
+        "pkg/plugins/gateway/algorithms/prefixcache/preble_test.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1998,
+      "fixmap": {
+        "hit": false,
+        "flagged": 54,
+        "share": 0.027
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 86,
+        "share": 0.043
+      }
+    },
+    {
+      "repo": "codelibs/fess",
+      "pullRequest": 3942,
+      "title": "fix(log): remove the password of a URL that follows a URL without a path in a text",
+      "stars": 1158,
+      "language": "Java",
+      "before": "6b84692c70db28e23332e8e62a4269075b0ec6c3",
+      "mergeCommit": "8a8f24ac7772cacf2284ab9e336650a4d1e3fa00",
+      "changedSource": [
+        "src/main/java/org/codelibs/fess/util/CredentialUrlUtil.java",
+        "src/test/java/org/codelibs/fess/util/CredentialUrlUtilTest.java"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2038,
+      "fixmap": {
+        "hit": true,
+        "flagged": 54,
+        "share": 0.0265
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 163,
+        "share": 0.08
+      }
+    },
+    {
+      "repo": "Dpro-at/Tel-Agent",
+      "pullRequest": 275,
+      "title": "fix(security): keep seed credentials out of logs",
+      "stars": 1097,
+      "language": "Python",
+      "before": "a73f3870601cb1948251da605a36fad19c9582c9",
+      "mergeCommit": "eec21a0ffd89a5ab9b5991a62dd41b18cc8b3110",
+      "changedSource": [
+        "scripts/seed.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 403,
+      "fixmap": {
+        "hit": false,
+        "flagged": 39,
+        "share": 0.0968
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 93,
+        "share": 0.2308
+      }
+    },
+    {
+      "repo": "SinaXhpm/Submarine",
+      "pullRequest": 417,
+      "title": "fix(ssh): log in to servers that ask for a one-time code after the password",
+      "stars": 526,
+      "language": "Rust",
+      "before": "4f1148be2d34d52b90dba4f3a44f46d9fe4a02d8",
+      "mergeCommit": "1e4157a0ded1ebad21486c03283f2056728c0b22",
+      "changedSource": [
+        "src-tauri/src/lib.rs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 304,
+      "fixmap": {
+        "hit": false,
+        "flagged": 6,
+        "share": 0.0197
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 51,
+        "share": 0.1678
+      }
+    },
+    {
+      "repo": "pganalyze/collector",
+      "pullRequest": 937,
+      "title": "Fix log secret filtering for adjacent markers in multi-line statements",
+      "stars": 410,
+      "language": "Go",
+      "before": "f6226a7197d52b64019c22610c8ff49cff670f3c",
+      "mergeCommit": "08b63c994cac5f456d850f1e77466de476239ddf",
+      "changedSource": [
+        "logs/analyze.go",
+        "logs/replace.go",
+        "logs/replace_test.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 4496,
+      "fixmap": {
+        "hit": true,
+        "flagged": 247,
+        "share": 0.0549
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 214,
+        "share": 0.0476
+      }
+    },
+    {
+      "repo": "theopenconversationkit/tock",
+      "pullRequest": 2171,
+      "title": "fix(iadvize, whatsapp-cloud): do not log the iAdvize secret, serve the WhatsApp template creation under the connector path",
+      "stars": 612,
+      "language": "Kotlin",
+      "before": "f7d0747098b9487662510c933df19e4f62d509d2",
+      "mergeCommit": "614b4d424acf75583b9d850447812572dbc06542",
+      "changedSource": [
+        "bot/connector-iadvize/src/main/kotlin/IadvizeSecurity.kt",
+        "bot/connector-whatsapp-cloud/src/main/kotlin/WhatsAppConnectorCloudConnector.kt"
+      ],
+      "split": "held-out",
+      "status": "unavailable",
+      "reason": "no changed source file is a code file FixMap reads at the parent commit",
+      "codeFiles": 819,
+      "fixmap": {
+        "hit": false,
+        "flagged": 12,
+        "share": 0.0147
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 20,
+        "share": 0.0244
+      }
+    },
+    {
+      "repo": "slackapi/slack-cli",
+      "pullRequest": 865,
+      "title": "fix: redact the sandbox password from debug logs and traces",
+      "stars": 321,
+      "language": "Go",
+      "before": "ff7ed0104121bdc51715b666f2f73793012117d3",
+      "mergeCommit": "342cd52fc4e1b0aa062218b9a6a66b7e7cabf0f5",
+      "changedSource": [
+        "internal/api/debug_test.go",
+        "internal/goutils/strings.go",
+        "internal/goutils/strings_test.go",
+        "internal/iostreams/logfile.go",
+        "main.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 550,
+      "fixmap": {
+        "hit": false,
+        "flagged": 12,
+        "share": 0.0218
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 25,
+        "share": 0.0455
+      }
+    },
+    {
+      "repo": "emdash-cms/emdash",
+      "pullRequest": 5096,
+      "title": "fix(core): limit comment author email and 404 log path lengths",
+      "stars": 14646,
+      "language": "TypeScript",
+      "before": "839dcc5633f8046d4c6ef138f32330696e146ee6",
+      "mergeCommit": "a853fe3e1aa7c0fb2ea1dc3e8f2c56c5176c656e",
+      "changedSource": [
+        "packages/core/src/api/schemas/comments.ts",
+        "packages/core/src/database/repositories/redirect.ts",
+        "packages/core/tests/integration/redirects/log404-bounded.test.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 4294,
+      "fixmap": {
+        "hit": false,
+        "flagged": 50,
+        "share": 0.0116
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 152,
+        "share": 0.0354
+      }
+    },
+    {
+      "repo": "immich-app/immich",
+      "pullRequest": 33682,
+      "title": "fix(server): redact credentials in request logs",
+      "stars": 120384,
+      "language": "TypeScript",
+      "before": "300486e3ddbb15a86ca7eb19627107d8719af980",
+      "mergeCommit": "2b39051d6f48f980b1361d7f634a230da2184c50",
+      "changedSource": [
+        "server/src/middleware/logging.interceptor.ts",
+        "server/src/utils/request.spec.ts",
+        "server/src/utils/request.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1727,
+      "fixmap": {
+        "hit": true,
+        "flagged": 12,
+        "share": 0.0069
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 71,
+        "share": 0.0411
+      }
+    },
+    {
+      "repo": "basecamp/fizzy",
+      "pullRequest": 3341,
+      "title": "Keep the email change confirmation token out of the job log",
+      "stars": 8317,
+      "language": "Ruby",
+      "before": "79f5cee98f0565db80d8319d8acc74ca82e68ecd",
+      "mergeCommit": "71db50e30507b361d3d13a03118429673087dea3",
+      "changedSource": [
+        "app/mailers/user_mailer.rb",
+        "app/models/user/email_address_changeable.rb",
+        "test/mailers/previews/user_mailer_preview.rb",
+        "test/models/user/email_address_changeable_test.rb"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1212,
+      "fixmap": {
+        "hit": true,
+        "flagged": 13,
+        "share": 0.0107
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 25,
+        "share": 0.0206
+      }
+    },
+    {
+      "repo": "Marvisak/VIctory",
+      "pullRequest": 2067,
+      "title": "XGameUi: mask password text entry input",
+      "stars": 14194,
+      "language": "Rust",
+      "before": "ff8cf1b0fb4559f3573baff175fa727e407d12e9",
+      "mergeCommit": "961d0041e7d9dd078df4aa5f3fde33215fcb9633",
+      "changedSource": [
+        "crates/victory-hle/src/modules/xgameui.rs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 160,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 5,
+        "share": 0.0313
+      }
+    },
+    {
+      "repo": "DIYgod/pinky",
+      "pullRequest": 220,
+      "title": "fix(gateway): mask a password typed by a ref that is gone",
+      "stars": 2871,
+      "language": "Go",
+      "before": "2ae2faf0f4457dcc3f9d90433716fdd869296f20",
+      "mergeCommit": "ccc39bd4f8b35780c46126d451938f44daac35ce",
+      "changedSource": [
+        "internal/gateway/pipeline.go",
+        "internal/gateway/secret_test.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1209,
+      "fixmap": {
+        "hit": true,
+        "flagged": 113,
+        "share": 0.0935
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 69,
+        "share": 0.0571
+      }
+    },
+    {
+      "repo": "nestjs/nest",
+      "pullRequest": 18692,
+      "title": "fix(common): redact the credentials and search params of urls in logs",
+      "stars": 77149,
+      "language": "TypeScript",
+      "before": "a7b215e8d25ea2f021bff12c9d504fc8e663c74a",
+      "mergeCommit": "a5ea8a22ab3a04acf1c15ab1b3f6d243a543ce87",
+      "changedSource": [
+        "packages/common/services/utils/redact.util.ts",
+        "packages/common/test/services/logger.service.spec.ts",
+        "packages/common/test/services/utils/redact.util.spec.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2285,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 55,
+        "share": 0.0241
+      }
+    },
+    {
+      "repo": "chenhg5/cc-connect",
+      "pullRequest": 2379,
+      "title": "fix(security): redact setup response credentials from logs",
+      "stars": 16518,
+      "language": "Go",
+      "before": "994f246244ac1276d23cd9a5592fe98e9b443386",
+      "mergeCommit": "addc64a8c1227707b6ca805b64464fce62ad05a7",
+      "changedSource": [
+        "cmd/cc-connect/feishu.go",
+        "cmd/cc-connect/weixin.go",
+        "core/setup.go",
+        "web/src/pages/Projects/PlatformSetupQR.tsx"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 698,
+      "fixmap": {
+        "hit": true,
+        "flagged": 85,
+        "share": 0.1218
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 96,
+        "share": 0.1375
+      }
+    },
+    {
+      "repo": "frappe/press",
+      "pullRequest": 8259,
+      "title": "fix(agent-job): Mask passwords in nested job step data (backport #8253)",
+      "stars": 592,
+      "language": "Python",
+      "before": "b04ab6df8b1ea4689e0f4ce071fe4596de8bf547",
+      "mergeCommit": "f8d38bf11896552bfe9075916021ecfb17253b23",
+      "changedSource": [
+        "press/press/doctype/agent_job/agent_job.py",
+        "press/press/doctype/agent_job/test_agent_job.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2629,
+      "fixmap": {
+        "hit": false,
+        "flagged": 41,
+        "share": 0.0156
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 99,
+        "share": 0.0377
+      }
+    },
+    {
+      "repo": "frappe/press",
+      "pullRequest": 8253,
+      "title": "fix(agent-job): Mask passwords in nested job step data",
+      "stars": 592,
+      "language": "Python",
+      "before": "9cfa61d2ad6c92fa2f86938b477ac52b59c0e789",
+      "mergeCommit": "7e508bfdac6d58e3761af9026029103223790c43",
+      "changedSource": [
+        "press/press/doctype/agent_job/agent_job.py",
+        "press/press/doctype/agent_job/test_agent_job.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2668,
+      "fixmap": {
+        "hit": false,
+        "flagged": 43,
+        "share": 0.0161
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 99,
+        "share": 0.0371
+      }
+    },
+    {
+      "repo": "dora-rs/dora",
+      "pullRequest": 4287,
+      "title": "fix(download): keep a source URL's credentials out of logs and errors",
+      "stars": 4112,
+      "language": "Rust",
+      "before": "33230f4089f6ef5154271ed78eb3b02c5fdc8f6e",
+      "mergeCommit": "9c2b2df000547a62402d73dd88d98f591b5d59e2",
+      "changedSource": [
+        "libraries/extensions/download/src/lib.rs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 648,
+      "fixmap": {
+        "hit": false,
+        "flagged": 1,
+        "share": 0.0015
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 29,
+        "share": 0.0448
+      }
+    },
+    {
+      "repo": "linuxfoundation/crowd.dev",
+      "pullRequest": 5427,
+      "title": "fix: stop logging kafka sasl credentials at queue startup",
+      "stars": 3377,
+      "language": "TypeScript",
+      "before": "8f025ec661212589ed76588b21b4acf923efc652",
+      "mergeCommit": "ac23377a56e7f3f7079d59dc38d970c9c601755a",
+      "changedSource": [
+        "services/libs/queue/src/factory.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 3770,
+      "fixmap": {
+        "hit": false,
+        "flagged": 71,
+        "share": 0.0188
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 275,
+        "share": 0.0729
+      }
+    },
+    {
+      "repo": "wuwentao/midea_ac_lan",
+      "pullRequest": 1255,
+      "title": "fix: redact cloud account/password in login logs and diagnostics export",
+      "stars": 1962,
+      "language": "Python",
+      "before": "fdff0c2a984ad373de9aa033fa4be6ea33d39ceb",
+      "mergeCommit": "5222a02b134cdf218abe772d6bc81c242750de96",
+      "changedSource": [
+        "custom_components/midea_ac_lan/config_flow.py",
+        "custom_components/midea_ac_lan/diagnostics.py",
+        "tests/test_config_flow.py",
+        "tests/test_diagnostics.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 84,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 3,
+        "share": 0.0357
+      }
+    },
+    {
+      "repo": "restic/restic",
+      "pullRequest": 22215,
+      "title": "Improve credentials redaction in debug log",
+      "stars": 37538,
+      "language": "Go",
+      "before": "d7b184f4ce568df4a2806eb021423bec7af47eeb",
+      "mergeCommit": "4ea95e8de3d600b98eac47450a1c13e6aeca7936",
+      "changedSource": [
+        "cmd/restic/main.go",
+        "internal/backend/rest/config.go",
+        "internal/debug/round_tripper.go",
+        "internal/debug/round_tripper_test.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 561,
+      "fixmap": {
+        "hit": false,
+        "flagged": 27,
+        "share": 0.0481
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 25,
+        "share": 0.0446
+      }
+    },
+    {
+      "repo": "codelibs/fess",
+      "pullRequest": 3882,
+      "title": "fix(auth): log an unresolvable password algorithm once at login",
+      "stars": 1158,
+      "language": "Java",
+      "before": "48839776cd94311112927c7acf8554e3985ffc29",
+      "mergeCommit": "4c7afb84b82250bd2bc8709e6f2fc30f4570dd4c",
+      "changedSource": [
+        "src/main/java/org/codelibs/fess/app/web/base/login/FessLoginAssist.java",
+        "src/test/java/org/codelibs/fess/app/web/base/login/FessLoginAssistTest.java"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2023,
+      "fixmap": {
+        "hit": true,
+        "flagged": 40,
+        "share": 0.0198
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 155,
+        "share": 0.0766
+      }
+    },
+    {
+      "repo": "laravel/framework",
+      "pullRequest": 62561,
+      "title": "[12.x] Clear stale password hash when logging in a passwordless user",
+      "stars": 35233,
+      "language": "PHP",
+      "before": "f187a59cee07079732062a41dc96aaef3ed29645",
+      "mergeCommit": "944b25eef0269266388ab887e4666aabd58a1db1",
+      "changedSource": [
+        "src/Illuminate/Auth/SessionGuard.php",
+        "tests/Auth/AuthGuardTest.php"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2834,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 21,
+        "share": 0.0074
+      }
+    },
+    {
+      "repo": "pymedphys/pymedphys",
+      "pullRequest": 2631,
+      "title": "fix(mosaiq): avoid exposing SA password in Docker argv",
+      "stars": 373,
+      "language": "Python",
+      "before": "91e41edaf30f65234f95ea426f6b3b398c37bfeb",
+      "mergeCommit": "36d1b1bd15e63f241aa9b72e18acebeddf5343b7",
+      "changedSource": [
+        "lib/pymedphys/_mosaiq/mock/server_from_bak.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1022,
+      "fixmap": {
+        "hit": false,
+        "flagged": 2,
+        "share": 0.002
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 8,
+        "share": 0.0078
+      }
+    },
+    {
+      "repo": "NightscoutFoundation/xDrip",
+      "pullRequest": 4857,
+      "title": "Security: verify TLS certificates for Share and stop logging credentials",
+      "stars": 1828,
+      "language": "Java",
+      "before": "ec032ac58d46260a915893fb4ed0ca8558f1c601",
+      "mergeCommit": "2460913a847f635661321bc0e3eca44c4d9dd490",
+      "changedSource": [
+        "app/src/main/java/com/eveningoutpost/dexdrip/sharemodels/ShareRest.java",
+        "app/src/test/java/com/eveningoutpost/dexdrip/sharemodels/ShareRestNullContentTypeTest.java",
+        "app/src/test/java/com/eveningoutpost/dexdrip/sharemodels/ShareRestTest.java"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1588,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 54,
+        "share": 0.034
+      }
+    },
+    {
+      "repo": "itsDNNS/docsight",
+      "pullRequest": 1197,
+      "title": "test: guard driver failure logs against URL credentials and query strings at the log formatter",
+      "stars": 300,
+      "language": "Python",
+      "before": "452a08478e2cffba96e63c3cf8861102d8e2cfde",
+      "mergeCommit": "d0d8dd8a4880c99b6c4d39ab7c00bf61c37705a6",
+      "changedSource": [
+        "tests/drivers/test_device_info_fallbacks.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 701,
+      "fixmap": {
+        "hit": false,
+        "flagged": 38,
+        "share": 0.0542
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 85,
+        "share": 0.1213
+      }
+    },
+    {
+      "repo": "pydantic/pydantic-ai",
+      "pullRequest": 14081,
+      "title": "Log only the origin of the `gh-aw` engine's base URL, so credentials in `PAI_BASE_URL` stay out of run logs",
+      "stars": 21438,
+      "language": "Python",
+      "before": "a7cd5e0155731175ad3f3ca29a75a5f89c98eeab",
+      "mergeCommit": "f443bcf9d69501e6a98c5715fda3069448d6be75",
+      "changedSource": [
+        "tests/harness/gh_aw/test_engine_definition.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2663,
+      "fixmap": {
+        "hit": false,
+        "flagged": 39,
+        "share": 0.0146
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 120,
+        "share": 0.0451
+      }
+    },
+    {
+      "repo": "tapdata/tapdata",
+      "pullRequest": 3624,
+      "title": "Mask the Oracle redo Reader PKCS#12 password in group transfers",
+      "stars": 663,
+      "language": "Java",
+      "before": "48e1715fef147b08f7362b4c1eb175fd91372108",
+      "mergeCommit": "9f5819bcc29d5f134befeaec74bbca92a854b1ab",
+      "changedSource": [
+        "manager/tm/src/main/java/com/tapdata/tm/group/handler/ResourceHandler.java",
+        "manager/tm/src/main/java/com/tapdata/tm/group/service/GroupInfoService.java",
+        "manager/tm/src/test/java/com/tapdata/tm/group/handler/ResourceHandlerExportMaskTest.java",
+        "manager/tm/src/test/java/com/tapdata/tm/group/handler/ResourceHandlerImportPreserveTest.java",
+        "manager/tm/src/test/java/com/tapdata/tm/group/service/GroupInfoServiceTest.java"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 4679,
+      "fixmap": {
+        "hit": false,
+        "flagged": 47,
+        "share": 0.01
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 84,
+        "share": 0.018
+      }
+    },
+    {
+      "repo": "meziantou/Meziantou.Framework",
+      "pullRequest": 5059,
+      "title": "WebPlatform: expose the date, time, color, password and file inputs in the accessibility tree",
+      "stars": 879,
+      "language": "C#",
+      "before": "4ba86dc452b70b2fe66f8b44e26b262938bcea91",
+      "mergeCommit": "6849e17452f1ac5f9a668a04683380643accf598",
+      "changedSource": [
+        "fuzz/Meziantou.AspNetCore.Testing.Fuzz/LocatorFuzzTargets.cs",
+        "src/Meziantou.Framework.WebPlatform/Html/Accessibility.Tree.cs",
+        "src/Meziantou.Framework.WebPlatform/Html/Accessibility.cs",
+        "tests/Meziantou.AspNetCore.Testing.Tests/LocatorTests.cs",
+        "tests/Meziantou.Framework.WebPlatform.Tests/Html/AccessibilityTests.cs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 12402,
+      "fixmap": {
+        "hit": false,
+        "flagged": 8,
+        "share": 0.0006
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 85,
+        "share": 0.0069
+      }
+    },
+    {
+      "repo": "huggingface/huggingface_hub",
+      "pullRequest": 5389,
+      "title": "[CLI] Add `hf auth revoke` to revoke leaked tokens",
+      "stars": 4087,
+      "language": "Python",
+      "before": "f08819078d7cd4a983a04c413ccc0e994fce6d15",
+      "mergeCommit": "ec35617a7558efabd0ed2e6e430f0ebe5dc94738",
+      "changedSource": [
+        "src/huggingface_hub/__init__.py",
+        "src/huggingface_hub/_login.py",
+        "src/huggingface_hub/cli/auth.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 286,
+      "fixmap": {
+        "hit": true,
+        "flagged": 10,
+        "share": 0.035
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 51,
+        "share": 0.1783
+      }
+    },
+    {
+      "repo": "scylladb/scylladb",
+      "pullRequest": 33194,
+      "title": "cql3: mask passwords in the group0 guard-conflict warning",
+      "stars": 15854,
+      "language": "C++",
+      "before": "fc76046b56a9db6c8bd2e1856df7003c44a4b256",
+      "mergeCommit": "68708486ef3d5098385ee357ae49a62146fdc5af",
+      "changedSource": [
+        "test/cluster/test_audit.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 928,
+      "fixmap": {
+        "hit": false,
+        "flagged": 25,
+        "share": 0.0269
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 110,
+        "share": 0.1185
+      }
+    },
+    {
+      "repo": "LibreChat-AI/LibreChat",
+      "pullRequest": 18445,
+      "title": "🦪 fix: Keep Model Discovery Credentials Out of Logs",
+      "stars": 47631,
+      "language": "TypeScript",
+      "before": "ba44abd947720e10a053a92799c129c0816d065d",
+      "mergeCommit": "220d108856475736f19bc985f876a1a1511be6fc",
+      "changedSource": [
+        "api/server/services/Config/loadConfigModels.spec.js",
+        "packages/api/src/endpoints/config/models.spec.ts",
+        "packages/api/src/endpoints/config/models.ts",
+        "packages/api/src/endpoints/models.spec.ts",
+        "packages/api/src/endpoints/models.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 7711,
+      "fixmap": {
+        "hit": true,
+        "flagged": 93,
+        "share": 0.0121
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 696,
+        "share": 0.0903
+      }
+    },
+    {
+      "repo": "PrefectHQ/prefect",
+      "pullRequest": 23969,
+      "title": "Strip credentials from repository URL in `GitRepository` clone debug log",
+      "stars": 24255,
+      "language": "Python",
+      "before": "73a37b22c25007e7b3ce63f4f678f2a378722d9b",
+      "mergeCommit": "517300170ce87e8664d1b497c1414b771f175764",
+      "changedSource": [
+        "src/prefect/runner/storage.py",
+        "tests/runner/test_storage.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 3703,
+      "fixmap": {
+        "hit": false,
+        "flagged": 54,
+        "share": 0.0146
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 136,
+        "share": 0.0367
+      }
+    },
+    {
+      "repo": "Hacker-Valley-Media/Interceptor",
+      "pullRequest": 343,
+      "title": "Mask credential-autocomplete fields, revealed password fields, and tree --native field text",
+      "stars": 654,
+      "language": "TypeScript",
+      "before": "257ee09f960458de0977bbcb11afec5ab158d7be",
+      "mergeCommit": "c4e8b1d11559c152e075b4012e15e11b4c5b31ab",
+      "changedSource": [
+        "extension/src/background/capabilities/meta.ts",
+        "extension/src/content.ts",
+        "extension/src/content/sensitive.test.ts",
+        "extension/src/content/sensitive.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 817,
+      "fixmap": {
+        "hit": false,
+        "flagged": 21,
+        "share": 0.0257
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 63,
+        "share": 0.0771
+      }
+    },
+    {
+      "repo": "garrytan/gbrain-evals",
+      "pullRequest": 487,
+      "title": "Mask every connection-URL password in recorded commands and logs",
+      "stars": 505,
+      "language": "TypeScript",
+      "before": "003bf2946a8d8ce793d1a0a2815874a5013e549e",
+      "mergeCommit": "10392881594aba6b0bb8f38713f582a09904a3e8",
+      "changedSource": [
+        "eval/runner/engine-bench/perf.ts",
+        "eval/runner/hermetic-env.ts",
+        "eval/runner/lifecycle/slice.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1320,
+      "fixmap": {
+        "hit": true,
+        "flagged": 50,
+        "share": 0.0379
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 211,
+        "share": 0.1598
+      }
+    },
+    {
+      "repo": "uyuni-project/uyuni",
+      "pullRequest": 12949,
+      "title": "Fix PXTSessions row leak on token-authenticated download requests(bsc#1290251)",
+      "stars": 606,
+      "language": "Java",
+      "before": "bcbbbd5cb027fe11d92ed05e2d9c440d27facd96",
+      "mergeCommit": "add08f0f824f705682e03d984c82e73758b7a144",
+      "changedSource": [
+        "java/core/src/main/java/com/redhat/rhn/frontend/servlets/PxtSessionDelegateImpl.java",
+        "java/core/src/test/java/com/redhat/rhn/frontend/servlets/PxtSessionDelegateImplTest.java"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 5716,
+      "fixmap": {
+        "hit": false,
+        "flagged": 115,
+        "share": 0.0201
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 219,
+        "share": 0.0383
+      }
+    },
+    {
+      "repo": "Pomerado/pomerado",
+      "pullRequest": 852,
+      "title": "Test that a password keeps no symbol remnant and a mask with letters counts as a value",
+      "stars": 1841,
+      "language": "TypeScript",
+      "before": "f664325570abd46861858fe85ec5a10a4925b85e",
+      "mergeCommit": "2ea98ba6d4ddec9dd5c143f66d0f71d69dc3da66",
+      "changedSource": [
+        "typescript/tests/browser/autofill-typing.spec.ts",
+        "typescript/tests/browser/card-fill-oopif.spec.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 618,
+      "fixmap": {
+        "hit": false,
+        "flagged": 10,
+        "share": 0.0162
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 36,
+        "share": 0.0583
+      }
+    },
+    {
+      "repo": "paperless-ngx/paperless-ngx",
+      "pullRequest": 14784,
+      "title": "Fix: use a constant password mask and consolidate the no-change check",
+      "stars": 48760,
+      "language": "Python",
+      "before": "c177c13acff1b9afb37e8babbbe2e84e0241488e",
+      "mergeCommit": "64bf7f84576644e08bad7c2969f0474167e8e0ee",
+      "changedSource": [
+        "src/paperless/serialisers.py",
+        "src/paperless/views.py",
+        "src/paperless_mail/serialisers.py",
+        "src/paperless_mail/views.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 866,
+      "fixmap": {
+        "hit": false,
+        "flagged": 6,
+        "share": 0.0069
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 38,
+        "share": 0.0439
+      }
+    },
+    {
+      "repo": "AlexWan/OsEngine",
+      "pullRequest": 2136,
+      "title": "Mask Public key in MCP param echoes, FullLog dumps and log-line masking (parity with Password)",
+      "stars": 1064,
+      "language": "C#",
+      "before": "42c515dbef0f31a90af1fabdabbaef50e9649fb0",
+      "mergeCommit": "b8d137a7dd7183e5cfc21276814f886913588dcf",
+      "changedSource": [
+        "project/OsEngine/MCP/McpMaster.cs",
+        "project/OsEngine/MCP/Modules/ServerInstanceApi.cs",
+        "project/Tests/McpTestStand/OsEngine.McpApi.TestStand/Tests/ServerInstanceTests.cs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1601,
+      "fixmap": {
+        "hit": false,
+        "flagged": 26,
+        "share": 0.0162
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 84,
+        "share": 0.0525
+      }
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "pullRequest": 155545,
+      "title": "fix(redact): mask passwords in DB URL query strings",
+      "stars": 266818,
+      "language": "Python",
+      "before": "d317fe46429ee8d92f7e8ba388649cd60c75452d",
+      "mergeCommit": "8c7d64a2954a3e4fffe4f18a615d48bae3169c93",
+      "changedSource": [
+        "agent/redact.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 17638,
+      "fixmap": {
+        "hit": false,
+        "flagged": 44,
+        "share": 0.0025
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 1751,
+        "share": 0.0993
+      }
+    },
+    {
+      "repo": "weaviate/weaviate-python-client",
+      "pullRequest": 2257,
+      "title": "Stop leaking an OIDC session on every client-credentials token refresh",
+      "stars": 230,
+      "language": "Python",
+      "before": "e89eca590f6e04ce2d82d5a50abc1217b99ed216",
+      "mergeCommit": "2ec127a3afcce49400df27d18dea3d04cea3e0d2",
+      "changedSource": [
+        "mock_tests/test_auth.py",
+        "weaviate/connect/v4.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 508,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 3,
+        "share": 0.0059
+      }
+    },
+    {
+      "repo": "can1357/oh-my-pi",
+      "pullRequest": 18983,
+      "title": "fix(browser): mask password values in Tern kit observations",
+      "stars": 40110,
+      "language": "TypeScript",
+      "before": "3d889fde7f0d9f40a50588bd235055c96a6cc305",
+      "mergeCommit": "8b2854e1aed7b7a8f68fd3e5f3808023a344f108",
+      "changedSource": [
+        "packages/coding-agent/src/tools/browser/query-handlers.ts",
+        "packages/coding-agent/src/tools/browser/tern/page-kit.ts",
+        "packages/coding-agent/test/tools/browser-role-ax.test.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 8295,
+      "fixmap": {
+        "hit": false,
+        "flagged": 95,
+        "share": 0.0115
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 533,
+        "share": 0.0643
+      }
+    },
+    {
+      "repo": "rush86999/atom",
+      "pullRequest": 853,
+      "title": "Expose password recovery from the default sign-in page",
+      "stars": 912,
+      "language": "Python",
+      "before": "b017742d6d64b421fae713b2048cb6c432ac8d46",
+      "mergeCommit": "6fa45b00401934fed3987ea99488a214c80cca28",
+      "changedSource": [
+        "frontend-nextjs/pages/login.tsx",
+        "frontend-nextjs/tests/pages/__tests__/login.test.tsx"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 8874,
+      "fixmap": {
+        "hit": false,
+        "flagged": 251,
+        "share": 0.0283
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 1301,
+        "share": 0.1466
+      }
+    },
+    {
+      "repo": "truffle-ai/dexto",
+      "pullRequest": 1186,
+      "title": "Mask connection URL passwords and write shared objects once in logs (DEXTO-2739)",
+      "stars": 661,
+      "language": "TypeScript",
+      "before": "4619707e389215c5d7c662811cecb9e500a539c2",
+      "mergeCommit": "3034ae70a92f209e9d3b4234a76b013aaa6be658",
+      "changedSource": [
+        "packages/core/src/logger/v2/dexto-logger.test.ts",
+        "packages/core/src/utils/redactor.test.ts",
+        "packages/core/src/utils/redactor.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1458,
+      "fixmap": {
+        "hit": true,
+        "flagged": 36,
+        "share": 0.0247
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 138,
+        "share": 0.0947
+      }
+    },
+    {
+      "repo": "AlexWan/OsEngine",
+      "pullRequest": 2030,
+      "title": "Fix: mask Password parameter values in server instance log output (MCP get_log and push)",
+      "stars": 1064,
+      "language": "C#",
+      "before": "13bdb5954f27037166ed0499b52b893185dc77eb",
+      "mergeCommit": "aa7e47ff825ee26ac4ee9f56ac86a5011165aef9",
+      "changedSource": [
+        "project/OsEngine/MCP/Modules/ServerInstanceApi.cs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1598,
+      "fixmap": {
+        "hit": false,
+        "flagged": 26,
+        "share": 0.0163
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 83,
+        "share": 0.0519
+      }
+    },
+    {
+      "repo": "nightly-labs/openbot",
+      "pullRequest": 5669,
+      "title": "Fill saved logins in text fields that the page masks as passwords",
+      "stars": 12299,
+      "language": "TypeScript",
+      "before": "08010ce1a5f050a75cab6c9c43e9d1622a4d2089",
+      "mergeCommit": "0e6e03beed791cbdfb19384ff2745aa91dea444a",
+      "changedSource": [
+        "scripts/browser-secret-smoke.ts",
+        "src/backend/browser-cdp.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 6740,
+      "fixmap": {
+        "hit": true,
+        "flagged": 122,
+        "share": 0.0181
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 398,
+        "share": 0.0591
+      }
+    },
+    {
+      "repo": "Dokploy/dokploy",
+      "pullRequest": 5924,
+      "title": "fix(security): registry password and deploy webhook token exposed to read-only roles",
+      "stars": 38773,
+      "language": "TypeScript",
+      "before": "968034f406fe7426e21cc272d88c480ffc11bf38",
+      "mergeCommit": "58eca7a43d8810c1f544e0a3e13ea27aa716dfae",
+      "changedSource": [
+        "apps/dokploy/server/api/routers/application.ts",
+        "apps/dokploy/server/api/routers/compose.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1132,
+      "fixmap": {
+        "hit": false,
+        "flagged": 21,
+        "share": 0.0186
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 71,
+        "share": 0.0627
+      }
+    },
+    {
+      "repo": "Dokploy/dokploy",
+      "pullRequest": 5923,
+      "title": "fix(security): deployment history exposes registry passwords from rollback snapshots",
+      "stars": 38773,
+      "language": "TypeScript",
+      "before": "58eca7a43d8810c1f544e0a3e13ea27aa716dfae",
+      "mergeCommit": "086538c2c8d162963cb6a81b269f06d2ff7136f0",
+      "changedSource": [
+        "apps/dokploy/server/api/routers/deployment.ts",
+        "packages/server/src/services/deployment.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1132,
+      "fixmap": {
+        "hit": false,
+        "flagged": 21,
+        "share": 0.0186
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 71,
+        "share": 0.0627
+      }
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "pullRequest": 149470,
+      "title": "JSON pages no longer get mangled by URL secret masking, and SMB share passwords are masked (salvage #121992, #125677)",
+      "stars": 266818,
+      "language": "Python",
+      "before": "560a5315b7f0746195c19891570dc7dbeee272e8",
+      "mergeCommit": "2658dbfb36e879cd99edd65cefdd88d675ddda44",
+      "changedSource": [
+        "agent/redact.py",
+        "tests/agent/test_redact.py",
+        "tests/agent/test_redact_leak_shapes.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 16576,
+      "fixmap": {
+        "hit": false,
+        "flagged": 38,
+        "share": 0.0023
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 1600,
+        "share": 0.0965
+      }
+    },
+    {
+      "repo": "apache/doris",
+      "pullRequest": 70120,
+      "title": "branch-4.2: [improvement](auth) Scope mysql.user rows to the caller and mask password columns #67444",
+      "stars": 16277,
+      "language": "Java",
+      "before": "afdf8bf31d4c6d1ba06dfcac54a454c0edb25ffb",
+      "mergeCommit": "4b9b7a51fa51038e910d4d2a2141d60d4fb409e1",
+      "changedSource": [
+        "fe/fe-core/src/main/java/org/apache/doris/mysql/privilege/Auth.java",
+        "fe/fe-core/src/main/java/org/apache/doris/service/FrontendServiceImpl.java",
+        "fe/fe-core/src/test/java/org/apache/doris/service/FrontendServiceImplTest.java"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 7729,
+      "fixmap": {
+        "hit": false,
+        "flagged": 54,
+        "share": 0.007
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 286,
+        "share": 0.037
+      }
+    },
+    {
+      "repo": "milind-soni/OpenMausBot",
+      "pullRequest": 4147,
+      "title": "fix(logins): mask a held password in its form-urlencoded spelling",
+      "stars": 28868,
+      "language": "TypeScript",
+      "before": "e34d06da821a4cb21b79125a191c113882ae3e55",
+      "mergeCommit": "ce320962d7489fef99f5928756f19c3ae7931d29",
+      "changedSource": [
+        "server/login-store.test.ts",
+        "server/login-store.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 5218,
+      "fixmap": {
+        "hit": false,
+        "flagged": 202,
+        "share": 0.0387
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 442,
+        "share": 0.0847
+      }
+    },
+    {
+      "repo": "symfony/symfony",
+      "pullRequest": 67761,
+      "title": "[Notifier][Translation] Do not expose the DSN in the exception thrown when its password is missing",
+      "stars": 31482,
+      "language": "PHP",
+      "before": "68995cf63ea6154c34116a47fd5628bd769702fe",
+      "mergeCommit": "8eb61ffa32dd3e04f91e74053dd690e6bcb36fbf",
+      "changedSource": [
+        "src/Symfony/Component/Notifier/Bridge/Mailjet/Tests/MailjetTransportFactoryTest.php",
+        "src/Symfony/Component/Notifier/Transport/AbstractTransportFactory.php",
+        "src/Symfony/Component/Translation/Provider/AbstractProviderFactory.php"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 10060,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 132,
+        "share": 0.0131
+      }
+    },
+    {
+      "repo": "gonka-ai/gonka",
+      "pullRequest": 1941,
+      "title": "fix(devshardctl): stop logging API key material",
+      "stars": 659,
+      "language": "Go",
+      "before": "4ecc41317705567dcb6048dee91e020b4768ac85",
+      "mergeCommit": "750c312bd28fc1ce06f422d32ba2c64aa2552fe5",
+      "changedSource": [
+        "devshard/cmd/devshardctl/gateway.go",
+        "devshard/cmd/devshardctl/gateway_test.go",
+        "devshard/cmd/devshardctl/main.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 2938,
+      "fixmap": {
+        "hit": true,
+        "flagged": 85,
+        "share": 0.0289
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 69,
+        "share": 0.0235
+      }
+    },
+    {
+      "repo": "lexmount/moli",
+      "pullRequest": 1083,
+      "title": "fix(dom): expose password inputs as textbox with a masked AX value",
+      "stars": 24603,
+      "language": "Rust",
+      "before": "8c3cc22e870d3594baf07eb8f4661c2e6bba501a",
+      "mergeCommit": "0a6a6e3fa09029d0f63d17f344e183e5ba93f459",
+      "changedSource": [
+        "moli-dom/src/accessibility/ax_properties.rs",
+        "moli-dom/src/accessibility/ax_roles.rs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 5439,
+      "fixmap": {
+        "hit": false,
+        "flagged": 6,
+        "share": 0.0011
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 46,
+        "share": 0.0085
+      }
+    },
+    {
+      "repo": "sonic-net/sonic-buildimage",
+      "pullRequest": 29673,
+      "title": "[build] Prevent image passwords from being exposed in build logs",
+      "stars": 1042,
+      "language": "C",
+      "before": "1924b3a3a00c476693f9c9994ff6367418121291",
+      "mergeCommit": "5b43ca7be3c624a3269ea65a9dff6fd11ce4cd86",
+      "changedSource": [
+        "check_install.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 3296,
+      "fixmap": {
+        "hit": false,
+        "flagged": 6,
+        "share": 0.0018
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 26,
+        "share": 0.0079
+      }
+    },
+    {
+      "repo": "pion/ice",
+      "pullRequest": 1000,
+      "title": "Expose ICE username fragment and password generators",
+      "stars": 632,
+      "language": "Go",
+      "before": "93d40d45a5613d9133553233020c2967167943a3",
+      "mergeCommit": "5757c11a75085e4da0f4fc9cd5c3c717810d63ac",
+      "changedSource": [
+        "gather.go",
+        "rand.go",
+        "rand_test.go"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 90,
+      "fixmap": {
+        "hit": false,
+        "flagged": 1,
+        "share": 0.0111
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 6,
+        "share": 0.0667
+      }
+    },
+    {
+      "repo": "risa-labs-inc/BossConsole",
+      "pullRequest": 897,
+      "title": "fix(logging): mask Supabase's current API key shapes",
+      "stars": 818,
+      "language": "Kotlin",
+      "before": "e92081439af8643d295e139480a89bb5da4a0fa8",
+      "mergeCommit": "6839126b8f29f8d2ac8f51b0b2392d75470d22b2",
+      "changedSource": [
+        "composeApp/src/commonMain/kotlin/ai/rever/boss/mcp/McpArgumentSanitizer.kt",
+        "plugin-platform/plugin-logging/src/desktopMain/kotlin/ai/rever/boss/plugin/logging/LogSanitizer.kt"
+      ],
+      "split": "held-out",
+      "status": "unavailable",
+      "reason": "no changed source file is a code file FixMap reads at the parent commit",
+      "codeFiles": 170,
+      "fixmap": {
+        "hit": false,
+        "flagged": 25,
+        "share": 0.1471
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 29,
+        "share": 0.1706
+      }
+    },
+    {
+      "repo": "NVIDIA-NeMo/labs-molt",
+      "pullRequest": 128,
+      "title": "fix(logging): keep the W&B API key out of the run config and driver log",
+      "stars": 1411,
+      "language": "Python",
+      "before": "61826a6f9bb2abc30eb32b55aa91d7ff23ec26a4",
+      "mergeCommit": "6c5e88e309674fe0c7be93037a6ffdf1c9555b48",
+      "changedSource": [
+        "molt/cli/train_rl_ray.py",
+        "molt/trainer/sft_trainer.py",
+        "molt/utils/logging_utils.py",
+        "tests/unit/test_logging_utils.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 96,
+      "fixmap": {
+        "hit": false,
+        "flagged": 0,
+        "share": 0
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 26,
+        "share": 0.2708
+      }
+    },
+    {
+      "repo": "home-assistant/core",
+      "pullRequest": 182280,
+      "title": "Redact the AirVisual API key in debug logging",
+      "stars": 92509,
+      "language": "Python",
+      "before": "02e719292dc96c217529e24e50fbbacb06bb547e",
+      "mergeCommit": "71c5b0e700b8af1972b0d45ff07a092530d29480",
+      "changedSource": [
+        "homeassistant/components/airvisual/__init__.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 17112,
+      "fixmap": {
+        "hit": true,
+        "flagged": 77,
+        "share": 0.0045
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 929,
+        "share": 0.0543
+      }
+    },
+    {
+      "repo": "cheaper-inference/OmniRoute",
+      "pullRequest": 13401,
+      "title": "fix(logging): mask *-api-key headers in request-log pipeline",
+      "stars": 91001,
+      "language": "TypeScript",
+      "before": "67cb0ac96bcf18b8b11cac207df306f3800621b6",
+      "mergeCommit": "8bad85f58e6a94006bcf4025d8dd344a608563b9",
+      "changedSource": [
+        "open-sse/utils/requestLogger.ts",
+        "src/lib/logPayloads.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 11058,
+      "fixmap": {
+        "hit": false,
+        "flagged": 208,
+        "share": 0.0188
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 877,
+        "share": 0.0793
+      }
+    },
+    {
+      "repo": "roflcoopter/viseron",
+      "pullRequest": 1534,
+      "title": "fix(auth): make sure hashed passwords are not exposed over the api",
+      "stars": 3740,
+      "language": "Python",
+      "before": "397fd68eb81dd852021ab04111051bb5edf8c6e4",
+      "mergeCommit": "2e6d8cde90b745235e9ab20608550cc8fb989af0",
+      "changedSource": [
+        "tests/components/webserver/api/v1/test_auth.py",
+        "tests/components/webserver/test_auth.py",
+        "viseron/components/webserver/api/v1/auth.py",
+        "viseron/components/webserver/auth.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 680,
+      "fixmap": {
+        "hit": true,
+        "flagged": 9,
+        "share": 0.0132
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 38,
+        "share": 0.0559
+      }
+    },
+    {
+      "repo": "better-auth/better-auth",
+      "pullRequest": 11147,
+      "title": "feat(haveibeenpwned): expose password compromise check",
+      "stars": 30921,
+      "language": "TypeScript",
+      "before": "74a7369179cc6ab9fc2a9f13a67b33e8c00aa9ac",
+      "mergeCommit": "a9d8c12d14b99a2df35ae2fba98ad4e4bc512ad5",
+      "changedSource": [
+        "packages/better-auth/src/plugins/haveibeenpwned/haveibeenpwned.test.ts",
+        "packages/better-auth/src/plugins/haveibeenpwned/index.ts"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 1421,
+      "fixmap": {
+        "hit": false,
+        "flagged": 61,
+        "share": 0.0429
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 144,
+        "share": 0.1013
+      }
+    },
+    {
+      "repo": "meziantou/Meziantou.Framework",
+      "pullRequest": 2514,
+      "title": "Stop exposing the password in Credential.ToString()",
+      "stars": 879,
+      "language": "C#",
+      "before": "fdb3855816eccdf14a6794e0411cb2a0acb0ace0",
+      "mergeCommit": "b96d25b4132e03309c3d412b33c67a0d51b17554",
+      "changedSource": [
+        "src/Meziantou.Framework.Win32.CredentialManager/Credential.cs",
+        "tests/Meziantou.Framework.Win32.CredentialManager.Tests/CredentialManagerTests.cs"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 3765,
+      "fixmap": {
+        "hit": true,
+        "flagged": 4,
+        "share": 0.0011
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 32,
+        "share": 0.0085
+      }
+    },
+    {
+      "repo": "Continuum-AI-Corp/OrcaRouter-Lite",
+      "pullRequest": 87,
+      "title": "fix(logging): stop writing API key and DB password to the log stream",
+      "stars": 3453,
+      "language": "Python",
+      "before": "ee06b297ed4d4fab67eb4dc8dcd84f94f603d9b0",
+      "mergeCommit": "0bf55a509ddada10086bd066512b2193cc8182a5",
+      "changedSource": [
+        "app/main.py",
+        "packages/db/engine.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 118,
+      "fixmap": {
+        "hit": true,
+        "flagged": 4,
+        "share": 0.0339
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 17,
+        "share": 0.1441
+      }
+    },
+    {
+      "repo": "morpheus65535/bazarr",
+      "pullRequest": 3541,
+      "title": "Update API key logging code to hide more varieties of API KEY",
+      "stars": 4455,
+      "language": "Python",
+      "before": "b0ca847771da1851dde94a838690da1af517c15f",
+      "mergeCommit": "15174eba074d48a12b3a2eecfa5b78d9e1de992b",
+      "changedSource": [
+        "bazarr/app/logger.py",
+        "tests/bazarr/test_logging_filters.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 4198,
+      "fixmap": {
+        "hit": true,
+        "flagged": 132,
+        "share": 0.0314
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 370,
+        "share": 0.0881
+      }
+    },
+    {
+      "repo": "leebaird/discover",
+      "pullRequest": 224,
+      "title": "Fix XSS and clear-text API key logging (code scanning alerts #2–#14)",
+      "stars": 3957,
+      "language": "Shell",
+      "before": "adda6ff01caa0ebc7527d4fecb5103fafcb27fe7",
+      "mergeCommit": "88e9eca6896517995dde27651aac987493076549",
+      "changedSource": [
+        "recon/discover-config.py",
+        "report/assets/javascript/inc-subdomains-filter.js"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 53,
+      "fixmap": {
+        "hit": true,
+        "flagged": 2,
+        "share": 0.0377
+      },
+      "baseline": {
+        "hit": true,
+        "flagged": 11,
+        "share": 0.2075
+      }
+    },
+    {
+      "repo": "PrefectHQ/prefect",
+      "pullRequest": 22552,
+      "title": "Redact API key from lazy logging args in ObfuscateApiKeyFilter",
+      "stars": 24255,
+      "language": "Python",
+      "before": "1144d63fd38a83d06527f353fddc4febc357c0ee",
+      "mergeCommit": "33756f80870884a073c5cf743a756903b912b068",
+      "changedSource": [
+        "src/prefect/logging/filters.py",
+        "tests/test_logging.py"
+      ],
+      "split": "held-out",
+      "status": "ok",
+      "codeFiles": 3553,
+      "fixmap": {
+        "hit": false,
+        "flagged": 53,
+        "share": 0.0149
+      },
+      "baseline": {
+        "hit": false,
+        "flagged": 124,
+        "share": 0.0349
+      }
+    }
+  ]
+}

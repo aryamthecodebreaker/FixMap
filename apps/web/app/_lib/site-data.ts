@@ -6,8 +6,11 @@ import savings from "../../../../benchmarks/external/savings-results.json";
 import adversarial from "../../../../benchmarks/adversarial/results.json";
 import polyglotBaseline from "../../../../benchmarks/polyglot-heldout-3/baseline-results.json";
 import polyglotDataset from "../../../../benchmarks/polyglot-heldout-3/dataset.json";
-// The current feature bench: bench 2 (fresh cases, PREREGISTRATION-2.md). Bench 1 stays recorded in results.json.
-import featureBench from "../../../../benchmarks/feature-bench/results-2.json";
+// The latest feature bench: bench 5 (fresh cohort polyglot-heldout-5, PREREGISTRATION-5.md), which records all four
+// measures. Earlier benches stay recorded in results.json, results-2.json and results-4.json.
+import featureBench from "../../../../benchmarks/feature-bench/results-5.json";
+import contractRetest from "../../../../benchmarks/feature-bench-3/contracts-3/results-all.json";
+import sensitiveHeldOut from "../../../../benchmarks/feature-bench-3/sensitive-data/results-held-out.json";
 import cli from "../../../../packages/cli/package.json";
 
 type EvaluationCase = {
@@ -106,6 +109,8 @@ export const siteStats = {
   },
   /** Pre-registered real-world feature bench, read from its recorded results. */
   featureBench: featureBench.summary,
+  contracts: contractRetest.summary,
+  sensitiveData: sensitiveHeldOut.summary.judged,
   version: cli.version,
   medianSeconds: (savings.performance.medianScanAndRankMs / 1000).toFixed(2),
   confidenceCalibration,

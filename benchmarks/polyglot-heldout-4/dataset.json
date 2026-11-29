@@ -1,0 +1,1591 @@
+{
+  "generatedAt": "2026-11-29",
+  "status": "held-out",
+  "taskTextRule": "Closing issue title plus the first 600 characters of its body.",
+  "selectionRule": "Per configured repository and language: the first of the 100 most recently updated merged pull requests that closes an issue with at least 80 body characters, is not docs-titled, changes no more than 20 files total, and modifies 1-3 non-test implementation files in that language. Every counted fixing source file must already exist at the base commit (added files are not counted, and a pull request that adds a source file in that language is not eligible). Candidates are walked in their configured order until 15 repositories per language yield a case; later candidates are not queried. The PR base commit and exact fixing source paths are frozen before FixMap is measured.",
+  "languages": [
+    "python",
+    "java",
+    "go",
+    "rust",
+    "ruby",
+    "php",
+    "dotnet"
+  ],
+  "cases": [
+    {
+      "slug": "usestrix/strix",
+      "language": "python",
+      "repo": "https://github.com/usestrix/strix.git",
+      "license": "Apache-2.0",
+      "sha": "6b7ae2ebe4d47037a927aade23265ff4e4f27e84",
+      "issue": 1191,
+      "pullRequest": 1647,
+      "task": "[BUG] TUI handshake times out (10s) on first \"go run\" when Go toolchain/module cache is cold\n\n**Describe the bug**\nOn an editable install running the TUI from source (`go run`), the very first launch fails with \"Timed out waiting for TUI protocol ready\". `_HANDSHAKE_TIMEOUT = 10.0` in strix/interface/tui/backend/server.py is too short when Go has to download its own toolchain plus ~20 module dependencies (bubbletea, lipgloss, etc.) before the TUI process can even start responding.\n\n**To Reproduce**\nSteps to reproduce the behavior:\n1. Have a `go` binary older than the version pinned in strix/interface/tui/go.mod, so `go run` triggers an automatic toolchain download (e.g. go1.24.0)\n2. En",
+      "expected": [
+        "strix/interface/tui/backend/server.py",
+        "strix/interface/tui/runtime.py",
+        "strix/interface/tui/sidecar.py"
+      ]
+    },
+    {
+      "slug": "mvanhorn/last30days-skill",
+      "language": "python",
+      "repo": "https://github.com/mvanhorn/last30days-skill.git",
+      "license": "MIT",
+      "sha": "51ac7cd71c35b1b8472956a3cf30714ded657bb8",
+      "issue": 1655,
+      "pullRequest": 1660,
+      "task": "Grok audit local fixture resets concurrent requests on macOS with default listen backlog\n\n### Observed behavior\n\nOn macOS arm64 / Python 3.13.18, the existing concurrent-request test for the local Grok audit fixture fails on unmodified main `3fd946546afddc2096ab955f3abb223ed59f52ce`:\n\n```text\nTestHigh136GrokAuditOidcAuthMode.test_fixture_records_concurrent_requests_thread_safely\nAssertionError: assert not [URLError(ConnectionResetError(54, 'Connection reset by peer')), ...]\n```\n\nThis is an offline test of the local fake xAI endpoint; no Grok account, API key, browser session, or real provider is involved. It also failed during the full baseline suite. The helper is used by `lib/gro",
+      "expected": [
+        "skills/last30days/scripts/lib/grok_audit.py"
+      ]
+    },
+    {
+      "slug": "hiyouga/LlamaFactory",
+      "language": "python",
+      "repo": "https://github.com/hiyouga/LlamaFactory.git",
+      "license": "Apache-2.0",
+      "sha": "b4e4d3fcb2a5a13ce6b9431d395e3939f84b8ec1",
+      "issue": 11007,
+      "pullRequest": 11009,
+      "task": "Official example configs fail with transformers v5: warmup_ratio is no longer a valid argument\n\n### Reproduction\n\nFresh install from main (commit b4e4d3f) with `pip install -e .` → resolves `transformers==5.17.0` (within the declared range `>=4.55.0,<=5.17.0`).\n\nRun `llamafactory-cli train examples/train_lora/qwen3_lora_sft.yaml`.\n\n### Error\n\n> ValueError: Some keys are not used by the HfArgumentParser: ['warmup_ratio']\n\n### Cause\n\ntransformers v5 renamed `warmup_ratio` to `warmup_steps` (huggingface/transformers#41326; a float in `(0, 1)` keeps the ratio semantics). The example configs were not updated. Affected files include `examples/train_lora/qwen3_lora_sft.yaml`, `examples/train_fu",
+      "expected": [
+        "src/llamafactory/hparams/parser.py"
+      ]
+    },
+    {
+      "slug": "openbq-org/OpenBB",
+      "language": "python",
+      "repo": "https://github.com/openbq-org/OpenBB.git",
+      "license": "NOASSERTION",
+      "sha": "e43353a82815ff9ba56ad1b7ad47c32729dcf314",
+      "issue": 7829,
+      "pullRequest": 7831,
+      "task": "[Bug] SEC provider: standard taxonomy label files on xbrl.sec.gov fail to download\n\n**Describe the bug**\n\nWhen `FinancialStatements` reads a filing's disclosures, openbb-sec 2.0.0 downloads the label linkbases of the SEC\nstandard taxonomies from xbrl.sec.gov. On a cold cache these downloads fail with 404, for two separate reasons.\n\n1. `Filing._adownload_file` in `openbb_sec/models/sec_filing.py` always sends `SEC_HEADERS`, and\n   `openbb_sec/utils/definitions.py` pins `\"Host\": \"www.sec.gov\"` in that dict. xbrl.sec.gov answers 404 to any\n   request that carries this Host value, so the dei labels never load although the file exists. The comment under\n   `SEC_HEADERS` already no",
+      "expected": [
+        "openbb_platform/providers/sec/openbb_sec/models/sec_filing.py",
+        "openbb_platform/providers/sec/openbb_sec/utils/xbrl_taxonomy_helper.py"
+      ]
+    },
+    {
+      "slug": "apache/superset",
+      "language": "python",
+      "repo": "https://github.com/apache/superset.git",
+      "license": "Apache-2.0",
+      "sha": "29d6477f6cfa51d2c0542064d557ea70f95b619d",
+      "issue": 46566,
+      "pullRequest": 46584,
+      "task": "MCP fails to start with FastMCP 4.2.6 because Authlib is missing\n\n### Bug description\n\nOn Superset `master` at `47ac273b` with Python 3.11 and FastMCP 4.2.6, the `superset` Docker build target can produce an image without Authlib. FastMCP 4.2.6 removed Authlib from its dependencies, while Superset still imports `authlib.jose` in `superset/mcp_service/jwt_verifier.py`. [FastMCP 4.2.6 release notes](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.6)\n\nTo reproduce, run this in the image with FastMCP 4.2.6:\n\n```bash\npython -c 'import superset.mcp_service.jwt_verifier'\n```\n\n**Expected behavior**\n\nThe import succeeds and Superset can register its MCP tools.",
+      "expected": [
+        "superset/mcp_service/__init__.py"
+      ]
+    },
+    {
+      "slug": "blader/humanizer",
+      "language": "python",
+      "repo": "https://github.com/blader/humanizer.git",
+      "license": "MIT",
+      "sha": "732e48abbe80850a74d0a1e2c4b9b6c926213161",
+      "issue": 340,
+      "pullRequest": 342,
+      "task": "validate-package.py: duplicated pattern section in SKILL.md passes validation (dict key collapse defeats the numbering check)\n\n## Summary\n\n`scripts/validate-package.py` collects the pattern headings from SKILL.md (and README.md) into a dict keyed by pattern number:\n\n```python\nskill_patterns = dict((int(number), name) for number, name in re.findall(r\"(?m)^### ([0-9]+)\\. (.+)$\", SKILL))\npattern_numbers = list(skill_patterns)\nif pattern_count == 0 or pattern_numbers != list(range(1, pattern_count + 1)):\n    raise SystemExit(...)\n```\n\nBecause the headings go into a dict keyed by number, a duplicated `### N.` heading overwrites the first occurrence instead of registering as an extra pattern. The numbering check only ever s",
+      "expected": [
+        "scripts/validate-package.py"
+      ]
+    },
+    {
+      "slug": "jingyaogong/minimind",
+      "language": "python",
+      "repo": "https://github.com/jingyaogong/minimind.git",
+      "license": "Apache-2.0",
+      "sha": "cc9629e5f464ef46ef9411bfac916364e0a6dff1",
+      "issue": 810,
+      "pullRequest": 950,
+      "task": "在训练PPO时遇到的问题\n\nhi大佬，今天在学习训练ppo的源码时，手动调用train_ppo.py里面的rep_penalty学习时发现好像对中文的重复惩罚系数计算不正常，想问下大佬是不是我的理解有偏差。以下是我的调用过程\n\n```python\ndef rep_penalty(text, n=3, cap=0.5):\n    toks = re.findall(r\"\\w+|[^\\w\\s]\", text.lower())\n    grams = [tuple(toks[i:i + n]) for i in range(len(toks) - n + 1)]\n    return min(cap, (len(grams) - len(set(grams))) * cap * 2 / len(grams)) if grams else 0.0\n```\n\n```python\nfrom transformers import AutoTokenizer\nimport re\n\ntokenizer = AutoTokenizer.from_pretrained(\"tokenizer_model\")\n\ntext = [\"你好你好你好你好你好\", \"hello hello hello hello\"]\n\ninput_ids = tokenizer(text).input_ids\n\nres = tokenizer.batch_d",
+      "expected": [
+        "trainer/train_agent.py",
+        "trainer/train_grpo.py",
+        "trainer/train_ppo.py"
+      ]
+    },
+    {
+      "slug": "NanmiCoder/MediaCrawler",
+      "language": "python",
+      "repo": "https://github.com/NanmiCoder/MediaCrawler.git",
+      "license": "NOASSERTION",
+      "sha": "071c8c0acaece3e82f2532cffb19faeddc9ec1c3",
+      "issue": 956,
+      "pullRequest": 957,
+      "task": "[BUG] B站评论爬取会遗漏置顶评论及其楼中楼回复\n\n## 🔍 问题检查清单  \n<!-- 请在提交issue前确认以下事项 -->  \n\n- [x] 我已经仔细阅读了项目使用过程中的[常见问题汇总](https://nanmicoder.github.io/MediaCrawler/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.html)\n- [x] 我已经搜索并查看了[已关闭的issues](https://github.com/NanmiCoder/MediaCrawler/issues?q=is%3Aissue+is%3Aclosed)\n- [x] 我确认这不是由于滑块验证码、Cookie过期、Cookie提取错误、平台风控等常见原因导致的问题\n\n## 🐛 问题描述  \n\n使用 B 站评论爬取功能时，普通一级评论及其楼中楼可以正常保存，但视频的置顶评论及置顶评论下面的楼中楼会被遗漏。\n\n原因是 B 站评论接口会将置顶评论放在响应的 `top` 字段中，而当前 `BilibiliClient.get_video_all_comments()` 只读取：\n\n```python\ncomment_list: List[Dict] = comments_res.get(\"replies\", [])\n```\n\n没有处理 `comments_res[\"top\"]`，因此置顶评论不会进入保存回调，也不会根据其 ",
+      "expected": [
+        "media_platform/bilibili/client.py"
+      ]
+    },
+    {
+      "slug": "binary-husky/gpt_academic",
+      "language": "python",
+      "repo": "https://github.com/binary-husky/gpt_academic.git",
+      "license": "GPL-3.0",
+      "sha": "cf7c81170c8660cc00357bea4ff91707eae23090",
+      "issue": 2137,
+      "pullRequest": 2139,
+      "task": "[Bug]: SyntaxError: f-string expression part cannot include a backslash\n\n### Installation Method | 安装方法与平台\n\nPip Install (I used latest requirements.txt)\n\n### Version | 版本\n\nLatest | 最新版\n\n### OS | 操作系统\n\nMac\n\n### Describe the bug | 简述\n\n在今天git pull，更新版本后，无法打开main.py. 提示错误为SyntaxError: f-string expression part cannot include a backslash\n\n### Screen Shot | 有帮助的截图\n\n<img width=\"948\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/26b78b30-3876-483d-a27c-77e57c899b3f\" />\n\n### Terminal Traceback & Material to Help Reproduce Bugs | 终端traceback（如有） + 帮助我们复现的测试材料样本（如有）\n\n_No response_",
+      "expected": [
+        "request_llms/oai_std_model_template.py"
+      ]
+    },
+    {
+      "slug": "ansible/ansible",
+      "language": "python",
+      "repo": "https://github.com/ansible/ansible.git",
+      "license": "GPL-3.0",
+      "sha": "cae4f90b21bc40c88a00e712d28531ab0261f759",
+      "issue": 24862,
+      "pullRequest": 84482,
+      "task": "User module creates home directory for existing user with incorrect SELinux types and permissions.\n\n_From @chriskarel on November 3, 2016 19:21_\r\n\r\n<!--- Verify first that your issue/request is not already reported in GitHub -->\r\n\r\n##### ISSUE TYPE\r\n<!--- Pick one below and delete the rest: -->\r\n - Bug Report\r\n\r\n\r\n##### COMPONENT NAME\r\nUser module\r\n\r\n##### ANSIBLE VERSION\r\n<!--- Paste verbatim output from “ansible --version” between quotes below -->\r\n```\r\n# ansible --version\r\nansible 2.3.0.0\r\n  config file = /etc/ansible/ansible.cfg\r\n  configured module search path = Default w/o overrides\r\n  python version = 2.7.13 (default, May 10 2017, 20:04:28) [GCC 6.3.1 20161221 (Red Hat 6.3.1-1)]\r\n```\r",
+      "expected": [
+        "lib/ansible/modules/user.py"
+      ]
+    },
+    {
+      "slug": "docling-project/docling",
+      "language": "python",
+      "repo": "https://github.com/docling-project/docling.git",
+      "license": "MIT",
+      "sha": "0f3564c772e006c73417f61658a2d41c8352224d",
+      "issue": 5237,
+      "pullRequest": 5531,
+      "task": "Since 2.143.1 (#5022), PDF tables lose their cell text with PyPdfiumDocumentBackend + OCR: native words are replaced by OCR lines in table tokens\n\n## Bug\n\nWith the pypdfium2 backend and OCR on, some born-digital PDF tables lose their text from docling 2.143.1 on. Cells come out empty or hold OCR noise, and the tables collapse (23×3 → 1×1, 20×1 → 4×1). The same pages with docling 2.143.0 are correct. This is still present in 2.148.0.\n\n## Steps to reproduce\n\n1. Get the public NIST Cybersecurity Framework 2.0 PDF: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf (sha256 `3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c`).\n2. Keep only **pages 4 and 20**: the table of contents and \"Table 1. CSF 2.0 Core Function and Ca",
+      "expected": [
+        "docling/models/stages/table_structure/table_structure_model.py"
+      ]
+    },
+    {
+      "slug": "mem0ai/mem0",
+      "language": "python",
+      "repo": "https://github.com/mem0ai/mem0.git",
+      "license": "Apache-2.0",
+      "sha": "f1791daa86d469249c9b002f62644d58a1eb96a0",
+      "issue": 6085,
+      "pullRequest": 7939,
+      "task": "OSS default config silently breaks add(): model=None resolves to gpt-5-mini, which rejects the default temperature=0.1\n\n### Environment\n\n- mem0ai: 2.0.11 (OSS, `from mem0 import Memory`)\n- Python: 3.12.6\n- OS: Windows 10 (also expected on any platform — the failure is API-side)\n\n### Description\n\nThe default OSS configuration is internally inconsistent, and the result is that **every `add()` fails LLM extraction and silently stores nothing**:\n\n1. `OpenAIConfig()` defaults to `model=None`, `temperature=0.1`, `is_reasoning_model=None`.\n2. `model=None` resolves to **`gpt-5-mini`** inside `mem0/llms/openai.py`.\n3. `gpt-5-mini` is a reasoning model that rejects any non-default temperature, so the OpenAI API returns:\n",
+      "expected": [
+        "mem0/llms/base.py"
+      ]
+    },
+    {
+      "slug": "HKUDS/CLI-Anything",
+      "language": "python",
+      "repo": "https://github.com/HKUDS/CLI-Anything.git",
+      "license": "Apache-2.0",
+      "sha": "39634a640cf20bc603b4faae4d31069c44821a9a",
+      "issue": 418,
+      "pullRequest": 419,
+      "task": "[Bug]: cli-hub crashes on Chinese Windows (GBK console) printing ✓/✗ (UnicodeEncodeError)\n\n## 现象\n\n在中文 Windows（控制台代码页 cp936 / GBK）下，`cli-hub` 的安装类命令在输出成功/失败标记时直接崩溃：\n\n```\ncli-hub install obsidian-agent-cli\n...\nUnicodeEncodeError: 'gbk' codec can't encode character '\\u2713' in position 0: illegal multibyte sequence\n```\n\n`cli.py` 中多处 `click.secho(f\"✓ {msg}\", ...)` / `✗`（如 L119/L137/L152/L438）在 stdout 为管道（非交互）时，Python 按 locale 编码（GBK）输出，`✓`(U+2713) 无法编码即抛异常，命令安装已完成但进程以崩溃结束，后续脚本/Agent 无法解析结果。\n\n## 复现\n\n- 环境：Windows + 中文区域（cp936），任何把 stdout 重定向/管道化的场景（如从脚本调用、CI、Agent 捕获输出）\n- 命令：`cli-hub install <任意 registry 中的 CLI>`（安装成功后打印 `✓` 时崩溃）\n- 或最小复现：`python -c \"import sys,io; sys.stdout=io.TextIOWrap",
+      "expected": [
+        "cli-hub/cli_hub/cli.py"
+      ]
+    },
+    {
+      "slug": "virattt/ai-hedge-fund",
+      "language": "python",
+      "repo": "https://github.com/virattt/ai-hedge-fund.git",
+      "license": "MIT",
+      "sha": "876801b29592bef49b631e44640509684988bb25",
+      "issue": 601,
+      "pullRequest": 602,
+      "task": "Seems not working with Deepseek V4\n\n**Describe the bug**\nIt was working well with Deepseek - v3 API. But with the latest V4, it always shows \"No trading decisions available\".\n\nNOTE:\nThe LLM model was selected as DeepSeek V3 in the menu since there is no V4 option. But it actually used V4 in API calls as shown in Deepseek Usage webpage.\n",
+      "expected": [
+        "src/utils/llm.py"
+      ]
+    },
+    {
+      "slug": "bilibili/GPT-SoVITS",
+      "language": "python",
+      "repo": "https://github.com/bilibili/GPT-SoVITS.git",
+      "license": "MIT",
+      "sha": "08d627c3338173c3229286d8787060d6559fe0f8",
+      "issue": 2777,
+      "pullRequest": 2782,
+      "task": "[Suggestion] Upgrade funasr to 1.3.3 for faster ASR + more languages\n\nCurrently `requirements.txt` pins `funasr==1.0.27`. The latest version (1.3.3) brings significant improvements:\n\n**Speed:**\n- SenseVoice: 170x realtime on GPU (vs ~50x in 1.0.x)\n- Paraformer: 120x realtime\n\n**New models:**\n- Fun-ASR-Nano: 31 languages including Chinese dialects (Cantonese, Sichuan, etc.)\n- SenseVoice: emotion detection + audio event classification\n\n**Bug fixes:**\n- Hub parameter propagation for HuggingFace users\n- Better error messages\n\n**New features:**\n- `funasr-server` CLI: OpenAI-compatible API server\n- MCP Server for AI assistants\n\nUpgrade: `pip install funasr>=1.3.3`\n\nNo",
+      "expected": [
+        "tools/asr/config.py",
+        "tools/asr/funasr_asr.py"
+      ]
+    },
+    {
+      "slug": "libgdx/libgdx",
+      "language": "java",
+      "repo": "https://github.com/libgdx/libgdx.git",
+      "license": "Apache-2.0",
+      "sha": "84c2497ac88c3f7008f86796da085c6e9ee6c2de",
+      "issue": 7846,
+      "pullRequest": 7872,
+      "task": "setAnisotropicFilter doesn't work on GWT\n\n### Describe the bug\n\nI don't think this works in WebGL:\n\nhttps://github.com/libgdx/libgdx/blob/81cdb92811403f148daff195bff1da896877824c/gdx/src/com/badlogic/gdx/graphics/GLTexture.java#L198-L210\n\nhttps://github.com/libgdx/libgdx/blob/81cdb92811403f148daff195bff1da896877824c/gdx/src/com/badlogic/gdx/graphics/GLTexture.java#L217-L228\n\nSo for my project, I had AI write this workaround:\n\n```java\npublic static void setAnisotropicFilter(Texture texture, float level) {\n  if (Gdx.app.getType() == Application.ApplicationType.WebGL) {\n    boolean supported = Gdx.graphics.supportsExtension(\"EXT_texture_",
+      "expected": [
+        "backends/gdx-backends-gwt/src/com/badlogic/gdx/backends/gwt/GwtGL20.java",
+        "gdx/src/com/badlogic/gdx/graphics/GLTexture.java"
+      ]
+    },
+    {
+      "slug": "JakeWharton/butterknife",
+      "language": "java",
+      "repo": "https://github.com/JakeWharton/butterknife.git",
+      "license": "Apache-2.0",
+      "sha": "e82a9065e0fab8beecb5e0179057b82c5f2dfb30",
+      "issue": 1619,
+      "pullRequest": 1620,
+      "task": "All methods annotated with @OnClick may not work\n\nToday i found all click methods annotated with `@OnClick` are not working in my code.\r\n\r\nAfter debugging, i found something wrong with `DebouncingOnClickListener`, \r\nthe static field `enabled` always stays in `false`.\r\n\r\n```\r\npublic abstract class DebouncingOnClickListener implements View.OnClickListener {\r\n  static boolean enabled = true;\r\n\r\n  private static final Runnable ENABLE_AGAIN = () -> enabled = true;\r\n\r\n  @Override public final void onClick(View v) {\r\n    if (enabled) {\r\n      enabled = false;\r\n      //we can NOT guarantee that ENABLE_AGAIN will be executed.\r\n      v.post(ENABLE_AGAI",
+      "expected": [
+        "butterknife-runtime/src/main/java/butterknife/internal/DebouncingOnClickListener.java"
+      ]
+    },
+    {
+      "slug": "apache/skywalking",
+      "language": "java",
+      "repo": "https://github.com/apache/skywalking.git",
+      "license": "Apache-2.0",
+      "sha": "cfc525cce8cb5bb5595762d4d54eca2e7379f3c9",
+      "issue": 14239,
+      "pullRequest": 14242,
+      "task": "[Bug] JDBC trace profiling query fails with SQL syntax error when the segment list is empty\n\n### Search before asking\n\n- [x] I had searched in the [issues](https://github.com/apache/skywalking/issues?q=is%3Aissue) and found no similar issues.\n\n\n### Apache SkyWalking Component\n\nOAP server (apache/skywalking)\n\n### What happened\n\nOpening trace profiling results for a task with no collected calls fails with a MariaDB SQL syntax error at GraphQL /segmentList. Locally, the failure occurs when there are no collected calls.\n\nEnvironment\n- OAP image: apache/skywalking-oap-server:11.1.0\n- Horizon image: ghcr.io/apache/skywalking-horizon-ui:1.1.0\n- Storage: MariaDB, SW_STORAGE=mysql\n- MySQL Conn",
+      "expected": [
+        "oap-server/server-storage-plugin/storage-jdbc-hikaricp-plugin/src/main/java/org/apache/skywalking/oap/server/storage/plugin/jdbc/common/dao/JDBCTraceQueryDAO.java"
+      ]
+    },
+    {
+      "slug": "greenrobot/EventBus",
+      "language": "java",
+      "repo": "https://github.com/greenrobot/EventBus.git",
+      "license": "Apache-2.0",
+      "sha": "f588193f2d4410c90e148fa7fe8f2767c0993023",
+      "issue": 685,
+      "pullRequest": 686,
+      "task": "Missing rule in consumer proguard rule file\n\nThe following should be added to the consumer proguard rule file\r\n\r\n```\r\n-keepclassmembers class org.greenrobot.eventbus.util.ThrowableFailureEvent {\r\n    <init>(java.lang.Throwable);\r\n}\r\n```\r\n\r\nThe current rule set only have `keepclassmembers` for subclasses of `ThrowableFailureEvent`, not for `ThrowableFailureEvent` class itself\r\n\r\nThis problem is not exactly new. Before version 3.3.0 we were supposed to add the rules to our project proguard rule file ourself as advised by EventBus `README` which also forgot the rule for `ThrowableFailureEvent` class. One user reported the issue here\r\n\r\nhttp",
+      "expected": [
+        "EventBus/src/org/greenrobot/eventbus/util/AsyncExecutor.java",
+        "EventBus/src/org/greenrobot/eventbus/util/ThrowableFailureEvent.java"
+      ]
+    },
+    {
+      "slug": "Netflix/Hystrix",
+      "language": "java",
+      "repo": "https://github.com/Netflix/Hystrix.git",
+      "license": "NOASSERTION",
+      "sha": "ea14be2464de0ce59e05ee740308eb1fc0187738",
+      "issue": 1603,
+      "pullRequest": 1605,
+      "task": "java.lang.RuntimeException: unsubscribed before executing run() with request caching enabled\n\nAfter upgrading from Hystrix 1.4.x to 1.5.10, we started seeing [this exception](https://github.com/Netflix/Hystrix/blob/fdfb8f970cc42bf29ac8a7438bf40734911e45d5/hystrix-core/src/main/java/com/netflix/hystrix/AbstractCommand.java#L686) from AbstractCommand being logged to our service's output.\r\n\r\nThis happens when request caching is enabled and the value is retrieved from the cache.  Seemingly it doesn't affect the outcome of the command result and the correct value is returned by `command.queue`.\r\n\r\nThis seems to be highly timing dependent.  From the investigation I've done so far, I've narro",
+      "expected": [
+        "hystrix-core/src/main/java/com/netflix/hystrix/AbstractCommand.java"
+      ]
+    },
+    {
+      "slug": "redisson/redisson",
+      "language": "java",
+      "repo": "https://github.com/redisson/redisson.git",
+      "license": "Apache-2.0",
+      "sha": "43ead684d99802ab0069deb04203740543ea59bd",
+      "issue": 6636,
+      "pullRequest": 7448,
+      "task": "upgraded to org.redisson : redisson-spring-data-33 3.46.0, but now facing issue while registering the Listeners\n\n### Redis version\n\n7.0.15\n\n### Redisson version\n\nredisson-spring-data-33 : 3.46.0\n\n### Redisson configuration\n\nHi, \nThis is a follow up ticket I am raising on the previous issue ->https://github.com/redisson/redisson/issues/6573\nWe are from Cisco, and we have our services running in the prod with some customers. As informed, our use case is we used to register the listeners  in  in-replica mode in both of our services nodes to ensure the replication on other side during the failover from one node to another is quick and seamless. Now it looks like, we have to redesign our flow because of the R",
+      "expected": [
+        "redisson/src/main/java/org/redisson/RedissonMapCache.java"
+      ]
+    },
+    {
+      "slug": "EnterpriseQualityCoding/FizzBuzzEnterpriseEdition",
+      "language": "java",
+      "repo": "https://github.com/EnterpriseQualityCoding/FizzBuzzEnterpriseEdition.git",
+      "license": "NOASSERTION",
+      "sha": "a26369b6d817cdeba0bf858247f02d1586166dfd",
+      "issue": 166,
+      "pullRequest": 168,
+      "task": "White space at end of Lines\n\nThere is a line ending in whitespace in the file src/main/java/com/seriouscompany/business/java/fizzbuzz/packagenamingpackage/impl/printers/IntegerIntegerPrinter.java\n\nhttps://github.com/EnterpriseQualityCoding/FizzBuzzEnterpriseEdition/blob/master/src/main/java/com/seriouscompany/business/java/fizzbuzz/packagenamingpackage/impl/printers/IntegerIntegerPrinter.java#L24\n\nAnd there is a line ending in whitespace in the file src/main/java/com/seriouscompany/business/java/fizzbuzz/packagenamingpackage/impl/strategies/SingleStepOutputGenerationStrategy.java\n\nhttps://github.com/EnterpriseQualityCodin",
+      "expected": [
+        "src/main/java/com/seriouscompany/business/java/fizzbuzz/packagenamingpackage/impl/printers/IntegerIntegerPrinter.java",
+        "src/main/java/com/seriouscompany/business/java/fizzbuzz/packagenamingpackage/impl/strategies/SingleStepOutputGenerationStrategy.java"
+      ]
+    },
+    {
+      "slug": "alibaba/Sentinel",
+      "language": "java",
+      "repo": "https://github.com/alibaba/Sentinel.git",
+      "license": "Apache-2.0",
+      "sha": "d4a5b45465e2ed1ffabf79a4c8e80c5c8c1b4294",
+      "issue": 1066,
+      "pullRequest": 1068,
+      "task": "Tracer should trace exception to DefaultNode\n\n<!-- Here is for bug reports and feature requests ONLY! \r\n\r\nIf you're looking for help, please check our mail list and the Gitter room.\r\n\r\nPlease try to use English to describe your issue, or at least provide a snippet of English translation.\r\n-->\r\n\r\n## Issue Description\r\n\r\nbug report\r\n\r\n### Describe what happened (or what feature you want)\r\nTracer only trace exception to ClusterNode\r\n\r\n### Describe what you expected to happen\r\nTracer should trace exception to both DefaultNode and ClusterNode\r\n\r\n### How to reproduce it (as minimally and precisely as possible)\r\n\r\n```com.alibaba.csp.sentinel.Tra",
+      "expected": [
+        "sentinel-core/src/main/java/com/alibaba/csp/sentinel/Tracer.java",
+        "sentinel-core/src/main/java/com/alibaba/csp/sentinel/node/ClusterNode.java",
+        "sentinel-core/src/main/java/com/alibaba/csp/sentinel/node/DefaultNode.java"
+      ]
+    },
+    {
+      "slug": "apache/rocketmq",
+      "language": "java",
+      "repo": "https://github.com/apache/rocketmq.git",
+      "license": "Apache-2.0",
+      "sha": "4b7aafa67b1351a8ff8192fc2971f0b59177cc93",
+      "issue": 11634,
+      "pullRequest": 11635,
+      "task": "[Bug] SkipAccumulationSubCommand drops clusterName in CONSUMER_NOT_ONLINE fallback\n\n### Before Creating the Bug Report\n\n- [x] I found a bug, not just asking a question, which should be created in [GitHub Discussions](https://github.com/apache/rocketmq/discussions).\n- [x] I have searched the [GitHub Issues](https://github.com/apache/rocketmq/issues) and [GitHub Discussions](https://github.com/apache/rocketmq/discussions) of this repository and believe that this is not a duplicate.\n- [x] I have confirmed that this bug belongs to the current repository, not other repositories of RocketMQ.\n\n### Runtime platform environment\n\nOS: Windows 11 (platform-independent logic bug in `rocke",
+      "expected": [
+        "tools/src/main/java/org/apache/rocketmq/tools/command/offset/SkipAccumulationSubCommand.java"
+      ]
+    },
+    {
+      "slug": "elunez/eladmin",
+      "language": "java",
+      "repo": "https://github.com/elunez/eladmin.git",
+      "license": "Apache-2.0",
+      "sha": "55fbf705956949697dbd68bf9003776609d3d029",
+      "issue": 912,
+      "pullRequest": 920,
+      "task": "[Security] JWT userId 未与 Redis 在线会话绑定，导致跨用户身份混淆与条件性垂直越权\n\n# [Security] JWT `userId` 未与 Redis 在线会话绑定，导致跨用户身份混淆与条件性垂直越权\n\n您好，我们在最新版 `master` 分支上独立复现了一个与密码重置问题不同的 JWT 身份绑定缺陷。\n\n该问题不是 #902 / #910 所报告的“低权限用户重置任意用户密码”问题，而是：应用使用 Redis 验证 `sub + uid` 对应的在线会话是否存在，但后续业务逻辑直接信任 JWT 中可被重新签名修改的 `userId`。因此，攻击者可以保留自己合法会话的 `sub` 和 `uid`，仅修改 `userId`，使不同安全边界使用不同的用户身份。\n\n## 测试版本\n\n- Repository: https://github.com/elunez/eladmin\n- Branch: `master`\n- Tested commit: `55fbf705956949697dbd68bf9003776609d3d029`\n- Tested date: 2026-08-04\n- 测试使用本地隔离部署，未修改应用源代码。\n\n## 根因\n\n### 1. JWT 签名密钥公开且固定\n\n`application-dev.yml` 和 `application-prod.yml` 中都包含固定的 Base64 JWT 密钥，密钥随公开源代码可获得：\n\n- https",
+      "expected": [
+        "eladmin-system/src/main/java/me/zhengjie/modules/security/security/TokenFilter.java",
+        "eladmin-system/src/main/java/me/zhengjie/modules/security/security/TokenProvider.java"
+      ]
+    },
+    {
+      "slug": "apache/shardingsphere",
+      "language": "java",
+      "repo": "https://github.com/apache/shardingsphere.git",
+      "license": "Apache-2.0",
+      "sha": "ba932f9a016647f4aedb8fd925af756be4c50fba",
+      "issue": 39765,
+      "pullRequest": 40097,
+      "task": "Agent OpenTelemetry loses execute spans when JDBC callbacks overlap\n\n## Bug Report\n\n### Which version of ShardingSphere did you use?\n\nCurrent `master`, commit `bd48f5204c8bbfcb87f7e52fd8d39f8457946520` (`5.5.4-SNAPSHOT`). The deterministic regression uses OpenTelemetry SDK 1.58.0 and Java 17.0.15.\n\n### Which project did you use? ShardingSphere-JDBC or ShardingSphere-Proxy?\n\nThe ShardingSphere Agent OpenTelemetry plugin's JDBC executor callback advice. I investigated this while checking physical SQL execution visibility for a ShardingSphere-JDBC routing-contract project. The current-master reproduction is an advice-level unit test with mocked JDBC metadata; it d",
+      "expected": [
+        "agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/OpenTelemetryTracingPluginLifecycleService.java",
+        "agent/plugins/tracing/type/opentelemetry/src/main/java/org/apache/shardingsphere/agent/plugin/tracing/opentelemetry/advice/OpenTelemetryJDBCExecutorCallbackAdvice.java"
+      ]
+    },
+    {
+      "slug": "mybatis/mybatis-3",
+      "language": "java",
+      "repo": "https://github.com/mybatis/mybatis-3.git",
+      "license": "Apache-2.0",
+      "sha": "06ca88dfc7ed16a36da3f1ec12283479e17d8fb8",
+      "issue": 3925,
+      "pullRequest": 3944,
+      "task": "Regression in 3.6.0: XML resultMaps do not properly convert javaType in TypeHandler\n\n### About the Bug...\n\n- [x] I have checked that this issue has not already been reported.\n\n- [x] I have confirmed this bug exists on the [latest version](https://github.com/mybatis/mybatis-3/releases/latest) of MyBatis.\n\n- [x] I have confirmed this bug reproduces without 3rd party extensions (e.g. mybatis-plus).\n\n\n### Database Version\n\nN/A\n\n### JDBC Driver Version\n\nN/A\n\n### Issue Description\n\nI have a very simple result map illustrating this issue:\n\n```xml\n    <resultMap type=\"java.util.HashMap\" id=\"foo\">\n        <result property=\"bar\" column=\"Bar\" javaType=\"boolean\"/>\n    </resultMap>\n```\n\nOn",
+      "expected": [
+        "src/main/java/org/apache/ibatis/executor/resultset/DefaultResultSetHandler.java"
+      ]
+    },
+    {
+      "slug": "ReactiveX/RxAndroid",
+      "language": "java",
+      "repo": "https://github.com/ReactiveX/RxAndroid.git",
+      "license": "Apache-2.0",
+      "sha": "22638e19cd817d6ad18f7dd60f50b1a73b574cf0",
+      "issue": 594,
+      "pullRequest": 595,
+      "task": "RxAndroid 3.0.1 NPE in JVM unit tests\n\nSetup: JVM based unit tests with `RxAndroidPlugins.setMainThreadSchedulerHandler { TestScheduler() }`. Code under test containing e.g. `observeOn(AndroidSchedulers.mainThread())`.\r\n\r\nWorking fine on RxAndroid 3.0.0.\r\n\r\nUpdating to RxAndroid 3.0.1 failing with NPE:\r\n\r\n```\r\njava.lang.ExceptionInInitializerError\r\n\tat io.reactivex.rxjava3.android.schedulers.AndroidSchedulers.lambda$static$0(AndroidSchedulers.java:33)\r\n\tat io.reactivex.rxjava3.android.plugins.RxAndroidPlugins.callRequireNonNull(RxAndroidPlugins.java:85)\r\n\tat io.reactivex.rxjava3.android.plugins.RxAndroidPlugins.initMainThreadSchedu",
+      "expected": [
+        "rxandroid/src/main/java/io/reactivex/rxjava3/android/schedulers/AndroidSchedulers.java"
+      ]
+    },
+    {
+      "slug": "dromara/Sa-Token",
+      "language": "java",
+      "repo": "https://github.com/dromara/Sa-Token.git",
+      "license": "Apache-2.0",
+      "sha": "6c0d856cb8f9b5c775dca2694d5f64983c9d08f9",
+      "issue": 655,
+      "pullRequest": 656,
+      "task": "Cookie模式登录 SaLoginModel 的 timeout 超出 2147483647 后，整数溢出会导致 Cookie 被错误地设为 会话期Cookie\n\n### 使用版本:\r\n\r\nv1.38.0\r\n\r\n### 报错信息：\r\n\r\nSaLoginModel 的 timeout 超出 2147483647 时,  Cookie 有效期被错误地设置为 会话期Cookie\r\n\r\n### 希望结果：\r\n\r\n即使 timeout 超出 2147483647 ，Cookie 有效期依然能被设置为最大值，或者抛出异常\r\n\r\n### 复现步骤：\r\n\r\n```java\r\nSaLoginModel saLoginModel = new SaLoginMo            \r\nsaLoginModel.setTimeout(2147483648);\r\nStpUtil.login(\"任意用户ID\", saLoginModel);\r\n```\r\n\r\n### 错误原因\r\n\r\nSaLoginModel#getCookieTimeout 将 long类型 timeout 强制转换为 int, 有可能会导致整数溢出, 导致返回值为负数.\r\n\r\n```java\r\npublic int getCookieTimeout() {\r\nif( ! getIsLastingCookieOrFalse()) {\r\n\treturn -1;\r\n}\r\nif(getTimeoutOrGlobalConfig() == SaTokenDao.NEVER_EXPIRE) {\r\n\treturn",
+      "expected": [
+        "sa-token-core/src/main/java/cn/dev33/satoken/stp/SaLoginModel.java"
+      ]
+    },
+    {
+      "slug": "SagerNet/sing-box",
+      "language": "go",
+      "repo": "https://github.com/SagerNet/sing-box.git",
+      "license": "NOASSERTION",
+      "sha": "b48eeacbce8b7bdfbcfbe1c1118ffc3dbff98ae0",
+      "issue": 4249,
+      "pullRequest": 4287,
+      "task": "Naive inbound: raw connection passed to router bypasses HTTP2Wrapper mutex\n\n### Operating system\n\nLinux\n\n### System version\n\nNixOS 26.11 (unstable)\n\n### Installation type\n\nOthers\n\n### If you are using a graphical client, please provide the version of the client.\n\n_No response_\n\n### Version\n\n```shell\nsing-box version 1.13.14\n\nEnvironment: go1.26.4 linux/amd64\nTags: with_gvisor,with_quic,with_dhcp,with_wireguard,with_utls,with_acme,with_clash_api,with_tailscale,with_ccm,with_ocm,badlinkname,tfogo_checklinkname0,with_naive_outbound\nCGO: enabled\n```\n\n### Description\n\nIn [`protocol/naive/inbound.go`](https://github.com/SagerNet/sing-box/blob/stable/protocol/naive/inbound.g",
+      "expected": [
+        "protocol/naive/inbound.go"
+      ]
+    },
+    {
+      "slug": "evanw/esbuild",
+      "language": "go",
+      "repo": "https://github.com/evanw/esbuild.git",
+      "license": "MIT",
+      "sha": "6ff1d8b0d8c134e867a397eef39702a223ebef9e",
+      "issue": 4497,
+      "pullRequest": 4500,
+      "task": "CSS minifier incorrectly removes leading `&` nesting selector\n\nThe CSS minifier removes a leading `&` from nested selectors that also use `&` within other selector parts like `:not()`, which incorrectly changes the overall selector's meaning.\n\nReproduction: [esbuild playground](https://esbuild.github.io/try/#dAAwLjI4LjEALS1sb2FkZXI9Y3NzIC0tbWluaWZ5AC5hIHsKICAuYjpub3QoLmEgLmIgLmIpIHsKICAgIC0tbGV2ZWw6IDE7CgogICAgJiAuYjpub3QoJiAuYiAuYikgewogICAgICAtLWxldmVsOiAyOwoKICAgICAgJiAuYjpub3QoJiAuYiAuYikgewogICAgICAgIC0tbGV2ZWw6IDM7CiAgICAgIH0KICAgIH0KICB9Cn0K)\n\nInput:\n\n```css\n.a {\n  .b:not(.a .b .b) {\n    --level: 1;\n\n    & .b:not(& .b .b) {\n      --level: 2;\n\n     ",
+      "expected": [
+        "internal/css_parser/css_parser_selector.go"
+      ]
+    },
+    {
+      "slug": "aquasecurity/trivy",
+      "language": "go",
+      "repo": "https://github.com/aquasecurity/trivy.git",
+      "license": "Apache-2.0",
+      "sha": "c14584a6c49d9cf4cf62d54281437bf2d97864d6",
+      "issue": 11614,
+      "pullRequest": 11701,
+      "task": "bug(terraform): TF_VAR_ values for variables of complex types are not parsed as HCL\n\nTrivy reads every `TF_VAR_` environment variable as a plain string. Terraform does this only for variables of primitive types (`string`, `number`, `bool`) and for variables without a type. For list, set, map, object and tuple types Terraform parses the value as an HCL expression.\n\nIn Trivy the string then fails the conversion to the declared type. The variable gets no value at all, so even its default is not used.\n\nExample `variables.tf`:\n\n```hcl\nvariable \"tags\" {\n  type    = map(string)\n  default = {}\n}\n```\n\nTerraform 1.17.1 reads the value as a map:\n\n```\n$ echo var.tags | TF_VAR_tags='{env=\"",
+      "expected": [
+        "pkg/iac/scanners/terraform/parser/load_vars.go",
+        "pkg/iac/scanners/terraform/parser/parser.go"
+      ]
+    },
+    {
+      "slug": "tailscale/tailscale",
+      "language": "go",
+      "repo": "https://github.com/tailscale/tailscale.git",
+      "license": "BSD-3-Clause",
+      "sha": "091ebe8543c48a8e6cca3cd2766be4e390ce991a",
+      "issue": 21530,
+      "pullRequest": 22714,
+      "task": "envknob: Setenv doesn't update knobs registered with RegisterInt\n\n### What is the issue?\n\n`envknob.RegisterInt` documents that it \"assumes that any mutations happen via envknob.Setenv\", like the other `Register*` functions. `Setenv` updates the registered string, bool, opt.Bool and duration values, but not the int values, so a knob registered with `RegisterInt` keeps its old value after `Setenv`.\n\n```go\nn := envknob.RegisterInt(\"TS_EXAMPLE\")\nenvknob.Setenv(\"TS_EXAMPLE\", \"42\")\nfmt.Println(n()) // prints 0; want 42\n```\n\n`TS_DEBUG_MAP` (control/controlclient) and `TS_DEBUG_MAGICSOCK_RING_BUFFER_MAX_SIZE_BYTES` (magicsock) are registered this way, so `Setenv` ca",
+      "expected": [
+        "envknob/envknob.go"
+      ]
+    },
+    {
+      "slug": "docker/compose",
+      "language": "go",
+      "repo": "https://github.com/docker/compose.git",
+      "license": "Apache-2.0",
+      "sha": "e68a65737b2f0313ae56f63ed63886396b66cbe2",
+      "issue": 14531,
+      "pullRequest": 14532,
+      "task": "[BUG] A model written in short form is pulled again on every up\n\n### Description\n\nA model written in short form, such as `model: ai/smollm2`, is pulled again on every `docker compose up`, even when it's already available.\n\n`ensureModels` checks `slices.Contains(availableModels, config.Model)` ([model.go](https://github.com/docker/compose/blob/main/pkg/compose/model.go)). `availableModels` comes from `docker model ls --json`, which lists each model's tags in full form, e.g. `docker.io/ai/smollm2:latest`. A short name never equals its full form, so the check fails and the model is pulled every time. Only a model written exactly as the runner lists it (`docker",
+      "expected": [
+        "pkg/compose/model.go"
+      ]
+    },
+    {
+      "slug": "harness/harness",
+      "language": "go",
+      "repo": "https://github.com/harness/harness.git",
+      "license": "Apache-2.0",
+      "sha": "34da7995c26b0c14df5c9848376c6263e611a75a",
+      "issue": 3699,
+      "pullRequest": 3700,
+      "task": "IsAncesterOf returns true for a trailing path segment that is not an ancestor\n\n`app/paths/paths.go` — `IsAncesterOf(path, other)` is documented as:\n\n> returns true iff 'path' is an ancestor of 'other' or they are the same.\n\nIt is implemented with `strings.Contains(other+\"/\", path+\"/\")`, which also returns `true` when `path` is only a **trailing segment** of `other`, not an ancestor:\n\n```go\nIsAncesterOf(\"space2\", \"space1/space2\") // returns true, expected false\nIsAncesterOf(\"b/c\",    \"a/b/c\")         // returns true, expected false\n```\n\nThe existing `Test_IsAncesterOf` only covers prefix cases (`space1` vs `space10`, `space1/in` vs `space1/inner`), so this behaviour isn't",
+      "expected": [
+        "app/paths/paths.go"
+      ]
+    },
+    {
+      "slug": "istio/istio",
+      "language": "go",
+      "repo": "https://github.com/istio/istio.git",
+      "license": "Apache-2.0",
+      "sha": "2d46964917338ec49ab19e45eb9214405c98f059",
+      "issue": 62686,
+      "pullRequest": 62687,
+      "task": "Strict gateway merging counts ListenerSets under their own namespace instead of the parent Gateway's\n\n### Is this the right place to submit this?\n\n- [x] This is not a security vulnerability or a crashing bug\n- [x] This is not a question about how to use Istio\n\n### Bug Description\n\nWith `PILOT_ENABLE_STRICT_GATEWAY_MERGING` enabled (the default since #59825), istiod logs this warning on every push for a single managed Gateway API Gateway that has ListenerSets in other namespaces:\n\n```\nstrict gateway merging: multiple managed GatewayAPI gateway namespaces: [apps gw]\n```\n\nThe setup is one managed Gateway in its own namespace and ListenerSets in several app namespaces, each with `parentRef` pointi",
+      "expected": [
+        "pilot/pkg/model/push_context.go"
+      ]
+    },
+    {
+      "slug": "Tencent/WeKnora",
+      "language": "go",
+      "repo": "https://github.com/Tencent/WeKnora.git",
+      "license": "NOASSERTION",
+      "sha": "3b36d23dcb729987f64b1a6e054354a90048b3ee",
+      "issue": 4199,
+      "pullRequest": 6023,
+      "task": "[Bug]: 向量化阶段失败: batch index failed\n\n### Affected Component\n\nDocument Reader Service\n\n### Bug Description\n\n<img width=\"810\" height=\"1017\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ac61e328-cbf2-451b-8e12-c88f111ad569\" />\n全部使用的默认配置.env 上传小文件几十个字的没有问题 上传一个稍微大一点点的文件（比如五六千字符的文档）就会出现这 \n\n### Steps to Reproduce\n\nRT\n\n### Expected Behavior\n\nRT\n\n### Actual Behavior\n\nRT\n\n### WeKnora Version\n\n0.8.2\n\n### Deployment Method\n\nDocker Compose\n\n### Operating System\n\nlinux\n\n### Relevant Logs\n\n```shell\nat\":\"2026-10-12T18:17:48.738255643+08:00\"},{\"knowledge_id\":\"fe8b85cf-9b1b-4587-81d7-f6f040482d67\",\"attempt\":5,\"span_id\":\"\",\"name\":\"p",
+      "expected": [
+        "internal/application/service/retriever/keywords_vector_hybrid_indexer.go"
+      ]
+    },
+    {
+      "slug": "glanceapp/glance",
+      "language": "go",
+      "repo": "https://github.com/glanceapp/glance.git",
+      "license": "AGPL-3.0",
+      "sha": "6c5b7a3f4cc409e31739b2914bb6636d08299126",
+      "issue": 992,
+      "pullRequest": 999,
+      "task": "Docker containers widget doesn't allow sock-path with https://\n\n### Description\n\nI'm using [docker-socket-proxy](https://github.com/Tecnativa/docker-socket-proxy) on another host behind Traefik and the widget silently replaces https:// with http:// in the sock-path URL.\n\nRunning Glance 0.8.4 in a Docker container. The culprit appears to be [widget-docker-containers.go line 320](https://github.com/glanceapp/glance/blob/6c5b7a3f4cc409e31739b2914bb6636d08299126/internal/glance/widget-docker-containers.go#L320) where http:// is hardcoded.\n\nTo reproduce, add the following to glances.yml. The second widget will return `fetching containers: non-200 response statu",
+      "expected": [
+        "internal/glance/widget-docker-containers.go"
+      ]
+    },
+    {
+      "slug": "restic/restic",
+      "language": "go",
+      "repo": "https://github.com/restic/restic.git",
+      "license": "BSD-2-Clause",
+      "sha": "dd09b6bd01af220b1d5d95c0d4d7d472e05e05c4",
+      "issue": 22112,
+      "pullRequest": 22130,
+      "task": "restic stats - inconsistent numbers reported from internal/ui/stats/progress.go\n\n<!--\n\nWelcome! - We kindly ask that you:\n\n  1. Fill out the issue template below - not doing so needs a good reason.\n  2. Use the forum if you have a question rather than a bug or feature request.\n\nThe forum is at: https://forum.restic.net\n\nNOTE: Not filling out the issue template needs a good reason, as otherwise it\nmay take a lot longer to find the problem, not to mention it can take up a lot\nmore time which can otherwise be spent on development. Please also take the\ntime to help us debug the issue by collecting relevant information, even if\nit doesn't seem to be relevant to you. Thanks!\n\nTh",
+      "expected": [
+        "internal/ui/stats/progress.go"
+      ]
+    },
+    {
+      "slug": "1Panel-dev/1Panel",
+      "language": "go",
+      "repo": "https://github.com/1Panel-dev/1Panel.git",
+      "license": "GPL-3.0",
+      "sha": "aee235b1f0896d1c879a8bf2fab89f5ad27cbbea",
+      "issue": 14234,
+      "pullRequest": 14528,
+      "task": "[Bug] Security Bug: Switching PHP Versions Causes Protected Directory to Download PHP Source Code\n\n### Contact Information\n\n_No response_\n\n### 1Panel Version\n\n2.4.1\n\n### Problem Description\n\nA potential security vulnerability in 1Panel allows PHP source code to be downloaded when accessing a directory protected by Basic Authentication after switching the website's PHP runtime version.\n\nThe issue is consistently reproducible in a freshly installed 1Panel virtual machine. After switching the PHP version, accessing the password-protected directory causes the browser to download the actual PHP source code instead of executing it.\n\nThe downloaded file contains the complete, current source code, ",
+      "expected": [
+        "agent/app/service/website.go",
+        "agent/app/service/website_auth_basic.go",
+        "agent/utils/nginx/components/server.go"
+      ]
+    },
+    {
+      "slug": "wailsapp/wails",
+      "language": "go",
+      "repo": "https://github.com/wailsapp/wails.git",
+      "license": "MIT",
+      "sha": "1c34e45ea4e7dc4fbf0c9cce217c599f2a3585d5",
+      "issue": 5409,
+      "pullRequest": 6346,
+      "task": "[v3, macOS] Screen.Bounds.X/Y on non-primary screens are off by the screen's scale factor (mixed-DPI)\n\n## Description\n\nIn `pkg/application/screen_darwin.go`, `cScreenToScreen` multiplies `screen.x` and `screen.y` by the screen's **own** `backingScaleFactor` before assigning them to `Bounds.X` / `Bounds.Y`:\n\n```go\nsf := float64(screen.scaleFactor)\ntoPhysical := func(points C.int) int { return int(float64(points) * sf) }\n\nreturn &Screen{\n    X: toPhysical(screen.x),\n    Y: toPhysical(screen.y),\n    Bounds: Rect{\n        X: toPhysical(screen.x),\n        Y: toPhysical(screen.y),\n        ...\n    },\n    ...\n}\n```\n\nThe intent (per the code comment) is a round-trip workaround for `applyDPIScaling` in `",
+      "expected": [
+        "v3/pkg/application/screen_darwin.go",
+        "v3/pkg/application/screen_linux.go",
+        "v3/pkg/application/screenmanager.go"
+      ]
+    },
+    {
+      "slug": "hashicorp/vault",
+      "language": "go",
+      "repo": "https://github.com/hashicorp/vault.git",
+      "license": "NOASSERTION",
+      "sha": "e99e8870ec4de4090e146a9105b24de4ef512909",
+      "issue": 10623,
+      "pullRequest": 10624,
+      "task": "Azure MSI support doesn't support App Service\n\n<!-- Please reserve GitHub issues for bug reports and feature requests.\r\n\r\nFor questions, the best place to get answers is on our [discussion forum](https://discuss.hashicorp.com/c/vault), as they will get more visibility from experienced users than the issue tracker.\r\n\r\nPlease note: We take Vault's security and our users' trust very seriously. If you believe you have found a security issue in Vault, please responsibly disclose by contacting us at security@hashicorp.com. Our PGP key is available at [our security page](https://www.hashicorp.com/security/).\r\n\r\n-->\r\n\r\n**Describe the bug**\r\nThe Az",
+      "expected": [
+        "physical/azure/azure.go"
+      ]
+    },
+    {
+      "slug": "seaweedfs/seaweedfs",
+      "language": "go",
+      "repo": "https://github.com/seaweedfs/seaweedfs.git",
+      "license": "Apache-2.0",
+      "sha": "efcee4a1860b708da5c54828fc9a7d8fd210507c",
+      "issue": 13088,
+      "pullRequest": 13089,
+      "task": "mount: WFS.SetAttr(FATTR_SIZE) does not persist truncate to Filer when fh != nil, silently losing truncate on crash or NFS failover\n\n### Problem\n\nIn `weed mount`, when a file currently has an open `FileHandle` (`fh != nil`) and receives a `FUSE_SETATTR` request with `FATTR_SIZE` (`truncate(2)` / `ftruncate(2)`), `WFS.SetAttr` modifies `entry.Chunks` and `entry.Attributes.FileSize` only in memory and returns `fuse.OK` **without persisting the updated entry to the Filer**.\n\nIf `weed mount` crashes, restarts, or fails over (e.g., under `-nfsExport=true` with NFS-Ganesha `FSAL_VFS` HA failover) before a subsequent `Flush` / `Fsync` / `Release` happens, **the truncate is silently lost and the previous file size & data resurrect*",
+      "expected": [
+        "weed/mount/weedfs_attr.go",
+        "weed/mount/weedfs_quota.go"
+      ]
+    },
+    {
+      "slug": "binwiederhier/ntfy",
+      "language": "go",
+      "repo": "https://github.com/binwiederhier/ntfy.git",
+      "license": "Apache-2.0",
+      "sha": "9302989b192083fd4b560bb1c3eaae2029b0b152",
+      "issue": 2056,
+      "pullRequest": 2064,
+      "task": "Set `Incremental` header for SSE\n\n:bulb: **Idea**\n\nThe `Incremental` header specified by RFC10036 is gaining traction. ntfy should set it for SSE responses to avoid buffering by proxies:\n\nhttps://www.rfc-editor.org/info/rfc10036/\n\n:computer: **Target components**\n\nntfy server\n\n",
+      "expected": [
+        "server/server.go"
+      ]
+    },
+    {
+      "slug": "ajeetdsouza/zoxide",
+      "language": "rust",
+      "repo": "https://github.com/ajeetdsouza/zoxide.git",
+      "license": "MIT",
+      "sha": "eebc9ff2f6bcd8061794934e872d20cdac32a3af",
+      "issue": 1361,
+      "pullRequest": 1362,
+      "task": "\"eval \"$(zoxide init zsh --cmd cd)\" is returning 1 on start up of zsh\n\nWhen i open my terminal the arrow indicator is red meaning that some command did not return EXIT_SUCCESS (when i did `echo $?` right after i opened the terminal i get an output of \"1\").\nThis only happens when i have the `eval` line mentioned in the title (it is in the end of my .zshrc file) and only in start up of my terminal (kitty).\nIf i remove the line, the arrow is green, but then zoxide does not work.\n\nHere is my zsh config:\n```\n# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.\n# Initialization code that may require console input (password prompts, [y/n]\n# c",
+      "expected": [
+        "src/shell.rs"
+      ]
+    },
+    {
+      "slug": "cjpais/Handy",
+      "language": "rust",
+      "repo": "https://github.com/cjpais/Handy.git",
+      "license": "MIT",
+      "sha": "a822741f9c697b6f6a00c557e4817bf59ae70867",
+      "issue": 2554,
+      "pullRequest": 2557,
+      "task": "[BUG] --toggle-transcription is ignored when Handy is not already running\n\n## Before You Submit\n\nI searched open and closed issues and pull requests and found nothing covering this. Related but different: #792 (introduced the flag, does not cover this case), #2355 / #2419 (another startup flag not being honored).\n\n## Bug Description\n\nWhen Handy is not running, `handy --toggle-transcription` launches the app but does not start recording. The flag is silently dropped. A second invocation is needed to start recording.\n\nThis matters on Wayland, where the documented setup is a desktop shortcut bound to this command. If Handy is not running when the shortcut is pressed, th",
+      "expected": [
+        "src-tauri/src/cli.rs",
+        "src-tauri/src/lib.rs"
+      ]
+    },
+    {
+      "slug": "pola-rs/polars",
+      "language": "rust",
+      "repo": "https://github.com/pola-rs/polars.git",
+      "license": "MIT",
+      "sha": "d412161c0545d59b9e15bbf0151b3adaf12d4aaa",
+      "issue": 31156,
+      "pullRequest": 31157,
+      "task": "Multi-file scan_ndjson slice returns the wrong rows when a file has no trailing newline\n\n### Checks\n\n- [x] I have checked that this issue has not already been reported.\n- [x] I have confirmed this bug exists on the latest version of Polars.\n\n### Reproducible example\n\n```python\nimport io\n\nimport polars as pl\n\n# The first file has no trailing newline.\nsources = [\n    io.BytesIO(b'{\"a\": 0}\\n{\"a\": 1}\\n{\"a\": 2}'),\n    io.BytesIO(b'{\"a\": 3}\\n{\"a\": 4}\\n{\"a\": 5}\\n'),\n]\nprint(pl.scan_ndjson(sources).slice(3, 1).collect()[\"a\"].to_list())\n# [4]  (expected [3])\n```\n\n### Issue description\n\nWhen a slice's offset skips a whole file, `RowSkipper::_skip_rows_forward` (`crates/polars-stream/src/nod",
+      "expected": [
+        "crates/polars-stream/src/nodes/io_sources/ndjson/line_batch_distributor.rs"
+      ]
+    },
+    {
+      "slug": "DioxusLabs/dioxus",
+      "language": "rust",
+      "repo": "https://github.com/DioxusLabs/dioxus.git",
+      "license": "Apache-2.0",
+      "sha": "80b7ae907a8161ff6f02c8bbad88c2fca9003748",
+      "issue": 6118,
+      "pullRequest": 6119,
+      "task": "dioxus-html: Allow composing global HtmlEventConverter (swap_event_converter / update_event_converter) for embedded/secondary renderers\n\n## Context\n\nIn a `dioxus-web` application that embeds a custom `<canvas>` renderer (for example, a WebGPU/2D canvas UI subtree) backed by a secondary `VirtualDom`, both the outer HTML shell and the embedded canvas subtree author standard `dioxus-html` RSX event listeners (`onclick`, `onpointerdown`, `onwheel`, `onkeydown`).\n\n## Problem\n\n`dioxus-html` stores a single process-global `HtmlEventConverter`, and `set_event_converter` discards any previously installed converter without returning it.\n\n**Reproduction steps**:\n1. Launch a `dioxus-web` host application (`WebsysDom::new` calls `dioxus_htm",
+      "expected": [
+        "packages/html/src/events/mod.rs"
+      ]
+    },
+    {
+      "slug": "AlexsJones/llmfit",
+      "language": "rust",
+      "repo": "https://github.com/AlexsJones/llmfit.git",
+      "license": "MIT",
+      "sha": "d5260c0413074bf1bd71cfbd24315a7a402f9f4f",
+      "issue": 1236,
+      "pullRequest": 1237,
+      "task": "fix: reject benchmark matches with different GPU counts\n\n## Problem\n\n`hardware_payload_match_grade()` compares CPU and GPU names. It also compares PCIe widths when both sides report them. It does not compare `gpuCount`.\n\nA benchmark from one RTX 3090 can match a machine with two RTX 3090 cards when PCIe data is absent. The reverse mismatch is also possible.\n\n## Expected behavior\n\n- Compare GPU counts when a record includes a valid `gpuCount`.\n- Reject a record with an invalid `gpuCount`.\n- Keep records without `gpuCount` eligible for the existing fallback.\n- Keep the current `ExactPcie` and `Legacy` order.\n\n## Verification\n\nAdd tests for one GPU, tw",
+      "expected": [
+        "llmfit-core/src/benchmarks.rs"
+      ]
+    },
+    {
+      "slug": "lapce/lapce",
+      "language": "rust",
+      "repo": "https://github.com/lapce/lapce.git",
+      "license": "Apache-2.0",
+      "sha": "9e8317c84e9540ac0b09689dd9f9d4fafe44ac00",
+      "issue": 3914,
+      "pullRequest": 3966,
+      "task": "Broken pipe and connection refused errors - no error diagnostics\n\n## Lapce Version\n\n- Stable (latest from .deb)\n- Nightly (latest from .deb)\n\n## System information\n\n- OS: Debian 13 (Trixie)\n- Architecture: x86_64\n\n## Describe the bug\n\nWhen installing Lapce from the official `.deb` package (both stable and nightly), rust-analyzer does not show error diagnostics (red squiggles, error highlighting). The rust-analyzer path is properly configured in `settings.toml`.\n\nWhen cloning and compiling Lapce from source with the **exact same** configuration, autocompletion works but error diagnostics still do not appear.\n\n## Logs\n\nThe following errors appear in the logs:\n",
+      "expected": [
+        "lapce-proxy/src/plugin/psp.rs"
+      ]
+    },
+    {
+      "slug": "servo/servo",
+      "language": "rust",
+      "repo": "https://github.com/servo/servo.git",
+      "license": "MPL-2.0",
+      "sha": "806d6369990cb993111faf56f88d87c0d3e438ea",
+      "issue": 50191,
+      "pullRequest": 50259,
+      "task": "Borrow hazard in attribute storage\n\nObserved on https://flutter.syncfusion.com/#/pdf-viewer/getting-started\n\n```\nRefCell already mutably borrowed (thread Script#1, at components/script/dom/element/attributes/storage.rs:724)\n   0: backtrace::backtrace::libunwind::trace\n             at /Users/jdm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/backtrace-0.3.76/src/backtrace/libunwind.rs:117:9\n      backtrace::backtrace::trace_unsynchronized::<<servoshell::backtrace::Print as core::fmt::Debug>::fmt::{closure#1}>\n             at /Users/jdm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/backtrace-0.3.76/src/backtrace/mod.r",
+      "expected": [
+        "components/script/dom/element/attributes/storage.rs"
+      ]
+    },
+    {
+      "slug": "firecracker-microvm/firecracker",
+      "language": "rust",
+      "repo": "https://github.com/firecracker-microvm/firecracker.git",
+      "license": "Apache-2.0",
+      "sha": "fc8835f8e5a5bcdd4f1b37c754c299f2ab1dc14e",
+      "issue": 6323,
+      "pullRequest": 6372,
+      "task": "[Bug] PATCH /drives on a vhost-user block device before guest activation panics Firecracker\n\n# Describe the bug\n\n`PATCH /drives/{id}` (body with only `drive_id`) on a vhost-user block device makes Firecracker panic if the guest driver has not activated the device yet. The API client gets no response, and the microVM is lost.\n\n```\n[anonymous-instance:main:ERROR:src/firecracker/src/main.rs:139] Firecracker panicked at src/vmm/src/devices/virtio/block/vhost_user/device.rs:267:14:\nDevice is not initialized\n```\n\nFirecracker exits with status 134 (SIGABRT). The panic comes 35-103 µs after \"The API server received a Patch request\". `VhostUserBlockImpl::config_update` calls `self.device_state",
+      "expected": [
+        "src/vmm/src/devices/virtio/block/device.rs",
+        "src/vmm/src/devices/virtio/block/vhost_user/device.rs",
+        "src/vmm/src/devices/virtio/block/vhost_user/mod.rs"
+      ]
+    },
+    {
+      "slug": "h4ckf0r0day/obscura",
+      "language": "rust",
+      "repo": "https://github.com/h4ckf0r0day/obscura.git",
+      "license": "Apache-2.0",
+      "sha": "fef52749c09d875ca5eb72143458d9b68a8fb728",
+      "issue": 1658,
+      "pullRequest": 1668,
+      "task": "Page.lifecycleEvent \"networkAlmostIdle\" is never emitted, so Puppeteer networkidle2 navigations always time out\n\n### Before you start\n\n- [x] I searched existing issues and this is not a duplicate.\n- [x] I tested against the latest release or `main`.\n- [x] This is not a security vulnerability (those go through SECURITY.md, not a public issue).\n\n### obscura version or commit\n\nv0.2.7 (official release archives). I did not build `main`, but `crates/obscura-cdp/src/domains/page.rs` on `main` still has no `networkAlmostIdle` emission.\n\n### OS and architecture\n\nmacOS 26.6 arm64\n\n### How are you using obscura?\n\nCDP server with Puppeteer or Playwright\n\n### Affected area\n\nCDP, Puppeteer, or Playwright compatibilit",
+      "expected": [
+        "crates/obscura-cdp/src/domains/page.rs"
+      ]
+    },
+    {
+      "slug": "pnpm/pnpm",
+      "language": "rust",
+      "repo": "https://github.com/pnpm/pnpm.git",
+      "license": "MIT",
+      "sha": "8f0da4c45a174daf68c911b96939fdc3b890e150",
+      "issue": 18494,
+      "pullRequest": 18496,
+      "task": "pnpm install reports --fix-lockfile as unexpected when followed by --cache-dri and a separate value\n\n### Verify latest release\n\n- [x] I verified that the issue exists in the latest pnpm release\n\n### Which area(s) of pnpm are affected? (leave empty if unsure)\n\nCLI\n\n### Reproduction steps\n\nRun in an empty directory with the standalone pnpm executable. Reproduced on macOS 27.2.1 (arm64).\n\n```sh\nprintf '%s\\n' '{\"name\":\"repro\",\"version\":\"1.0.0\",\"private\":true}' > package.json\npnpm install --fix-lockfile --cache-dri ./cache\n```\n\n### Describe the Bug\n\nA typo in `--cache-dir` causes `pnpm install` to reject the valid `--fix-lockfile` flag and show `pnpm add` usage. The command exits 2 on pnpm 12.23.0",
+      "expected": [
+        "pnpm/crates/cli/src/flag_relocation.rs",
+        "pnpm/crates/cli/src/install_as_add.rs",
+        "pnpm/crates/cli/src/install_as_add/tests.rs"
+      ]
+    },
+    {
+      "slug": "casey/just",
+      "language": "rust",
+      "repo": "https://github.com/casey/just.git",
+      "license": "CC0-1.0",
+      "sha": "d9130451483f6f282184f726b28ff4d768f02308",
+      "issue": 3064,
+      "pullRequest": 3755,
+      "task": "Add `[help]` recipe attribute so `just <recipe> --help` runs `just --usage <recipe>`\n\n## Summary\n\nAdd a new recipe attribute, `[help]`, that makes `just <recipe> --help` print the recipe usage output (same as `just --usage <recipe>`) and exit, without running the recipe.\n\n## Motivation\n\n`just --usage <recipe>` already generates a useful usage block, including parameter help added via `[arg(..., help=\"...\")]`. For recipes that are meant to be invoked like small CLIs, it is more natural to support the common pattern `just <recipe> --help`.\n\n## Proposed behavior\n\nGiven a recipe marked with `[help]`:\n\n- `just <recipe> --help` behaves exactly like `just --usage <recipe>`.\n- The reci",
+      "expected": [
+        "src/error.rs",
+        "src/run.rs",
+        "src/switch.rs"
+      ]
+    },
+    {
+      "slug": "rustfs/rustfs",
+      "language": "rust",
+      "repo": "https://github.com/rustfs/rustfs.git",
+      "license": "Apache-2.0",
+      "sha": "97d30eaccfaae47ff3c28a5ee6c4ab22892f1a7a",
+      "issue": 9611,
+      "pullRequest": 9709,
+      "task": "OIDC provider discovery fails when an HTTP(S) proxy is configured: outbound policy blocks the proxy host itself\n\n### Supported storage confirmation\n\n- [x] I have reproduced this issue with all RustFS data directories on supported storage (local disks, SAN/Fibre Channel, or JBOD; XFS recommended), without NFS, SMB/Samba/CIFS, or other remote or shared filesystem mounts, including storage backing Docker volumes and Kubernetes PersistentVolumes.\n\n### Describe the bug\n\nWhen an outbound proxy is configured via HTTP_PROXY / HTTPS_PROXY, RustFS can no longer reach the configured OIDC provider. OIDC provider discovery fails because the outbound policy rejects the proxy host, not the OIDC provider.\n\nWithout the p",
+      "expected": [
+        "crates/iam/src/oidc/transport.rs",
+        "crates/iam/src/oidc/transport_tests.rs",
+        "crates/utils/src/egress.rs"
+      ]
+    },
+    {
+      "slug": "jdx/mise",
+      "language": "rust",
+      "repo": "https://github.com/jdx/mise.git",
+      "license": "MIT",
+      "sha": "04f44e6eb55cfa6c74f9245fa5c0e183e335b333",
+      "issue": 16067,
+      "pullRequest": 16138,
+      "task": "lock: per-tool `python` entries of pypi tools aren't added in locked mode and are dropped by `mise lock <tool>`\n\n### What were you trying to do when you hit this?\n\nIn a project with `tool_config.locked = true`, `mise lock` can't keep the lockfile up to date for pypi tools that set their own `python` option.\n\nA per-tool `python` is recorded as its own `python` entry in the lockfile (\"The selected runtime is recorded as an ordinary `python` entry in the same lockfile scope\"), and in locked mode `mise lock` is how entries are added (\"run `mise lock` to record new versions or platforms and prune entries of removed tools\"). `mise lock` handles those `python` entries differently from every other entry, which b",
+      "expected": [
+        "src/cli/lock.rs"
+      ]
+    },
+    {
+      "slug": "zellij-org/zellij",
+      "language": "rust",
+      "repo": "https://github.com/zellij-org/zellij.git",
+      "license": "MIT",
+      "sha": "82179097ca387b6bb217bb302e058ddcf7ee74f0",
+      "issue": 6002,
+      "pullRequest": 6007,
+      "task": "Wrong new tab directories after resurrecting sessions\n\n# 2. Issues with the Zellij UI / behavior / crash\n\n## Issue description\n\nAfter resurrecting a session, all new tab directories default to the session directory, not the previous pane one.\n\ne.g. If I resurrect a session having only one tab+pane with cwd (session dir) being the zellij configuration directory\nthen I move to another directory (e.g. ~/Downloads) and open a new tab, the new tab directory is the zellij one and not the Downloads one.\n\n## Minimal reproduction\n\n1. run `zellij terminal --sessions` (or right click on zellij tray icon then click \"Show sessions\")\n1. type `issue` and press `",
+      "expected": [
+        "zellij-utils/src/session_serialization.rs"
+      ]
+    },
+    {
+      "slug": "fish-shell/fish-shell",
+      "language": "rust",
+      "repo": "https://github.com/fish-shell/fish-shell.git",
+      "license": "NOASSERTION",
+      "sha": "d92ccd4f8f6f08cfc8a0d9fa17333153e2922af1",
+      "issue": 13085,
+      "pullRequest": 13087,
+      "task": "functions --copy deadlocks when called from a function (master regression in 34f026d2b)\n\n**fish version:** `fish, version 4.9.3-157-gd92ccd4f8` (master @ d92ccd4f8)\n**OS:** macOS 27.2 (the deadlock itself is platform-independent)\n\n### Summary\n\nOn master, `functions --copy` hangs forever when it is called from inside a function. The shell never returns and has to be killed.\n\n### Steps to reproduce\n\nBoth of these hang indefinitely:\n\n```fish\n# called from a normal function\nfish -c 'function f; functions --copy fish_prompt g; end; f'\n\n# called from an event handler\nfish -c 'function f --on-event fish_prompt; functions --copy fish_prompt g; end; emit fish_prompt'\n```\n\nCalling it at top",
+      "expected": [
+        "src/function.rs"
+      ]
+    },
+    {
+      "slug": "javan/whenever",
+      "language": "ruby",
+      "repo": "https://github.com/javan/whenever.git",
+      "license": "MIT",
+      "sha": "53329bad1cdce6f86e3b90f697bca925c29b3e18",
+      "issue": 831,
+      "pullRequest": 830,
+      "task": "Ruby 3.2 autocompletion in console\n\nI've update my rails 7 app with ruby 3.2. When I launch console and up arrow to search in my history some line crash with this error\r\n\r\nwhenever-1.0.0/lib/whenever/job_list.rb:41:in `respond_to?': undefined method `has_key?' for nil:NilClass (NoMethodError)\r\n\r\nI've fix this with a dirty workaround initializer : \r\n\r\nhttps://gist.github.com/hirogeek/1c6d511a77ec3b15dea8a0db0a11fb1c",
+      "expected": [
+        "lib/whenever/job_list.rb"
+      ]
+    },
+    {
+      "slug": "carrierwaveuploader/carrierwave",
+      "language": "ruby",
+      "repo": "https://github.com/carrierwaveuploader/carrierwave.git",
+      "license": "NOASSERTION",
+      "sha": "f0620919d00dbd74d31e6b48f62346d6090e88f7",
+      "issue": 2732,
+      "pullRequest": 2772,
+      "task": "When failing to process with ImageMagick, could we include the actual processing ImageMagick error message? \n\nI had upgraded my Alpine image and didn't realize [Alpine no longer includes all the different processing/decode delegates by default](https://gitlab.alpinelinux.org/alpine/aports/-/issues/15096).\r\n\r\nIt could have saved me some hours to have the actual error message from ImageMagick in this case. Maybe this could help someone else. ",
+      "expected": [
+        "lib/carrierwave/processing/mini_magick.rb"
+      ]
+    },
+    {
+      "slug": "kaminari/kaminari",
+      "language": "ruby",
+      "repo": "https://github.com/kaminari/kaminari.git",
+      "license": "MIT",
+      "sha": "adb89b8f2681975d67bc3df6c13fd2a30cfd10e0",
+      "issue": 1126,
+      "pullRequest": 1164,
+      "task": "Unable to set format turbo_stream in next_page_url helper\n\n`next_page_url` ignores the `format` options:\r\n\r\n```ruby\r\n# controller\r\n@users = User.all.page(params[:page])\r\n\r\n# view\r\nnext_page_url(@users, format: :turbo_stream)\r\n# actual: /users?page=2\r\n# expected: /users.turbo_stream?page=2\r\n\r\n```\r\n\r\nHaving that could be relevant for infinite pagination powered by Hotwire, eg:\r\n\r\n- first request is format=HTML, user sees first X records\r\n- when user scrolls a turbo frame is loaded firing a format=TURBO_STREAM request",
+      "expected": [
+        "kaminari-core/lib/kaminari/helpers/helper_methods.rb",
+        "kaminari-core/lib/kaminari/helpers/tags.rb"
+      ]
+    },
+    {
+      "slug": "varvet/pundit",
+      "language": "ruby",
+      "repo": "https://github.com/varvet/pundit.git",
+      "license": "MIT",
+      "sha": "a05c6f19e1aae713597db82562bb4eb752ac4bf5",
+      "issue": 885,
+      "pullRequest": 888,
+      "task": "`permit` passes both `to` and `not_to` when a `permissions` group names no permissions\n\n**Describe the bug**\n\nWith an empty `permissions` list, `permit` can't fail in either direction: `match` and `match_when_negated` both return `@violating_permissions.empty?` (`lib/pundit/rspec.rb:42`, `:49`), which is always true when there is nothing to check.\n\n**To Reproduce**\n\n```ruby\nrequire \"bundler/inline\"\n\ngemfile do\n  source \"https://rubygems.org\"\n  gem \"pundit\", \"2.5.2\"\n  gem \"rspec\", \"~> 3.13\"\nend\n\nrequire \"pundit/rspec\"\nrequire \"rspec/autorun\"\n\nDenyAllPolicy = Struct.new(:user, :record) do\n  def destroy? = false\nend\n\nRSpec.describe DenyAllPolicy, type: :policy do\n  subject { describ",
+      "expected": [
+        "lib/pundit/rspec.rb"
+      ]
+    },
+    {
+      "slug": "chef/chef",
+      "language": "ruby",
+      "repo": "https://github.com/chef/chef.git",
+      "license": "Apache-2.0",
+      "sha": "4992ae06b0ec245247de212473e8692c8510f2ff",
+      "issue": 13896,
+      "pullRequest": 16296,
+      "task": "chef_client_launchd resource accepts a splay of 0, but underlying rand call raises ArgumentError\n\n## Description\r\nIn #13095 the splay property of the `chef_client_launchd` resource was changed to allow for passing `0`, but when anyone actually uses it, the underlying call to `random.rand(splay)` in `splay_sleep_time` will throw an error.\r\n>           ArgumentError\r\n>           -------------\r\n>           invalid argument - 0\r\n\r\n\r\n## Chef Version\r\n18.1.0\r\n\r\n## Platform Version\r\nmacOS 11+ (issue found on 11.4, but should repro on all)\r\n\r\n## Replication Case\r\nCreate a policy that uses the chef_client_launchd resource in macOS\r\n```\r\nchef_client_launchd 'Setup the Chef Infra Client to run every ",
+      "expected": [
+        "lib/chef/resource/chef_client_cron.rb",
+        "lib/chef/resource/chef_client_launchd.rb",
+        "lib/chef/resource/chef_client_scheduled_task.rb"
+      ]
+    },
+    {
+      "slug": "heartcombo/simple_form",
+      "language": "ruby",
+      "repo": "https://github.com/heartcombo/simple_form.git",
+      "license": "MIT",
+      "sha": "f28f208c2e429a7d094f4594e600b575e9181346",
+      "issue": 1863,
+      "pullRequest": 1864,
+      "task": "Simple explanation with example of how to show error message with html_safe\n\nI would like to show an error message with a link to a guide that explains why this error occurs and what you could do about it. It also must have a link to another resource in the app. It is practically around \"this resource is locked because it is also used in <a href='that resource url'>that resource </a>'\n\nI am sure that I could spend the time to figure out how to do it, but internet searches for me are useless and LLMs are suggesting all kind of things that do not work with 5.4.0. \nI am sure simple_form has figured this out. I understand that these error messages should not be html safe b",
+      "expected": [
+        "lib/simple_form/form_builder.rb"
+      ]
+    },
+    {
+      "slug": "thoughtbot/factory_bot",
+      "language": "ruby",
+      "repo": "https://github.com/thoughtbot/factory_bot.git",
+      "license": "MIT",
+      "sha": "150dcdfe5a43614d352343582d314ae5054459ae",
+      "issue": 1597,
+      "pullRequest": 1598,
+      "task": "Allow overriding of `FactoryBot.automatically_define_enum_traits` on a per-factory basis\n\n### Problem this feature will solve\r\n\r\nHaving `FactoryBot.automatically_define_enum_traits` default to true is useful when using `ActiveRecord::Enum` to get up and running with factories quickly. However this is an all-or-nothing option for an entire codebase, with no way to override this on a per-factory basis where we need to customise, or deviate, from the automatic enum trait behaviour.\r\n\r\nThis is problematic when given a large codebase, with lots of `ActiveRecord::Enum` usage, as disabling this globally would mean re-working a lot of factories that already work perfectly fine, they would ",
+      "expected": [
+        "lib/factory_bot/definition.rb",
+        "lib/factory_bot/factory.rb"
+      ]
+    },
+    {
+      "slug": "omniauth/omniauth",
+      "language": "ruby",
+      "repo": "https://github.com/omniauth/omniauth.git",
+      "license": "MIT",
+      "sha": "1e850e74f210f6fa573193175377cd78211385ef",
+      "issue": 1043,
+      "pullRequest": 1171,
+      "task": "before_callback_phase hook not invoked in mocked failure scenario\n\n### Configuration\r\n\r\n- Provider Gem: `omniauth-auth0`\r\n- Ruby Version: `2.7.3`\r\n- Framework: `Rails 6.1.3.1`\r\n- Platform: `macOS`\r\n\r\n### Expected Behavior\r\n\r\n`before_callback_phase` hook is invoked when mocking out a failed auth.\r\n\r\n### Actual Behavior\r\n\r\n`before_callback_phase` hook is skipped due to lines 343-345 below:\r\n\r\nhttps://github.com/omniauth/omniauth/blob/a62d36b3f847e0e55b077790112e96950c35085a/lib/omniauth/strategy.rb#L336-L350\r\n\r\n### Steps to Reproduce\r\n\r\nIn a non-mocked scenario, `before_request_phase` is always called, as failure can only happen *after* the `callback_call` meth",
+      "expected": [
+        "lib/omniauth/strategy.rb"
+      ]
+    },
+    {
+      "slug": "puppetlabs/puppet",
+      "language": "ruby",
+      "repo": "https://github.com/puppetlabs/puppet.git",
+      "license": "Apache-2.0",
+      "sha": "32499bca6e025a3ddfd7f0dd58d952baeba658c2",
+      "issue": 9169,
+      "pullRequest": 9477,
+      "task": "Wrong service provider selected for Raspberry Pi OS (raspbian) 12 bookworm\n\n## Describe the Bug\r\nWhen running puppet agent provided with Raspberry Pi OS, the message \"Warning: Found multiple default providers for service: init, systemd; using init\". This causes some services such as `firewalld` to be unmanageable.\r\n\r\n## Expected Behavior\r\nPuppet uses the correct Service provider, `systemd`\r\n\r\n## Steps to Reproduce\r\n1. Install Raspberry Pi OS Bookworm\r\n2. Install `puppet` package\r\n3. Run `puppet agent -t`\r\n\r\n## Environment\r\n - Version  7.23.0\r\n - Platform Raspberry Pi OS 12 (bookworm)\r\n\r\n## Additional Context\r\nI don't know enough about Debian to know if this is the cas",
+      "expected": [
+        "lib/puppet/provider/service/systemd.rb"
+      ]
+    },
+    {
+      "slug": "railsadminteam/rails_admin",
+      "language": "ruby",
+      "repo": "https://github.com/railsadminteam/rails_admin.git",
+      "license": "MIT",
+      "sha": "f1e3157766853bb6c03f9cfbf3dce275eb2fb84e",
+      "issue": 1649,
+      "pullRequest": 3763,
+      "task": "ordering w/ enum\n\nI am having an issue controlling field orders with an enum.  With the following config, the :type field is in between :title and :sub-title.  I can move type below :sub-title and below :url, but never above :title.  If i remove the :enum block, i can order it as i please.  is this a known issue?\n\n``` ruby\n  rails_admin do\n    include_fields :logo, :type, :title, :sub_title, :url\n\n    edit do\n      field :logo, :carrierwave\n      field :type, :enum do\n        enum { Settings.sponsors.collect{ |key, value| [value, key] } }\n      end\n      field :title, :string do\n        help 'ie Person/Company ",
+      "expected": [
+        "lib/rails_admin/config/has_fields.rb"
+      ]
+    },
+    {
+      "slug": "puma/puma",
+      "language": "ruby",
+      "repo": "https://github.com/puma/puma.git",
+      "license": "BSD-3-Clause",
+      "sha": "7a30b971c403536b3afe108d7842a09d0991be8c",
+      "issue": 4215,
+      "pullRequest": 4218,
+      "task": "Local CI fails to compile the checked-in HTTP parser on Linux arm64\n\n_This is AI-assisted. Model: gpt-6.2-sol_\n\nOn a fresh checkout of `main` (`6283c8e8`), `test/local-ci` can run jobs that were configured for x64 on a native arm64 Docker host while still treating compiler warnings as errors. After #4146, the build uses the checked-in Ragel output rather than regenerating it.\n\nReproduced on Ubuntu 24.04 arm64 with GCC 13.3 and Ruby 4.0.10: from `ext/puma_http11`, run `PUMA_MAKE_WARNINGS_INTO_ERRORS=1 ruby extconf.rb` and then `make http11_parser.o`. GCC reports `comparison is always true due to limited range of data type [-Werror=type-limits]` in `puma_parser_e",
+      "expected": [
+        "ext/puma_http11/extconf.rb"
+      ]
+    },
+    {
+      "slug": "github/scientist",
+      "language": "ruby",
+      "repo": "https://github.com/github/scientist.git",
+      "license": "MIT",
+      "sha": "ef7fa3fd31307ef0c3a5ae36d8c4a2cba1e49919",
+      "issue": 50,
+      "pullRequest": 77,
+      "task": "No way to compare exceptions\n\nIf the control path and the candidate both raise an exception, there isn't a way to compare them today. The comparison is currently [hardcoded here](https://github.com/github/scientist/blob/master/lib/scientist/observation.rb#L76). Would there be any interest in accepting a patch that added the `equivalent`\\* method to experiments?\n\n``` ruby\nscience \"widget-permissions\" do |e|\n  e.use { raise \"Foo\" }\n  e.try { raise \"Bar\" }\n\n  # Only called when both paths raise an exception\n  e.equivalent do |control_exp, candidate_exp|\n    # Ignore the message contents\n    control_exp.class == candidate_exp\n",
+      "expected": [
+        "lib/scientist/experiment.rb",
+        "lib/scientist/observation.rb"
+      ]
+    },
+    {
+      "slug": "github-changelog-generator/github-changelog-generator",
+      "language": "ruby",
+      "repo": "https://github.com/github-changelog-generator/github-changelog-generator.git",
+      "license": "MIT",
+      "sha": "11d65772404fdbdd78af50eeb491943047cefe7c",
+      "issue": 1047,
+      "pullRequest": 1048,
+      "task": "Verbose output says token is not in use\n\n**Describe the bug**\r\nI have put my GitHub token for the changelog generator as a variable in my environment as `CHANGELOG_GITHUB_TOKEN` as stated in the docs, however the output from the generator states the token doesn't exist: `:token=>\"No token used\"`.\r\n\r\nI assume that it is actually in use because I believe I am exceeding the 50 requests per hour limit for unauthenticated requests to GitHub.\r\n\r\n**To Reproduce**\r\n1.  With no token provided as an argument to the generator or set in environment variables, run `github_changelog_generator`. See that verbose output states `:token=>\"No token use",
+      "expected": [
+        "lib/github_changelog_generator/options.rb"
+      ]
+    },
+    {
+      "slug": "realm/jazzy",
+      "language": "ruby",
+      "repo": "https://github.com/realm/jazzy.git",
+      "license": "MIT",
+      "sha": "43a88556ba7911056f898d952b48ecd19e4e9357",
+      "issue": 1396,
+      "pullRequest": 1426,
+      "task": "Suspected \"conflicting type declarations\"\n\nI found a few issues mentioning this problem as well, yet they are more focused on the documentation aspect of this warning printed by Jazzy:\r\n\r\n```\r\nFound conflicting type declarations with the same name, which may indicate a build issue or a bug in Jazzy: instance method print(), instance method print()\r\n```\r\n\r\nThe code causing this looks like:\r\n\r\n```swift\r\n/// A protocol\r\npublic protocol Printable {\r\n    /// A method\r\n    func print()\r\n}\r\n\r\npublic extension Printable where Self: CustomStringConvertible {\r\n   func print() {\r\n       Swift.print(self)\r\n   }\r\n}\r\n```\r\n\r\nOther than that, Jazzy re",
+      "expected": [
+        "lib/jazzy/sourcekitten.rb"
+      ]
+    },
+    {
+      "slug": "flyerhzm/bullet",
+      "language": "ruby",
+      "repo": "https://github.com/flyerhzm/bullet.git",
+      "license": "MIT",
+      "sha": "4a6d5cf4916632c6706ceb6640a99ac30c5ea268",
+      "issue": 770,
+      "pullRequest": 771,
+      "task": "`UnusedEagerLoading#add_eager_loadings` corrupts the registry Set when `associations` is an Array\n\n## Summary\n\nIn `Bullet::Detector::UnusedEagerLoading.add_eager_loadings`, when an existing eager-loadings group splits on partial overlap with new bullet_keys, the merge branch uses `Set#<<` to append the new associations:\n\nhttps://github.com/flyerhzm/bullet/blob/master/lib/bullet/detector/unused_eager_loading.rb#L53\n\n```ruby\nto_merge << [key_objects_overlap, (eager_loadings[k].dup << associations)]\n```\n\nWhen `associations` is an `Array` (which it is when `add_eager_loadings` is called from `ActiveRecord::Associations::JoinDependency#instantiate` — see `lib/bullet/active_record81.rb#L126`, whi",
+      "expected": [
+        "lib/bullet/detector/unused_eager_loading.rb"
+      ]
+    },
+    {
+      "slug": "slimphp/Slim",
+      "language": "php",
+      "repo": "https://github.com/slimphp/Slim.git",
+      "license": "MIT",
+      "sha": "ad92887b00617246b2cb1be40bff4b4922a987a6",
+      "issue": 3317,
+      "pullRequest": 3321,
+      "task": "Using wrong flag to write to error log in ErrorHandler\n\nIn `ErrorHandler` at line [262](https://github.com/slimphp/Slim/blob/038fd5713d5a41636fdff0e8dcceedecdd17fc17/Slim/Handlers/ErrorHandler.php#L262), the condition is checked against the wrong flag.\r\n\r\nthe condition must check against `$this->logErrorDetails` rather than `$this->displayErrorDetails`. so the line would be:\r\n\r\n`if (!$this->logErrorDetails) {`\r\n\r\nIf the bug is valid, I can create a pull request to fix it.\r\n\r\nMore details: It seems `writeToErrorLog()` is used to save the logs properly somewhere and `$this->displayErrorDetails` is used by the renderer to show the error details in rea",
+      "expected": [
+        "Slim/Handlers/ErrorHandler.php"
+      ]
+    },
+    {
+      "slug": "magento/magento2",
+      "language": "php",
+      "repo": "https://github.com/magento/magento2.git",
+      "license": "OSL-3.0",
+      "sha": "88660e79f04867bb236ddf3caf0921f3ce68ca4c",
+      "issue": 39402,
+      "pullRequest": 37362,
+      "task": "[Issue] Make ImageMagick Adapter compatible with php8 (Implicit conversion from float to int)\n\nThis issue is automatically created based on existing pull request: magento/magento2#37362: Make ImageMagick Adapter compatible with php8 (Implicit conversion from float to int)\n\n---------\nSometimes when dimensions of the images are calculated they can comes as float numbers which cannot not be implicitly rounded and throws an error.\r\n\r\n<!---\r\n    Thank you for contributing to Magento.\r\n    To help us process this pull request we recommend that you add the following information:\r\n     - Summary of the pull request,\r\n     - Issue(s) related to the changes made,\r\n     - Manual testing scenarios\r",
+      "expected": [
+        "lib/internal/Magento/Framework/Image/Adapter/AbstractAdapter.php"
+      ]
+    },
+    {
+      "slug": "Leantime/leantime",
+      "language": "php",
+      "repo": "https://github.com/Leantime/leantime.git",
+      "license": "AGPL-3.0",
+      "sha": "ac60d14a6e6ff60543c693c566f7729ce3283d33",
+      "issue": 4090,
+      "pullRequest": 4114,
+      "task": "User  roles takes effect after login in again.\n\n### What is your set up?\n\nSelf Hosted Docker\n\n### Version\n\n3.15.3\n\n### Describe the issue\n\nWhen a user assigns a role to another user in a project they both share, that user can create To-Do´s However, when their role is changed to \"Read Only,\" they can still create To-Do's..\n\n### Reproduction steps\n\nAs an admin\n1. Click \"Company\"\n2. Click \"User Management\"\n3. Click on user to change role\n4. Under role change to \"Company Manager\", \"Administrator\", etc.. \n5. Click \"Save\"\n6. Then the user interact.\n7. Then Admin change rol to \"Read Only\"\n8. Click save \nUser still is able to create To-Do´s,\n\n...\n",
+      "expected": [
+        "app/Core/Middleware/AuthenticateSession.php",
+        "app/Domain/Projects/Services/Projects.php"
+      ]
+    },
+    {
+      "slug": "pestphp/pest",
+      "language": "php",
+      "repo": "https://github.com/pestphp/pest.git",
+      "license": "MIT",
+      "sha": "8d004b80d7511b6f30f170d53f20e515c18ec2e8",
+      "issue": 2080,
+      "pullRequest": 2085,
+      "task": "[Bug]: Assigning `$this->foo` in `beforeEach` is flagged as an undefined property, because `TestCall` doesn't allow dynamic properties\n\n### What Happened\n\nAssigning state to `$this` in a `beforeEach` (or in any `test`/`it`/`afterEach` closure) is reported by editors as an undefined property. Intelephense reports P1014, `Undefined property '$foo'`. Reading the same property doesn't produce a warning.\n\n```php\nbeforeEach(function () {\n    $this->foo = new Foo(); // Undefined property '$foo'.\n});\n\nit('uses foo', function () {\n    expect($this->foo)->toBeInstanceOf(Foo::class); // no warning\n});\n```\n\nThe tests run fine. The warning comes from the declared type of `$this`:\n\n- Since #1628, `test`, `it`, `beforeEach` and `afterEach` d",
+      "expected": [
+        "src/PendingCalls/TestCall.php"
+      ]
+    },
+    {
+      "slug": "walkor/workerman",
+      "language": "php",
+      "repo": "https://github.com/walkor/workerman.git",
+      "license": "MIT",
+      "sha": "bb8bccd7a1d1879d7d744ada7cd1223c2eda9d23",
+      "issue": 1118,
+      "pullRequest": 1119,
+      "task": "[BUG] Http 在通过 response->file() 传输 mp4 大文件时，没有走标准的 range 流\n\n问题复现方式：\n\n使用 webman 框架，将一个较大的视频文件（比如 50M），放到 public 目录下，然后启动服务，访问该文件的 url\n\n问题点：\n\n设置 network 禁用缓存，网速无限制时：可以看出是获取到全部文件后才能后续的流式播放\n\n<img width=\"1563\" height=\"268\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/12312673-09d7-42aa-ac38-65e09fa5951b\" />\n\n设置 network 为慢速 4G 时，mp4 文件一直处于加载中，只有等资源全部下载完成后才能播放\n\n预期情况：\n\n将相同的文件放在 nginx 中，然后直接访问时：可以流式播放（不需要下载全部资源）\n\n<img width=\"1604\" height=\"274\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/92976617-0cbe-437b-976d-b11272c5186f\" />\n\n问题定位：\n\nworkerman 下没有处理 Request Range 请求\n\n系统与依赖情况：\n\nworkerman/workerman：5.1.3\nworkerman/webman-framework：",
+      "expected": [
+        "src/Protocols/Http.php"
+      ]
+    },
+    {
+      "slug": "tymondesigns/jwt-auth",
+      "language": "php",
+      "repo": "https://github.com/tymondesigns/jwt-auth.git",
+      "license": "MIT",
+      "sha": "6c70930a92710d97e8e52b182fca2176097f33be",
+      "issue": 2215,
+      "pullRequest": 2304,
+      "task": "setSecret not updating $config \n\nIf you are using multiple secrets and you were previously using setSecret(), it has stopped working. setSecret method should also update existing $config->signingKey.\r\n\r\nhttps://github.com/tymondesigns/jwt-auth/commit/e232940cd26e01c117ea37198013845db5e5314d#diff-38952bbf39362840adfc497a8b590ee232d2c5812c9eb340220159eb42463590L73\r\n\r\nPreviously, it was using payload keys so updating $secret was working\r\n\r\nhttps://github.com/tymondesigns/jwt-auth/commit/e232940cd26e01c117ea37198013845db5e5314d#diff-38952bbf39362840adfc497a8b590ee232d2c5812c9eb340220159eb42463590L73\r\n\r\nExpected Behaviour: When ca",
+      "expected": [
+        "src/Providers/JWT/Lcobucci.php"
+      ]
+    },
+    {
+      "slug": "doctrine/inflector",
+      "language": "php",
+      "repo": "https://github.com/doctrine/inflector.git",
+      "license": "MIT",
+      "sha": "46351b6812b7b6d52b82c3efa5dfb786a198ec88",
+      "issue": 169,
+      "pullRequest": 355,
+      "task": "Error when singularizing \"radius\"\n\n`Inflector::singularize('radius')` returns `radiu` instead of keeping `radius`. (using v2).",
+      "expected": [
+        "src/Rules/English/Uninflected.php"
+      ]
+    },
+    {
+      "slug": "dompdf/dompdf",
+      "language": "php",
+      "repo": "https://github.com/dompdf/dompdf.git",
+      "license": "LGPL-2.1",
+      "sha": "c41f2f4871f130386118575564f95cd12a7c6aae",
+      "issue": 3767,
+      "pullRequest": 3789,
+      "task": "page_text()/page_script(): page 1 loses the text colour when it equals the last colour used in the document\n\n**Version**: dompdf 3.1.6 (the code involved is unchanged on `master`), CPDF backend, PHP 8.3\n\nText written after rendering with `Canvas::page_text()`, or with `page_script()` + `Canvas::text()`, can be drawn in the wrong colour on page 1. This happens when the requested fill colour equals the last fill colour Cpdf used in the document. `Cpdf::setColor()` then skips the `rg` operator because of its colour cache, and the text takes whatever fill colour page 1's content stream ends with.\n\n### Reproduction\n\n```php\n$dompdf = new Dompdf\\Dompdf();\n$dompdf->loadHtml('<p style=\"color: red\">Page 1 ends",
+      "expected": [
+        "lib/Cpdf.php"
+      ]
+    },
+    {
+      "slug": "octobercms/october",
+      "language": "php",
+      "repo": "https://github.com/octobercms/october.git",
+      "license": "NOASSERTION",
+      "sha": "21b3c01e426b419cc6c635ebbdb15fc3dd54f15b",
+      "issue": 6129,
+      "pullRequest": 6131,
+      "task": "`ResponseMaker::makeResponse()` swaps the sync/async browser event methods, hanging any AJAX request that dispatches a synchronous browser event with no listener\n\n**Severity:** High (silently hangs any AJAX request — spinner and progress\nbar never clear — the moment a handler calls `dispatchBrowserEvent()` and\nno JS listener happens to be bound for that event name)\n\n## Expected\n\n`dispatchBrowserEvent()` (fire-and-forget) should reach the browser as a\nsynchronous event (`async: false`). `dispatchBrowserEventAsync()` (the\nbrowser gets a chance to `event.detail.promise.resolve()`/`reject()`\nbefore the AJAX lifecycle continues) should reach the browser as an\nasynchronous event (`async: true`).\n\n## Actual\n\nThe two are swapped in `getBrowserEvents()`'s consum",
+      "expected": [
+        "modules/system/traits/ResponseMaker.php"
+      ]
+    },
+    {
+      "slug": "mautic/mautic",
+      "language": "php",
+      "repo": "https://github.com/mautic/mautic.git",
+      "license": "NOASSERTION",
+      "sha": "814e4823caec89a11f8f7d6354a2fd4f2d8a7350",
+      "issue": 18270,
+      "pullRequest": 18276,
+      "task": "Embedded images are sent as application/octet-stream without a file extension\n\n### Mautic Series\n\n7.2.x series\n\n### Mautic installed version\n\n7.2.2 (also 7.x HEAD `e323d688a2`)\n\n### Way of installing\n\nI cloned the Mautic repo\n\n### PHP version\n\n8.5\n\n### What browsers are you seeing the problem on?\n\nNot relevant (server-side)\n\n### What happened?\n\n`convertEmbedImages()` calls `$this->message->embed($imageContent, md5($url))` without a content type (`MailHelper.php:862`). Every inline image is sent as:\n\n```\nContent-Type: application/octet-stream; name=a4bc6b406fc96b0cdb303600591d8999\nContent-Disposition: inline; filename=a4bc6b406fc96b0cdb303600591d8999\n```\n\nThere is no imag",
+      "expected": [
+        "app/bundles/EmailBundle/Helper/MailHelper.php"
+      ]
+    },
+    {
+      "slug": "z-song/laravel-admin",
+      "language": "php",
+      "repo": "https://github.com/z-song/laravel-admin.git",
+      "license": "MIT",
+      "sha": "13677a85c06605240f1ce053e9d73e5a04d9b756",
+      "issue": 5060,
+      "pullRequest": 5061,
+      "task": "Embeds in morphMany nested form is ignored on save\n\n- Laravel Version: 6.19.1\r\n- PHP Version: 7.4.10\r\n- Laravel-admin: 1.8.1\r\n\r\n### Description:\r\nUsage of `embeds` method within `morphMany` nested form is being ignored on save.\r\n\r\n### Steps To Reproduce:\r\n```php\r\nprotected function form(): Form\r\n{\r\n    Admin::form(Item::class, function (Form $form): void {\r\n        $form->morphMany('morphables', 'Morphables', function (Form\\NestedForm $form): void {\r\n            $form->embeds('data', 'Data', function (Form\\EmbeddedForm $form): void {\r\n                $form->text('field1', 'First field');\r\n                $form->text('field2', 'Second field');\r\n",
+      "expected": [
+        "src/Form/Field/Embeds.php"
+      ]
+    },
+    {
+      "slug": "squizlabs/PHP_CodeSniffer",
+      "language": "php",
+      "repo": "https://github.com/squizlabs/PHP_CodeSniffer.git",
+      "license": "BSD-3-Clause",
+      "sha": "cd5acaa651df870e8a3207926f236400361219e0",
+      "issue": 3727,
+      "pullRequest": 3728,
+      "task": "Does not work with readonly classes introduced in PHP 8.2\n\nMay be closed by ~#3686~ #3728 \r\n\r\n**Describe the bug**\r\nIn PHP 8.2, \"readonly class\" feature was introduced.\r\nUsing readonly classes, we can shorten readonly property declarations as follows:\r\n\r\n```php\r\nclass Foo {\r\n    public function __construct(\r\n        private readonly string $foo,\r\n        private readonly int $bar,\r\n    ) {\r\n    }\r\n}\r\n```\r\n\r\nequals to:\r\n\r\n```php\r\nreadonly class Foo {\r\n    public function __construct(\r\n        private string $foo,\r\n        private string $bar,\r\n    ) {\r\n    }\r\n}\r\n```\r\n\r\nHowever, the latest version of phpcs v3.7.1 does not work on the classes which are m",
+      "expected": [
+        "src/Standards/PSR1/Sniffs/Files/SideEffectsSniff.php"
+      ]
+    },
+    {
+      "slug": "mockery/mockery",
+      "language": "php",
+      "repo": "https://github.com/mockery/mockery.git",
+      "license": "BSD-3-Clause",
+      "sha": "20b61c363e276b5b6e05126d6bef9dcb668366af",
+      "issue": 1519,
+      "pullRequest": 1521,
+      "task": "Deprecate argument matcher global helper functions\n\n> [!WARNING]\n> The following global functions in `library/helpers.php` are planned for deprecation in `1.7.0` and removal in `2.0.0`.\n\n| Deprecated | Replacement |\n| --- | --- |\n| `\\andAnyOtherArgs()` | `\\Mockery\\Argument::andAnyOtherArgs()` |\n| `\\andAnyOthers()` | `\\Mockery\\Argument::andAnyOthers()` |\n| `\\anyArgs()` | `\\Mockery\\Argument::anyArgs()` |\n\n> [!IMPORTANT]\n> The global functions will remain available throughout the deprecation period to avoid unnecessarily breaking existing test suites.\n>\n> Their existing behavior will remain unchanged during this period.\n\n> [!TIP]\n> The [`[mockery/",
+      "expected": [
+        "library/helpers.php"
+      ]
+    },
+    {
+      "slug": "serbanghita/Mobile-Detect",
+      "language": "php",
+      "repo": "https://github.com/serbanghita/Mobile-Detect.git",
+      "license": "MIT",
+      "sha": "9deba9f65b7473ac63c16789bd47501a4dfcbe6a",
+      "issue": 956,
+      "pullRequest": 960,
+      "task": "php 8.4 - implicit nulls are deprecated\n\n**Describe the bug**\r\nhttps://wiki.php.net/rfc/deprecate-implicitly-nullable-types\r\n\r\nUsing php 8.4-dev, implicit nulls in function arguments will generate deprecation notices.\r\n\r\nAn example of an implicit null:\r\n```php\r\nfunction foo(T $var = null) {}\r\n```\r\n\r\nThe fix:\r\n```php\r\nfunction foo(?T $var = null) {}\r\n```",
+      "expected": [
+        "src/Cache/CacheException.php",
+        "src/MobileDetect.php"
+      ]
+    },
+    {
+      "slug": "woocommerce/woocommerce",
+      "language": "php",
+      "repo": "https://github.com/woocommerce/woocommerce.git",
+      "license": "GPL-2.0",
+      "sha": "552cb8e751c2f2510ab1b14e81622d705477a4c1",
+      "issue": 71291,
+      "pullRequest": 71380,
+      "task": "Issue with Permalinks\n\n### Prerequisites\n\n- [x] I have carried out troubleshooting steps and I believe I have found a bug.\n- [x] I have searched for similar bugs in both open and closed issues and cannot find a duplicate.\n\n### Describe the bug\n\nI wanted product category URLs to look like `/collections/category-name/` and product URLs to look like `/collections/%product_cat%/product-slug/`.\n\n### Expected behavior\n\nVisiting `/collections/all-plugins/` should load the \"All Plugins\" product category archive instead of redirecting to a non-existent `/all-plugins/` page, and any conflicting permalink setup should either w",
+      "expected": [
+        "plugins/woocommerce/includes/admin/class-wc-admin-permalink-settings.php"
+      ]
+    },
+    {
+      "slug": "d2phap/ImageGlass",
+      "language": "dotnet",
+      "repo": "https://github.com/d2phap/ImageGlass.git",
+      "license": "NOASSERTION",
+      "sha": "27eb7dcfb3a060c11116848cff31cb59e3ec7046",
+      "issue": 1202,
+      "pullRequest": 1257,
+      "task": "Unable to press next image / prev images buttons unless window is focused\n\n### System information:\r\n- Windows OS version:\r\n-- Windows 10 Education [Basically same as Enterprise] \r\n-- 20H2 / 19042.1415\r\n- ImageGlass version: \r\n-- 8.3.11.21\r\n\r\n### To Reproduce\r\nSteps to reproduce the behavior:\r\n1. Open an image.\r\n2. Unfocus the window (click on some other window)\r\n3. Press the \"next image\" button\r\n4. Press the \"next image\" button again\r\n\r\n\r\n### Actual behavior:\r\nFirst click focuses ImageGlass. Second click performs the action.\r\n\r\n\r\n### Expected behavior:\r\nNot having to double click.",
+      "expected": [
+        "Source/Components/ImageGlass.UI/Toolbar/ModernToolbar.cs"
+      ]
+    },
+    {
+      "slug": "Radarr/Radarr",
+      "language": "dotnet",
+      "repo": "https://github.com/Radarr/Radarr.git",
+      "license": "GPL-3.0",
+      "sha": "401f1afbf47a5cf9ba552c17fe41b589581ec1cc",
+      "issue": 12113,
+      "pullRequest": 12172,
+      "task": "Pull Sonarr commit 'Cleanse API keys in JSON-escaped query strings from logs'\n\nPull https://github.com/Sonarr/Sonarr/commit/2247ad959e50880d730362514b789393428e0063\n\n```\ngit cherry-pick -ex 2247ad959e50880d730362514b789393428e0063\n```\n\nThis commit has 1 conflict(s)\n\n\nYou can ask me to `close all`, `open pr here` or `open pr everywhere`",
+      "expected": [
+        "src/NzbDrone.Common.Test/InstrumentationTests/CleanseLogMessageFixture.cs",
+        "src/NzbDrone.Common/Instrumentation/CleanseLogMessage.cs"
+      ]
+    },
+    {
+      "slug": "dotnet/efcore",
+      "language": "dotnet",
+      "repo": "https://github.com/dotnet/efcore.git",
+      "license": "MIT",
+      "sha": "e52ea2aa6e004845dbfbad374be4c3efe81c9dfb",
+      "issue": 39819,
+      "pullRequest": 39822,
+      "task": "WarningsConfiguration.ShouldUseSameServiceProvider boxes every entry\n\nHello, `ShouldUseSameServiceProvider` compares `_explicitBehaviors` with `SequenceEqual`, which goes through the default comparer of `KeyValuePair<int, (WarningBehavior?, LogLevel?)>` and boxes every pair and its tuple.\n\nOn 10.0.12 this was 6 to 13 KB per request in an ASP.NET Core API I profiled. The fix compares keys and values directly, with a reference check first. PR follows.\n",
+      "expected": [
+        "src/EFCore/Diagnostics/WarningsConfiguration.cs"
+      ]
+    },
+    {
+      "slug": "MonoGame/MonoGame",
+      "language": "dotnet",
+      "repo": "https://github.com/MonoGame/MonoGame.git",
+      "license": "NOASSERTION",
+      "sha": "58c3f764305dee10f75c10f57ad9380344c6514b",
+      "issue": 9626,
+      "pullRequest": 9627,
+      "task": "iOS 27.x KeyboardInput and MessageBox not working on UIScene based app\n\n### Prerequisites\n\n- [x] I have verified this issue is present in the `develop` branch\n- [x] I have searched [open](https://github.com/MonoGame/MonoGame/issues) and [closed](https://github.com/MonoGame/MonoGame/issues?q=is%3Aissue+is%3Aclosed) issues to ensure it has not already been reported.\n\n### LLM Declaration\n\n- [ ] I used an LLM to generate the code or fix in this Issue.\n\n### MonoGame Version\n\nMonoGame 3.8.6.1\n\n### Which MonoGame platform are you using?\n\nMonoGame iOS Application (mgios)\n\n### Operating System\n\nMac\n\n### Description\n\nSince iOS 27.0 applications need to transitioning to the ",
+      "expected": [
+        "MonoGame.Framework/Platform/Input/KeyboardInput.iOS.cs",
+        "MonoGame.Framework/Platform/Input/MessageBox.iOS.cs"
+      ]
+    },
+    {
+      "slug": "JosefNemec/Playnite",
+      "language": "dotnet",
+      "repo": "https://github.com/JosefNemec/Playnite.git",
+      "license": "MIT",
+      "sha": "02fc1972a1f0c4b7e5f2bc2b91d8dfe643141965",
+      "issue": 3706,
+      "pullRequest": 4362,
+      "task": "Swap confirmation/cancelation binding does not work as expected\n\n### Bug Description\n\nIn Playnite Fullscreen on WIndows 11, the \"Swap confirmation/cancelation button binding\" option under Input settings correctly swaps the A/B controller functions for everything *except* for when selecting games from the list of cover tiles. To select a game from the (filtered) list, I have to press B on my controller (incorrectly acting as confirm), and then on the game details screen pressing B again returns to the list (acting as cancel as expected). Occurs when using a Xbox Series controller or 8bitdo Lite.\n\n### To Reproduce\n\n_No response_\n\n### Diagnostics ID\n\n6cebd9d7-",
+      "expected": [
+        "source/Playnite.FullscreenApp/Controls/Views/Main.cs"
+      ]
+    },
+    {
+      "slug": "abpframework/abp",
+      "language": "dotnet",
+      "repo": "https://github.com/abpframework/abp.git",
+      "license": "LGPL-3.0",
+      "sha": "d6e57ae102fae3f1640a76d28f5f441d3b307cb0",
+      "issue": 25973,
+      "pullRequest": 26027,
+      "task": "Drop jQuery Migrate from the default bundle\n\nOnce the unmaintained plugins are replaced, remove `jquery-migrate` from `JQueryScriptContributor` and from the `@abp/jquery` package, then verify that the development build produces no `JQMIGRATE` message.\n\nBlocked by the other jQuery cleanup issues. Part of #25123, related to #17093.\n",
+      "expected": [
+        "framework/src/Volo.Abp.AspNetCore.Mvc.UI.Packages/Volo/Abp/AspNetCore/Mvc/UI/Packages/JQuery/JQueryScriptContributor.cs"
+      ]
+    },
+    {
+      "slug": "winsw/winsw",
+      "language": "dotnet",
+      "repo": "https://github.com/winsw/winsw.git",
+      "license": "MIT",
+      "sha": "1d0ee4a91bad596d5e7e9c360f2b39ef54674674",
+      "issue": 462,
+      "pullRequest": 1337,
+      "task": "User friendly error messages\n\nFollow-up to #333 \r\n\r\nIf possible:\r\n\r\n- Catch all parsing exceptions\r\n- Print invisible/non-printable characters as escape sequences (e.g. `\\r\\n`)\r\n\r\n- Help to analyze common failures\r\n  - Logon failure: incorrect password or no logon right? (#136)",
+      "expected": [
+        "src/WinSW.Core/Configuration/XmlServiceConfig.cs"
+      ]
+    },
+    {
+      "slug": "App-vNext/Polly",
+      "language": "dotnet",
+      "repo": "https://github.com/App-vNext/Polly.git",
+      "license": "BSD-3-Clause",
+      "sha": "62e7a8c00daf93d361b63d8c9c3f0b0d2e2283a6",
+      "issue": 3275,
+      "pullRequest": 3284,
+      "task": "Circuit breaker keeps the ExecutionContext of whoever builds the pipeline alive for the pipeline's lifetime\n\n### What happens\n\n`ScheduledTaskExecutor` starts its processing loop in its constructor with `Task.Run(StartProcessingAsync)`\n(`src/Polly.Core/CircuitBreaker/Controller/ScheduledTaskExecutor.cs`). `Task.Run` flows the current `ExecutionContext`, so the\nloop, which waits on its semaphore for as long as the pipeline lives, keeps the `ExecutionContext` of the code that happened to\nbuild the circuit breaker, and every `AsyncLocal` value in it.\n\nA pipeline from a registry, such as one that `Microsoft.Extensions.Http.Resilience` builds for a named `HttpClient`, lives as long\nas the app. So the `Asyn",
+      "expected": [
+        "src/Polly.Core/CircuitBreaker/Controller/ScheduledTaskExecutor.cs"
+      ]
+    },
+    {
+      "slug": "QuestPDF/QuestPDF",
+      "language": "dotnet",
+      "repo": "https://github.com/QuestPDF/QuestPDF.git",
+      "license": "NOASSERTION",
+      "sha": "d8a0882b7dbe0772b8a5bda8d62f8e5fc7825883",
+      "issue": 1119,
+      "pullRequest": 1120,
+      "task": "DocumentOperations AddAttachment - GetDefaultMimeType does not work\n\n**Describe the bug**\nThe GetDefaultMimeType in DocumentOperation.cs has a bug. Path.GetExtension returns extension with a dot (.).\n\n``` charp\nPath.GetExtension(\"file.ext\"); // returns \".ext\"\n```\n\n**Expected behavior**\nTo get correct MimeType from GetDefaultMimeType()\n",
+      "expected": [
+        "Source/QuestPDF/Fluent/DocumentOperation.cs"
+      ]
+    },
+    {
+      "slug": "JustArchiNET/ArchiSteamFarm",
+      "language": "dotnet",
+      "repo": "https://github.com/JustArchiNET/ArchiSteamFarm.git",
+      "license": "Apache-2.0",
+      "sha": "d4691ced5185c2217df77ccc15fc89148b0e90d5",
+      "issue": 3246,
+      "pullRequest": 3526,
+      "task": "Make --system-required work on Linux?\n\n### Checklist\r\n\r\n- [X] I read and understood ASF's **[Contributing guidelines](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/CONTRIBUTING.md)**\r\n- [X] I also read **[Setting-up](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Setting-up)** and **[FAQ](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/FAQ)**, I don't need **[help](https://github.com/JustArchiNET/ArchiSteamFarm/blob/main/.github/SUPPORT.md)**, this is an enhancement idea\r\n- [X] This is not a **[duplicate](https://github.com/JustArchiNET/ArchiSteamFarm/issues?q=is%3Aissue)** of an existing issue\r\n- [X] My",
+      "expected": [
+        "ArchiSteamFarm/Core/OS.cs",
+        "ArchiSteamFarm/Program.cs"
+      ]
+    },
+    {
+      "slug": "itsfatduck/optimizerDuck",
+      "language": "dotnet",
+      "repo": "https://github.com/itsfatduck/optimizerDuck.git",
+      "license": "NOASSERTION",
+      "sha": "4c07074ea5ffe0aaf0d6e2a379dd601f620b4b61",
+      "issue": 110,
+      "pullRequest": 115,
+      "task": "DisableNewsAndInterests sets ShellFeedsTaskbarViewMode to 0 (Enabled) instead of 2 (Disabled)\n\n### Description\nIn `optimizerDuck/Domain/Optimizations/Categories/SecurityAndPrivacy.cs` (lines 338-342), `DisableNewsAndInterests` sets `ShellFeedsTaskbarViewMode` to `0`:\n\n```csharp\nnew RegistryItem(\n    @HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Feeds,\n    ShellFeedsTaskbarViewMode,\n    0\n)\n```\n\nHowever, for `ShellFeedsTaskbarViewMode`:\n- `0` = Show icon and text (**Enabled**)\n- `1` = Show icon only (**Enabled**)\n- `2` = Turn off (**Disabled**)\n\nBecause of this, on systems where News & Interests was already disabled (`2`), applying `DisableNewsAndInterests` overwrites it from `2` to `0",
+      "expected": [
+        "optimizerDuck/Domain/Optimizations/Categories/SecurityAndPrivacy.cs"
+      ]
+    },
+    {
+      "slug": "Tyrrrz/DiscordChatExporter",
+      "language": "dotnet",
+      "repo": "https://github.com/Tyrrrz/DiscordChatExporter.git",
+      "license": "MIT",
+      "sha": "3f639fd14516e34056af6fbb8aa1fbba44c69e1f",
+      "issue": 1575,
+      "pullRequest": 1594,
+      "task": "Stored XSS in HTML exports through embed URLs\n\n### Version\n\n`prime` @ `0358045` (the commit that merged #1568)\n\n### Export format\n\nHTML\n\n### Summary\n\n#1568 fixed the masked-link XSS from #1567 by restricting the markdown link matchers to `https?://`. Embed URLs reach the same anchor sink but do not go through the markdown parser, so they were not covered. A `javascript:` URL in an embed still renders as a live `href` in HTML exports.\n\n### Affected sinks\n\n`DiscordChatExporter.Core/Exporting/MessageGroupTemplate.cshtml`:\n\n| line | sink |\n|---|---|\n| 489 | `<a class=\"chatlog__embed-author-link\" href=\"@embed.Author.Url\">` |\n| 507 | `<a class=\"",
+      "expected": [
+        "DiscordChatExporter.Core/Exporting/ExportContext.cs",
+        "DiscordChatExporter.Core/Exporting/HtmlMarkdownVisitor.cs"
+      ]
+    },
+    {
+      "slug": "lostindark/DriverStoreExplorer",
+      "language": "dotnet",
+      "repo": "https://github.com/lostindark/DriverStoreExplorer.git",
+      "license": "GPL-2.0",
+      "sha": "b64fa225a6d3cfee5b2746eb80552fa9ac18bf9f",
+      "issue": 460,
+      "pullRequest": 478,
+      "task": "Secondary sorting is ineffective for entries with the same displayed install date\n\n## Title\n\nSecondary sorting is ineffective for entries with the same displayed install date\n\n## Description\n\nThe **Install Date** column displays only the date, but sorting uses the full timestamp, including the time and fractional seconds.\n\nAs a result, entries with the same displayed install date are ordered by their hidden timestamps. A secondary sort criterion, such as **Version**, is only applied when the full timestamps match exactly.\n\nThis makes it difficult to sort drivers by install date and then by version within each day.\n\n## Steps to reproduce\n\n1. Find multiple driver entries with ",
+      "expected": [
+        "Rapr/Utils/DriverStoreEntry.cs"
+      ]
+    },
+    {
+      "slug": "microsoft/garnet",
+      "language": "dotnet",
+      "repo": "https://github.com/microsoft/garnet.git",
+      "license": "MIT",
+      "sha": "917e0e1f3f0927190ac5464ba92170aadbe6bf1d",
+      "issue": 2149,
+      "pullRequest": 2154,
+      "task": "`DeviceLogCommitCheckpointManager` shares I/O completions across concurrent reads, causing valid checkpoints to be skipped\n\n## Describe the bug\n\nConcurrent checkpoint-metadata reads are not isolated in\n`DeviceLogCommitCheckpointManager`. Two concurrent `INFO ALL` requests can cause\nGarnet to:\n\n- log `Skipping unreadable index checkpoint`;\n- report `Invalid metadata length 0`;\n- return `disk_checkpoint_entry:(empty)` from one or both requests;\n\neven though the checkpoint metadata file is valid and a serial read immediately\nbefore and after the concurrent requests returns the same checkpoint successfully.\n\nThis reproduces on a single fresh node after one checkpoint. It does not require\nreplication, restart, failover,",
+      "expected": [
+        "libs/cluster/Server/Replication/GarnetClusterCheckpointManager.cs",
+        "libs/storage/Tsavorite/cs/src/core/Index/CheckpointManagement/DeviceLogCommitCheckpointManager.cs"
+      ]
+    },
+    {
+      "slug": "aspnetboilerplate/aspnetboilerplate",
+      "language": "dotnet",
+      "repo": "https://github.com/aspnetboilerplate/aspnetboilerplate.git",
+      "license": "MIT",
+      "sha": "785ff6ff703035d0055ac2f381c43659a31ea0a9",
+      "issue": 7163,
+      "pullRequest": 7164,
+      "task": "Allow changing HeaderName of AbpLocalizationHeaderRequestCultureProvider\n\nIn some systems like Cloudflare, header with name `.AspNetCore.Culture` is blocked.",
+      "expected": [
+        "src/Abp.AspNetCore/AspNetCore/Localization/AbpLocalizationHeaderRequestCultureProvider.cs"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "slug": "FoundationAgents/MetaGPT",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "karpathy/nanoGPT",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "hollischuang/toBeTopJavaer",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "scwang90/SmartRefreshLayout",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "dataease/dataease",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "comet-ml/opik",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "doocs/source-code-hunter",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "google/ExoPlayer",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "CarGuo/GSYVideoPlayer",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "JetBrains/intellij-community",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "linlinjava/litemall",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "didi/DoKit",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "yudaocode/SpringBoot-Labs",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "elizaOS/eliza",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "YunaiV/yudao-cloud",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "The-Vibe-Company/quivr",
+      "language": "go",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "IceWhaleTech/CasaOS",
+      "language": "go",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "spacedriveapp/spacedrive",
+      "language": "rust",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "block/buzz",
+      "language": "rust",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "qdrant/qdrant",
+      "language": "rust",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "basecamp/fizzy",
+      "language": "ruby",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "egulias/EmailValidator",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "doctrine/lexer",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "deployphp/deployer",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "doctrine/instantiator",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "nextcloud/all-in-one",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "phalcon/cphalcon",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "tennc/webshell",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "invoiceninja/invoiceninja",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "kgrzybek/modular-monolith-with-ddd",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "MiniMax-AI/skills",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "dotnet/AspNetCore.Docs",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "Unity-Technologies/UnityCsReference",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "OdysseusYuan/LKY_OfficeTools",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "wmjordan/PDFPatcher",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "dotnet/csharplang",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    }
+  ]
+}

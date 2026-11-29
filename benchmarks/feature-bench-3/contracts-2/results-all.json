@@ -1,0 +1,3247 @@
+{
+  "recordedAt": "2026-11-29T09:24:36.461Z",
+  "summary": {
+    "split": "all",
+    "cases": 160,
+    "unavailable": 7,
+    "all": {
+      "cases": 153,
+      "agreement": 0.83,
+      "checkerBreaking": 30,
+      "missedBreaking": 8,
+      "breakingUnknown": 0,
+      "falseAlarms": 11,
+      "unknown": 7,
+      "breakingRecall": 0.733,
+      "falseAlarmRate": 0.089,
+      "alwaysCompatibleAgreement": 0.804,
+      "conclusive": true,
+      "meetsBar": false
+    },
+    "openapi": {
+      "cases": 73,
+      "agreement": 0.671,
+      "checkerBreaking": 14,
+      "missedBreaking": 6,
+      "breakingUnknown": 0,
+      "falseAlarms": 11,
+      "unknown": 7,
+      "breakingRecall": 0.571,
+      "falseAlarmRate": 0.186,
+      "alwaysCompatibleAgreement": 0.808,
+      "conclusive": true,
+      "meetsBar": false
+    },
+    "protobuf": {
+      "cases": 80,
+      "agreement": 0.975,
+      "checkerBreaking": 16,
+      "missedBreaking": 2,
+      "breakingUnknown": 0,
+      "falseAlarms": 0,
+      "unknown": 0,
+      "breakingRecall": 0.875,
+      "falseAlarmRate": 0,
+      "alwaysCompatibleAgreement": 0.8,
+      "conclusive": true,
+      "meetsBar": true
+    }
+  },
+  "results": [
+    {
+      "kind": "openapi",
+      "repo": "nextcloud/server",
+      "path": "apps/dav/openapi.json",
+      "stars": 37671,
+      "before": "16329c1ede65bb9d733d470f76495d2fc77195c7",
+      "after": "f4a3c228cd8b7a444f6e4e50cd0966ab32d898a9",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "nextcloud/server",
+      "path": "apps/dav/openapi.json",
+      "stars": 37671,
+      "before": "4fcbb98af8413a55b35f3067841a0fd2617b47b3",
+      "after": "329a7a6d733ee954aa8491b8a9d996b8851774ab",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 3,
+        "breaking": [
+          "Added argument argument:POST /ocs/v2.php/contacts/import:header:OCS-APIRequest as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "nextcloud/server",
+      "path": "apps/dav/openapi.json",
+      "stars": 37671,
+      "before": "afb421ea3346c4ea64d228bc242a5cdacf20be47",
+      "after": "06ea3906eb987783bb78829cd49124fecb879dc8",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 6,
+        "breaking": [
+          "Added argument argument:POST /ocs/v2.php/calendar/export:header:OCS-APIRequest as required.",
+          "Added argument argument:POST /ocs/v2.php/calendar/import:header:OCS-APIRequest as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "nextcloud/server",
+      "path": "apps/dav/openapi.json",
+      "stars": 37671,
+      "before": "09c1a0b6b5073a77ad18f4ee53f293941ee90049",
+      "after": "424ee48496f8cb04eb6a81274ac0d9c8993cb5da",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 20,
+        "breaking": [
+          "Added argument argument:DELETE /ocs/v2.php/apps/dav/api/v1/federated_calendars/pending/{id}:header:OCS-APIRequest as required.",
+          "Added argument argument:DELETE /ocs/v2.php/apps/dav/api/v1/federated_calendars/pending/{id}:path:id as required.",
+          "Added argument argument:GET /ocs/v2.php/apps/dav/api/v1/federated_calendars/pending:header:OCS-APIRequest as required.",
+          "Added argument argument:POST /ocs/v2.php/apps/dav/api/v1/federated_calendars/pending/{id}:header:OCS-APIRequest as required.",
+          "Added argument argument:POST /ocs/v2.php/apps/dav/api/v1/federated_calendars/pending/{id}:path:id as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "lissy93/dashy",
+      "path": "services/endpoints/api/openapi.yml",
+      "stars": 27099,
+      "before": "30bc88d65fb52b5a36cac3dc1332c395b63830a1",
+      "after": "63317135408ea2a82d30ce87ab42da2499b2fc81",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "OpenAPITools/openapi-generator",
+      "path": "samples/client/others/java/okhttp-gson-oneOf/api/openapi.yaml",
+      "stars": 26881,
+      "before": "a428cff3f4c6480a636f25c08924ae41de34acca",
+      "after": "bce88c93ba1ba24da4145ceafd03711dad6cbc77",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "OpenAPITools/openapi-generator",
+      "path": "samples/client/others/java/okhttp-gson-oneOf/api/openapi.yaml",
+      "stars": 26881,
+      "before": "c7e9bd2f2976bafdaddd40a969f7d4b8ee53aefc",
+      "after": "a4508f68179bae41b604857515971cbe08512a47",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "navidrome/navidrome",
+      "path": "api/openapi/openapi.yaml",
+      "stars": 25037,
+      "before": "6c48059005f93dee07e3a80b67b1bfea8ca244b7",
+      "after": "a1b4d679ab27d8e2c5cc7086ee733c405c7bbf0d",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-YVnkJJ/before.yaml\": error resolving reference \"./paths/openapi.yaml#/json\": open /tmp/fixmap-contract-YVnkJJ/paths/openapi.yaml: no such file or directory\n"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Arize-ai/phoenix",
+      "path": "docs/openapi.json",
+      "stars": 12473,
+      "before": "8d27adeacded455a4912d51eac37a3d404e7b456",
+      "after": "31e3593d4ca096b87a5b8173b02fc3ba75050f45",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-fZs9OM/before.json\": failed to unmarshal data: json error: json: cannot unmarshal number into field Schema.exclusiveMinimum of type bool, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal number into field Sche"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Arize-ai/phoenix",
+      "path": "docs/openapi.json",
+      "stars": 12473,
+      "before": "d9fa668f2215741c81f48e623906989b3e5af703",
+      "after": "ce7c1b250b080a521d9717a17d9766f81e015b5d",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-Qq2YQX/before.json\": failed to unmarshal data: json error: json: cannot unmarshal number into field Schema.exclusiveMinimum of type bool, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal number into field Sche"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 233,
+        "breaking": [
+          "Added argument argument:DELETE /v1/experiments/{experiment_id}:path:experiment_id as required.",
+          "Removed argument argument:GET /exports:query:filename.",
+          "Added argument argument:GET /v1/experiments/{experiment_id}/incomplete-evaluations:path:experiment_id as required.",
+          "Added argument argument:GET /v1/experiments/{experiment_id}/incomplete-runs:path:experiment_id as required.",
+          "Added argument argument:GET /v1/projects/{project_identifier}/session_annotations:path:project_identifier as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "owncast/owncast",
+      "path": "openapi.yaml",
+      "stars": 11705,
+      "before": "490b0f9177e8445c3c36de845ec530e70f256d60",
+      "after": "83113b8769ca32c66239fe698152abd07ce0792e",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "owncast/owncast",
+      "path": "openapi.yaml",
+      "stars": 11705,
+      "before": "778dd3fe3a2429be478f523499401c21cceb711c",
+      "after": "038d1dd277c215643995f7b4c654ad7b7d59b020",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 20,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "owncast/owncast",
+      "path": "openapi.yaml",
+      "stars": 11705,
+      "before": "ab8950ad0a97111e796fc5dd3b326c7be87b9df6",
+      "after": "ce0459cb070c9ec47320bb42d317ffaced9f5ba4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 6,
+        "breaking": [
+          "Added argument argument:OPTIONS /admin/federation/servers/{id}/reorder:path:id as required.",
+          "Added argument argument:PUT /admin/federation/servers/{id}/reorder:path:id as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "owncast/owncast",
+      "path": "openapi.yaml",
+      "stars": 11705,
+      "before": "1a14a2aeea84160050d09d44d9ea9aa6cfd8f535",
+      "after": "37bd9e9145708e7a971945f2840562184b3dfd3a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "60 changes: 5 error, 55 warning, 0 info",
+          "error\t[response-property-type-changed] at /tmp/fixmap-contract-pw9CzA/after.yaml\t",
+          "\tin API GET /admin/chat/users/disabled",
+          "\t\tthe '/items/' response's property type/format changed from 'object'/'' to ''/'' for status '200'",
+          "error\t[response-property-type-changed] at /tmp/fixmap-contract-pw9CzA/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "field field:ModerationUserDetails.user changed signature from $ref:#/components/schemas/User to $ref:#/components/schemas/UserWithDisabledReason."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "RicoSuter/NSwag",
+      "path": "src/NSwag.Sample.NET90/openapi.json",
+      "stars": 7372,
+      "before": "9998913062e12ace779ad5ce0ad5fa5cbf2c1153",
+      "after": "56167657c5b7dba9e4a1e4672593f5874e795884",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "RicoSuter/NSwag",
+      "path": "src/NSwag.Sample.NET90/openapi.json",
+      "stars": 7372,
+      "before": "b295a2dc9badb2943bbde9b5bffb69fd0a1c117d",
+      "after": "0f86d58a01397ba2426c6fd506d142239ef1c3f5",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "RicoSuter/NSwag",
+      "path": "src/NSwag.Sample.NET90/openapi.json",
+      "stars": 7372,
+      "before": "02f4bd4a330dd79e6c88747adaa714218cd35448",
+      "after": "8687ee48d2f0d424739e1f8842e71de778f8442d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "PokeAPI/pokeapi",
+      "path": "openapi.yml",
+      "stars": 5489,
+      "before": "3cd2dbba7a14c90fd83dd4fa7882c9e208ad8395",
+      "after": "280fe87bf834e40dfc9bd72c7620d416c5bcbff5",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "2 changes: 2 error, 0 warning, 0 info",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-F28B5G/after.yml\t",
+          "\tin API GET /api/v2/item/{id}/",
+          "\t\tthe 'prices/items/purchase_price' response property's max was increased from '32767.00' to '2147483647.00' for the response status '200'",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-F28B5G/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "PokeAPI/pokeapi",
+      "path": "openapi.yml",
+      "stars": 5489,
+      "before": "f9b4c592789b9a0abe7ae4ea0563a0ca4b7d4b16",
+      "after": "174e137b2a89ea456eacc5f9af3073f36a75c5e1",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "6 changes: 6 error, 0 warning, 0 info",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-pMg2gy/after.yml\t",
+          "\tin API GET /api/v2/growth-rate/{id}/",
+          "\t\tthe 'levels/items/experience' response property's max was increased from '32767.00' to '2147483647.00' for the response status '200'",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-pMg2gy/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "PokeAPI/pokeapi",
+      "path": "openapi.yml",
+      "stars": 5489,
+      "before": "f281ab69ab517691594b2b47467cbed02dc11116",
+      "after": "d18615181c6123a425048c5a877020483dd4406f",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "5 changes: 5 error, 0 warning, 0 info",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-klBtp1/after.yml\t",
+          "\tin API GET /api/v2/item/{id}/",
+          "\t\tthe 'game_indices/items/game_index' response property's max was increased from '32767.00' to '2147483647.00' for the response status '200'",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-klBtp1/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "PokeAPI/pokeapi",
+      "path": "openapi.yml",
+      "stars": 5489,
+      "before": "5cb03b6920443c18bf1a32068ac3047e6e79a22c",
+      "after": "f281ab69ab517691594b2b47467cbed02dc11116",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "APIs-guru/openapi-directory",
+      "path": "APIs/amazonaws.com/budgets/2016-10-20/openapi.yaml",
+      "stars": 4614,
+      "before": "0434362fcca11c5d4f87157b8200efbd8e8ebed1",
+      "after": "e9a733c035c1a96dd95929098464fa831467cb19",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "APIs-guru/openapi-directory",
+      "path": "APIs/amazonaws.com/budgets/2016-10-20/openapi.yaml",
+      "stars": 4614,
+      "before": "226f3d829805fe9c0c3ded1baa383083490d0551",
+      "after": "83a63469eb15a0e349e33e40a68c2c86ded0d762",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "8 changes: 8 error, 0 warning, 0 info",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-aS8O5Y/after.yaml\t",
+          "\tin API POST /#X-Amz-Target=AWSBudgetServiceGateway.DeleteBudgetAction",
+          "\t\tthe 'Action/ActionThreshold/allOf[#/components/schemas/ActionThreshold]/ActionThresholdValue' response property's max was increased from '40000000000.00' to '15000000000000.00' for the response status '200'",
+          "error\t[response-property-max-increased] at /tmp/fixmap-contract-aS8O5Y/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 29,
+        "breaking": [
+          "Added argument argument:POST /#X-Amz-Target=AWSBudgetServiceGateway.DescribeBudgetNotificationsForAccount:header:X-Amz-Target as required.",
+          "Added required field field:AutoAdjustData.AutoAdjustType as required.",
+          "Added required field field:DescribeBudgetNotificationsForAccountRequest.AccountId as required.",
+          "Added required field field:HistoricalOptions.BudgetAdjustmentPeriod as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "APIs-guru/openapi-directory",
+      "path": "APIs/amazonaws.com/budgets/2016-10-20/openapi.yaml",
+      "stars": 4614,
+      "before": "be9fc3ae02c650cb16fad43fefa3de401e260634",
+      "after": "93e1ad7996ab4c45780b75d2ee69497df7c93f1b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "APIs-guru/openapi-directory",
+      "path": "APIs/amazonaws.com/budgets/2016-10-20/openapi.yaml",
+      "stars": 4614,
+      "before": "d485558c75fc99990e2b7d349b4646c1941e23c9",
+      "after": "2866e682c9f82fc0db2bc608fa9c03b33adb89e3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "coddingtonbear/obsidian-local-rest-api",
+      "path": "docs/openapi.yaml",
+      "stars": 3213,
+      "before": "a97ef7139e53954aac7264f7049816594b9f5f80",
+      "after": "af6267f87a3a8e07f63b01a2052e1fc679221b3e",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "coddingtonbear/obsidian-local-rest-api",
+      "path": "docs/openapi.yaml",
+      "stars": 3213,
+      "before": "9631d0a67535673b4317959aa81966dba55f7f63",
+      "after": "4e5bd10209ff0e01da9f59a2fd248ca53d1411cc",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "coddingtonbear/obsidian-local-rest-api",
+      "path": "docs/openapi.yaml",
+      "stars": 3213,
+      "before": "532af35659251a008a1b01f0f89aaa73205ce58d",
+      "after": "9631d0a67535673b4317959aa81966dba55f7f63",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 13,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "coddingtonbear/obsidian-local-rest-api",
+      "path": "docs/openapi.yaml",
+      "stars": 3213,
+      "before": "db13dcb0fdbf4b179388a20cebf5c2fec95f8367",
+      "after": "7c39dafa67283801a819b77d74d858b721282de0",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "userver-framework/userver",
+      "path": "chaotic-openapi/integration_tests/clients/response-headers/openapi.yaml",
+      "stars": 3015,
+      "before": "42c8ab558b82e69bccf2dc8beb7818b57d2b7e80",
+      "after": "28f88b40bc9e55ad1e4dfdf18870261be5d11c71",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "userver-framework/userver",
+      "path": "chaotic-openapi/integration_tests/clients/response-headers/openapi.yaml",
+      "stars": 3015,
+      "before": "349c6499daaa2f2e525a96c98f8a3032c4fa2247",
+      "after": "be5d608acfd2f1d79152d41d4dd2a36d5aae1b27",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "userver-framework/userver",
+      "path": "chaotic-openapi/integration_tests/clients/response-headers/openapi.yaml",
+      "stars": 3015,
+      "before": "38bda285ba03e48883428e6238da62636277b216",
+      "after": "656aca5b49f0c2de7fc54c20a30850be8460bcde",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "MarquezProject/marquez",
+      "path": "docs/openapi.yml",
+      "stars": 2316,
+      "before": "033ab0c3be861e245171fa0ee17191aebaabe9b1",
+      "after": "2f61e32023d7da2c8f5cafd59c62e7009516f313",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "MarquezProject/marquez",
+      "path": "docs/openapi.yml",
+      "stars": 2316,
+      "before": "2da07a1c36c8a57661b73c674848f679b90862aa",
+      "after": "34b9a9c5a0110028824ae7e3fa0abf8fb7bc9319",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "MarquezProject/marquez",
+      "path": "docs/openapi.yml",
+      "stars": 2316,
+      "before": "0c632c8e2d6fc7332cb8841873665bb53e5886b2",
+      "after": "e8c4d31b1e45b80441736868b896eeea8d0d5afc",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "MarquezProject/marquez",
+      "path": "docs/openapi.yml",
+      "stars": 2316,
+      "before": "38ec19426e8d9dd37f040e2a5d5c121b9be736bd",
+      "after": "0c632c8e2d6fc7332cb8841873665bb53e5886b2",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "unknown",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "LetsFG/LetsFG",
+      "path": "openapi.yaml",
+      "stars": 2307,
+      "before": "ce29f5447343b354bb22ccd4b95bbc71932efe2f",
+      "after": "e753d0da4a48511558c2825c82514346e253ff60",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "LetsFG/LetsFG",
+      "path": "openapi.yaml",
+      "stars": 2307,
+      "before": "0ff63747a8ec25e37146d46b95f94f5f757d9d2e",
+      "after": "1f637ef3d5f0c109dce12ce833fc87d099cea5b5",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "LetsFG/LetsFG",
+      "path": "openapi.yaml",
+      "stars": 2307,
+      "before": "b0448d578302a47754d9fd46b32a7f7fa7155011",
+      "after": "68e67a18e4a7cb24fffbe824afeb1653a61ebf52",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "2 changes: 1 error, 1 warning, 0 info",
+          "error\t[new-required-request-property] at /tmp/fixmap-contract-CaJ36M/after.yaml\t",
+          "\tin API POST /api/v1/hotels/book",
+          "\t\tadded the new required request property 'expected_cost'",
+          "warning\t[request-property-removed] at /tmp/fixmap-contract-CaJ36M/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "LetsFG/LetsFG",
+      "path": "openapi.yaml",
+      "stars": 2307,
+      "before": "6a5ac56b9d634c36f3381e1e9393c8632dac3fed",
+      "after": "4bec8d02fd351759bb1d0ca06011793c1f30154c",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "sipcapture/homer",
+      "path": "src/coordinator/docs/openapi.yaml",
+      "stars": 2037,
+      "before": "63fe1a1abdcc9393cd24de86ffb077db4a3ccc98",
+      "after": "84fbe9e5e10c9879af6c1218632ab99911465120",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "sipcapture/homer",
+      "path": "src/coordinator/docs/openapi.yaml",
+      "stars": 2037,
+      "before": "76573afcc7f6174e5809d93356e0b65667f1cc92",
+      "after": "5ad6bf4a8dd317e7407eee046910ba40b395ad78",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "sipcapture/homer",
+      "path": "src/coordinator/docs/openapi.yaml",
+      "stars": 2037,
+      "before": "297f0f25627232fa6da96d2fbcac833626fe71d5",
+      "after": "2f16f77439040b80dc8c9e5e2a1f5b8ed0a261de",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "sipcapture/homer",
+      "path": "src/coordinator/docs/openapi.yaml",
+      "stars": 2037,
+      "before": "bc83cfe570855965823afc9687110b85f3e4596e",
+      "after": "1d6defea7dd25ac1dffcc014e50bd0ccaa12eeeb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "ontola/atomic-server",
+      "path": "server/openapi.yml",
+      "stars": 1648,
+      "before": "9a1fad5ab7c1dda57b32342aa056762570947656",
+      "after": "0dda20cf988b40d26d862836419b4a642ed68c14",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "ontola/atomic-server",
+      "path": "server/openapi.yml",
+      "stars": 1648,
+      "before": "3124c2288fdf56f28400a0a79be076122d9c3496",
+      "after": "0cddf0c4cd8b947f3e6f1ca8d745bdcbec1d11c4",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 16,
+        "breaking": [
+          "Added argument argument:GET /search:query:q as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "ontola/atomic-server",
+      "path": "server/openapi.yml",
+      "stars": 1648,
+      "before": "1591e2c7040fec173c5ef892402aea837a9256b2",
+      "after": "57e5076c585db71815b07c9844a314ec9a952d9d",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[new-required-request-parameter] at /tmp/fixmap-contract-19kFBN/after.yml\t",
+          "\tin API POST /upload",
+          "\t\tadded the new required 'query' request parameter 'parent'"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "Added argument argument:POST /upload:query:parent as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "konfig-dev/konfig",
+      "path": "sdks/db/intermediate-fixed-specs/baremetrics/openapi.yaml",
+      "stars": 1524,
+      "before": "ddbfd81cc452f94a8d30d7fada274593f9aafef3",
+      "after": "4a7f2bd95b3fb79cca167c36863c27506337df03",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "konfig-dev/konfig",
+      "path": "sdks/db/intermediate-fixed-specs/baremetrics/openapi.yaml",
+      "stars": 1524,
+      "before": "c43a1540e7e3756f4ae7e1b10ed145ea228c2a66",
+      "after": "5b9ae43af03f07fa033377b838f8713d0fa7b9e2",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "konfig-dev/konfig",
+      "path": "sdks/db/intermediate-fixed-specs/baremetrics/openapi.yaml",
+      "stars": 1524,
+      "before": "460163c08db05397e22fa8280974ef6a5b8b3140",
+      "after": "e5fd8b93919419ef64828df4d951d5dce9af201e",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 5,
+        "breaking": [
+          "Added argument argument:PUT /v1/cancellation_insights/events/{id}:path:id as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "konfig-dev/konfig",
+      "path": "sdks/db/intermediate-fixed-specs/baremetrics/openapi.yaml",
+      "stars": 1524,
+      "before": "86510115827a9f6e0193e8f5a2523ae5f7ca6399",
+      "after": "7f7b4939b8e5aeba0c593f267589f5929bee2c20",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[api-removed-without-deprecation] at /tmp/fixmap-contract-9BNQLz/before.yaml\t",
+          "\tin API PUT /v1/cancellation_insights/events/{id}",
+          "\t\tapi removed without deprecation"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 3,
+        "breaking": [
+          "Removed argument argument:PUT /v1/cancellation_insights/events/{id}:path:id.",
+          "Removed operation operation:PUT /v1/cancellation_insights/events/{id}.",
+          "Removed response response:PUT /v1/cancellation_insights/events/{id}:200."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "agi-inc/agent-protocol",
+      "path": "schemas/openapi.yml",
+      "stars": 1458,
+      "before": "a29639ffca1e59635c1649eeb0845a77185bd349",
+      "after": "ecbffe0b9e45bdd3ead76299af6d980a1132b32a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "agi-inc/agent-protocol",
+      "path": "schemas/openapi.yml",
+      "stars": 1458,
+      "before": "c5ea7cb3cb390a60d7385c5403f3f7dfd0ee57eb",
+      "after": "cb428f96dedfe13b7f48b889c17df529c95514b3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "agi-inc/agent-protocol",
+      "path": "schemas/openapi.yml",
+      "stars": 1458,
+      "before": "bb7a89c20ca71f4851c2c2ee24fbca82e4cfd5fe",
+      "after": "3cc87713fd87c61eb1b561f3bc68445e864b31db",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "9 changes: 9 error, 0 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-PfF9ZY/before.yml\t",
+          "\tin API GET /agent/tasks",
+          "\t\tapi path removed without deprecation",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-PfF9ZY/before.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 66,
+        "breaking": [
+          "Removed argument argument:GET /agent/tasks:query:current_page.",
+          "Removed argument argument:GET /agent/tasks:query:page_size.",
+          "Removed argument argument:GET /agent/tasks/{task_id}:path:task_id.",
+          "Removed argument argument:GET /agent/tasks/{task_id}/artifacts:path:task_id.",
+          "Removed argument argument:GET /agent/tasks/{task_id}/artifacts:query:current_page."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "agi-inc/agent-protocol",
+      "path": "schemas/openapi.yml",
+      "stars": 1458,
+      "before": "68e90f6e4de8be237c5592cfcfb5fea129d7633c",
+      "after": "7e664beca9416f66340e2cee3983c5044eee46c3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Intuition-Lab/personal-model",
+      "path": "openapi.json",
+      "stars": 1333,
+      "before": "13beda1be76ea955980eeafe7f01bdc1bb5e31f7",
+      "after": "32bcbb78c57aa7efb423271ad56301b39bab0819",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Intuition-Lab/personal-model",
+      "path": "openapi.json",
+      "stars": 1333,
+      "before": "c9c06f02eb9c3edacb54e08054a588001f82d97d",
+      "after": "df390bd7037992173e8ff00690b4fe49a3b2b355",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Intuition-Lab/personal-model",
+      "path": "openapi.json",
+      "stars": 1333,
+      "before": "59cc0395bfacf52a880329b50054f5f7964c5bdd",
+      "after": "680f7ed47627c6d56a4c6f357ea3d7fe9f80010b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Intuition-Lab/personal-model",
+      "path": "openapi.json",
+      "stars": 1333,
+      "before": "fa49af4ce569410c5cba667598907565ccea4498",
+      "after": "39f108e0f4c08beb80d9e46ae30c8d04ed4737d4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "2 changes: 2 error, 0 warning, 0 info",
+          "error\t[new-required-request-parameter] at /tmp/fixmap-contract-sNC9S1/after.json\t",
+          "\tin API POST /mobile/events/ingest",
+          "\t\tadded the new required 'header' request parameter 'idempotency-key'",
+          "error\t[request-property-type-changed] at /tmp/fixmap-contract-sNC9S1/after.json\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "Added argument argument:POST /mobile/events/ingest:header:idempotency-key as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "OpenLiberty/open-liberty",
+      "path": "dev/com.ibm.ws.microprofile.openapi_fat/test-applications/appWithStaticDoc/resources/META-INF/openapi.yaml",
+      "stars": 1274,
+      "before": "2ae53208293ecde65bc534900ccc0c90eb86b178",
+      "after": "6fcc978f0e0c5518a8d7a0bf7144b536f0375ca4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "revertinc/revert",
+      "path": "packages/backend/oas/openapi.yml",
+      "stars": 1016,
+      "before": "65528935f3b192b1dbfb171d9a93588c9cacf696",
+      "after": "6a004234bbb053e5638134614648f5a14c6b4c78",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 28,
+        "breaking": [
+          "Added argument argument:GET /internal/request/app/{appId}:path:appId as required.",
+          "Added required field field:commonApp.available_scope as required.",
+          "Added required field field:commonEnvironment.development as required.",
+          "Added required field field:commonEnvironment.production as required.",
+          "Added required field field:commonSummaryApiCalls.date as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "revertinc/revert",
+      "path": "packages/backend/oas/openapi.yml",
+      "stars": 1016,
+      "before": "c59c022bda310277d035ff2b201159b370b7ee9e",
+      "after": "65528935f3b192b1dbfb171d9a93588c9cacf696",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 20,
+        "breaking": [
+          "Added argument argument:GET /internal/account/svix/{id}:path:id as required.",
+          "Added argument argument:GET /internal/account/svix/{id}:query:environment as required.",
+          "Added required field field:commonSvixAccount.id as required.",
+          "Added required field field:commonSvixAccount.name as required.",
+          "Added required field field:internalSvixAccountResponse.exist as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "revertinc/revert",
+      "path": "packages/backend/oas/openapi.yml",
+      "stars": 1016,
+      "before": "b262693c8499afe8961ccc4d742c62b5dca046d3",
+      "after": "fa468c85d6b120a31d97dd92af05f88e5c52d269",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 115,
+        "breaking": [
+          "Added argument argument:DELETE /accounting/accounts/{id}:path:id as required.",
+          "Added argument argument:DELETE /accounting/expenses/{id}:path:id as required.",
+          "Added argument argument:DELETE /accounting/vendors/{id}:path:id as required.",
+          "Added argument argument:GET /accounting/accounts/{id}:path:id as required.",
+          "Added argument argument:GET /accounting/expenses/{id}:path:id as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "revertinc/revert",
+      "path": "packages/backend/oas/openapi.yml",
+      "stars": 1016,
+      "before": "265d80684e38a89f7a7e0a9061da6fa25dbc9adc",
+      "after": "52f28fc40d8d51c106ea432eff4fb513f35f3cae",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 16,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "open-pdf-sign/open-pdf-sign",
+      "path": "src/main/resources/openapi.yml",
+      "stars": 953,
+      "before": "eec7f366d8cf091dc6f76bc5091b74c7d6cd25ff",
+      "after": "c702897e4e96a7bca80a6b9fa518545a93cb25d8",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-QjF4bZ/before.yml\t",
+          "\tin API POST /sign",
+          "\t\tapi path removed without deprecation"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 9,
+        "breaking": [
+          "Removed operation operation:POST /sign.",
+          "Removed response response:POST /sign:200."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Caldis/react-zmage",
+      "path": "docs/openapi.json",
+      "stars": 941,
+      "before": "887e5daf2be0aede86261e9b526d59e53525f5eb",
+      "after": "babb6e624e916ca4568cc2f4d79db52c68edd78b",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Caldis/react-zmage",
+      "path": "docs/openapi.json",
+      "stars": 941,
+      "before": "f569bd3f14f3e3c1c6b03048220a84e4362ce057",
+      "after": "bdf6f8fd4ed2b1d531f869bea3d07a52aeb94854",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 12,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Caldis/react-zmage",
+      "path": "docs/openapi.json",
+      "stars": 941,
+      "before": "1a113e90936e19e73022460de1ee2bc6bca07683",
+      "after": "f569bd3f14f3e3c1c6b03048220a84e4362ce057",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 10,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "unlock-protocol/unlock",
+      "path": "packages/unlock-js/openapi.yml",
+      "stars": 884,
+      "before": "a58e7a3a34a5aee4457f725573988c8019758842",
+      "after": "2aa06168ffce6b06fb1f560c9ff7249574445055",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 3,
+        "breaking": [
+          "Added argument argument:GET /v2/event-collection/by-manager/{managerAddress}:path:managerAddress as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "unlock-protocol/unlock",
+      "path": "packages/unlock-js/openapi.yml",
+      "stars": 884,
+      "before": "768a81349cb2b07aad80d7b4d51c29321280c5de",
+      "after": "1140dba8c6606dc835dc6c40155fbb292c95380f",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "unlock-protocol/unlock",
+      "path": "packages/unlock-js/openapi.yml",
+      "stars": 884,
+      "before": "861f5dbea47d60667b584feea84f905a1f3ddfee",
+      "after": "620f743a042a59b55a910953674daf6059df52ef",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "6 changes: 4 error, 2 warning, 0 info",
+          "error\t[request-body-min-items-increased] at /tmp/fixmap-contract-jYkSN7/after.yml\t",
+          "\tin API POST /v2/merkle-tree",
+          "\t\tthe request's body minItems was increased to '1'",
+          "error\t[request-property-type-changed] at /tmp/fixmap-contract-jYkSN7/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "unlock-protocol/unlock",
+      "path": "packages/unlock-js/openapi.yml",
+      "stars": 884,
+      "before": "455684cdc975a348a6325b25f9dfb67e7e39423e",
+      "after": "fe2087e62da9960025debaba0a45444bcf16869c",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "3 changes: 2 error, 1 warning, 0 info",
+          "error\t[request-body-became-required] at /tmp/fixmap-contract-FWB36Y/after.yml\t",
+          "\tin API POST /v2/events/save",
+          "\t\trequest body became required",
+          "error\t[response-success-status-removed] at /tmp/fixmap-contract-FWB36Y/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 12,
+        "breaking": [
+          "Added argument argument:POST /v2/events/update/{slug}:path:slug as required.",
+          "Removed response response:POST /v2/events/save:200."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "attendee-labs/attendee",
+      "path": "docs/openapi.yml",
+      "stars": 827,
+      "before": "e96105cb468add6810709003e046d2b30e6356ea",
+      "after": "4444a1cb181750ad6563ea1663c02855dd0b7965",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-Zkyejb/before.yml\": map key \"StateFeeEnum\" not found\n"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "attendee-labs/attendee",
+      "path": "docs/openapi.yml",
+      "stars": 827,
+      "before": "3f6cfe615b9b20627aefba8a917ae49a085a3cae",
+      "after": "91c2a211f8a9c89762ee163733789c24d893b5aa",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-4yC8AP/before.yml\": map key \"StateFeeEnum\" not found\n"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "attendee-labs/attendee",
+      "path": "docs/openapi.yml",
+      "stars": 827,
+      "before": "3993694ae1ad5820b5db920ba2ffba1c7be6ea57",
+      "after": "b622818f4fcdda8b6f685c2a1e428d7193465292",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-5HopEc/before.yml\": map key \"StateFeeEnum\" not found\n"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 20,
+        "breaking": [
+          "Removed argument argument:POST /api/v1/bots/{object_id}/per_participant_video_frames_snapshot:header:Authorization.",
+          "Removed argument argument:POST /api/v1/bots/{object_id}/per_participant_video_frames_snapshot:header:Content-Type.",
+          "Removed argument argument:POST /api/v1/bots/{object_id}/per_participant_video_frames_snapshot:path:object_id.",
+          "Added argument argument:POST /api/v1/bots/{object_id}/per_participant_video_snapshot:header:Authorization as required.",
+          "Added argument argument:POST /api/v1/bots/{object_id}/per_participant_video_snapshot:header:Content-Type as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "attendee-labs/attendee",
+      "path": "docs/openapi.yml",
+      "stars": 827,
+      "before": "40243c26bbb546b84d8337ab29410a864756963b",
+      "after": "7277bac55afd2d954ab564ce249965b3410b2843",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-PDu9qJ/before.yml\": map key \"StateFeeEnum\" not found\n"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "m1k1o/neko-rooms",
+      "path": "OpenApi.yml",
+      "stars": 778,
+      "before": "8256bcaf99c7a6be57a7cecd166ce4cc9f36379a",
+      "after": "1013e8003437017526a27d4e6c1da2883e186496",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "Added argument argument:POST /api/rooms/{roomId}/pause:path:roomId as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "m1k1o/neko-rooms",
+      "path": "OpenApi.yml",
+      "stars": 778,
+      "before": "2d2dc09433cd6ea4cc1e9af2dd9bd792d99dd381",
+      "after": "2f6804a8a5a3e76d3c556d0dda48da7359a270cd",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "m1k1o/neko-rooms",
+      "path": "OpenApi.yml",
+      "stars": 778,
+      "before": "30d9dc7fcd66ea698f4eea5fd803ace702d89103",
+      "after": "e5c37c7f44e1d5b164686626559fa8b057966c8b",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "3 changes: 3 error, 0 warning, 0 info",
+          "error\t[request-body-became-required] at /tmp/fixmap-contract-gABriB/after.yml\t",
+          "\tin API POST /api/pull",
+          "\t\trequest body became required",
+          "error\t[request-body-became-required] at /tmp/fixmap-contract-gABriB/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "m1k1o/neko-rooms",
+      "path": "OpenApi.yml",
+      "stars": 778,
+      "before": "ab8c6a53ec62d20cd640045a603a8ace7a41fca1",
+      "after": "4d2393c4577a385d559113e1e0b2dc4f5a8f8a80",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "openvinotoolkit/openvino",
+      "path": "src/frontends/tensorflow/src/proto/google/protobuf/wrappers.proto",
+      "stars": 13066,
+      "before": "5aa59a208a55eb50672d163194b316aa5d93eebf",
+      "after": "a7ee9ee09c1f65b7e060747de44bfd44615e68b8",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "openvinotoolkit/openvino",
+      "path": "src/frontends/tensorflow/src/proto/google/protobuf/wrappers.proto",
+      "stars": 13066,
+      "before": "f711612876709db6c44ce400e9b88571137c0955",
+      "after": "740be35b8f074dd9a5467105264aa8f0f8a94df9",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "centrifugal/centrifugo",
+      "path": "internal/apiproto/api.proto",
+      "stars": 11051,
+      "before": "54baec2e09e65812e5bec3b84d27e6589485fe56",
+      "after": "e21aeb50ab6fc4d525fc817473574f728da6c3ad",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "centrifugal/centrifugo",
+      "path": "internal/apiproto/api.proto",
+      "stars": 11051,
+      "before": "221b65b22c10ca1e626a48840435ec53a20f47d6",
+      "after": "5575197efef5fca2aa53c1af067473d5a4b4d6b8",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "centrifugal/centrifugo",
+      "path": "internal/apiproto/api.proto",
+      "stars": 11051,
+      "before": "d6c7a122bda6ce516d465bf6f323d25eef302368",
+      "after": "91eb2ca96ea2de7c714396df38bf708c12ada615",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "centrifugal/centrifugo",
+      "path": "internal/apiproto/api.proto",
+      "stars": 11051,
+      "before": "922b2ab6a6e4dd4f2924eb20dc9874fe520a9b83",
+      "after": "2f0baddc406698453d7868a6f24d953cdbbff4f2",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chrislusf/gleam",
+      "path": "pb/gleam.proto",
+      "stars": 3568,
+      "before": "20db0de6eba88dcdecd1e1533046aff2c9884068",
+      "after": "07ca01d5ae4d9b43381b4c72f9e9da64db4333f3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chrislusf/gleam",
+      "path": "pb/gleam.proto",
+      "stars": 3568,
+      "before": "9e05690f5aa3354b8b48b66e31dabd9b0183c1b3",
+      "after": "20db0de6eba88dcdecd1e1533046aff2c9884068",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chrislusf/gleam",
+      "path": "pb/gleam.proto",
+      "stars": 3568,
+      "before": "ce87e18674c6c72022d19be5f96d4cf14093e5c9",
+      "after": "f74a2596d951815836c5a07d027d63629dc2a930",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chrislusf/gleam",
+      "path": "pb/gleam.proto",
+      "stars": 3568,
+      "before": "963aae6abfb5967a9e6afb6dec8270e9a68c707d",
+      "after": "c6c622494c4530239215b23c37191c0f0731de3d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "PeerDB-io/peerdb",
+      "path": "protos/peers.proto",
+      "stars": 3328,
+      "before": "5aae32a17ae46df8a8687c215bf2de1392eabb34",
+      "after": "f9ba152820ead3cd046d1254393bc953b45eecdb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "PeerDB-io/peerdb",
+      "path": "protos/peers.proto",
+      "stars": 3328,
+      "before": "c973b657991f9518b7ce06f6bad725face8489e9",
+      "after": "7e210fc7a3fca5f847ed33bdb06c6c046cd0d904",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "PeerDB-io/peerdb",
+      "path": "protos/peers.proto",
+      "stars": 3328,
+      "before": "08dbce679cc408d27076534f39c41c4e088ad6d9",
+      "after": "e37f7f05e7b794052541c49e38d9a936afc4b1d8",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 16,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "PeerDB-io/peerdb",
+      "path": "protos/peers.proto",
+      "stars": 3328,
+      "before": "ecdbbfda3121e365312a5053f24f51bea953c181",
+      "after": "ed2e2310d40cb861af0c0be4f42a069355593145",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "stepancheg/rust-protobuf",
+      "path": "google-protobuf-all-protos/protobuf/protobuf-git/src/google/protobuf/unittest_proto3_arena.proto",
+      "stars": 2969,
+      "before": "a8d12cdd88809cda7543cf0692298ea6a5230bb0",
+      "after": "d988c698816a2e81d56ee6d5eac698a0e03227d4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-LgCIy4/after/unittest_proto3_arena.proto:35:8:import \"google/protobuf/unittest_import.proto\": file does not exist"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 20,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "maxpert/marmot",
+      "path": "grpc/marmot.proto",
+      "stars": 2832,
+      "before": "f47fd0015edbc909dcb62b8098711dd35ed39e99",
+      "after": "3f0ba6c5e6f587d382fc24055aea6ecfc5f12115",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "maxpert/marmot",
+      "path": "grpc/marmot.proto",
+      "stars": 2832,
+      "before": "5869647a5653632e35b3696cf1dedffc3ff6c78e",
+      "after": "24a3e1233657a1d5ec8afe5f1b47a8ab5f1ecfdb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-SwvlE0/after/marmot.proto:145:3:Field \"1\" with name \"intent_key\" on message \"RowChange\" changed option \"json_name\" from \"rowKey\" to \"intentKey\".",
+          "/tmp/fixmap-contract-SwvlE0/after/marmot.proto:145:10:Field \"1\" on message \"RowChange\" changed name from \"row_key\" to \"intent_key\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "field field:RowChange#1 changed signature from string row_key to string intent_key."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "maxpert/marmot",
+      "path": "grpc/marmot.proto",
+      "stars": 2832,
+      "before": "4f0fde78688896b972ac4fdba49caa5e7e792023",
+      "after": "a27da9b4fbbb76c5df87916a007dc547aa3c2e96",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-v4OWQS/after/marmot.proto:1:1:Previously present message \"MutationGuard\" was deleted from file.",
+          "/tmp/fixmap-contract-v4OWQS/after/marmot.proto:99:1:Previously present field \"8\" with name \"mutation_guards\" on message \"TransactionRequest\" was deleted.",
+          "/tmp/fixmap-contract-v4OWQS/after/marmot.proto:99:1:Previously present message \"TransactionRequest.MutationGuardsEntry\" was deleted from file."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "Removed field field:MutationGuard#2.",
+          "Removed field field:MutationGuard#3.",
+          "Removed field field:TransactionRequest#8.",
+          "Removed type type:MutationGuard."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "maxpert/marmot",
+      "path": "grpc/marmot.proto",
+      "stars": 2832,
+      "before": "1902fad6afa9c44e3d2500743632a5e8ffb3ba26",
+      "after": "741766a25db67b4fc1d61c80a3a239160b52f324",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "multigres/multigres",
+      "path": "proto/mtrpc.proto",
+      "stars": 2721,
+      "before": "32925f50e722bc7cf6dd1a8731b27c7efdb8a336",
+      "after": "5893c5616e6332190acb49d07d744c8045c4b054",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "multigres/multigres",
+      "path": "proto/mtrpc.proto",
+      "stars": 2721,
+      "before": "b4319d484c3d52bcc65599981201edaf2d3b281b",
+      "after": "3745d5203c57a4d7588547bae5725ca589826c22",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "aws/amazon-vpc-cni-k8s",
+      "path": "rpc/rpc.proto",
+      "stars": 2462,
+      "before": "5861b6792e30ff9214d2854fb10a56c88adaaaca",
+      "after": "dded116b817b05dc8c96873b3e04eaae0f689795",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "aws/amazon-vpc-cni-k8s",
+      "path": "rpc/rpc.proto",
+      "stars": 2462,
+      "before": "153255ee1d83df84f444089d24b4e28babd21b61",
+      "after": "ada94c0bd6396ce94d4b50b340cae7ce825b6b84",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "aws/amazon-vpc-cni-k8s",
+      "path": "rpc/rpc.proto",
+      "stars": 2462,
+      "before": "8280a5507009cd9ebcc9ca124eec898159194b14",
+      "after": "fab33ffe127d1f3c910a2cdf5a3140824c34e215",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "aws/amazon-vpc-cni-k8s",
+      "path": "rpc/rpc.proto",
+      "stars": 2462,
+      "before": "76931664d3d65591d4f4717460fb7e1c345946f0",
+      "after": "8280a5507009cd9ebcc9ca124eec898159194b14",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-YNqznz/after/rpc.proto:1:1:Previously present message \"IPAddress\" was deleted from file.",
+          "/tmp/fixmap-contract-YNqznz/after/rpc.proto:36:3:Field \"2\" with name \"IPAllocationMetadata\" on message \"AddNetworkReply\" changed option \"json_name\" from \"IPAddress\" to \"IPAllocationMetadata\".",
+          "/tmp/fixmap-contract-YNqznz/after/rpc.proto:36:12:Field \"2\" with name \"IPAllocationMetadata\" on message \"AddNetworkReply\" changed type from \"rpc.IPAddress\" to \"rpc.IPAllocationMetadata\".",
+          "/tmp/fixmap-contract-YNqznz/after/rpc.proto:36:33:Field \"2\" on message \"AddNetworkReply\" changed name from \"IPAddress\" to \"IPAllocationMetadata\".",
+          "/tmp/fixmap-contract-YNqznz/after/rpc.proto:67:3:Field \"2\" with name \"IPAllocationMetadata\" on message \"DelNetworkReply\" changed option \"json_name\" from \"IPAddress\" to \"IPAllocationMetadata\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 12,
+        "breaking": [
+          "field field:AddNetworkReply#2 changed signature from repeated IPAddress IPAddress to repeated IPAllocationMetadata IPAllocationMetadata.",
+          "field field:DelNetworkReply#2 changed signature from repeated IPAddress IPAddress to repeated IPAllocationMetadata IPAllocationMetadata.",
+          "Removed field field:IPAddress#1.",
+          "Removed field field:IPAddress#2.",
+          "Removed field field:IPAddress#3."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "suyuan32/simple-admin-core",
+      "path": "rpc/core.proto",
+      "stars": 2068,
+      "before": "4fba109541df54f95dfd06e9b2ffd682f5476ec6",
+      "after": "cb9c767cb84a39c3bac0bd964392b92efc658316",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "suyuan32/simple-admin-core",
+      "path": "rpc/core.proto",
+      "stars": 2068,
+      "before": "474123f3f39f5deb9b3d4970a1216c218191e8ab",
+      "after": "ad430ca6771b6dc22e1c7a10f61c012719f36eba",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "suyuan32/simple-admin-core",
+      "path": "rpc/core.proto",
+      "stars": 2068,
+      "before": "f22e0957fb24317cbc279fec7931de630dea699d",
+      "after": "dc95dad30b5e4a46c6e13b9b96f69fcc726747aa",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-vAUxCx/after/core.proto:288:1:Previously present field \"9\" with name \"sort\" on message \"RoleInfo\" was deleted.",
+          "/tmp/fixmap-contract-vAUxCx/after/core.proto:295:3:Field \"7\" with name \"remark\" on message \"RoleInfo\" changed option \"json_name\" from \"defaultRouter\" to \"remark\".",
+          "/tmp/fixmap-contract-vAUxCx/after/core.proto:295:19:Field \"7\" on message \"RoleInfo\" changed name from \"default_router\" to \"remark\".",
+          "/tmp/fixmap-contract-vAUxCx/after/core.proto:296:3:Field \"8\" with name \"sort\" on message \"RoleInfo\" changed option \"json_name\" from \"remark\" to \"sort\".",
+          "/tmp/fixmap-contract-vAUxCx/after/core.proto:296:12:Field \"8\" with name \"sort\" on message \"RoleInfo\" changed type from \"string\" to \"uint32\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "field field:RoleInfo#7 changed signature from optional string default_router to optional string remark.",
+          "field field:RoleInfo#8 changed signature from optional string remark to optional uint32 sort.",
+          "Removed field field:RoleInfo#9.",
+          "Removed field field:RoleListReq#5."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "suyuan32/simple-admin-core",
+      "path": "rpc/core.proto",
+      "stars": 2068,
+      "before": "435f57d429fe191b63d1635cacdc6e0be755b413",
+      "after": "6b823c6724ff0ea1d83a2c23d4b548faa67be5bd",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "linuxmint/warpinator",
+      "path": "src/warp.proto",
+      "stars": 1604,
+      "before": "741a6b1eca98b5c5b9f9bb0213170725a6a4f178",
+      "after": "b539df26cab49d9f54863163ac7369e437329f68",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 6,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "linuxmint/warpinator",
+      "path": "src/warp.proto",
+      "stars": 1604,
+      "before": "4f8217a0c6dff58bcb37b81d87ae6f6176702cb0",
+      "after": "70cc5ebe7baf7aaa9498993c4d77f7169f452177",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "linuxmint/warpinator",
+      "path": "src/warp.proto",
+      "stars": 1604,
+      "before": "75feeec8941ab5938921dc20573bdb5f51130e1a",
+      "after": "0df4896fcc6e14b855886520b92652aa2e1befb5",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 8,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "linuxmint/warpinator",
+      "path": "src/warp.proto",
+      "stars": 1604,
+      "before": "04036593505915aa63e4396a90ccdf1c4d371315",
+      "after": "e9a14b53572dc8198a57d45b79a60440362de055",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dapr/dotnet-sdk",
+      "path": "src/Dapr.Protos/Protos/dapr/proto/common/v1/common.proto",
+      "stars": 1201,
+      "before": "6522a6678267e655d88211993ac9743945fecaf7",
+      "after": "3feeff4b557cbb483ba9dfed198f1d421a5622aa",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dapr/dotnet-sdk",
+      "path": "src/Dapr.Protos/Protos/dapr/proto/common/v1/common.proto",
+      "stars": 1201,
+      "before": "d6a25abfcfd08252957778a7e43ca88b283df1c3",
+      "after": "180790dd65c9d023a6b481e6e2b0b7fc00883b05",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dapr/dotnet-sdk",
+      "path": "src/Dapr.Protos/Protos/dapr/proto/common/v1/common.proto",
+      "stars": 1201,
+      "before": "f1fac389636a7d3582c3f7894d55c88da08086cb",
+      "after": "b7f40bcc576eeb7a3c31dcc0377770a45b62c0f8",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dapr/dotnet-sdk",
+      "path": "src/Dapr.Protos/Protos/dapr/proto/common/v1/common.proto",
+      "stars": 1201,
+      "before": "9337d8e475e4b004647268eb3301c4b6f521a2f1",
+      "after": "1737496b52585a4e9680c63e48340207f7a05159",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 7,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bleenco/abstruse",
+      "path": "pb/api.proto",
+      "stars": 963,
+      "before": "7a12e6d9a6ad0ed3cb39bfe263e969e8bb7bdacd",
+      "after": "f263cc3fcb03ead5b9494a81fa6f03e007802647",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bleenco/abstruse",
+      "path": "pb/api.proto",
+      "stars": 963,
+      "before": "5350268ddeed8d7ba0f59aff389bb523a750e656",
+      "after": "257ddf9dd9185753b431bd6843caa469e1342ecb",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bleenco/abstruse",
+      "path": "pb/api.proto",
+      "stars": 963,
+      "before": "68f75bbd920ff864edfb6f4bfcfd59366e156f99",
+      "after": "df47823ec29d13834c65c72217fc247f95dd782a",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bleenco/abstruse",
+      "path": "pb/api.proto",
+      "stars": 963,
+      "before": "2d8bdf828019624b37be54661ee29b761867065b",
+      "after": "5ee71f6c24a697ca8b4c8876a16885b7c3509652",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-iQH10h/after/api.proto:52:3:Field \"4\" with name \"commands\" on message \"Job\" changed cardinality from \"optional with implicit presence\" to \"repeated\".",
+          "/tmp/fixmap-contract-iQH10h/after/api.proto:52:12:Field \"4\" with name \"commands\" on message \"Job\" changed type from \"string\" to \"message\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 19,
+        "breaking": [
+          "field field:Job#4 changed signature from string commands to repeated Command commands."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "pixelsdb/pixels",
+      "path": "proto/index.proto",
+      "stars": 920,
+      "before": "605e3efebc2b174b211ad2ec15a144d125ea6f79",
+      "after": "9a135a6c94cf4aece96ad00c0cc9c1c658d214f7",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 20,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "pixelsdb/pixels",
+      "path": "proto/index.proto",
+      "stars": 920,
+      "before": "bd22a483f91717621242c6296c7a7d11d6912d6e",
+      "after": "92a1e5d5a7d62ea62fc05f535a63553ede4e80a6",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-J8M0oi/after/index.proto:198:3:Field \"1\" with name \"indexEntry\" on message \"UpdatePrimaryIndexEntryRequest\" changed option \"json_name\" from \"indexKey\" to \"indexEntry\".",
+          "/tmp/fixmap-contract-J8M0oi/after/index.proto:198:3:Field \"1\" with name \"indexEntry\" on message \"UpdatePrimaryIndexEntryRequest\" changed type from \"index.proto.IndexKey\" to \"index.proto.PrimaryIndexEntry\".",
+          "/tmp/fixmap-contract-J8M0oi/after/index.proto:198:21:Field \"1\" on message \"UpdatePrimaryIndexEntryRequest\" changed name from \"indexKey\" to \"indexEntry\".",
+          "/tmp/fixmap-contract-J8M0oi/after/index.proto:203:3:Field \"2\" with name \"prevRowLocation\" on message \"UpdatePrimaryIndexEntryResponse\" changed option \"json_name\" from \"rowLocation\" to \"prevRowLocation\".",
+          "/tmp/fixmap-contract-J8M0oi/after/index.proto:203:15:Field \"2\" on message \"UpdatePrimaryIndexEntryResponse\" changed name from \"rowLocation\" to \"prevRowLocation\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 16,
+        "breaking": [
+          "field field:UpdatePrimaryIndexEntriesRequest#3 changed signature from repeated IndexKey indexKeys to repeated PrimaryIndexEntry indexEntries.",
+          "field field:UpdatePrimaryIndexEntriesResponse#2 changed signature from repeated RowLocation rowLocations to repeated RowLocation prevRowLocations.",
+          "field field:UpdatePrimaryIndexEntryRequest#1 changed signature from IndexKey indexKey to PrimaryIndexEntry indexEntry.",
+          "field field:UpdatePrimaryIndexEntryResponse#2 changed signature from RowLocation rowLocation to RowLocation prevRowLocation.",
+          "field field:UpdateSecondaryIndexEntriesRequest#3 changed signature from repeated IndexKey indexKeys to repeated SecondaryIndexEntry indexEntries."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "pixelsdb/pixels",
+      "path": "proto/index.proto",
+      "stars": 920,
+      "before": "8a11ff07b28571b401056bf63fd35fbd6723dc17",
+      "after": "bd22a483f91717621242c6296c7a7d11d6912d6e",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-qeHI6m/after/index.proto:231:3:Field \"1\" with name \"tableId\" on message \"FlushIndexEntriesOfFileRequest\" changed option \"json_name\" from \"fileId\" to \"tableId\".",
+          "/tmp/fixmap-contract-qeHI6m/after/index.proto:231:10:Field \"1\" on message \"FlushIndexEntriesOfFileRequest\" changed name from \"fileId\" to \"tableId\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 7,
+        "breaking": [
+          "field field:FlushIndexEntriesOfFileRequest#1 changed signature from uint64 fileId to uint64 tableId."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "pixelsdb/pixels",
+      "path": "proto/index.proto",
+      "stars": 920,
+      "before": "266d8df12a6d9c3b491447234a6826adcb7b1fac",
+      "after": "8a11ff07b28571b401056bf63fd35fbd6723dc17",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-x846Sg/after/index.proto:64:3:Field \"3\" with name \"rgRowOffset\" on message \"RowLocation\" changed option \"json_name\" from \"rgRowId\" to \"rgRowOffset\".",
+          "/tmp/fixmap-contract-x846Sg/after/index.proto:64:10:Field \"3\" on message \"RowLocation\" changed name from \"rgRowId\" to \"rgRowOffset\".",
+          "/tmp/fixmap-contract-x846Sg/after/index.proto:74:3:Field \"2\" with name \"rowId\" on message \"PrimaryIndexEntry\" changed option \"json_name\" from \"tableRowId\" to \"rowId\".",
+          "/tmp/fixmap-contract-x846Sg/after/index.proto:74:10:Field \"2\" on message \"PrimaryIndexEntry\" changed name from \"tableRowId\" to \"rowId\".",
+          "/tmp/fixmap-contract-x846Sg/after/index.proto:80:3:Field \"2\" with name \"rowId\" on message \"SecondaryIndexEntry\" changed option \"json_name\" from \"tableRowId\" to \"rowId\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 50,
+        "breaking": [
+          "field field:DeletePrimaryIndexEntriesRequest#1 changed signature from repeated IndexKey indexKeys to uint64 tableId.",
+          "field field:DeleteSecondaryIndexEntriesRequest#1 changed signature from repeated IndexKey indexKeys to uint64 tableId.",
+          "field field:DeleteSecondaryIndexEntriesResponse#2 changed signature from repeated uint64 tableRowIds to repeated uint64 rowIds.",
+          "field field:DeleteSecondaryIndexEntryResponse#2 changed signature from uint64 tableRowId to repeated uint64 rowIds.",
+          "field field:PrimaryIndexEntry#2 changed signature from uint64 tableRowId to uint64 rowId."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dcnetio/web-dc-api",
+      "path": "lib/proto/dcnet.proto",
+      "stars": 818,
+      "before": "2d5edabb2564296e8483af6c015b4299fe116732",
+      "after": "5a749cdbb0cd6ce86539f32d53fd7271d5ef7985",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dcnetio/web-dc-api",
+      "path": "lib/proto/dcnet.proto",
+      "stars": 818,
+      "before": "0fb23ef1507ede44be4bd282e05098407fa5dfc3",
+      "after": "8c34377ab6eb8cf1d92b1f50d9e8f40af39457a3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 9,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dcnetio/web-dc-api",
+      "path": "lib/proto/dcnet.proto",
+      "stars": 818,
+      "before": "dea645de369fb2bccf23c8fb927414c485936db7",
+      "after": "5994b49e92237a015b71c808656ed763b08a269c",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dcnetio/web-dc-api",
+      "path": "lib/proto/dcnet.proto",
+      "stars": 818,
+      "before": "1739dd82be1010aa53dfeb8b97e06fe52fb19684",
+      "after": "3d869c9f0076a8410cf691f3fa3fe1fd28fc3462",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "buildbuddy-io/buildbuddy",
+      "path": "proto/vfs.proto",
+      "stars": 808,
+      "before": "440149c7793ce519134d61ababcf0c2f51c891dc",
+      "after": "88047db1776244d64736d04ff83e317d1152bd8f",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "buildbuddy-io/buildbuddy",
+      "path": "proto/vfs.proto",
+      "stars": 808,
+      "before": "8a9bda3650137140812ef672b4bd1b6f3db8682c",
+      "after": "a699a24c8890fcff840964eba1b5ae1740ae500a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "buildbuddy-io/buildbuddy",
+      "path": "proto/vfs.proto",
+      "stars": 808,
+      "before": "4335f194ef1291a3d86dfdaab2fc763fdcd8c202",
+      "after": "5608c55aed2ac3d3df3df567299f2366964bfe2d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 14,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "buildbuddy-io/buildbuddy",
+      "path": "proto/vfs.proto",
+      "stars": 808,
+      "before": "9227a6be91877c8a95a3be0e83b62f3a057e7e30",
+      "after": "e2d902e1da6ef4c21320e09366e5a143e47b880c",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mailgun/kafka-pixy",
+      "path": "kafkapixy.proto",
+      "stars": 790,
+      "before": "7906796b53e4f162f4ec8f8362c94d913c823dbf",
+      "after": "631041c3412dd85bd6264d126fadc01125f7ac08",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-vWBtfz/after/kafkapixy.proto:2:1:File option \"go_package\" changed from \"pb\" to \"github.com/mailgun/kafka-pixy/gen/golang\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "type option:go_package changed signature from go_package pb to go_package github.com/mailgun/kafka-pixy/gen/golang."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mailgun/kafka-pixy",
+      "path": "kafkapixy.proto",
+      "stars": 790,
+      "before": "cec7cf5d817b2e7333e517496f7bb0ac65f7efcc",
+      "after": "60a2ced1ae7e0e3457cd7dabf15e101b13e8371e",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-X2vBhE/after/kafkapixy.proto:5:1:File option \"java_multiple_files\" changed from \"false\" to \"true\".",
+          "/tmp/fixmap-contract-X2vBhE/after/kafkapixy.proto:6:1:File option \"java_package\" changed from \"\" to \"mailgun.kafkapixy\".",
+          "/tmp/fixmap-contract-X2vBhE/after/kafkapixy.proto:7:1:File option \"java_outer_classname\" changed from \"\" to \"KafkaPixyProto\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mailgun/kafka-pixy",
+      "path": "kafkapixy.proto",
+      "stars": 790,
+      "before": "49640c4fe218e7ad6480a0b17da99bd7fd756e92",
+      "after": "2ab548db156c15c99307a3434ea6d476fb0d6022",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mailgun/kafka-pixy",
+      "path": "kafkapixy.proto",
+      "stars": 790,
+      "before": "4d45eae99415038a2b95d98c166fc4e75e37e15c",
+      "after": "144a5f63351e0b8031bc87e167e4d8ff5eaa61c9",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 38,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "kadalu/kadalu",
+      "path": "csi/protos/csi.proto",
+      "stars": 749,
+      "before": "24b39b9b73f417070806e3c9cc04d5c1ba384f51",
+      "after": "56d886073da4e5a215d13386576fd1d407b624c3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 10,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nymtech/nym-vpn-client",
+      "path": "nym-vpn-core/crates/nym-vpn-proto/proto/nym_vpn_service.proto",
+      "stars": 628,
+      "before": "bb0abeb9dec09a5ec57e256409aaf01dc936b010",
+      "after": "275ab7d323d3946117cf852504464b31140348e3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nymtech/nym-vpn-client",
+      "path": "nym-vpn-core/crates/nym-vpn-proto/proto/nym_vpn_service.proto",
+      "stars": 628,
+      "before": "2c5c5445198299fdb361fa7ae6b567d0400f29e0",
+      "after": "c89a42a79c7f3383fce5677e81572e5a8e057631",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nymtech/nym-vpn-client",
+      "path": "nym-vpn-core/crates/nym-vpn-proto/proto/nym_vpn_service.proto",
+      "stars": 628,
+      "before": "81ba90b1a0c7d9a3afd71c32b84d12541efcf018",
+      "after": "b37fe39210d85dc488f86794a2825fb363f5a99b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 8,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nymtech/nym-vpn-client",
+      "path": "nym-vpn-core/crates/nym-vpn-proto/proto/nym_vpn_service.proto",
+      "stars": 628,
+      "before": "d3b21acae1c1ee2c11bc1cf0fd807e837019fa56",
+      "after": "0e1f20460a0d8c089d761740bf4775102a4b2570",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "AliyunContainerService/terway",
+      "path": "rpc/rpc.proto",
+      "stars": 623,
+      "before": "c1afe283bf784672a8868f31ad6738792038f308",
+      "after": "955b492f4379aa44208d12578017d43cd742c9a6",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-H9jOKp/after/rpc.proto:1:1:Previously present enum \"VfType\" was deleted from file.",
+          "/tmp/fixmap-contract-H9jOKp/after/rpc.proto:54:1:Previously present field \"7\" with name \"VfType\" on message \"ENIInfo\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 5,
+        "breaking": [
+          "Removed field field:ENIInfo#7.",
+          "Removed field field:VfType#0.",
+          "Removed field field:VfType#1.",
+          "Removed field field:VfType#2.",
+          "Removed type type:VfType."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "AliyunContainerService/terway",
+      "path": "rpc/rpc.proto",
+      "stars": 623,
+      "before": "ef962c578c1b8eeef67d46bb9ca7f0e980908c31",
+      "after": "10f9141c325830f690c8581aa306b19963a98fb0",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "AliyunContainerService/terway",
+      "path": "rpc/rpc.proto",
+      "stars": 623,
+      "before": "503260687cba22f289f8703d23dbd681171c7fbc",
+      "after": "5ecd8923396e38a5745f7ca2ead4f7279b9b7710",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "AliyunContainerService/terway",
+      "path": "rpc/rpc.proto",
+      "stars": 623,
+      "before": "3aba8b99050ac8104f8485de9741c91f25d20d96",
+      "after": "527ec515af9816969dc65772b071d7a978ece169",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "videolabs/mirrorbits",
+      "path": "rpc/rpc.proto",
+      "stars": 598,
+      "before": "63e57adc57e26ce48ad364b708c4f3df5a6376fa",
+      "after": "c75f886e3bc1e5db54abed0daf77628012c25d2b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-cuX5Vy/after/rpc.proto:65:5:Field \"24\" with name \"HttpUp\" on message \"Mirror\" changed option \"json_name\" from \"Up\" to \"HttpUp\".",
+          "/tmp/fixmap-contract-cuX5Vy/after/rpc.proto:65:10:Field \"24\" on message \"Mirror\" changed name from \"Up\" to \"HttpUp\".",
+          "/tmp/fixmap-contract-cuX5Vy/after/rpc.proto:66:5:Field \"25\" with name \"HttpDownReason\" on message \"Mirror\" changed option \"json_name\" from \"DownReason\" to \"HttpDownReason\".",
+          "/tmp/fixmap-contract-cuX5Vy/after/rpc.proto:66:12:Field \"25\" on message \"Mirror\" changed name from \"DownReason\" to \"HttpDownReason\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "field field:Mirror#24 changed signature from bool Up to bool HttpUp.",
+          "field field:Mirror#25 changed signature from string DownReason to string HttpDownReason."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "videolabs/mirrorbits",
+      "path": "rpc/rpc.proto",
+      "stars": 598,
+      "before": "8e4e5f4871f40794c2e8fe1ced1383c42d8774b5",
+      "after": "63e57adc57e26ce48ad364b708c4f3df5a6376fa",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-unACDA/after/rpc.proto:66:5:Field \"25\" with name \"DownReason\" on message \"Mirror\" changed option \"json_name\" from \"ExcludeReason\" to \"DownReason\".",
+          "/tmp/fixmap-contract-unACDA/after/rpc.proto:66:12:Field \"25\" on message \"Mirror\" changed name from \"ExcludeReason\" to \"DownReason\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "field field:Mirror#25 changed signature from string ExcludeReason to string DownReason."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "videolabs/mirrorbits",
+      "path": "rpc/rpc.proto",
+      "stars": 598,
+      "before": "ed0366e41e6f8afbf714e74f3224318e6a403af9",
+      "after": "db6fec71fa8bdfdb44007b61f355b4e5d8e2a564",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "videolabs/mirrorbits",
+      "path": "rpc/rpc.proto",
+      "stars": 598,
+      "before": "06ee382dff4214277788fe460e2eafdad6360933",
+      "after": "f4c686c3c720849f1a4fb2bb175d6beafc7ce78e",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-FwnPjZ/after/rpc.proto:14:40:RPC \"UpdateMirror\" on service \"CLI\" changed response type from \"google.protobuf.Empty\" to \"UpdateMirrorReply\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 9,
+        "breaking": [
+          "operation operation:CLI.UpdateMirror changed signature from Mirror -> google.protobuf.Empty to Mirror -> UpdateMirrorReply."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "CycloneDX/specification",
+      "path": "schema/bom-1.4.proto",
+      "stars": 588,
+      "before": "d25fcab4c40b66db15f0cb1f0cb775a5a9919a90",
+      "after": "840bcd79c9a190ed51d1eda2db904abc85f78f32",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "CycloneDX/specification",
+      "path": "schema/bom-1.4.proto",
+      "stars": 588,
+      "before": "3b27deb56596a61426fbc5740362438c21a0340e",
+      "after": "b9c7c59cbff727d6f5bec12cae7c5c69fc7b7512",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "CycloneDX/specification",
+      "path": "schema/bom-1.4.proto",
+      "stars": 588,
+      "before": "ef71717ae0ecb564c0b4c9536d6e9e57e35f2e69",
+      "after": "8d5b2982390c36fa0a48f725da1fb06892598cf7",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "CycloneDX/specification",
+      "path": "schema/bom-1.4.proto",
+      "stars": 588,
+      "before": "b6dec4bbee2a11cc5246a05ef5ba3615755bdc3e",
+      "after": "9ff5277346935f3b5ab9a78b6e1e3fdacb110c0e",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "livepeer/go-livepeer",
+      "path": "net/lp_rpc.proto",
+      "stars": 588,
+      "before": "35ecb40b2f4a55f9808cdf9731376e541917ec1c",
+      "after": "9e9ed26ad4faca535ae2a130db0cffb9a9b31c13",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-O4tF09/after/lp_rpc.proto:1:1:Previously present message \"AIJobData\" was deleted from file.",
+          "/tmp/fixmap-contract-O4tF09/after/lp_rpc.proto:1:1:Previously present message \"NotifyAIJob\" was deleted from file.",
+          "/tmp/fixmap-contract-O4tF09/after/lp_rpc.proto:1:1:Previously present message \"RegisterAIWorkerRequest\" was deleted from file.",
+          "/tmp/fixmap-contract-O4tF09/after/lp_rpc.proto:1:1:Previously present service \"AIWorker\" was deleted from file."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 12,
+        "breaking": [
+          "Removed field field:AIJobData#1.",
+          "Removed field field:AIJobData#2.",
+          "Removed field field:NotifyAIJob#1.",
+          "Removed field field:NotifyAIJob#2.",
+          "Removed field field:RegisterAIWorkerRequest#1."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "livepeer/go-livepeer",
+      "path": "net/lp_rpc.proto",
+      "stars": 588,
+      "before": "9c13ef63433044704c488e9b1dda86d04a931b44",
+      "after": "d095d9655b60286d512f38a0d0156ae0c270c6d2",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "livepeer/go-livepeer",
+      "path": "net/lp_rpc.proto",
+      "stars": 588,
+      "before": "218fd2a0b3cdae110d5ff650f0df0b0c3faef14f",
+      "after": "905c3144707f1b682667828f350006c5a2e0a3a8",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "livepeer/go-livepeer",
+      "path": "net/lp_rpc.proto",
+      "stars": 588,
+      "before": "7d62df76a0cb67f88377ee6f1537bdee0f39285b",
+      "after": "78dff88c4875201d3032460b4d95df55b4e5a6e8",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "deeplay-io/nice-grpc",
+      "path": "packages/nice-grpc-error-details/proto/google/rpc/error_details.proto",
+      "stars": 541,
+      "before": "328f400664df7b479777894a8cc59a2954792b6c",
+      "after": "6ee75ac25858f068e426c5ce2c9022f80867d1c2",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 8,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "tsirysndr/music-player",
+      "path": "server/proto/music/v1alpha1/playlist.proto",
+      "stars": 533,
+      "before": "719602b1b322de4a81914271fc2d2806e719a5ab",
+      "after": "02e015ddbf9c1ec653370395e4f5f30643c91d05",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 6,
+        "breaking": []
+      }
+    }
+  ]
+}

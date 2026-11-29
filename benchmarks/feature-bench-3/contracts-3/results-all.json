@@ -1,0 +1,3489 @@
+{
+  "recordedAt": "2026-11-29T14:50:53.723Z",
+  "summary": {
+    "split": "all",
+    "cases": 160,
+    "unavailable": 11,
+    "all": {
+      "cases": 149,
+      "agreement": 0.913,
+      "checkerBreaking": 52,
+      "missedBreaking": 6,
+      "breakingUnknown": 0,
+      "falseAlarms": 7,
+      "unknown": 0,
+      "breakingRecall": 0.885,
+      "falseAlarmRate": 0.072,
+      "alwaysCompatibleAgreement": 0.651,
+      "conclusive": true,
+      "meetsBar": true
+    },
+    "openapi": {
+      "cases": 69,
+      "agreement": 0.826,
+      "checkerBreaking": 18,
+      "missedBreaking": 5,
+      "breakingUnknown": 0,
+      "falseAlarms": 7,
+      "unknown": 0,
+      "breakingRecall": 0.722,
+      "falseAlarmRate": 0.137,
+      "alwaysCompatibleAgreement": 0.739,
+      "conclusive": true,
+      "meetsBar": false
+    },
+    "protobuf": {
+      "cases": 80,
+      "agreement": 0.988,
+      "checkerBreaking": 34,
+      "missedBreaking": 1,
+      "breakingUnknown": 0,
+      "falseAlarms": 0,
+      "unknown": 0,
+      "breakingRecall": 0.971,
+      "falseAlarmRate": 0,
+      "alwaysCompatibleAgreement": 0.575,
+      "conclusive": true,
+      "meetsBar": true
+    }
+  },
+  "results": [
+    {
+      "kind": "openapi",
+      "repo": "qualcomm/GenieX",
+      "path": "cli/server/docs/swagger.yaml",
+      "stars": 8563,
+      "before": "f6514879bae1d48d46363fbd63f747d798fc07ce",
+      "after": "82a88c3ea9387bd700bef6b01dc17ec8eddd5331",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "qualcomm/GenieX",
+      "path": "cli/server/docs/swagger.yaml",
+      "stars": 8563,
+      "before": "7c51c4a4c8ff8c370077afcc5df3d5e8703ff581",
+      "after": "355bc23559159d20ceb67733d6d793d6ffcc5e04",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "qualcomm/GenieX",
+      "path": "cli/server/docs/swagger.yaml",
+      "stars": 8563,
+      "before": "9d456b3131f799e651d87e769ef56e046ff96ac3",
+      "after": "ab659e328815194b46932a3922f5504b24432187",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "Removed field field:ChatCompletionRequest.grammar_path."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "qualcomm/GenieX",
+      "path": "cli/server/docs/swagger.yaml",
+      "stars": 8563,
+      "before": "546af13fea88a192396112281e69bf4672b12e25",
+      "after": "83dc2863f3ea95cc409c4f4e2272424c74e8ba5b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "required field field:ChatCompletionRequest.model changed requiredness from true to false.",
+          "required field field:CompletionRequest.model changed requiredness from true to false.",
+          "required field field:DecisionRequest.model changed requiredness from true to false.",
+          "required field field:ForwardLogitsRequest.model changed requiredness from true to false."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "F1bonacc1/process-compose",
+      "path": "src/docs/swagger.yaml",
+      "stars": 2966,
+      "before": "8528c8d2e15038f533a252063d69281e4fe75270",
+      "after": "54c2ef9bfe33dc4b3ca9f8ccdf38718705f33ee1",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 15,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "F1bonacc1/process-compose",
+      "path": "src/docs/swagger.yaml",
+      "stars": 2966,
+      "before": "4857b39404e1e672da77727e549cc0f6d7379648",
+      "after": "f5a43e7ace20c127a0955047d277d85590785271",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "5 changes: 5 error, 0 warning, 0 info",
+          "error\t[request-property-type-changed] at /tmp/fixmap-contract-SpJMqz/after.yaml\t",
+          "\tin API POST /process",
+          "\t\tthe 'namespace' request property type/format changed from 'string'/'' to 'array'/''",
+          "error\t[response-property-type-changed] at /tmp/fixmap-contract-SpJMqz/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "field field:types.ProcessConfig.namespace changed signature from string to array.",
+          "field field:types.ProcessState.namespace changed signature from string to array."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "F1bonacc1/process-compose",
+      "path": "src/docs/swagger.yaml",
+      "stars": 2966,
+      "before": "60372aec409e420edf47ae3f839ad818bf0887e7",
+      "after": "9923ea311dc6bf33cfee85ba2f2476d1c4a379af",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 10,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "F1bonacc1/process-compose",
+      "path": "src/docs/swagger.yaml",
+      "stars": 2966,
+      "before": "ccfb1e5820d019ffbef3ed06216c5a0605ce88e7",
+      "after": "cd74b1c395d0e3e7cca2630e3481ced5f7fbad5e",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "CanineHQ/canine",
+      "path": "swagger/v1/swagger.yaml",
+      "stars": 2953,
+      "before": "837ad8fe7b4ba5d7265ce3d593ffb7acf95aae2e",
+      "after": "ae71dcd867026ee482881c8647df87b0fa0bebac",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "CanineHQ/canine",
+      "path": "swagger/v1/swagger.yaml",
+      "stars": 2953,
+      "before": "6fb5b37cc6dbf292477b4115872ba2ab189d6643",
+      "after": "b3bbea43a2dad542dad64fdf730ee24045e02ffa",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "3 changes: 3 error, 0 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-4MJm7N/before.yaml\t",
+          "\tin API GET /projects",
+          "\t\tapi path removed without deprecation",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-4MJm7N/before.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 199,
+        "breaking": [
+          "Removed argument argument:GET /projects:header:X-API-Key.",
+          "Removed argument argument:POST /projects/{id}/restart:header:X-API-Key.",
+          "Removed argument argument:POST /projects/{id}/restart:path:id.",
+          "Removed argument argument:POST /projects/{project_id}/deployments/deploy:header:X-API-Key.",
+          "Removed argument argument:POST /projects/{project_id}/deployments/deploy:path:project_id."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "CanineHQ/canine",
+      "path": "swagger/v1/swagger.yaml",
+      "stars": 2953,
+      "before": "3632e37ef27c85a3be10b1fd6db4155648c6e4f8",
+      "after": "5012ff72222315c0f47ec3cebdd562eaaee7d72c",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "3 changes: 3 error, 0 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-Ae1jhR/before.yaml\t",
+          "\tin API GET /projects/{id}",
+          "\t\tapi path removed without deprecation",
+          "error\t[new-request-path-parameter] at /tmp/fixmap-contract-Ae1jhR/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 7,
+        "breaking": [
+          "Added argument argument:POST /projects/{id}/restart:path:id as required.",
+          "Added argument argument:POST /projects/{project_id}/deployments/deploy:path:project_id as required.",
+          "Removed operation operation:GET /projects/{id}.",
+          "Removed response response:GET /projects/{id}:200."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "NVIDIA-AI-Blueprints/video-search-and-summarization",
+      "path": "services/vios/doc/api/vst_sensor_management_ms/swagger.yaml",
+      "stars": 2011,
+      "before": "34047abc736825d7d803c5ec45eb8d658e1d4990",
+      "after": "c2a277e28a4164fc6ccaea77ace672f7856af77f",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "niklasb/libc-database",
+      "path": "searchengine/api.yml",
+      "stars": 1885,
+      "before": "92e037980a584b4f4059caf49d6d32dd88e71cd5",
+      "after": "e96a04c0ad60c2625efc49db6fa395b33d2fd874",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[response-body-type-changed] at /tmp/fixmap-contract-ttO7i0/after.yml\t",
+          "\tin API POST /find",
+          "\t\tthe response's body type/format changed from 'array'/'' to ''/'' for status '200'"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 9,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "niklasb/libc-database",
+      "path": "searchengine/api.yml",
+      "stars": 1885,
+      "before": "4c77106118c1b802f9e6695f3c7ab70cfa848a5e",
+      "after": "d0675c9a1076dd832f525ab925e8fdc2d0e53bcd",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "niklasb/libc-database",
+      "path": "searchengine/api.yml",
+      "stars": 1885,
+      "before": "d35f85c9d127ad0a421a4cc6ec8f497a8cae83fe",
+      "after": "92d5c361fbaa9a8337e9e267455c27d3c72bfd6a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "niklasb/libc-database",
+      "path": "searchengine/api.yml",
+      "stars": 1885,
+      "before": "343b9e5937678d5bfb47a222083c8d490c7c2a80",
+      "after": "bb7e5a0b1e20ee0bd6e34229316fc31a316ab3e4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-JW6hFu/before.yml\t",
+          "\tin API GET /hashes/{hashtype}/{hash}",
+          "\t\tapi path removed without deprecation"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "Removed argument argument:GET /hashes/{hashtype}/{hash}:path:hash.",
+          "Removed argument argument:GET /hashes/{hashtype}/{hash}:path:hashtype.",
+          "Removed operation operation:GET /hashes/{hashtype}/{hash}.",
+          "Removed response response:GET /hashes/{hashtype}/{hash}:200."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "orlangure/gnomock",
+      "path": "swagger/swagger.yaml",
+      "stars": 1486,
+      "before": "e1426bbe1c7c0d8cd1234d2024257356293cad15",
+      "after": "5ed38a48f2dc814fc2032eff4e9c82162d2b5ad6",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 9,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "orlangure/gnomock",
+      "path": "swagger/swagger.yaml",
+      "stars": 1486,
+      "before": "947251fd76825d3192d3976c860be795c94c86bb",
+      "after": "cc815d78ca6a934c86d5f75ac7b3f487bee9aab7",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "orlangure/gnomock",
+      "path": "swagger/swagger.yaml",
+      "stars": 1486,
+      "before": "eb20d2082df6f7871f5626aa0b3d7781c2b35256",
+      "after": "f1d7943e2761261ff8489ca2c050cb748bc465bd",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "orlangure/gnomock",
+      "path": "swagger/swagger.yaml",
+      "stars": 1486,
+      "before": "97f7ed988cf52e93f58ae19df633512c37842bdb",
+      "after": "eb20d2082df6f7871f5626aa0b3d7781c2b35256",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 11,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "softwaremill/tapir",
+      "path": "openapi-codegen/sbt-plugin/src/sbt-test/sbt-openapi-codegen/minimal/swagger.yaml",
+      "stars": 1475,
+      "before": "c97a8fdf6c42955bb7efe07356754ce55c1d487a",
+      "after": "a7abd3b063136c75c19f19051547c8d769501217",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "2 changes: 2 error, 0 warning, 0 info",
+          "error\t[request-parameter-type-changed] at /tmp/fixmap-contract-z3WK8t/after.yaml\t",
+          "\tin API GET /books/{genre}/{year}",
+          "\t\tfor the 'path' request parameter 'year', the type/format was changed from 'integer'/'' to 'integer'/'int32'",
+          "error\t[request-parameter-type-changed] at /tmp/fixmap-contract-z3WK8t/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "argument argument:GET /books/{genre}/{year}:path:year changed signature from integer to integer:int32.",
+          "argument argument:GET /books/{genre}/{year}:query:limit changed signature from integer to integer:int32."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "softwaremill/tapir",
+      "path": "openapi-codegen/sbt-plugin/src/sbt-test/sbt-openapi-codegen/minimal/swagger.yaml",
+      "stars": 1475,
+      "before": "ef2b08eeccf65eb7c620aafca32caedc47396a7f",
+      "after": "98f18d329aab58ad87ef705cd5536f94d045e4db",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "code-golf/code-golf",
+      "path": "routes/api.yml",
+      "stars": 1315,
+      "before": "adb07234d7d2ee3bdb44006c65736cda03b4d6cd",
+      "after": "6e4ab20dd213305e7f01fb95fec4ef2ceb54ce54",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-Wjgus3/before.yml\t",
+          "\tin API GET /golfers/{name}/badge/{metric}",
+          "\t\tapi path removed without deprecation"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 8,
+        "breaking": [
+          "Removed argument argument:GET /golfers/{name}/badge/{metric}:path:metric.",
+          "Removed argument argument:GET /golfers/{name}/badge/{metric}:path:name.",
+          "Removed operation operation:GET /golfers/{name}/badge/{metric}.",
+          "Removed response response:GET /golfers/{name}/badge/{metric}:200."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "code-golf/code-golf",
+      "path": "routes/api.yml",
+      "stars": 1315,
+      "before": "a6163a5354187aec0ecb1cb8dba66839381c3437",
+      "after": "adb07234d7d2ee3bdb44006c65736cda03b4d6cd",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "code-golf/code-golf",
+      "path": "routes/api.yml",
+      "stars": 1315,
+      "before": "e229d38a0a1e3eb80375cf945363ea6fe9aafeed",
+      "after": "bde6de767c0b7d52e94c5dcbfb1442113d27605a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "code-golf/code-golf",
+      "path": "routes/api.yml",
+      "stars": 1315,
+      "before": "8696a9d79d6fbcf39492e65caeeb50bbfd831b98",
+      "after": "8db6c6df43244e88539e3c5e389ce23ee0b17ad5",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "bangumi/api",
+      "path": "open-api/api.yml",
+      "stars": 1263,
+      "before": "a428709b9b0588cba2afd1bf109cb90249b80c35",
+      "after": "9b4e4267c008218b51c275d640fab292637ca7ae",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-dpYddS/before.yml\t",
+          "\tin API GET /search/subject/{keywords}",
+          "\t\tapi path removed without deprecation"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 7,
+        "breaking": [
+          "Removed argument argument:GET /search/subject/{keywords}:path:keywords.",
+          "Removed argument argument:GET /search/subject/{keywords}:query:max_results.",
+          "Removed argument argument:GET /search/subject/{keywords}:query:responseGroup.",
+          "Removed argument argument:GET /search/subject/{keywords}:query:start.",
+          "Removed argument argument:GET /search/subject/{keywords}:query:type."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "bangumi/api",
+      "path": "open-api/api.yml",
+      "stars": 1263,
+      "before": "e3897ca1e2b940326f002befcd0470ea51555d07",
+      "after": "f3f582286a09996ef0afd4aae03b257f9d3d7d50",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "bangumi/api",
+      "path": "open-api/api.yml",
+      "stars": 1263,
+      "before": "ec42059af435523fc63998fa81fd62ad5b99dbdd",
+      "after": "7038e4c46d686267ada328b069a2cbbac21f52a3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "bangumi/api",
+      "path": "open-api/api.yml",
+      "stars": 1263,
+      "before": "8da6189d5359fe7196b761b0c2b45e72eb8a9e36",
+      "after": "c1312efea0f387457c08c98f72f3972e1f6eb1eb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Las-Fuerzas-Del-Cielo/Sistema-Anti-Fraude-Electoral",
+      "path": "api/swagger.yaml",
+      "stars": 964,
+      "before": "199d351f9147b3847967f51ebfd14a4cbd0f30b4",
+      "after": "0fed83f7d169944217ca260401f3e82c3ec7ce7a",
+      "split": "development",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-nmQREW/before.yaml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal object into field T.security of type openapi3.S"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 22,
+        "breaking": [
+          "Removed argument argument:POST /api/fiscalizar:body:(body).",
+          "Removed operation operation:GET /api/denuncia/{id}.",
+          "Removed operation operation:GET /api/denuncias.",
+          "Removed operation operation:GET /api/mesa/{id}.",
+          "Removed operation operation:GET /api/mesas."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Las-Fuerzas-Del-Cielo/Sistema-Anti-Fraude-Electoral",
+      "path": "api/swagger.yaml",
+      "stars": 964,
+      "before": "5d2200e21769bad369b6a382757f68c499e26922",
+      "after": "3816f4567fcea714220d8ed9e954b1bb21bc2012",
+      "split": "development",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-kj3M9B/before.yaml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal object into field T.security of type openapi3.S"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "susiai/susi_brain",
+      "path": "src/susi_brain/compute/swagger.yaml",
+      "stars": 951,
+      "before": "67f2600214325f4fb9dcf7011e0de8135b5dec5f",
+      "after": "e7210f208a09eaa35c3fe0dc68bbe32e7df67a54",
+      "split": "development",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load revision spec from \"/tmp/fixmap-contract-sQ6VuV/after.yaml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal number into field Schema.exclusiveMinimum of"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 103,
+        "breaking": [
+          "Removed argument argument:POST /api/v1/compute/audio/transcriptions:body:(body).",
+          "Removed argument argument:POST /api/v1/compute/audio/transcriptions:header:X-Request-ID.",
+          "Removed argument argument:POST /api/v1/compute/chat/completions:body:(body).",
+          "Removed argument argument:POST /api/v1/compute/chat/completions:body:max_tokens.",
+          "Removed argument argument:POST /api/v1/compute/chat/completions:body:messages."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "susiai/susi_brain",
+      "path": "src/susi_brain/compute/swagger.yaml",
+      "stars": 951,
+      "before": "ac0d57b006ffb1bd9daa932357069928c0fec671",
+      "after": "67f2600214325f4fb9dcf7011e0de8135b5dec5f",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "18 changes: 16 error, 2 warning, 0 info",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-GydpNo/before.yaml\t",
+          "\tin API POST /api/audio/transcriptions",
+          "\t\tapi path removed without deprecation",
+          "error\t[api-path-removed-without-deprecation] at /tmp/fixmap-contract-GydpNo/before.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 80,
+        "breaking": [
+          "Removed argument argument:DELETE /api/data/{req_path}:header:Authorization.",
+          "Removed argument argument:DELETE /api/data/{req_path}:header:X-Request-ID.",
+          "Removed argument argument:DELETE /api/data/{req_path}:path:req_path.",
+          "Removed argument argument:DELETE /api/v1/compute/data/{req_path}:header:Authorization.",
+          "Removed argument argument:GET /api/data/{req_path}:header:X-Request-ID."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "alfaarghya/alfa-leetcode-api",
+      "path": "swagger.yaml",
+      "stars": 843,
+      "before": "1886df24ab2ff4103309681ca3dd1b2adffe5ff8",
+      "after": "cda3a631c00d5e107e93a3d46c5ce586fd9f3796",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "alfaarghya/alfa-leetcode-api",
+      "path": "swagger.yaml",
+      "stars": 843,
+      "before": "3f1a43823ee0d080ec2bbc2101a6516c28fdef30",
+      "after": "05d7ed791188b4eab2781bf6f6e835657eebd8bb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "alfaarghya/alfa-leetcode-api",
+      "path": "swagger.yaml",
+      "stars": 843,
+      "before": "3258cc5ccf2e7d6dbf5629c0ab3a7d49fcbd8aee",
+      "after": "b610d8a432a9d929fac585cd1dca2d48a7456404",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 17,
+        "breaking": [
+          "Removed argument argument:GET /languageStats:query:username.",
+          "Removed argument argument:GET /userProfile/{id}:path:id.",
+          "Removed argument argument:GET /userProfileUserQuestionProgressV2/{userSlug}:path:userSlug.",
+          "Removed operation operation:GET /dailyQuestion.",
+          "Removed operation operation:GET /languageStats."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "emsifa/api-wilayah-indonesia",
+      "path": "web/public/openapi.yml",
+      "stars": 775,
+      "before": "1639523531428bbcc733504846df8b3cd469715f",
+      "after": "b932bc6685bc1bc9c017bda470ab85df01b706ff",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: diff failed: duplicate endpoint (GET /districts/{regency_code}.json) found in /tmp/fixmap-contract-qlZ1Wg/before.yml and /tmp/fixmap-contract-qlZ1Wg/before.yml. You may add the x-since-date extension to specify order\n"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "Removed required field field:Meta.generated_at.",
+          "Added required field field:Meta.updated_at as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "emsifa/api-wilayah-indonesia",
+      "path": "web/public/openapi.yml",
+      "stars": 775,
+      "before": "9f7d08a3cfcb3b2d737de2d7de874d2c4e1b0de8",
+      "after": "bb9f08a940aeb9b465f87d4bd31d72da52b97a1b",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: diff failed: duplicate endpoint (GET /villages/{village_code}.json) found in /tmp/fixmap-contract-keR1oE/before.yml and /tmp/fixmap-contract-keR1oE/before.yml. You may add the x-since-date extension to specify order\n"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "emsifa/api-wilayah-indonesia",
+      "path": "web/public/openapi.yml",
+      "stars": 775,
+      "before": "c1a9359d0592c57bafd50415ca27260b292f61ad",
+      "after": "9a71cdd33e728fe6d401b10b6a3ffe76d6984676",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: diff failed: duplicate endpoint (GET /regencies/{regency_code}.json) found in /tmp/fixmap-contract-v8kPbF/before.yml and /tmp/fixmap-contract-v8kPbF/before.yml. You may add the x-since-date extension to specify order\n"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 11,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "emsifa/api-wilayah-indonesia",
+      "path": "web/public/openapi.yml",
+      "stars": 775,
+      "before": "ef00e3585ae784eebef5320dde89aceb30f30f1c",
+      "after": "c1a9359d0592c57bafd50415ca27260b292f61ad",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-JdMieo/before.yml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error converting YAML to JSON: yaml: line 201: mapping values are not allowed in this context\n"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "Added required field field:Place.has_path as required.",
+          "Added required field field:ShortItem.has_path as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "l3tnun/EPGStation",
+      "path": "api.yml",
+      "stars": 647,
+      "before": "5cf2ea383d37937eacecf424820dbd7a278d577e",
+      "after": "e18c4beca82a6df38f0508238746676cd4f077e9",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 8,
+        "breaking": [
+          "Added required field field:ReserveItem.channelType as required.",
+          "required field field:ReserveLists.conflicts changed signature from $ref:#/components/schemas/ReserveListItem to array.",
+          "required field field:ReserveLists.normal changed signature from $ref:#/components/schemas/ReserveListItem to array.",
+          "required field field:ReserveLists.overlaps changed signature from $ref:#/components/schemas/ReserveListItem to array.",
+          "required field field:ReserveLists.skips changed signature from $ref:#/components/schemas/ReserveListItem to array."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "l3tnun/EPGStation",
+      "path": "api.yml",
+      "stars": 647,
+      "before": "2389098f27ab94bc2e7ba96c553689170a7470b5",
+      "after": "5af379e5d328cebe6a9471ec8e25ecfc51d3d41a",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "l3tnun/EPGStation",
+      "path": "api.yml",
+      "stars": 647,
+      "before": "c0e201b83231dfed73e5bea1b2ec54866fcfbbba",
+      "after": "ca29fb25e73c33768c4d22749543b9258fd00dce",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "l3tnun/EPGStation",
+      "path": "api.yml",
+      "stars": 647,
+      "before": "aaccc838dbada21268ae3e8f36dc9986278dba36",
+      "after": "cb5ec62ff798bbd12d5e503bd8919f35be74d2d3",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "SmilyOrg/photofield",
+      "path": "api.yaml",
+      "stars": 621,
+      "before": "64a66fc96cf9f8dde86585ba45dd477cea2d289f",
+      "after": "24da4b14ef462dd916847e1af27127d05d16cab5",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 30,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "SmilyOrg/photofield",
+      "path": "api.yaml",
+      "stars": 621,
+      "before": "fa52ec75a8d851ff3899baaf281f6cd7958bef7c",
+      "after": "4baccc6962ada95528389e4be2f4eb9e3a63b297",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "4 changes: 4 error, 0 warning, 0 info",
+          "error\t[request-parameter-enum-value-removed] at /tmp/fixmap-contract-2LCuYQ/after.yaml\t",
+          "\tin API GET /scenes",
+          "\t\tremoved the enum value 'SQUARE' from the 'query' request parameter 'layout'",
+          "error\t[request-parameter-enum-value-removed] at /tmp/fixmap-contract-2LCuYQ/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "SmilyOrg/photofield",
+      "path": "api.yaml",
+      "stars": 621,
+      "before": "6f9e9327600e0f4be35c2beb9de2389ebda6b1b1",
+      "after": "2eca17dda9d0403c85961b97842d57857bf13d4a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "SmilyOrg/photofield",
+      "path": "api.yaml",
+      "stars": 621,
+      "before": "38afa80b330403a94a5a4f893175da7c4cd8d21c",
+      "after": "8737ba50648c99c23b99adb660a32be8bbdf3e34",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "aws-containers/retail-store-sample-app",
+      "path": "src/catalog/openapi.yml",
+      "stars": 618,
+      "before": "d5c985735ecc5b498c8e850066016fb7076dd9b0",
+      "after": "2ad105a160f1e8333c4dea346bfc0a09c63df952",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "automoto/gg-scale",
+      "path": "openapi.yaml",
+      "stars": 614,
+      "before": "6ccf227457919df169267b02bdd0216466b56199",
+      "after": "b761d78a3d5f74463ffd20bec877aefd5be1abc6",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "automoto/gg-scale",
+      "path": "openapi.yaml",
+      "stars": 614,
+      "before": "2151bea6c8beeab0ba625889325c2b66a866d3db",
+      "after": "4e7a41363028fcd0e778f6a9fa69b77e174bf948",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "automoto/gg-scale",
+      "path": "openapi.yaml",
+      "stars": 614,
+      "before": "d505c5167255ead90eae95672cdeb57473746d1c",
+      "after": "10d5808bdc11a0979cbacccd3edc293478b7bccf",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "automoto/gg-scale",
+      "path": "openapi.yaml",
+      "stars": 614,
+      "before": "011a19eb418d39c37b612e6ae63e792172eae089",
+      "after": "80263fc240e43ec04f243bb2238fee452ca706e2",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "field field:ProjectPlayerInvite.email changed requiredness from false to true."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Ljzd-PRO/KToolBox",
+      "path": "webui/openapi.yaml",
+      "stars": 597,
+      "before": "75e6b06ece1fdc63045d16abf311b8c66d61f697",
+      "after": "972a3cb37b6ff991476a50e5c464bb231b9d57f4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Ljzd-PRO/KToolBox",
+      "path": "webui/openapi.yaml",
+      "stars": 597,
+      "before": "aa4431167efcf20f1bbd4c6f9a2c6b76a59539d0",
+      "after": "b79587c341a8fdb18f587eb014c30df1ec60ebce",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 133,
+        "breaking": [
+          "Added required field field:NamingConfigurationResponse.published_time as required.",
+          "Added required field field:NamingLayoutVersionResponse.published_time as required.",
+          "Added required field field:NamingSourceParseResponse.default_published_time_mode as required.",
+          "Added required field field:PawchivePostDetailResponse.published_service_timezone as required.",
+          "Added required field field:PawchivePostDetailResponse.published_target_timezone as required."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Ljzd-PRO/KToolBox",
+      "path": "webui/openapi.yaml",
+      "stars": 597,
+      "before": "71e5e824e01fa4c94384d420a3ba03b14e833cdb",
+      "after": "48d614bb438f3b875a5935957d5685b7935e3c77",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Ljzd-PRO/KToolBox",
+      "path": "webui/openapi.yaml",
+      "stars": 597,
+      "before": "69a88107f4cca1e903e67c146b2ba16d986989ee",
+      "after": "b398fd78b6b2c9dc05cf3d9aef11cb9fe64b3c28",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "IntelligenceX/SDK",
+      "path": "openapi.yaml",
+      "stars": 566,
+      "before": "17e3a3c1bf05da51e9717114936a072d2d778310",
+      "after": "9826d07f1578fd85ff69ace65116b5ba55e409ae",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "10 changes: 10 error, 0 warning, 0 info",
+          "error\t[request-parameter-type-changed] at /tmp/fixmap-contract-Ou828f/after.yaml\t",
+          "\tin API GET /accounts/1",
+          "\t\tfor the 'query' request parameter 'datefrom', the type/format was changed from 'string'/'date-time' to 'string'/''",
+          "error\t[request-parameter-type-changed] at /tmp/fixmap-contract-Ou828f/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 11,
+        "breaking": [
+          "argument argument:GET /accounts/1:query:datefrom changed signature from string:date-time to string.",
+          "argument argument:GET /accounts/1:query:dateto changed signature from string:date-time to string.",
+          "argument argument:GET /accounts/csv:query:datefrom changed signature from string:date-time to string.",
+          "argument argument:GET /accounts/csv:query:dateto changed signature from string:date-time to string.",
+          "argument argument:GET /intelligent/search/result:query:dateFrom changed signature from string:date-time to string."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "IntelligenceX/SDK",
+      "path": "openapi.yaml",
+      "stars": 566,
+      "before": "b9d5b1f7278407720e29eda19313fa3c94365b76",
+      "after": "0da45df3185fdcedf7ab5e9538c305e6150f37b4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[request-parameter-became-required] at /tmp/fixmap-contract-guYGIB/after.yaml\t",
+          "\tin API GET /intelligent/search/export",
+          "\t\tthe 'query' request parameter 'f' became required"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "argument argument:GET /intelligent/search/export:query:f changed requiredness from false to true."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "IntelligenceX/SDK",
+      "path": "openapi.yaml",
+      "stars": 566,
+      "before": "b088fe7191a9c9a17ddc82554424f5bf8869298c",
+      "after": "aada0145851af863e1a5b9f9ddec2fa55844fe4a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[request-parameter-became-enum] at /tmp/fixmap-contract-tKx9II/after.yaml\t",
+          "\tin API GET /live/search/result",
+          "\t\tthe 'query' request parameter 'format' was restricted to a list of enum values"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 8,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "IntelligenceX/SDK",
+      "path": "openapi.yaml",
+      "stars": 566,
+      "before": "481d7e0f23dfccad9ff2b39caf7e4ccf1a5aaec4",
+      "after": "8bcdbad6f684ce81d08d450da22832a68b971b44",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "tarampampam/webhook-tester",
+      "path": "api/openapi.yml",
+      "stars": 557,
+      "before": "a19d518dda577dec01f9ead299aa2aeec87baf61",
+      "after": "4cc8608284eedcd994c16c54c0366818824c4eee",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "tarampampam/webhook-tester",
+      "path": "api/openapi.yml",
+      "stars": 557,
+      "before": "ea43c33e3e4f7336b3152e6a3a98b6844abb34f0",
+      "after": "b8131382e59000d34494a7ba2ff696e1e14361c8",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "6 changes: 6 error, 0 warning, 0 info",
+          "error\t[response-required-property-removed] at /tmp/fixmap-contract-pkMJL2/after.yml\t",
+          "\tin API GET /api/session/{session_uuid}/requests/subscribe",
+          "\t\tremoved the required property 'captured_at_unix_milli' from the response with the '200' status",
+          "error\t[response-required-property-removed] at /tmp/fixmap-contract-pkMJL2/after.yml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 20,
+        "breaking": [
+          "Removed required field field:CapturedRequestShort.captured_at_unix_milli.",
+          "Removed required field field:CapturedRequestShort.client_address.",
+          "Removed required field field:CapturedRequestShort.headers.",
+          "Removed required field field:CapturedRequestShort.method.",
+          "Removed required field field:CapturedRequestShort.url."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "tarampampam/webhook-tester",
+      "path": "api/openapi.yml",
+      "stars": 557,
+      "before": "d83a1859e9040a7abf2c1dffa0d0044d00062102",
+      "after": "dff707384bb45f3b6c7ef585d3037382a483c912",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[response-property-type-changed] at /tmp/fixmap-contract-erJH2o/after.yml\t",
+          "\tin API GET /api/session/{session_uuid}/requests/subscribe",
+          "\t\tthe 'client_address' response's property type/format changed from 'string'/'IPv4' to 'string'/'' for status '200'"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "Added required field field:AppSettings.tunnel as required.",
+          "required field field:CapturedRequestShort.client_address changed signature from string:IPv4 to string."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "tarampampam/webhook-tester",
+      "path": "api/openapi.yml",
+      "stars": 557,
+      "before": "2e0b0d251a852049cc01b9a5a302404d08eae3b6",
+      "after": "72ef89ecde7ddf99a34feaba04136d6566c1e598",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "1 changes: 1 error, 0 warning, 0 info",
+          "error\t[request-property-min-increased] at /tmp/fixmap-contract-NprCrh/after.yml\t",
+          "\tin API POST /api/session",
+          "\t\tthe 'status_code' request property's min was increased to '200.00'"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Blueforcer/awtrix-ng",
+      "path": "docs/api/openapi.yaml",
+      "stars": 551,
+      "before": "6f83146cf0af5198bc7b1e3686f31d36e0579ede",
+      "after": "f0443a288cbb152e2c97c4a9e8c09e27a928ace5",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-G5k2tm/before.yaml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal bool into field Schema.items of type openapi3.S"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Blueforcer/awtrix-ng",
+      "path": "docs/api/openapi.yaml",
+      "stars": 551,
+      "before": "525eeba4024558222fa12c388322b3d01aa9a7cb",
+      "after": "0035124b8fc23f3d9632af4d07fe64bb997d6e37",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-CzowUP/before.yaml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal bool into field Schema.items of type openapi3.S"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 17,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Blueforcer/awtrix-ng",
+      "path": "docs/api/openapi.yaml",
+      "stars": 551,
+      "before": "5c40a5c4e8803e8654862d6245ba3ddebe69d851",
+      "after": "6cbe5f5f2554aaf7e6dbaef20ac41fd56306f243",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-6e3pnf/before.yaml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal bool into field Schema.items of type openapi3.S"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Blueforcer/awtrix-ng",
+      "path": "docs/api/openapi.yaml",
+      "stars": 551,
+      "before": "098e5648bf8741962f24c4c3f3788f79e4e31ef2",
+      "after": "5c40a5c4e8803e8654862d6245ba3ddebe69d851",
+      "split": "held-out",
+      "status": "unavailable",
+      "checker": {
+        "verdict": "unavailable",
+        "detail": "Error: failed to load base spec from \"/tmp/fixmap-contract-biFzM6/before.yaml\": failed to unmarshal data: json error: invalid character 'o' looking for beginning of value, yaml error: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal bool into field Schema.items of type openapi3.S"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Studio-Saelix/sencho",
+      "path": "docs/openapi.yaml",
+      "stars": 507,
+      "before": "af92141360e13f66f8ad9b666d4e4b0108d723a9",
+      "after": "4662658e15f121988f06fb269805b95360d34999",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Studio-Saelix/sencho",
+      "path": "docs/openapi.yaml",
+      "stars": 507,
+      "before": "30bcaa030e9924318fdc4850fc9efebb25516e51",
+      "after": "e661bba16affe607474cb68f454ac3b5c9cddb19",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 27,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Studio-Saelix/sencho",
+      "path": "docs/openapi.yaml",
+      "stars": 507,
+      "before": "64646c08cd563af5c2561279319434d77a76ff77",
+      "after": "a1e41f7cda7df4c4ede974683379fe28e7c5d6ab",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 12,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "Studio-Saelix/sencho",
+      "path": "docs/openapi.yaml",
+      "stars": 507,
+      "before": "5d1030c3d0d64c5d253fd87d5c71a710782e57a3",
+      "after": "636f6adff64126b9373a6550fbbac12c0ce0fcf8",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 53,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "gchq/stroom",
+      "path": "stroom-app/openapi.yaml",
+      "stars": 499,
+      "before": "4ce9500252b12eb736fd923f9981dc6aaf29c6b6",
+      "after": "57c0b455b9146d1cd6fbb349c30b268736b0ff38",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "limitcantcode/jaison-core",
+      "path": "api.yaml",
+      "stars": 496,
+      "before": "db914a541ae1f091560939d80bb0cfc876a47c35",
+      "after": "7dfea0c063ab6ceecbe06197e6160b4afc6ac974",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "6 changes: 2 error, 4 warning, 0 info",
+          "error\t[new-required-request-property] at /tmp/fixmap-contract-na6vIo/after.yaml\t",
+          "\tin API POST /operations/load",
+          "\t\tadded the new required request property 'ops/items/role'",
+          "error\t[new-required-request-property] at /tmp/fixmap-contract-na6vIo/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 17,
+        "breaking": [
+          "Removed argument argument:POST /operations/use:body:op_id.",
+          "Removed argument argument:POST /operations/use:body:op_type."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "MizuchiLabs/mantrae",
+      "path": "openapi.yaml",
+      "stars": 493,
+      "before": "57404936216cd02d3886ca491531772e98245e34",
+      "after": "daf496b30f9108c6c08bba38b98aff56acbd0b39",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "Removed field field:Error.code.",
+          "Removed field field:Error.details.",
+          "Removed field field:Error.message.",
+          "Removed type type:Error."
+        ]
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "MizuchiLabs/mantrae",
+      "path": "openapi.yaml",
+      "stars": 493,
+      "before": "466d17adf499314e1cfcd922b2ab004a0aede126",
+      "after": "77ac0faf9ae43f4ef1dc6722accd83afa55ce873",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "ccxt-rest/ccxt-rest",
+      "path": "api/swagger/swagger.yaml",
+      "stars": 485,
+      "before": "beb114f2776e9ff79abd3c1253cc6dbb7d6768ad",
+      "after": "236a91fe0c368e4ca5d92c9f94b0fd69d4091e8d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "openapi",
+      "repo": "ccxt-rest/ccxt-rest",
+      "path": "api/swagger/swagger.yaml",
+      "stars": 485,
+      "before": "e715278bfa5288b6b6f722c0d000bff9dadd68cf",
+      "after": "cfebee5685c5570b893030a560ba64b9db411a11",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "654 changes: 630 error, 24 warning, 0 info",
+          "error\t[request-parameter-enum-value-removed] at /tmp/fixmap-contract-wnzNqh/after.yaml\t",
+          "\tin API DELETE /exchange/{exchangeName}",
+          "\t\tremoved the enum value 'allcoin' from the 'path' request parameter 'exchangeName'",
+          "error\t[request-parameter-enum-value-removed] at /tmp/fixmap-contract-wnzNqh/after.yaml\t"
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bazelbuild/bazel",
+      "path": "src/main/protobuf/command_server.proto",
+      "stars": 26155,
+      "before": "447e0f1aedb1d83feba2298b1e251b4e34ed9a70",
+      "after": "b7f5605d0634b8e571665bfb5c407f091e1ac4a4",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bazelbuild/bazel",
+      "path": "src/main/protobuf/command_server.proto",
+      "stars": 26155,
+      "before": "03ad9155f765fcdc0ccf4aae30a4def9914ea0b4",
+      "after": "4741aa83145fd2d3ab0599314f7732c5b80977bd",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 8,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bazelbuild/bazel",
+      "path": "src/main/protobuf/command_server.proto",
+      "stars": 26155,
+      "before": "fc6412ca67a9d98c1b6b0c8b237c119e543bc266",
+      "after": "1cbe62a09b37f2db76e11ebb18fb46616076ef87",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "bazelbuild/bazel",
+      "path": "src/main/protobuf/command_server.proto",
+      "stars": 26155,
+      "before": "937350211dcd55a4714ec32ebbf33fffcc42cdf2",
+      "after": "fd37b512d3a899da531cb6ba2cc70543246940fe",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lima-vm/lima",
+      "path": "pkg/driver/external/driver.proto",
+      "stars": 22506,
+      "before": "2eceab6c936a41eb281fb65b469b8b0a3abdc059",
+      "after": "5b5c0aeb28dc64b1966c8e507cbcb2a0fea544c9",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-IIZyWW/after/driver.proto:199:3:Field \"1\" with name \"id\" on message \"ApplySnapshotRequest\" changed option \"json_name\" from \"tag\" to \"id\".",
+          "/tmp/fixmap-contract-IIZyWW/after/driver.proto:199:10:Field \"1\" on message \"ApplySnapshotRequest\" changed name from \"tag\" to \"id\".",
+          "/tmp/fixmap-contract-IIZyWW/after/driver.proto:205:3:Field \"1\" with name \"id\" on message \"DeleteSnapshotRequest\" changed option \"json_name\" from \"tag\" to \"id\".",
+          "/tmp/fixmap-contract-IIZyWW/after/driver.proto:205:10:Field \"1\" on message \"DeleteSnapshotRequest\" changed name from \"tag\" to \"id\".",
+          "/tmp/fixmap-contract-IIZyWW/after/driver.proto:219:1:Previously present field \"1\" with name \"snapshots\" on message \"ListSnapshotsResponse\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 8,
+        "breaking": [
+          "field field:ApplySnapshotRequest#1 changed signature from string tag to string id.",
+          "field field:DeleteSnapshotRequest#1 changed signature from string tag to string id.",
+          "Removed field field:ListSnapshotsResponse#1."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lima-vm/lima",
+      "path": "pkg/driver/external/driver.proto",
+      "stars": 22506,
+      "before": "cc3fe7292ef7680e77f17043abae6b3051abee21",
+      "after": "619c4b3bf5249fa8ebefb51c3365637219dbb67a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lima-vm/lima",
+      "path": "pkg/driver/external/driver.proto",
+      "stars": 22506,
+      "before": "e02d144a2b192210d34fef00c422499cf970511f",
+      "after": "4677ef9321600471da6e32d2e4fceae44f19817b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-ncje1r/after/driver.proto:28:44:RPC \"Configure\" on service \"Driver\" changed response type from \"google.protobuf.Empty\" to \"SetConfigResponse\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 3,
+        "breaking": [
+          "operation operation:Driver.Configure changed signature from SetConfigRequest -> google.protobuf.Empty to SetConfigRequest -> SetConfigResponse."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lima-vm/lima",
+      "path": "pkg/driver/external/driver.proto",
+      "stars": 22506,
+      "before": "86ce87b08f0634f33f95a7eadddc129bfa6423fa",
+      "after": "788a2f30103933732adac14f0d1ddc87f0df793a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sass/sass",
+      "path": "spec/embedded_sass.proto",
+      "stars": 15380,
+      "before": "57c81dd74eb5c301d7d81cd77cd019cc4d9bac1e",
+      "after": "53e8d7548be7dc56b13e6914a82eedd69f0bd719",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sass/sass",
+      "path": "spec/embedded_sass.proto",
+      "stars": 15380,
+      "before": "d6abf810240b13edbd3832058aa5b0d62cb18e75",
+      "after": "88142a47e395569c73e39bc9e5e35be8ef5a4a53",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sass/sass",
+      "path": "spec/embedded_sass.proto",
+      "stars": 15380,
+      "before": "b3bee715ad064f536802d498c56c86d559de8fea",
+      "after": "eba0a58b46788b893983c2886c1be3b9c2d260e1",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-4qfRai/after/embedded_sass.proto:815:5:Field \"2\" with name \"channel1\" on message \"Color\" changed cardinality from \"optional with implicit presence\" to \"optional with explicit presence\".",
+          "/tmp/fixmap-contract-4qfRai/after/embedded_sass.proto:821:5:Field \"3\" with name \"channel2\" on message \"Color\" changed cardinality from \"optional with implicit presence\" to \"optional with explicit presence\".",
+          "/tmp/fixmap-contract-4qfRai/after/embedded_sass.proto:827:5:Field \"4\" with name \"channel3\" on message \"Color\" changed cardinality from \"optional with implicit presence\" to \"optional with explicit presence\".",
+          "/tmp/fixmap-contract-4qfRai/after/embedded_sass.proto:833:5:Field \"5\" with name \"alpha\" on message \"Color\" changed cardinality from \"optional with implicit presence\" to \"optional with explicit presence\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 4,
+        "breaking": [
+          "field field:Value.Color#2 changed signature from double channel1 to optional double channel1.",
+          "field field:Value.Color#3 changed signature from double channel2 to optional double channel2.",
+          "field field:Value.Color#4 changed signature from double channel3 to optional double channel3.",
+          "field field:Value.Color#5 changed signature from double alpha to optional double alpha."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sass/sass",
+      "path": "spec/embedded_sass.proto",
+      "stars": 15380,
+      "before": "87699d79b2b514622ee877cde7d6e2c12f0dbc17",
+      "after": "c338c4511c0297e4b9ba3c15dedc6d6a738bf97f",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "twitchtv/twirp",
+      "path": "internal/twirptest/google_protobuf_imports/service.proto",
+      "stars": 7530,
+      "before": "150e12d6eb70c2fec447e9c9e59f23dd8ec1b94e",
+      "after": "fc4abd9212a29436a3d9b92d7c97d84713fd842f",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-JyIApK/after/service.proto:4:1:File option \"go_package\" changed from \"./;google_protobuf_imports\" to \"/google_protobuf_imports\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "type option:go_package changed signature from go_package ./;google_protobuf_imports to go_package /google_protobuf_imports."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "twitchtv/twirp",
+      "path": "internal/twirptest/google_protobuf_imports/service.proto",
+      "stars": 7530,
+      "before": "46da134c7b4b57ae0e7914645258dcddd5163ded",
+      "after": "ca347b4a182a28d1ed1fdc9a570af31f61e1bc12",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-9RwTwe/after/service.proto:4:1:File option \"go_package\" changed from \"google_protobuf_imports\" to \"./;google_protobuf_imports\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "type option:go_package changed signature from go_package google_protobuf_imports to go_package ./;google_protobuf_imports."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "indradb/indradb",
+      "path": "proto/indradb.proto",
+      "stars": 2469,
+      "before": "23073380f674a4f1e7cab72868914839cc77b3e6",
+      "after": "b81b8ca9b587d41eaeda48189b3bd0719cba9ac1",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-JoYMgj/after/indradb.proto:1:1:Previously present message \"CountResponse\" was deleted from file.",
+          "/tmp/fixmap-contract-JoYMgj/after/indradb.proto:1:1:Previously present message \"EdgeKey\" was deleted from file.",
+          "/tmp/fixmap-contract-JoYMgj/after/indradb.proto:1:1:Previously present message \"EdgePropertyQuery\" was deleted from file.",
+          "/tmp/fixmap-contract-JoYMgj/after/indradb.proto:1:1:Previously present message \"EdgeQuery\" was deleted from file.",
+          "/tmp/fixmap-contract-JoYMgj/after/indradb.proto:1:1:Previously present message \"GetEdgeCountRequest\" was deleted from file."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 167,
+        "breaking": [
+          "field field:BulkInsertItem#2 changed signature from EdgeKey edge to Edge edge.",
+          "Removed field field:CountResponse#1.",
+          "field field:Edge#1 changed signature from EdgeKey key to Uuid outbound_id.",
+          "field field:Edge#2 changed signature from google.protobuf.Timestamp created_datetime to Identifier t.",
+          "Removed field field:EdgeKey#1."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "indradb/indradb",
+      "path": "proto/indradb.proto",
+      "stars": 2469,
+      "before": "e548746e9165cf35bb2433bce3113286f2c91b9b",
+      "after": "00aa3f564cd6b6d27ad70015fe4eb32fdc436d31",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 6,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "indradb/indradb",
+      "path": "proto/indradb.proto",
+      "stars": 2469,
+      "before": "de104c1686a4de40572a51070aeb3e8f05ad7723",
+      "after": "d5afaa61e3e07b66e819ef84cb75a6b96479ebd7",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-js5abP/after/indradb.proto:1:1:Previously present message \"TransactionRequest\" was deleted from file.",
+          "/tmp/fixmap-contract-js5abP/after/indradb.proto:1:1:Previously present message \"TransactionResponse\" was deleted from file.",
+          "/tmp/fixmap-contract-js5abP/after/indradb.proto:332:1:Previously present RPC \"Transaction\" on service \"IndraDB\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 53,
+        "breaking": [
+          "Removed field field:TransactionRequest#1.",
+          "Removed field field:TransactionRequest#10.",
+          "Removed field field:TransactionRequest#11.",
+          "Removed field field:TransactionRequest#12.",
+          "Removed field field:TransactionRequest#13."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "indradb/indradb",
+      "path": "proto/indradb.proto",
+      "stars": 2469,
+      "before": "b78db1535666302b34db95143d0c7b62b3fa612d",
+      "after": "220b8ae7b9c5323d002d9a856111860db6461742",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-VXu6vD/after/indradb.proto:441:23:RPC \"IndexProperty\" on service \"IndraDB\" changed request type from \"indradb.Identifier\" to \"indradb.IndexPropertyRequest\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 3,
+        "breaking": [
+          "operation operation:IndraDB.IndexProperty changed signature from Identifier -> google.protobuf.Empty to IndexPropertyRequest -> google.protobuf.Empty."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "google/gapid",
+      "path": "gapil/bapi/bapi.proto",
+      "stars": 2238,
+      "before": "2a77fbeab2efc967741dcdbb5bec090db103cb24",
+      "after": "27f5080a82766022d76c2458900dd821a817440a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-N7v7uy/after/bapi.proto:76:3:Field \"49\" with name \"map_clear\" on message \"Instances\" changed option \"json_name\" from \"mapIndex\" to \"mapClear\".",
+          "/tmp/fixmap-contract-N7v7uy/after/bapi.proto:76:12:Field \"49\" with name \"map_clear\" on message \"Instances\" changed type from \"bapi.MapIndex\" to \"bapi.MapClear\".",
+          "/tmp/fixmap-contract-N7v7uy/after/bapi.proto:76:21:Field \"49\" on message \"Instances\" changed name from \"map_index\" to \"map_clear\".",
+          "/tmp/fixmap-contract-N7v7uy/after/bapi.proto:77:3:Field \"50\" with name \"map_index\" on message \"Instances\" changed option \"json_name\" from \"mapIteration\" to \"mapIndex\".",
+          "/tmp/fixmap-contract-N7v7uy/after/bapi.proto:77:12:Field \"50\" with name \"map_index\" on message \"Instances\" changed type from \"bapi.MapIteration\" to \"bapi.MapIndex\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 158,
+        "breaking": [
+          "field field:ASTNode#12 changed signature from uint64 declare_local to uint64 clear.",
+          "field field:ASTNode#13 changed signature from uint64 default to uint64 declare_local.",
+          "field field:ASTNode#14 changed signature from uint64 definition to uint64 default.",
+          "field field:ASTNode#15 changed signature from uint64 delete to uint64 definition.",
+          "field field:ASTNode#16 changed signature from uint64 enum to uint64 delete."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "google/gapid",
+      "path": "gapil/bapi/bapi.proto",
+      "stars": 2238,
+      "before": "45dab91c6eaf43009a71fa89d2912ca17960afe9",
+      "after": "6436b6d19d156202b1184c21f04ba395d06e3676",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "google/gapid",
+      "path": "gapil/bapi/bapi.proto",
+      "stars": 2238,
+      "before": "31a78732fcf24d072b4a1a55d1019f890dfbcf30",
+      "after": "bc5b89631ab54222718755f2e66e4ca4767c7cb0",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "google/gapid",
+      "path": "gapil/bapi/bapi.proto",
+      "stars": 2238,
+      "before": "810fd6c2690e1785b556513b43b29b999c896c19",
+      "after": "8287cf64d691cac5daf4baa93ea509acf3a6aec7",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-321Nez/after/bapi.proto:1:1:Previously present message \"ASTAlias\" was deleted from file.",
+          "/tmp/fixmap-contract-321Nez/after/bapi.proto:26:1:Previously present field \"126\" with name \"symbols\" on message \"Instances\" was deleted.",
+          "/tmp/fixmap-contract-321Nez/after/bapi.proto:109:3:Field \"81\" with name \"ast_annotation\" on message \"Instances\" changed option \"json_name\" from \"astAlias\" to \"astAnnotation\".",
+          "/tmp/fixmap-contract-321Nez/after/bapi.proto:109:12:Field \"81\" with name \"ast_annotation\" on message \"Instances\" changed type from \"bapi.ASTAlias\" to \"bapi.ASTAnnotation\".",
+          "/tmp/fixmap-contract-321Nez/after/bapi.proto:109:26:Field \"81\" on message \"Instances\" changed name from \"ast_alias\" to \"ast_annotation\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 98,
+        "breaking": [
+          "Removed field field:ASTAlias#1.",
+          "Removed field field:ASTAlias#2.",
+          "Removed field field:ASTAlias#3.",
+          "field field:ASTAPI#10 changed signature from repeated uint64 definitions to uint64 index.",
+          "Removed field field:ASTAPI#11."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "openacid/slim",
+      "path": "trie/slim.proto",
+      "stars": 1928,
+      "before": "adb0abcce0652808f54fd5b3a46d11ccfd6d4f44",
+      "after": "93a5f407f146f364951443b3deac0fbd645e902d",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-muiIYZ/after/slim.proto:75:1:Previously present field \"12\" with name \"BigInnerOffset\" on message \"Slim\" was deleted.",
+          "/tmp/fixmap-contract-muiIYZ/after/slim.proto:75:1:Previously present field \"13\" with name \"ShortMinusInner\" on message \"Slim\" was deleted.",
+          "/tmp/fixmap-contract-muiIYZ/after/slim.proto:75:1:Previously present field \"15\" with name \"ShortMask\" on message \"Slim\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 3,
+        "breaking": [
+          "Removed field field:Slim#12.",
+          "Removed field field:Slim#13.",
+          "Removed field field:Slim#15."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "openacid/slim",
+      "path": "trie/slim.proto",
+      "stars": 1928,
+      "before": "2c66f53f308568c465bc8310e6a2b89062f3cdd7",
+      "after": "ff3d82ff31609952b833ada2c0ca2533c58be08f",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "duanhf2012/origin",
+      "path": "rpc/rank.proto",
+      "stars": 1701,
+      "before": "a7c6b45764f3563c21f9dc000a16c8af8706d044",
+      "after": "e326e342f26ba726536d6e0f152d905d2f09993d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 32,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "duanhf2012/origin",
+      "path": "rpc/rank.proto",
+      "stars": 1701,
+      "before": "975cf93d58638a45cbd828966b13fcdaeda0f28c",
+      "after": "afb04cac7f5c06909fc8adaf81c3ddf05181e8e6",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-EFZYjB/after/rank.proto:23:5:Field \"2\" with name \"RankName\" on message \"RankList\" changed option \"json_name\" from \"SkipListLevel\" to \"RankName\".",
+          "/tmp/fixmap-contract-EFZYjB/after/rank.proto:23:5:Field \"2\" with name \"RankName\" on message \"RankList\" changed type from \"int32\" to \"string\".",
+          "/tmp/fixmap-contract-EFZYjB/after/rank.proto:23:13:Field \"2\" on message \"RankList\" changed name from \"SkipListLevel\" to \"RankName\".",
+          "/tmp/fixmap-contract-EFZYjB/after/rank.proto:24:5:Field \"3\" with name \"SkipListLevel\" on message \"RankList\" changed option \"json_name\" from \"IsDec\" to \"SkipListLevel\".",
+          "/tmp/fixmap-contract-EFZYjB/after/rank.proto:24:5:Field \"3\" with name \"SkipListLevel\" on message \"RankList\" changed type from \"bool\" to \"int32\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 7,
+        "breaking": [
+          "field field:RankList#2 changed signature from int32 SkipListLevel to string RankName.",
+          "field field:RankList#3 changed signature from bool IsDec to int32 SkipListLevel.",
+          "field field:RankList#4 changed signature from uint64 MaxRank to bool IsDec.",
+          "field field:RankList#5 changed signature from int64 ExpireMs to uint64 MaxRank."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "xLLM-AI/xllm",
+      "path": "xllm/proto/audio_generation.proto",
+      "stars": 1635,
+      "before": "1db87c1e87daba9567e973f8cb761f1dd158d80c",
+      "after": "181132b7d63face19904dd08ca670602c9dce1fb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "xLLM-AI/xllm",
+      "path": "xllm/proto/audio_generation.proto",
+      "stars": 1635,
+      "before": "523ff00200cbd3d6eb5e52e81c554e0c1a9849d8",
+      "after": "2efef0413aeff55e98110abbb93fdeb0c9b18738",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "xLLM-AI/xllm",
+      "path": "xllm/proto/audio_generation.proto",
+      "stars": 1635,
+      "before": "3f1f4ea1002a86c60989b7151617c20bfb15dcca",
+      "after": "190102d6e715a251afc363fb15f9bb43dea633af",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chanify/chanify",
+      "path": "pb/pb.proto",
+      "stars": 1319,
+      "before": "8c26207d58bfebac3d0719379d8307900c390a0a",
+      "after": "859ea98df97a31e62c4366d7a0cd04000190c30c",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chanify/chanify",
+      "path": "pb/pb.proto",
+      "stars": 1319,
+      "before": "b6f2306cbe1f14d43136bf9c8e04f06f04c9af02",
+      "after": "1618e7099000196bfef1fd2c207d55d5af1c86a7",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 5,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chanify/chanify",
+      "path": "pb/pb.proto",
+      "stars": 1319,
+      "before": "f47df6ed17c4ee2c60151f9ea7bd5b230607cb3e",
+      "after": "7ecdad5521cf5d9d8520cad53b45b77e365af53d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-DUsPse/after/pb.proto:78:5:Field \"2\" with name \"value_type\" on message \"TimeItem\" changed option \"json_name\" from \"integerValue\" to \"valueType\".",
+          "/tmp/fixmap-contract-DUsPse/after/pb.proto:78:5:Field \"2\" with name \"value_type\" on message \"TimeItem\" changed type from \"int64\" to \"enum\".",
+          "/tmp/fixmap-contract-DUsPse/after/pb.proto:78:17:Field \"2\" on message \"TimeItem\" changed name from \"integer_value\" to \"value_type\".",
+          "/tmp/fixmap-contract-DUsPse/after/pb.proto:79:5:Field \"3\" with name \"integer_value\" on message \"TimeItem\" changed option \"json_name\" from \"floatValue\" to \"integerValue\".",
+          "/tmp/fixmap-contract-DUsPse/after/pb.proto:79:5:Field \"3\" with name \"integer_value\" on message \"TimeItem\" changed type from \"double\" to \"int64\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 7,
+        "breaking": [
+          "field field:TimeItem#2 changed signature from int64 integer_value to ValueType value_type.",
+          "field field:TimeItem#3 changed signature from double float_value to int64 integer_value."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "chanify/chanify",
+      "path": "pb/pb.proto",
+      "stars": 1319,
+      "before": "b6e4915aed5571a714cf6149bb25b81ccc1622ad",
+      "after": "05593fe0e34e63c842638ea44defcb01b684312e",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-x1sYZK/after/pb.proto:78:5:Field \"2\" with name \"timestamp\" on message \"TimeContent\" changed cardinality from \"repeated\" to \"optional with implicit presence\".",
+          "/tmp/fixmap-contract-x1sYZK/after/pb.proto:78:5:Field \"2\" with name \"timestamp\" on message \"TimeContent\" changed option \"json_name\" from \"timeItems\" to \"timestamp\".",
+          "/tmp/fixmap-contract-x1sYZK/after/pb.proto:78:5:Field \"2\" with name \"timestamp\" on message \"TimeContent\" changed type from \"message\" to \"uint64\".",
+          "/tmp/fixmap-contract-x1sYZK/after/pb.proto:78:17:Field \"2\" on message \"TimeContent\" changed name from \"time_items\" to \"timestamp\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 2,
+        "breaking": [
+          "field field:TimeContent#2 changed signature from repeated TimeItem time_items to uint64 timestamp."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "gnolang/gno",
+      "path": "gnovm/gno.proto",
+      "stars": 1092,
+      "before": "45480c6b1d144f94b91ff88f7b1588b461e0dacf",
+      "after": "db1e3ec26c613fd5d119c4466b32c2c0806b2e5c",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-mcNC1f/after/gno.proto:104:1:Previously present reserved range \"[2]\" on message \"RefValue\" is missing values: [2] were removed."
+        ]
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "gnolang/gno",
+      "path": "gnovm/gno.proto",
+      "stars": 1092,
+      "before": "190cbdbc37e8af736b9939b0d8d63d2e59d644d5",
+      "after": "4e1745ab44076aac9247d43ca6cf8ceca1f1dcc0",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-mXbZSn/after/gno.proto:104:1:Previously present field \"2\" with name \"Escaped\" on message \"RefValue\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "Removed field field:RefValue#2."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "gnolang/gno",
+      "path": "gnovm/gno.proto",
+      "stars": 1092,
+      "before": "3507c93c829e50a3050a8d9f1fc79521bfa6362a",
+      "after": "25344fd4a0ad6a9d2852afd180bfd79817d58f30",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-ubqjFV/after/gno.proto:1:1:Previously present message \"MemFile\" was deleted from file.",
+          "/tmp/fixmap-contract-ubqjFV/after/gno.proto:1:1:Previously present message \"MemPackage\" was deleted from file.",
+          "/tmp/fixmap-contract-ubqjFV/after/gno.proto:4:1:File option \"go_package\" changed from \"github.com/gnolang/gno/gnovm/pb\" to \"github.com/gnolang/gno/pb\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 8,
+        "breaking": [
+          "Removed field field:MemFile#1.",
+          "Removed field field:MemFile#2.",
+          "Removed field field:MemPackage#1.",
+          "Removed field field:MemPackage#2.",
+          "Removed field field:MemPackage#3."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "gnolang/gno",
+      "path": "gnovm/gno.proto",
+      "stars": 1092,
+      "before": "a3bffb2eb311cc27c419b519146a9906b5a82dba",
+      "after": "fd67023b8a8520fffc1a3d5cb54d69b6dfca45f7",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-xDhHSW/after/gno.proto:1:1:Previously present message \"PanicStmt\" was deleted from file."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 3,
+        "breaking": [
+          "Removed field field:PanicStmt#1.",
+          "Removed field field:PanicStmt#2.",
+          "Removed type type:PanicStmt."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "AcademySoftwareFoundation/OpenCue",
+      "path": "proto/src/limit.proto",
+      "stars": 1010,
+      "before": "71584023f986aa2568725dc50e4bf93434b785b3",
+      "after": "d65b24a3b5478c1a390338f075b88548654ed1f8",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 124,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "feihua/zero-admin",
+      "path": "rpc/cms/cms.proto",
+      "stars": 991,
+      "before": "b622c65be7ab4cb71a189d90017759d4b6b71df0",
+      "after": "5301a64463e4df5b5bda335e26ff31f37575ecb6",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-t8v1ok/after/cms.proto:80:1:Previously present field \"6\" with name \"content\" on message \"QueryHelpListReq\" was deleted.",
+          "/tmp/fixmap-contract-t8v1ok/after/cms.proto:80:1:Previously present field \"7\" with name \"page_num\" on message \"QueryHelpListReq\" was deleted.",
+          "/tmp/fixmap-contract-t8v1ok/after/cms.proto:80:1:Previously present field \"8\" with name \"page_size\" on message \"QueryHelpListReq\" was deleted.",
+          "/tmp/fixmap-contract-t8v1ok/after/cms.proto:82:3:Field \"2\" with name \"title\" on message \"QueryHelpListReq\" changed option \"json_name\" from \"icon\" to \"title\".",
+          "/tmp/fixmap-contract-t8v1ok/after/cms.proto:82:10:Field \"2\" on message \"QueryHelpListReq\" changed name from \"icon\" to \"title\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 47,
+        "breaking": [
+          "Removed field field:AddTopicCategoryReq#4.",
+          "Removed field field:AddTopicReq#10.",
+          "Removed field field:AddTopicReq#11.",
+          "Removed field field:AddTopicReq#12.",
+          "field field:AddTopicReq#6 changed signature from int32 attend_count to string award_name."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "feihua/zero-admin",
+      "path": "rpc/cms/cms.proto",
+      "stars": 991,
+      "before": "8adddf848a45b5821f08bced5f13e2ebb4b6a36f",
+      "after": "92de0d25c86f44ddf89c74e8e3472e9874def019",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-moFzxf/after/cms.proto:3:1:File package changed from \"cmsclient\" to \"cms\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "type package changed signature from package cmsclient to package cms."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "feihua/zero-admin",
+      "path": "rpc/cms/cms.proto",
+      "stars": 991,
+      "before": "c75183f73290bacee24d9922a8a56e91daae7880",
+      "after": "4afbccb973a1d07dd05922a2d0dbedc989b19830",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-fh5jwD/after/cms.proto:611:1:Previously present field \"10\" with name \"description\" on message \"QuerySubjectListReq\" was deleted.",
+          "/tmp/fixmap-contract-fh5jwD/after/cms.proto:611:1:Previously present field \"11\" with name \"show_status\" on message \"QuerySubjectListReq\" was deleted.",
+          "/tmp/fixmap-contract-fh5jwD/after/cms.proto:611:1:Previously present field \"12\" with name \"content\" on message \"QuerySubjectListReq\" was deleted.",
+          "/tmp/fixmap-contract-fh5jwD/after/cms.proto:611:1:Previously present field \"13\" with name \"forward_count\" on message \"QuerySubjectListReq\" was deleted.",
+          "/tmp/fixmap-contract-fh5jwD/after/cms.proto:611:1:Previously present field \"14\" with name \"category_name\" on message \"QuerySubjectListReq\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 18,
+        "breaking": [
+          "Removed field field:QuerySubjectListReq#10.",
+          "Removed field field:QuerySubjectListReq#11.",
+          "Removed field field:QuerySubjectListReq#12.",
+          "Removed field field:QuerySubjectListReq#13.",
+          "Removed field field:QuerySubjectListReq#14."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "feihua/zero-admin",
+      "path": "rpc/cms/cms.proto",
+      "stars": 991,
+      "before": "8472942b96e62e3033151d9800ce289970821ded",
+      "after": "d00e916b36603bfad190747a81bce629ac275235",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "netsampler/goflow2",
+      "path": "pb/flow.proto",
+      "stars": 834,
+      "before": "0fa20c5a8f974d906fbabe03bb68e67a3060fd41",
+      "after": "ec961004f02c405ffd644103de4b3aa50d11c3fb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 20,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "netsampler/goflow2",
+      "path": "pb/flow.proto",
+      "stars": 834,
+      "before": "085e34a85f15f79a6a14c5703c6397f3aaa2e61d",
+      "after": "bfb23ba28330d370bc6cc2bc982f0f48e9065fbf",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "netsampler/goflow2",
+      "path": "pb/flow.proto",
+      "stars": 834,
+      "before": "1298b9408d0cd16de584f42f47fa02303e532c23",
+      "after": "ae56e41786a56233bbd60c60354528122fe12792",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-69we3p/after/flow.proto:5:1:Previously present field \"1001\" with name \"custom_integer_1\" on message \"FlowMessage\" was deleted.",
+          "/tmp/fixmap-contract-69we3p/after/flow.proto:5:1:Previously present field \"1002\" with name \"custom_integer_2\" on message \"FlowMessage\" was deleted.",
+          "/tmp/fixmap-contract-69we3p/after/flow.proto:5:1:Previously present field \"1003\" with name \"custom_integer_3\" on message \"FlowMessage\" was deleted.",
+          "/tmp/fixmap-contract-69we3p/after/flow.proto:5:1:Previously present field \"1004\" with name \"custom_integer_4\" on message \"FlowMessage\" was deleted.",
+          "/tmp/fixmap-contract-69we3p/after/flow.proto:5:1:Previously present field \"1005\" with name \"custom_integer_5\" on message \"FlowMessage\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 37,
+        "breaking": [
+          "Removed field field:FlowMessage#1001.",
+          "Removed field field:FlowMessage#1002.",
+          "Removed field field:FlowMessage#1003.",
+          "Removed field field:FlowMessage#1004.",
+          "Removed field field:FlowMessage#1005."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "netsampler/goflow2",
+      "path": "pb/flow.proto",
+      "stars": 834,
+      "before": "5529d4993b09b67c4ca2f784305c684548accc65",
+      "after": "40e5ef08fd2f40aaf403a1d8cb7bd4d32f044be3",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sodafoundation/api",
+      "path": "pkg/model/proto/model.proto",
+      "stars": 831,
+      "before": "d83dcc0423b153b681bfd1666ae8d0b5d611d204",
+      "after": "889bc94a19e35722d42f1aef7a1464f7df0958b7",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-GZnTsC/after/model.proto:346:5:Field \"3\" with name \"poolId\" on message \"CreateVolumeAttachmentOpts\" changed option \"json_name\" from \"doLocalAttach\" to \"poolId\".",
+          "/tmp/fixmap-contract-GZnTsC/after/model.proto:346:5:Field \"3\" with name \"poolId\" on message \"CreateVolumeAttachmentOpts\" changed type from \"bool\" to \"string\".",
+          "/tmp/fixmap-contract-GZnTsC/after/model.proto:346:12:Field \"3\" on message \"CreateVolumeAttachmentOpts\" changed name from \"doLocalAttach\" to \"poolId\".",
+          "/tmp/fixmap-contract-GZnTsC/after/model.proto:348:5:Field \"4\" with name \"doLocalAttach\" on message \"CreateVolumeAttachmentOpts\" changed option \"json_name\" from \"multiPath\" to \"doLocalAttach\".",
+          "/tmp/fixmap-contract-GZnTsC/after/model.proto:348:10:Field \"4\" on message \"CreateVolumeAttachmentOpts\" changed name from \"multiPath\" to \"doLocalAttach\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 18,
+        "breaking": [
+          "field field:CreateVolumeAttachmentOpts#3 changed signature from bool doLocalAttach to string poolId.",
+          "field field:CreateVolumeAttachmentOpts#4 changed signature from bool multiPath to bool doLocalAttach.",
+          "field field:CreateVolumeAttachmentOpts#5 changed signature from HostInfo hostInfo to bool multiPath.",
+          "field field:CreateVolumeAttachmentOpts#6 changed signature from map<string, string> metadata to HostInfo hostInfo.",
+          "field field:CreateVolumeAttachmentOpts#7 changed signature from string driverName to map<string, string> metadata."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sodafoundation/api",
+      "path": "pkg/model/proto/model.proto",
+      "stars": 831,
+      "before": "690c1825a5095e199ecb996cd80b1f5068f250c9",
+      "after": "ed414246f90a1591c5d25de919ef7c98118aed46",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sodafoundation/api",
+      "path": "pkg/model/proto/model.proto",
+      "stars": 831,
+      "before": "63a1b3817b393bb530069722d2065a2e458a264f",
+      "after": "0b03c9a03c890cafb9701d4c3cab5a9b8cd57a9a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "sodafoundation/api",
+      "path": "pkg/model/proto/model.proto",
+      "stars": 831,
+      "before": "a6b8da554bde68fc2c6cdcf0a6025b2e5ad2d1cb",
+      "after": "6239010fe78425f1264d36f1dfdb26703b8f0153",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-UrdhDw/after/model.proto:790:1:Previously present field \"13\" with name \"profile\" on message \"CreateFileShareOpts\" was deleted.",
+          "/tmp/fixmap-contract-UrdhDw/after/model.proto:790:1:Previously present field \"14\" with name \"exportLocations\" on message \"CreateFileShareOpts\" was deleted.",
+          "/tmp/fixmap-contract-UrdhDw/after/model.proto:802:5:Field \"6\" with name \"poolId\" on message \"CreateFileShareOpts\" changed option \"json_name\" from \"availabilityZone\" to \"poolId\".",
+          "/tmp/fixmap-contract-UrdhDw/after/model.proto:802:12:Field \"6\" on message \"CreateFileShareOpts\" changed name from \"availabilityZone\" to \"poolId\".",
+          "/tmp/fixmap-contract-UrdhDw/after/model.proto:806:5:Field \"8\" with name \"metadata\" on message \"CreateFileShareOpts\" changed cardinality from \"optional with implicit presence\" to \"map\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 20,
+        "breaking": [
+          "field field:CreateFileShareOpts#10 changed signature from map<string, string> metadata to string context.",
+          "field field:CreateFileShareOpts#11 changed signature from string driverName to string profile.",
+          "field field:CreateFileShareOpts#12 changed signature from string context to repeated string exportLocations.",
+          "Removed field field:CreateFileShareOpts#13.",
+          "Removed field field:CreateFileShareOpts#14."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "unitedrhino/things",
+      "path": "service/dmsvr/proto/dm.proto",
+      "stars": 667,
+      "before": "fa24949fb90560fadd5c82d924536333535f4a78",
+      "after": "ac02878cc2910cd5aa9fc67f43930bb91c72ec2f",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "unitedrhino/things",
+      "path": "service/dmsvr/proto/dm.proto",
+      "stars": 667,
+      "before": "4f4e333735d7d23c90dc8aa843f599091f9721e9",
+      "after": "2610346220f0124ba7615c883e200d9b08733aa0",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "unitedrhino/things",
+      "path": "service/dmsvr/proto/dm.proto",
+      "stars": 667,
+      "before": "efb17c0fa540d6093ea1c891fad8f212636086d5",
+      "after": "aca79d5ec9e5447e2604f1a6fa430458406af384",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "unitedrhino/things",
+      "path": "service/dmsvr/proto/dm.proto",
+      "stars": 667,
+      "before": "bdd5da8d5eead309b183b82159cd3ef19a80426e",
+      "after": "efb17c0fa540d6093ea1c891fad8f212636086d5",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 3,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lightninglabs/lightning-terminal",
+      "path": "proto/lnd.proto",
+      "stars": 597,
+      "before": "0f26fc4d4f7c559cfdef00501b41bf9e31e26866",
+      "after": "694f5fce3bb3a01b659248da10cfedc0719a8166",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lightninglabs/lightning-terminal",
+      "path": "proto/lnd.proto",
+      "stars": 597,
+      "before": "862c1dba9d7e0b5b6bb14e0b2b25df6e3c9b82e6",
+      "after": "b225a8de85f1d34b117bfd8700dd23fb21f93128",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-yDqPpN/after/lnd.proto:1:1:Previously present message \"SendRequest\" was deleted from file.",
+          "/tmp/fixmap-contract-yDqPpN/after/lnd.proto:1:1:Previously present message \"SendRequest.DestCustomRecordsEntry\" was deleted from file.",
+          "/tmp/fixmap-contract-yDqPpN/after/lnd.proto:1:1:Previously present message \"SendResponse\" was deleted from file.",
+          "/tmp/fixmap-contract-yDqPpN/after/lnd.proto:1:1:Previously present message \"SendToRouteRequest\" was deleted from file.",
+          "/tmp/fixmap-contract-yDqPpN/after/lnd.proto:26:1:Previously present RPC \"SendPayment\" on service \"Lightning\" was deleted."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 66,
+        "breaking": [
+          "Removed field field:QueryRoutesRequest#14.",
+          "Removed field field:SendRequest#1.",
+          "Removed field field:SendRequest#10.",
+          "Removed field field:SendRequest#11.",
+          "Removed field field:SendRequest#12."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lightninglabs/lightning-terminal",
+      "path": "proto/lnd.proto",
+      "stars": 597,
+      "before": "537ed05776f64a3bbbdbd9177c8be329bf847890",
+      "after": "0ec5bca24f97f02de7dce9222ca251fd577022f6",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-Xv7TAU/after/lnd.proto:1:1:Previously present message \"ConfirmationUpdate\" was deleted from file."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 25,
+        "breaking": [
+          "Removed field field:ConfirmationUpdate#1.",
+          "Removed field field:ConfirmationUpdate#2.",
+          "Removed field field:ConfirmationUpdate#3.",
+          "Removed type type:ConfirmationUpdate."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "lightninglabs/lightning-terminal",
+      "path": "proto/lnd.proto",
+      "stars": 597,
+      "before": "10b201ecdbc094aada5c6b6408811fe5fd9bd942",
+      "after": "9870834e7a5daf5effbd791b07dff3e2f61f4154",
+      "split": "development",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nknorg/nkn",
+      "path": "pb/transaction.proto",
+      "stars": 487,
+      "before": "316176022f6dfdafcee43dfb1ef15fa4db9c5d9a",
+      "after": "21847a9fdf18f1a5a67495c63fa2dd0d8f918343",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-KUOZeM/after/transaction.proto:2:1:File option \"go_package\" changed from \"\" to \"./pb\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "type option:go_package changed signature from go_package (none) to go_package ./pb."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nknorg/nkn",
+      "path": "pb/transaction.proto",
+      "stars": 487,
+      "before": "e2acc85b78a6cece933a9749e1fb1c0f41d9d357",
+      "after": "1739abf772a6b1df7f7c67eccd7c9eaa9ab28227",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "<input>:1:1:File option \"go_package\" changed from \"github.com/nknorg/nkn/pb\" to \"\".",
+          "/tmp/fixmap-contract-ErZLsE/after/transaction.proto:1:1:Previously present message \"GenerateID2\" was deleted from file."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 7,
+        "breaking": [
+          "Removed field field:GenerateID2#1.",
+          "Removed field field:GenerateID2#2.",
+          "Removed field field:GenerateID2#3.",
+          "type option:go_package changed signature from go_package github.com/nknorg/nkn/pb to go_package (none).",
+          "Removed type type:GenerateID2."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nknorg/nkn",
+      "path": "pb/transaction.proto",
+      "stars": 487,
+      "before": "caf59f8738b38261fc770f2769a78ae1394b90ff",
+      "after": "3b5e32bf7de6d78db28b3edf13bc3550c841684f",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-T1xYtX/after/transaction.proto:119:1:File option \"go_package\" changed from \"\" to \"github.com/nknorg/nkn/pb\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 6,
+        "breaking": [
+          "type option:go_package changed signature from go_package (none) to go_package github.com/nknorg/nkn/pb."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "nknorg/nkn",
+      "path": "pb/transaction.proto",
+      "stars": 487,
+      "before": "c75ce11b1494caf0bf488e434f3cbab4c2021eda",
+      "after": "52c7188a32e3578ce1d21f4d98e195b5bd7b911f",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-EIoCF7/after/transaction.proto:75:9:Field \"6\" with name \"meta\" on message \"Subscribe\" changed type from \"string\" to \"bytes\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 1,
+        "breaking": [
+          "field field:Subscribe#6 changed signature from string meta to bytes meta."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "747929791/majsoul_wrapper",
+      "path": "proto/liqi.proto",
+      "stars": 467,
+      "before": "6d3ee6add528d601c98d94c6a703787f8d725262",
+      "after": "a03f1854508494a1d1c5c7a657402e6e033b4448",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-vTXq00/after/liqi.proto:115:1:Previously present field \"2\" with name \"sort\" on message \"NotifyAnnouncementUpdate\" was deleted.",
+          "/tmp/fixmap-contract-vTXq00/after/liqi.proto:115:1:Previously present field \"3\" with name \"lang\" on message \"NotifyAnnouncementUpdate\" was deleted.",
+          "/tmp/fixmap-contract-vTXq00/after/liqi.proto:117:5:Field \"1\" with name \"update_list\" on message \"NotifyAnnouncementUpdate\" changed option \"json_name\" from \"announcements\" to \"updateList\".",
+          "/tmp/fixmap-contract-vTXq00/after/liqi.proto:117:14:Field \"1\" with name \"update_list\" on message \"NotifyAnnouncementUpdate\" changed type from \"lq.Announcement\" to \"lq.NotifyAnnouncementUpdate.AnnouncementUpdate\".",
+          "/tmp/fixmap-contract-vTXq00/after/liqi.proto:117:33:Field \"1\" on message \"NotifyAnnouncementUpdate\" changed name from \"announcements\" to \"update_list\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 554,
+        "breaking": [
+          "Removed field field:Mail.I18nContext#1.",
+          "Removed field field:Mail.I18nContext#2.",
+          "field field:NotifyAnnouncementUpdate#1 changed signature from repeated Announcement announcements to repeated AnnouncementUpdate update_list.",
+          "Removed field field:NotifyAnnouncementUpdate#2.",
+          "Removed field field:NotifyAnnouncementUpdate#3."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "747929791/majsoul_wrapper",
+      "path": "proto/liqi.proto",
+      "stars": 467,
+      "before": "60a1535aded020b1040390950d06772f30753134",
+      "after": "928f2f48dd72af7d73eeb7b22550f9e4da727d9b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-XCvSjV/after/liqi.proto:773:5:Field \"4\" with name \"rewarded\" on message \"AchievementProgress\" changed option \"json_name\" from \"date\" to \"rewarded\".",
+          "/tmp/fixmap-contract-XCvSjV/after/liqi.proto:773:5:Field \"4\" with name \"rewarded\" on message \"AchievementProgress\" changed type from \"uint32\" to \"bool\".",
+          "/tmp/fixmap-contract-XCvSjV/after/liqi.proto:773:10:Field \"4\" on message \"AchievementProgress\" changed name from \"date\" to \"rewarded\".",
+          "/tmp/fixmap-contract-XCvSjV/after/liqi.proto:892:5:Field \"1\" with name \"platform\" on message \"ClientDeviceInfo\" changed option \"json_name\" from \"deviceType\" to \"platform\".",
+          "/tmp/fixmap-contract-XCvSjV/after/liqi.proto:892:12:Field \"1\" on message \"ClientDeviceInfo\" changed name from \"device_type\" to \"platform\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 374,
+        "breaking": [
+          "field field:AchievementProgress#4 changed signature from uint32 date to bool rewarded.",
+          "field field:ClientDeviceInfo#1 changed signature from string device_type to string platform.",
+          "field field:ClientDeviceInfo#2 changed signature from string os to string hardware.",
+          "field field:ClientDeviceInfo#3 changed signature from string os_version to string os.",
+          "field field:ClientDeviceInfo#4 changed signature from string browser to string os_version."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "747929791/majsoul_wrapper",
+      "path": "proto/liqi.proto",
+      "stars": 467,
+      "before": "becf6cab6a78dff2b22200506afc18ba8129f8a3",
+      "after": "60a1535aded020b1040390950d06772f30753134",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 129,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "747929791/majsoul_wrapper",
+      "path": "proto/liqi.proto",
+      "stars": 467,
+      "before": "0d6d0b5bf56acadd0dd83ba2ef1ca3778b97cbf4",
+      "after": "e1df3178964bee58205d7c3864284d055c27f22a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-EzegsS/after/liqi.proto:379:1:Previously present message \"AccountUpdate.ActivityFlipTaskUpdate\" was deleted from file.",
+          "/tmp/fixmap-contract-EzegsS/after/liqi.proto:379:1:Previously present message \"AccountUpdate.ActivityTaskUpdate\" was deleted from file.",
+          "/tmp/fixmap-contract-EzegsS/after/liqi.proto:389:5:Field \"9\" with name \"activity_task\" on message \"AccountUpdate\" changed type from \"lq.AccountUpdate.ActivityTaskUpdate\" to \"lq.AccountUpdate.TaskUpdate\".",
+          "/tmp/fixmap-contract-EzegsS/after/liqi.proto:390:5:Field \"10\" with name \"activity_flip_task\" on message \"AccountUpdate\" changed type from \"lq.AccountUpdate.ActivityFlipTaskUpdate\" to \"lq.AccountUpdate.TaskUpdate\".",
+          "/tmp/fixmap-contract-EzegsS/after/liqi.proto:2977:14:Field \"3\" with name \"faiths\" on message \"ResMisc\" changed type from \"lq.FaithData\" to \"lq.ResMisc.MiscFaithData\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 168,
+        "breaking": [
+          "Removed field field:AccountUpdate.ActivityFlipTaskUpdate#1.",
+          "Removed field field:AccountUpdate.ActivityTaskUpdate#1.",
+          "field field:AccountUpdate#10 changed signature from ActivityFlipTaskUpdate activity_flip_task to TaskUpdate activity_flip_task.",
+          "field field:AccountUpdate#9 changed signature from ActivityTaskUpdate activity_task to TaskUpdate activity_task.",
+          "field field:ResMisc#3 changed signature from repeated FaithData faiths to repeated MiscFaithData faiths."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dekart-xyz/dekart",
+      "path": "proto/dekart.proto",
+      "stars": 446,
+      "before": "9ddfba42512777bbdce43a57090ad4642a0b68b5",
+      "after": "01c209bf57ea0937c444aa1c551e68bb6e60b65d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dekart-xyz/dekart",
+      "path": "proto/dekart.proto",
+      "stars": 446,
+      "before": "a7966417f76478472d6b7a6c630c2f6bd9344d2b",
+      "after": "5cdae17ab92d17e3d217556154282a6e92446130",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 7,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dekart-xyz/dekart",
+      "path": "proto/dekart.proto",
+      "stars": 446,
+      "before": "c69add5390d7811f376399540ad4692b0244a97b",
+      "after": "7db6f2d84bde08163b934f3ef038b1c5deccb62a",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "dekart-xyz/dekart",
+      "path": "proto/dekart.proto",
+      "stars": 446,
+      "before": "f41ec886ec9579d9803c8e419348c8b4bc0adc4b",
+      "after": "2cccc721c7ad9272d36098f25a395ccdb696cbaf",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 2,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "smolcars/blixt-wallet",
+      "path": "proto/lightning.proto",
+      "stars": 428,
+      "before": "c35c09fd43c7a9872212fd2b440056eb219fccdc",
+      "after": "4d61ce9ab58fde1faa03fc73ba315198166ad4bb",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "breaking",
+        "detail": [
+          "/tmp/fixmap-contract-bqimse/after/lightning.proto:3910:5:Field \"29\" with name \"is_blinded\" on message \"Invoice\" changed option \"json_name\" from \"minHopHints\" to \"isBlinded\".",
+          "/tmp/fixmap-contract-bqimse/after/lightning.proto:3910:5:Field \"29\" with name \"is_blinded\" on message \"Invoice\" changed type from \"int32\" to \"bool\".",
+          "/tmp/fixmap-contract-bqimse/after/lightning.proto:3910:10:Field \"29\" on message \"Invoice\" changed name from \"min_hop_hints\" to \"is_blinded\"."
+        ]
+      },
+      "fixmap": {
+        "verdict": "breaking",
+        "changes": 79,
+        "breaking": [
+          "field field:Invoice#29 changed signature from int32 min_hop_hints to bool is_blinded."
+        ]
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "smolcars/blixt-wallet",
+      "path": "proto/lightning.proto",
+      "stars": 428,
+      "before": "71bb7dcc8dd524cd97ea5e95c6d723dd623f79f7",
+      "after": "3a7a13bae903b6749c7f88a7b9ee1f616d417662",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "smolcars/blixt-wallet",
+      "path": "proto/lightning.proto",
+      "stars": 428,
+      "before": "072cca0954dce19b604644c8251d678891c0c276",
+      "after": "cc346ff91cf4cf2ff5923f0ae9f4eef4f8d317b0",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 18,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "smolcars/blixt-wallet",
+      "path": "proto/lightning.proto",
+      "stars": 428,
+      "before": "a7e3ad5eb772ad644f8ef50c62e16d3cadd85fea",
+      "after": "399b23bab3fca4d7e7a7feb28cc57aa205882d8b",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mondoohq/mql",
+      "path": "llx/llx.proto",
+      "stars": 414,
+      "before": "a9c5f430a735e7c93167f20d6cfda32177ad33c6",
+      "after": "970002a08bd66bbd21173e1d20bdb10c76f00619",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mondoohq/mql",
+      "path": "llx/llx.proto",
+      "stars": 414,
+      "before": "f8dd34ae711b38fabf46f980604df60a4795707c",
+      "after": "4d304209e052ee43145f21e964aa6eef73de1b3d",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 25,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mondoohq/mql",
+      "path": "llx/llx.proto",
+      "stars": 414,
+      "before": "101ae1c3cdd257e8e24bbf9dabcfe5c91e7cd76f",
+      "after": "7b701f9c21837d4b58dc4f2a01af3281540225ed",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 4,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "mondoohq/mql",
+      "path": "llx/llx.proto",
+      "stars": 414,
+      "before": "13c61638515cb8fff45d1fe4da801a9147607839",
+      "after": "a6810331da802b360980edc731fb1b82a1c18867",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 1,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "whispem/minikv",
+      "path": "proto/kv.proto",
+      "stars": 409,
+      "before": "11e1dabba6a79b692c041593d69ca40bb1fac0ac",
+      "after": "d22a1ffd0c43efe43637d15ffa89d0e5bacb6cc6",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    },
+    {
+      "kind": "protobuf",
+      "repo": "whispem/minikv",
+      "path": "proto/kv.proto",
+      "stars": 409,
+      "before": "e73420d6ac351d1f82a30caf1fc9615386ca0c89",
+      "after": "f89d8a94a3a06fe9b766965172189031999b1763",
+      "split": "held-out",
+      "status": "ok",
+      "checker": {
+        "verdict": "compatible"
+      },
+      "fixmap": {
+        "verdict": "compatible",
+        "changes": 0,
+        "breaking": []
+      }
+    }
+  ]
+}

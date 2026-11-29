@@ -1,0 +1,818 @@
+{
+  "rubric": "LABELING.md",
+  "labeledAt": "2026-11-29T10:17:06.051Z",
+  "labels": [
+    {
+      "repo": "superfly/flyctl",
+      "pullRequest": 5603,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "`fly redis proxy` printed the Redis password with terminal.Infof, which also writes to flyctl's log file; it now prints to stdout only."
+    },
+    {
+      "repo": "future-agi/future-agi",
+      "pullRequest": 4658,
+      "label": "unclear",
+      "sink": "network",
+      "evidence": "Mainly a credential-lookup feature for Vapi call logs; it also forces TLS verification on the request carrying the bearer token, so whether it is a leak fix is mixed."
+    },
+    {
+      "repo": "huggingface/dataset-viewer",
+      "pullRequest": 3583,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "botocore debug logging wrote signed S3 requests including x-amz-security-token values; the PR lowers cron log level and caps botocore/s3fs loggers at WARNING."
+    },
+    {
+      "repo": "DIYgod/pinky",
+      "pullRequest": 249,
+      "label": "genuine",
+      "sink": "storage",
+      "evidence": "A shown iOS password field was not detected as a password, so it stayed in plain text in stored history screen text and exports; the fix masks it there."
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "pullRequest": 20067,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "\"Token accuracy\" here is a DPO training metric over model tokens; a performance change, no credentials."
+    },
+    {
+      "repo": "rgerum/unofficial-duolingo-stories",
+      "pullRequest": 734,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Lets locked-out users log in with email and shows the username in reset emails; an auth UX feature, no sink fix."
+    },
+    {
+      "repo": "gptme/gptme",
+      "pullRequest": 5371,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Redacts short env password assignments in shell tool results before they reach the model; tool output to the agent, no log/storage/network sink named."
+    },
+    {
+      "repo": "batocera-linux/batocera.linux",
+      "pullRequest": 17493,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Marks netplaypass as repr=False so the netplay password no longer appears in the batocera-launch debug log of the Arguments dataclass."
+    },
+    {
+      "repo": "spacedriveapp/spacedrive",
+      "pullRequest": 3323,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Masks credential fields in job records (sanitize_action_input) and stops logging the cookie-key source string; adds test that SMB password is not logged."
+    },
+    {
+      "repo": "miniflux/v2",
+      "pullRequest": 4703,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "RSS-Bridge discovery logged the token at debug level and in request errors; it is now dropped or replaced with xxxxx."
+    },
+    {
+      "repo": "jamiepine/voicebox",
+      "pullRequest": 1282,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Custom LLM endpoint URLs with userinfo or api_key query params were copied into log lines and errors; now redacted via redact_url()."
+    },
+    {
+      "repo": "StarRocks/starrocks",
+      "pullRequest": 84811,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Test-only backport asserting audit events never carry credential key values for FILES() statement shapes the checker misses."
+    },
+    {
+      "repo": "StarRocks/starrocks",
+      "pullRequest": 84810,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Test-only backport asserting audit events never carry credential key values for FILES() statement shapes the checker misses."
+    },
+    {
+      "repo": "elie222/rakazo",
+      "pullRequest": 6912,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Changes saved-home retention email rejections to log at warning level instead of error; no secret data involved."
+    },
+    {
+      "repo": "Infisical/infisical",
+      "pullRequest": 9999,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Removes stray scrollbars from duplicate-secrets and sync-logs tables in the UI; \"secrets\" is the product feature."
+    },
+    {
+      "repo": "manaflow-ai/cmux",
+      "pullRequest": 59813,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Refreshes a production log msg allowlist; \"token\" means a plain-word msg name, not a credential."
+    },
+    {
+      "repo": "lucidrains/x-transformers",
+      "pullRequest": 432,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "\"Leaking future tokens\" refers to causal masking of sequence tokens in a transformer decoder."
+    },
+    {
+      "repo": "BaaRai/ARTEX",
+      "pullRequest": 582,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "config.Redact (log-safe DSN view) now masks passwords in unparseable DSN URLs that previously appeared in ping error messages."
+    },
+    {
+      "repo": "ChatbotXIO/ChatbotX",
+      "pullRequest": 1797,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds an info log after a reactive OAuth token refresh, explicitly with no token values; an observability feature."
+    },
+    {
+      "repo": "erikdarlingdata/PerformanceMonitor",
+      "pullRequest": 9731,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds a warning when no saved password exists for a server; logs the absence, never a secret."
+    },
+    {
+      "repo": "aunefyren/poenskelisten",
+      "pullRequest": 193,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "gin.Default() access log wrote full URLs with password-reset and verification codes to stdout; the new access log omits query strings, and secrets leave process args."
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "pullRequest": 19742,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Changes how the DPO mean_token_accuracy metric is computed; model tokens, no credentials."
+    },
+    {
+      "repo": "zenmoney/ZenPlugins",
+      "pullRequest": 1276,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Falls back to password login when TBC rejects the saved passcode; a login-flow bug fix."
+    },
+    {
+      "repo": "apache/ozone",
+      "pullRequest": 12177,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "S3 Gateway audit parameters (and tracing spans) included X-Amz-Signature/Credential of presigned requests; they are now omitted."
+    },
+    {
+      "repo": "vllm-project/aibrix",
+      "pullRequest": 3617,
+      "label": "unclear",
+      "sink": "logging",
+      "evidence": "Stops logging the detokenized user prompt in the prefix-cache router, logging token counts instead; prompt content is user data but not a credential or a named personal-data type."
+    },
+    {
+      "repo": "codelibs/fess",
+      "pullRequest": 3942,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "removeUserInfoInText missed a password in a URL following a path-less URL, so it appeared in the failure-URL error log and its API."
+    },
+    {
+      "repo": "Dpro-at/Tel-Agent",
+      "pullRequest": 275,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Dev seed script printed the shared demo account password into terminal/CI logs; output now omits it, with regression tests."
+    },
+    {
+      "repo": "SinaXhpm/Submarine",
+      "pullRequest": 417,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds keyboard-interactive OTP login after the SSH password; an auth feature."
+    },
+    {
+      "repo": "exceedone/exment",
+      "pullRequest": 2229,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Adds a test that no log table or log file keeps passwords, tokens, API keys or mail addresses, and masks addresses in the mail send log failure reason."
+    },
+    {
+      "repo": "pganalyze/collector",
+      "pullRequest": 937,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Fixes log secret filtering so adjacent secret markers in multi-line statements are all redacted instead of leaving parts unredacted."
+    },
+    {
+      "repo": "theopenconversationkit/tock",
+      "pullRequest": 2171,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "IadvizeSecurity logged the iAdvize secret token and computed signature at error level on invalid signatures; only payload and received signature are logged now."
+    },
+    {
+      "repo": "slackapi/slack-cli",
+      "pullRequest": 865,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "sandbox create wrote the --password value to the debug log file and traces; RedactPII and RedactCommand now hide it."
+    },
+    {
+      "repo": "emdash-cms/emdash",
+      "pullRequest": 5096,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds length limits on comment author email and 404 log paths; input validation, not keeping data out of a sink."
+    },
+    {
+      "repo": "immich-app/immich",
+      "pullRequest": 33682,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "The debug request log printed session keys, shared link keys and API keys in query parameters; they are now masked."
+    },
+    {
+      "repo": "sipcapture/homer-app",
+      "pullRequest": 656,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Generated admin/support bootstrap password went to fmt.Printf (CodeQL clear-text-logging); now written to a 0600 file and only the path is logged."
+    },
+    {
+      "repo": "OneUptime/oneuptime",
+      "pullRequest": 11151,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Repairs the probe-log secrets test so its Synthetic case still checks that the probe debug line does not write a URL secret."
+    },
+    {
+      "repo": "basecamp/fizzy",
+      "pullRequest": 3341,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Email change confirmation token was a deliver_later argument, so Active Job wrote it to enqueue/perform logs and the job row; now generated in the mailer."
+    },
+    {
+      "repo": "Marvisak/VIctory",
+      "pullRequest": 2067,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Masks typed characters in a password text-entry dialog (ES_PASSWORD); UI masking only."
+    },
+    {
+      "repo": "DIYgod/pinky",
+      "pullRequest": 220,
+      "label": "genuine",
+      "sink": "storage",
+      "evidence": "A password typed via a stale ref was kept verbatim in history intent/args and exports; such types now count as secret and are masked."
+    },
+    {
+      "repo": "nestjs/nest",
+      "pullRequest": 18692,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "ConsoleLogger redactor passed URL objects through unmasked, logging userinfo passwords and token search params; they are now redacted."
+    },
+    {
+      "repo": "Genc/spring-boot-boilerplate",
+      "pullRequest": 75,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "ValidationAdvice logged the whole RegistrationRequest whose toString included the plaintext password; now logs only invalid field names."
+    },
+    {
+      "repo": "chenhg5/cc-connect",
+      "pullRequest": 2379,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Setup flows logged response credentials and QR data; logs now carry only allowlisted status fields, with tests."
+    },
+    {
+      "repo": "greghesp/ha-bambulab",
+      "pullRequest": 2361,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Lets Bambu Cloud accounts log in with an email/SMS code instead of a password; a login feature."
+    },
+    {
+      "repo": "frappe/press",
+      "pullRequest": 8259,
+      "label": "genuine",
+      "sink": "storage",
+      "evidence": "redact_job_data now masks MariaDB passwords in nested command/output fields of stored agent job step data."
+    },
+    {
+      "repo": "frappe/press",
+      "pullRequest": 8253,
+      "label": "genuine",
+      "sink": "storage",
+      "evidence": "redact_job_data now masks MariaDB passwords in nested command/output fields of stored agent job step data."
+    },
+    {
+      "repo": "dora-rs/dora",
+      "pullRequest": 4287,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "download_with wrote source URLs with userinfo tokens or presigned signatures into warn! logs and error contexts; now redacted."
+    },
+    {
+      "repo": "linuxfoundation/crowd.dev",
+      "pullRequest": 5427,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Queue startup logged the full Kafka config including SASL credentials in extra; now logs only brokers, clientId and hasExtra."
+    },
+    {
+      "repo": "wuwentao/midea_ac_lan",
+      "pullRequest": 1255,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Cloud-login debug logs printed the full account email or phone, and the diagnostics export leaked the cloud password; both now redacted."
+    },
+    {
+      "repo": "plynx-team/plynx",
+      "pullRequest": 190,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "post_user() logged the whole request body at INFO including old_password and new_password; now logs only the action."
+    },
+    {
+      "repo": "BaaRai/ARTEX",
+      "pullRequest": 495,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Clears test-account rows and sets type=password on the task form; UI masking with no sink."
+    },
+    {
+      "repo": "flamingo-stack/openframe-oss-lib",
+      "pullRequest": 3172,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds the client IP to auth-failure and password-reset log lines; a logging feature that removes nothing sensitive."
+    },
+    {
+      "repo": "restic/restic",
+      "pullRequest": 22215,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Improves debug-log redaction: CLI arguments with rest-backend credentials, Azure SAS header and AWS session tokens in the debug roundtripper."
+    },
+    {
+      "repo": "ZoneMinder/zoneminder",
+      "pullRequest": 7529,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Web log redaction now covers ;-separated parameters, JSON values, token-like keys and URL credentials inside messages."
+    },
+    {
+      "repo": "ZoneMinder/zoneminder",
+      "pullRequest": 7507,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Ends web sessions after a password change; session security, not keeping data out of a sink."
+    },
+    {
+      "repo": "codelibs/fess",
+      "pullRequest": 3882,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Logs an unresolvable password algorithm warning once instead of every login; the text contains no password."
+    },
+    {
+      "repo": "laravel/framework",
+      "pullRequest": 62561,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Clears a stale password_hash session key when logging in a passwordless user; auth correctness, not a sink leak."
+    },
+    {
+      "repo": "pymedphys/pymedphys",
+      "pullRequest": 2631,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Moves the SA password from Docker argv to the subprocess environment; process arguments are not one of the rubric sinks."
+    },
+    {
+      "repo": "NightscoutFoundation/xDrip",
+      "pullRequest": 4857,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "The Share client interceptor logged request/response bodies and URLs carrying the account password and session id; now logs only method, path and status."
+    },
+    {
+      "repo": "itsDNNS/docsight",
+      "pullRequest": 1197,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Test-only PR guarding that driver failure logs leave no URL credentials or query strings through the redacting log formatter."
+    },
+    {
+      "repo": "pydantic/pydantic-ai",
+      "pullRequest": 14081,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "gh-aw startup line printed PAI_BASE_URL with userinfo or query credentials to the run log; now logs only the origin."
+    },
+    {
+      "repo": "tapdata/tapdata",
+      "pullRequest": 3624,
+      "label": "genuine",
+      "sink": "storage",
+      "evidence": "Group exports with sensitive-data removal kept the Oracle redo PKCS#12 password in the export file; it is now omitted."
+    },
+    {
+      "repo": "formancehq/ledger",
+      "pullRequest": 2606,
+      "label": "genuine",
+      "sink": "network",
+      "evidence": "Mirror credentials in CreatedLedgerLog were serialized into outbound HTTP/NATS/Kafka CREATED_LEDGER events; events now use redacted views."
+    },
+    {
+      "repo": "akkadotnet/akka.net",
+      "pullRequest": 9005,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Fixes a temporary actor reference leak for pre-canceled cancellation tokens."
+    },
+    {
+      "repo": "meziantou/Meziantou.Framework",
+      "pullRequest": 5059,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Exposes password inputs and their values in the accessibility tree to match Playwright; the opposite of a leak fix."
+    },
+    {
+      "repo": "huggingface/huggingface_hub",
+      "pullRequest": 5389,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds an hf auth revoke command to revoke leaked tokens; a feature, no sink change."
+    },
+    {
+      "repo": "scylladb/scylladb",
+      "pullRequest": 33194,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Guard-conflict WARN logged CREATE/ALTER ROLE statements with passwords in the clear; now uses mask_secrets()."
+    },
+    {
+      "repo": "LibreChat-AI/LibreChat",
+      "pullRequest": 18445,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Model discovery rejection warnings printed the credential-bearing dedup key; now hashed and only endpoint names logged."
+    },
+    {
+      "repo": "PrefectHQ/prefect",
+      "pullRequest": 23969,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "GitRepository clone DEBUG log printed the repository URL with embedded access token; now uses strip_auth_from_url."
+    },
+    {
+      "repo": "Hacker-Valley-Media/Interceptor",
+      "pullRequest": 343,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Masks credential-autocomplete and revealed password field values in reads returned to the agent; tool output, no named sink."
+    },
+    {
+      "repo": "garrytan/gbrain-evals",
+      "pullRequest": 487,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Operator logs and speed receipts committed to the public repo could carry connection-URL passwords; one helper now masks every shape."
+    },
+    {
+      "repo": "TencentCloud/CubeSandbox",
+      "pullRequest": 2311,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "CubeMaster startup dumped the full config JSON to stdout including DB/Redis passwords, signing secrets and admin token; now redacted."
+    },
+    {
+      "repo": "uyuni-project/uyuni",
+      "pullRequest": 12949,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Fixes a PXTSessions DB row leak on token-authenticated downloads; a resource leak, not credential exposure."
+    },
+    {
+      "repo": "SoCo/SoCo",
+      "pullRequest": 1040,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Redacts music-service access/refresh tokens from ZoneGroupTopology event variables and the Event content debug log."
+    },
+    {
+      "repo": "Pomerado/pomerado",
+      "pullRequest": 852,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Test-only PR pinning field-emptying behavior for password and masked inputs; no sink involved."
+    },
+    {
+      "repo": "duplicati/duplicati",
+      "pullRequest": 7860,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Masks the userinfo password of a backup target URL in the server API response shown to the UI; UI-facing masking."
+    },
+    {
+      "repo": "paperless-ngx/paperless-ngx",
+      "pullRequest": 14784,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Returns a constant password mask instead of a length-revealing one in API serializers; UI/API masking refactor."
+    },
+    {
+      "repo": "AlexWan/OsEngine",
+      "pullRequest": 2136,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Masks exchange Public key parameter values in MCP echoes, FullLog dumps and log-line masking, matching Password handling."
+    },
+    {
+      "repo": "mubaraknumann/unifideck",
+      "pullRequest": 537,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Fixes password masking in the Gamevault login prompt input; UI only."
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "pullRequest": 155545,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "redact_sensitive_text missed password= in DB URL query strings, which reached tool output and logs; now masked."
+    },
+    {
+      "repo": "tinyhumansai/openhuman",
+      "pullRequest": 8709,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Masks keychain-typed passwords in later browser tool replies so they never reach the model; agent-facing output, no named sink."
+    },
+    {
+      "repo": "weaviate/weaviate-python-client",
+      "pullRequest": 2257,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Stops leaking an OAuth2Client session/connection pool on each token refresh; resource leak, not data exposure."
+    },
+    {
+      "repo": "can1357/oh-my-pi",
+      "pullRequest": 18983,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Masks password values in Tern page-script observations sent back to the model; agent-facing output, no named sink."
+    },
+    {
+      "repo": "rush86999/atom",
+      "pullRequest": 853,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds a password recovery link to the default sign-in page; UI feature."
+    },
+    {
+      "repo": "truffle-ai/dexto",
+      "pullRequest": 1186,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Log text and data now mask passwords in connection URLs (postgres, redis, mysql, mongodb)."
+    },
+    {
+      "repo": "AlexWan/OsEngine",
+      "pullRequest": 2030,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "MCP server_instance_get_log returned and pushed connector log lines with Password parameter values unmasked; now masked."
+    },
+    {
+      "repo": "nightly-labs/openbot",
+      "pullRequest": 5669,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Lets saved logins fill text fields styled as password fields; autofill feature."
+    },
+    {
+      "repo": "Dokploy/dokploy",
+      "pullRequest": 5924,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "API returned registry password and webhook token to read-only roles; an access-control fix on API responses, not a rubric sink."
+    },
+    {
+      "repo": "Dokploy/dokploy",
+      "pullRequest": 5923,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Deployment history API returned rollback snapshots with registry passwords to readers; an access-control fix on API responses."
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "pullRequest": 149470,
+      "label": "unclear",
+      "sink": "none",
+      "evidence": "Fixes over-redaction of JSON and adds SMB share password masking in the redactor, but the PR does not name which sink the redacted text reaches."
+    },
+    {
+      "repo": "apache/doris",
+      "pullRequest": 70120,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Scopes mysql.user rows to the caller and masks password columns in query results; access control, no rubric sink."
+    },
+    {
+      "repo": "milind-soni/OpenMausBot",
+      "pullRequest": 4147,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Adds the form-urlencoded spelling to the scrubber for browser tool results returned to the bot; agent-facing output."
+    },
+    {
+      "repo": "symfony/symfony",
+      "pullRequest": 67761,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "The exception thrown for a DSN missing its password contained the whole DSN with API key/token; now omitted from the message."
+    },
+    {
+      "repo": "nix-community/nh",
+      "pullRequest": 845,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Masks remote sudo password input at the interactive prompt; UI/prompt masking."
+    },
+    {
+      "repo": "theroyallab/tabbyAPI",
+      "pullRequest": 505,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Startup logged the API and admin keys; adds logging.log_api_keys to turn that off (default unchanged)."
+    },
+    {
+      "repo": "kipsilabs/altmount",
+      "pullRequest": 1022,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "download_key and API key query values were written to console and log file; the logger now redacts them."
+    },
+    {
+      "repo": "openstates/openstates-scrapers",
+      "pullRequest": 5868,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Indiana API client logged request headers carrying x-api-key at INFO; now logs only the URL."
+    },
+    {
+      "repo": "nyakang/nyaterm",
+      "pullRequest": 882,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Returns a summary DTO so has_password reaches the frontend for prompt matching; a functional fix."
+    },
+    {
+      "repo": "gonka-ai/gonka",
+      "pullRequest": 1941,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Gateway logged api_key_suffix (last 8 chars or whole bearer token); replaced with an HMAC-derived ID."
+    },
+    {
+      "repo": "lexmount/moli",
+      "pullRequest": 1083,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Exposes password inputs in the AX tree with a masked value; accessibility feature."
+    },
+    {
+      "repo": "sonic-net/sonic-buildimage",
+      "pullRequest": 29673,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Image password was exposed in build logs via make output, shell tracing, tee and pexpect logging; these paths are closed."
+    },
+    {
+      "repo": "pion/ice",
+      "pullRequest": 1000,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Exports ICE ufrag/password generator functions; an API change."
+    },
+    {
+      "repo": "risa-labs-inc/BossConsole",
+      "pullRequest": 897,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Log/exception sanitizers missed Supabase sb_secret_ keys, which reached captured logs; the pattern now matches them."
+    },
+    {
+      "repo": "NVIDIA-NeMo/labs-molt",
+      "pullRequest": 128,
+      "label": "genuine",
+      "sink": "network",
+      "evidence": "wandb.init uploaded the W&B API key in the run config and the launcher printed it to the driver log; a copy with the key blanked is used."
+    },
+    {
+      "repo": "iflytek/astron-rpa",
+      "pullRequest": 873,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "chat_completions logged request headers with the upstream Bearer API key and full user messages to INFO logs; removed."
+    },
+    {
+      "repo": "home-assistant/core",
+      "pullRequest": 182280,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Redacts the AirVisual API key in debug logging flagged by CodeQL clear-text-logging."
+    },
+    {
+      "repo": "cheaper-inference/OmniRoute",
+      "pullRequest": 13401,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "maskSensitiveHeaders missed x-goog-api-key, api-key and xi-api-key headers in the request-log pipeline; now matched."
+    },
+    {
+      "repo": "roflcoopter/viseron",
+      "pullRequest": 1534,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Stops hashed passwords from being returned over the auth API; an API response exposure, not a rubric sink."
+    },
+    {
+      "repo": "better-auth/better-auth",
+      "pullRequest": 11147,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Exports isPasswordCompromised from the haveibeenpwned plugin; a feature."
+    },
+    {
+      "repo": "bitwarden/clients",
+      "pullRequest": 22848,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Fails the vault health scan when the exposed-password HIBP check errors; error handling, no sink."
+    },
+    {
+      "repo": "meziantou/Meziantou.Framework",
+      "pullRequest": 2514,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Credential.ToString() rendered the password in cleartext so any log interpolation wrote it; now masked."
+    },
+    {
+      "repo": "Continuum-AI-Corp/OrcaRouter-Lite",
+      "pullRequest": 87,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "Startup logged the database URL with password and seed output included the API key; now redacted."
+    },
+    {
+      "repo": "morpheus65535/bazarr",
+      "pullRequest": 3541,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "The log filter now obfuscates more API key and token forms (X-Plex-Token, X-API-KEY, access_token) that appeared in plain text."
+    },
+    {
+      "repo": "flamingo-stack/openframe-oss-lib",
+      "pullRequest": 1705,
+      "label": "not-genuine",
+      "sink": "none",
+      "evidence": "Stops exposing an Apple auth provider as a Spring bean, which broke password login; not data exposure."
+    },
+    {
+      "repo": "happo/happo",
+      "pullRequest": 562,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "CLI unconditionally logged the resolved config including apiKey/apiSecret; now gated behind debug mode."
+    },
+    {
+      "repo": "leebaird/discover",
+      "pullRequest": 224,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "discover-config emit() printed full NVD/Shodan/WPScan API key values (CodeQL clear-text logging); now redacted in non-JSON output."
+    },
+    {
+      "repo": "PrefectHQ/prefect",
+      "pullRequest": 22552,
+      "label": "genuine",
+      "sink": "logging",
+      "evidence": "ObfuscateApiKeyFilter redacted only record.msg, leaving the API key in record.args shipped to API logs; args now redacted."
+    }
+  ]
+}

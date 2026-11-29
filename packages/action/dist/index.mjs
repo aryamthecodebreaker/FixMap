@@ -508,6 +508,9 @@ function byOffset(left, right) {
 
 // packages/core/dist/paths.js
 var ALWAYS_IGNORED_DIRS = /* @__PURE__ */ new Set([".cache", ".git", ".venv", "node_modules"]);
+function isInAlwaysIgnoredDir(relativePath) {
+  return relativePath.split("/").slice(0, -1).some((segment) => ALWAYS_IGNORED_DIRS.has(segment));
+}
 var LOCKFILE_NAMES = /* @__PURE__ */ new Set([
   "package-lock.json",
   "npm-shrinkwrap.json",
@@ -4679,6 +4682,152 @@ function extractEnvNames(textSample) {
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
+// packages/core/dist/sensitive-identifiers.js
+var SECRET_HEADS = /* @__PURE__ */ new Set([
+  "password",
+  "passwd",
+  "pwd",
+  "passphrase",
+  "secret",
+  "secrets",
+  "credential",
+  "credentials",
+  "creds",
+  // Personal and payment data (CodeQL's private-info category).
+  "ssn",
+  "cvv",
+  "cvc",
+  "iban",
+  "email",
+  "dob"
+]);
+var NUMBER_QUALIFIERS = /* @__PURE__ */ new Set(["card", "phone", "account", "passport", "license", "ssn", "credit"]);
+var KEY_QUALIFIERS = /* @__PURE__ */ new Set(["api", "private", "access", "secret", "signing", "encryption"]);
+var TOKEN_QUALIFIERS = /* @__PURE__ */ new Set(["api", "auth", "access", "refresh", "session", "bearer", "id", "oauth", "jwt", "csrf", "personal"]);
+var VETO = /* @__PURE__ */ new Set([
+  "hash",
+  "hashed",
+  "digest",
+  "redact",
+  "redacted",
+  "redaction",
+  "mask",
+  "masked",
+  "masking",
+  "encrypt",
+  "encrypted",
+  "encryption",
+  "policy",
+  "length",
+  "len",
+  "min",
+  "max",
+  "url",
+  "uri",
+  "path",
+  "file",
+  "name",
+  "expiry",
+  "expires",
+  "expiration",
+  "prompt",
+  "field",
+  "label",
+  "type",
+  "count",
+  "required",
+  "reset",
+  "validator",
+  "strength",
+  "is",
+  "has",
+  "should",
+  "enabled"
+]);
+function identifierWords(identifier) {
+  return identifier.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").split(/[^A-Za-z]+/).filter(Boolean).map((word) => word.toLowerCase());
+}
+function isSensitiveIdentifier(identifier) {
+  const words = identifierWords(identifier);
+  if (words.length === 0 || words.some((word) => VETO.has(word)))
+    return false;
+  const last = words[words.length - 1];
+  const previous = words[words.length - 2];
+  if (SECRET_HEADS.has(last))
+    return true;
+  if (last === "apikey" || last === "privatekey")
+    return true;
+  if (last === "key" && previous !== void 0 && KEY_QUALIFIERS.has(previous))
+    return true;
+  if (last === "token" && previous !== void 0 && TOKEN_QUALIFIERS.has(previous))
+    return true;
+  if (last === "number" && previous !== void 0 && NUMBER_QUALIFIERS.has(previous))
+    return true;
+  if (last === "address" && previous === "email")
+    return true;
+  return false;
+}
+var SECRET_WORD = String.raw`(?:password|passwd|passphrase|secret|api[_ -]?key|private[_ -]?key|access[_ -]?key|auth[_ -]?token|access[_ -]?token|credentials?|card[_ -]?number|ssn)`;
+var LITERAL_SECRET_FIELD = new RegExp(String.raw`${SECRET_WORD}\s*(?:[=:]|\{|%[sdvrq]|\$\{?\w)|\{\s*${SECRET_WORD}\s*\}`, "i");
+var STRING_LITERAL = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
+var NO_TAINT = /* @__PURE__ */ new Set();
+function argumentsCarrySecret(argumentsText, tainted = NO_TAINT) {
+  const literals = [];
+  const code = argumentsText.replace(STRING_LITERAL, (literal) => {
+    literals.push(literal);
+    return " ";
+  });
+  if (literals.some((literal) => LITERAL_SECRET_FIELD.test(literal)))
+    return true;
+  return (code.match(/[A-Za-z_$][\w$]*/g) ?? []).some((name) => isSensitiveIdentifier(name) || tainted.has(name));
+}
+var MAX_TAINTED = 100;
+var NEVER_TAINTED = /* @__PURE__ */ new Set(["err", "error", "e", "ok", "_"]);
+var CALL_ARGUMENTS = /([A-Za-z_$\])][\w$]*\s*)\((?:[^()]|\([^()]*\))*\)/g;
+var ASSIGNMENT = /^\s*(?:(?:const|let|var|val|final|my|auto)\s+)?([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)*)\s*:?=(?!=)\s*(.+)$/;
+function taintedNames(text2) {
+  const tainted = /* @__PURE__ */ new Set();
+  const assignments = text2.split("\n").flatMap((line) => {
+    const match = ASSIGNMENT.exec(line);
+    if (!match)
+      return [];
+    const names = match[1].split(",").map((name) => name.trim()).filter((name) => name && !NEVER_TAINTED.has(name));
+    return [{ names, value: match[2].replace(CALL_ARGUMENTS, "$1()") }];
+  });
+  for (let pass = 0; pass < 2 && tainted.size < MAX_TAINTED; pass += 1) {
+    for (const { names, value } of assignments) {
+      if (!argumentsCarrySecret(value, tainted) && !carriesCredentialObject(value))
+        continue;
+      for (const name of names)
+        if (tainted.size < MAX_TAINTED)
+          tainted.add(name);
+    }
+  }
+  return tainted;
+}
+var CREDENTIAL_CARRIERS = /* @__PURE__ */ new Set(["req", "request", "headers", "header", "config", "cfg", "conf", "settings", "options", "opts", "env", "environ", "session", "auth", "credentials", "creds", "secrets"]);
+var ENVIRONMENT_DUMP = /\bprocess\.env\b(?!\.)|\bos\.environ\b(?!\[|\.get)|\benv::vars\s*\(|\bSystem\.getenv\s*\(\s*\)|\bEnvironment\.GetEnvironmentVariables\s*\(/;
+var WHOLE_DUMP = /(?:%\+?v|\{:\??#?\}|\{:#?\?\}|\brepr\s*\(|\bJSON\.stringify\s*\(|\bjson\.dumps\s*\(|\binspect\s*\()/;
+function argumentsLogWholeObject(argumentsText) {
+  if (ENVIRONMENT_DUMP.test(argumentsText))
+    return true;
+  const code = argumentsText.replace(STRING_LITERAL, " ");
+  const passedWhole = (code.match(/[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*/g) ?? []).some((expression) => {
+    const parts = expression.split(".").map((part) => part.toLowerCase());
+    return CREDENTIAL_CARRIERS.has(parts[parts.length - 1]) && parts.every((part) => CREDENTIAL_CARRIERS.has(part) || part === parts[0]);
+  });
+  if (passedWhole)
+    return true;
+  return WHOLE_DUMP.test(argumentsText) && (code.match(/[A-Za-z_$][\w$]*/g) ?? []).some((name) => CREDENTIAL_CARRIERS.has(name.toLowerCase()));
+}
+var CREDENTIAL_OBJECTS = /* @__PURE__ */ new Set(["headers", "header", "environ", "env", "session", "auth", "credentials", "creds", "secrets"]);
+function carriesCredentialObject(value) {
+  if (ENVIRONMENT_DUMP.test(value))
+    return true;
+  const code = value.replace(STRING_LITERAL, " ");
+  return (code.match(/[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*/g) ?? []).some((expression) => CREDENTIAL_OBJECTS.has(expression.split(".").pop().toLowerCase()));
+}
+
 // packages/core/dist/sensitive-data.js
 var MAX_ANALYZED_FILES = 5e3;
 var MAX_RELATIONSHIPS = 1e4;
@@ -4686,13 +4835,19 @@ var SENSITIVE_DATA_PROVIDER_ID = "fixmap-sensitive-data";
 var SENSITIVE_DATA_PROVIDER_VERSION = "1.0.0";
 var PROVIDER_VERSION = SENSITIVE_DATA_PROVIDER_VERSION;
 var SOURCE_RULES = [
-  { id: "credential-password", category: "credential", pattern: /\b(?:password|passwd|credential|client[_-]?secret|api[_-]?key)\b/i },
-  { id: "token-auth", category: "token", pattern: /\b(?:access[_-]?token|refresh[_-]?token|bearer|authorization|jwt)\b/i },
+  // Matched inside identifiers too (has_password, dbPassword, apiKey): code names secrets that way.
+  { id: "credential-password", category: "credential", pattern: /(?:password|passwd|passphrase|credential|secret(?!ary)|api[_-]?key|private[_-]?key|access[_-]?key)/i },
+  { id: "token-auth", category: "token", pattern: /(?:access[_-]?token|refresh[_-]?token|auth[_-]?token|session[_-]?token|bearer|authorization|jwt)/i },
   { id: "pii-contact", category: "pii", pattern: /\b(?:email[_-]?address|phone[_-]?number|date[_-]?of[_-]?birth|social[_-]?security|ssn)\b/i },
   { id: "payment-card", category: "payment", pattern: /\b(?:card[_-]?number|payment[_-]?method|cvv|cvc|iban)\b/i }
 ];
 var SINK_RULES = [
-  { id: "sink-log", category: "logging", pattern: /\b(?:console\.(?:log|info|warn|error)|logger\.(?:debug|info|warn|error)|logging\.(?:debug|info|warning|error))\s*\(/i },
+  // Log calls in every supported language: JS console, Python logging, Go log/slog, Java and Kotlin
+  // loggers and System.out, C# ILogger and Console, Rust print/tracing macros, PHP error_log and PSR-3
+  // loggers, and an f-suffixed formatting log method on any receiver (terminal.Infof). Plain
+  // .info(/.error( on any receiver doubled the flagged share on development run 8 (toasts, test
+  // helpers), and bare print( and fmt.Print flagged 18% on run 2 (mostly CLI output), so both stay out.
+  { id: "sink-log", category: "logging", pattern: /(?:\bconsole\.(?:log|info|warn|error|debug)\s*\(|(?:\b|\$this->|_)(?:logger|log|logging|slog|zap|tracing)\s*(?:\.|::|->)\s*(?:debug|info|infof|warn|warnf|warning|error|errorf|trace|fatal|critical|printf|println|print|log\w*)\s*!?\s*\(|\b(?:println|eprintln|print|info|debug|warn|error|trace)!\s*\(|\bConsole\.Write(?:Line)?\s*\(|\bSystem\.(?:out|err)\.print(?:ln|f)?\s*\(|\berror_log\s*\(|\b[A-Za-z_]\w*\s*(?:\.|::|->)\s*(?:infof|debugf|warnf|warningf|errorf|tracef|fatalf)\s*\()/i },
   { id: "sink-network", category: "network", pattern: /\b(?:fetch|axios\.(?:get|post|put|patch)|requests\.(?:get|post|put|patch)|httpClient\.(?:get|post|put|patch)|sendRequest)\s*\(/i },
   { id: "sink-storage", category: "storage", pattern: /\b(?:writeFile|localStorage\.setItem|sessionStorage\.setItem|\.save|\.persist|INSERT\s+INTO|UPDATE\s+[^\s]+\s+SET)\b/i },
   { id: "sink-analytics", category: "analytics", pattern: /\b(?:analytics\.(?:track|identify)|telemetry\.(?:track|capture)|captureEvent|trackEvent)\s*\(/i }
@@ -4723,6 +4878,8 @@ function collectSensitiveDataSignals(repo) {
   for (const entry2 of exact) {
     for (const source of entry2.sources)
       for (const sink of entry2.sinks) {
+        if (!entry2.secretSinks.includes(sink))
+          continue;
         pushRelationship(relationships, relationshipIds, {
           from: itemId.get(key(entry2.file.path, "source", source)),
           to: itemId.get(key(entry2.file.path, "sink", sink)),
@@ -4741,8 +4898,8 @@ function collectSensitiveDataSignals(repo) {
       const to = byPath.get(toPath);
       if (!to)
         continue;
-      connectAcrossImport(relationships, relationshipIds, itemId, from, to);
-      connectAcrossImport(relationships, relationshipIds, itemId, to, from);
+      connectAcrossImport(relationships, relationshipIds, itemId, from, to, false);
+      connectAcrossImport(relationships, relationshipIds, itemId, to, from, true);
     }
   }
   return {
@@ -4762,11 +4919,99 @@ function sensitiveSignalLine(text2, ruleIds) {
   return void 0;
 }
 function classifyFile(file) {
+  const sinks = categories(file.textSample, SINK_RULES);
   return {
     file,
     sources: categories(file.textSample, SOURCE_RULES),
-    sinks: categories(file.textSample, SINK_RULES)
+    sinks,
+    // A sink and secret vocabulary that merely share a file flagged 15% of each repository on the
+    // bench. A relationship needs the secret to reach that sink's call (or a wrapper's, via imports).
+    ...secretSinksOf(file.textSample, sinks),
+    functions: sinks.length > 0 ? definedFunctions(file.textSample) : []
   };
+}
+var MAX_WRAPPER_FUNCTIONS = 50;
+var NOT_FUNCTION_NAMES = /* @__PURE__ */ new Set(["if", "for", "while", "switch", "catch", "return", "new", "function", "async", "await"]);
+var WRAPPER_WORDS = /* @__PURE__ */ new Set([
+  "log",
+  "logger",
+  "write",
+  "writer",
+  "print",
+  "emit",
+  "send",
+  "post",
+  "track",
+  "audit",
+  "report",
+  "trace",
+  "debug",
+  "info",
+  "warn",
+  "warning",
+  "error",
+  "notify",
+  "publish",
+  "save",
+  "store",
+  "persist",
+  "record",
+  "upload",
+  "dump"
+]);
+function definedFunctions(text2) {
+  const names = /* @__PURE__ */ new Set();
+  const pattern = /\bfunction\s+([A-Za-z_]\w*)|\bdef\s+([A-Za-z_]\w*)|\bfunc\s+(?:\([^)]*\)\s*)?([A-Za-z_]\w*)|\bfn\s+([A-Za-z_]\w*)|\b(?:const|let|var)\s+([A-Za-z_]\w*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_]\w*)\s*=>|\b(?:public|private|protected|internal|static)\s+(?:[\w<>[\],.?]+\s+)+([A-Za-z_]\w*)\s*\(/g;
+  for (const match of text2.matchAll(pattern)) {
+    const name = match.slice(1).find(Boolean);
+    if (name && !NOT_FUNCTION_NAMES.has(name) && identifierWords(name).some((word) => WRAPPER_WORDS.has(word)))
+      names.add(name);
+    if (names.size >= MAX_WRAPPER_FUNCTIONS)
+      break;
+  }
+  return [...names];
+}
+function callsWithSecret(text2, names) {
+  if (names.length === 0)
+    return false;
+  const tainted = taintedNames(text2);
+  const lines = text2.split("\n");
+  const call = new RegExp(`\\b(?:${names.map((name) => name.replace(/[$]/g, "\\$")).join("|")})\\s*\\(`);
+  return lines.some((line, index) => {
+    const match = call.exec(line);
+    if (!match)
+      return false;
+    const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
+    return argumentsCarrySecret(argumentsText, tainted) || argumentsLogWholeObject(argumentsText);
+  });
+}
+var LOG_ARGUMENT_LINES = 3;
+function sinkCallReceivesSecret(text2, rule, tainted, names) {
+  const lines = text2.split("\n");
+  const call = new RegExp(rule.pattern.source, "i");
+  let receives = false;
+  lines.forEach((line, index) => {
+    const match = call.exec(line);
+    if (!match)
+      return;
+    const argumentsText = [line.slice(match.index + match[0].length), ...lines.slice(index + 1, index + LOG_ARGUMENT_LINES)].join("\n");
+    if (!argumentsCarrySecret(argumentsText, tainted) && !(rule.category === "logging" && argumentsLogWholeObject(argumentsText)))
+      return;
+    receives = true;
+    for (const name of argumentsText.match(/[A-Za-z_$][\w$]*/g) ?? [])
+      if (isSensitiveIdentifier(name) && names.size < MAX_SECRET_NAMES)
+        names.add(name);
+  });
+  return receives;
+}
+var MAX_SECRET_NAMES = 50;
+function secretSinkCategories(text2, sinks) {
+  if (sinks.length === 0)
+    return { categories: [], names: [] };
+  const tainted = taintedNames(text2);
+  const names = /* @__PURE__ */ new Set();
+  const categories2 = SINK_RULES.filter((rule) => sinks.includes(rule.category) && sinkCallReceivesSecret(text2, rule, tainted, names)).map((rule) => rule.category);
+  return { categories: categories2, names: [...names] };
 }
 function categories(text2, rules) {
   return [...new Set(rules.filter((rule) => rule.pattern.test(text2)).map((rule) => rule.category))].sort();
@@ -4805,9 +5050,13 @@ function fileItem(id, file, role, category) {
     }
   };
 }
-function connectAcrossImport(relationships, relationshipIds, ids, sourceEntry, sinkEntry) {
+function connectAcrossImport(relationships, relationshipIds, ids, sourceEntry, sinkEntry, sinkImportsSource) {
   for (const source of sourceEntry.sources)
     for (const sink of sinkEntry.sinks) {
+      const pushed = !sinkImportsSource && callsWithSecret(sourceEntry.file.textSample, sinkEntry.functions);
+      const pulled = sinkImportsSource && sinkEntry.secretSinks.includes(sink) && sinkEntry.secretNames.some((name) => mentionsName(sourceEntry.file.textSample, name));
+      if (!pushed && !pulled)
+        continue;
       pushRelationship(relationships, relationshipIds, {
         from: ids.get(key(sourceEntry.file.path, "source", source)),
         to: ids.get(key(sinkEntry.file.path, "sink", sink)),
@@ -4835,6 +5084,21 @@ function stableId(...values) {
     hash = BigInt.asUintN(64, hash * 0x100000001b3n);
   }
   return `signal-${hash.toString(16).padStart(16, "0")}`;
+}
+function secretSinksOf(text2, sinks) {
+  const { categories: categories2, names } = secretSinkCategories(text2, sinks);
+  return { secretSinks: categories2, secretNames: names };
+}
+function mentionsName(text2, name) {
+  let from = text2.indexOf(name);
+  while (from !== -1) {
+    const before = text2[from - 1] ?? " ";
+    const after = text2[from + name.length] ?? " ";
+    if (!/[\w$]/.test(before) && !/[\w$]/.test(after))
+      return true;
+    from = text2.indexOf(name, from + 1);
+  }
+  return false;
 }
 
 // packages/core/dist/report-sensitive-data.js
@@ -7779,9 +8043,6 @@ function extractScriptBlocks(text2) {
 function sameFilesystemPath(left, right) {
   return process.platform === "win32" ? left.toLowerCase() === right.toLowerCase() : left === right;
 }
-function isInAlwaysIgnoredDir(relativePath) {
-  return relativePath.split("/").slice(0, -1).some((segment) => ALWAYS_IGNORED_DIRS.has(segment));
-}
 function reportScanLimit(diagnostics, skipped) {
   const advice = `Stopped scanning after ${MAX_SCANNED_FILES.toLocaleString()} files. Narrow the repository root for more precise results.`;
   const scope = skipped && skipped.length > 0 ? ` ${skipped.length.toLocaleString()} path${skipped.length === 1 ? "" : "s"} went unread, mostly under ${summarizeSkippedScope(skipped)}.` : "";
@@ -8271,7 +8532,7 @@ async function scanCommit(repoRoot, requestedRef, commit, options = {}) {
     encoding: "utf8",
     maxBuffer: MAX_TREE_BYTES
   });
-  const allEntries = parseTree(stdout).filter((entry2) => entry2.mode !== "120000");
+  const allEntries = parseTree(stdout).filter((entry2) => entry2.mode !== "120000" && !isInAlwaysIgnoredDir(entry2.path));
   const entries = allEntries.slice(0, MAX_FILES);
   const diagnostics = [];
   if (allEntries.length > entries.length)
@@ -8941,6 +9202,218 @@ import { execFile as execFile4 } from "node:child_process";
 import { resolve as resolve4 } from "node:path";
 import { promisify as promisify4 } from "node:util";
 
+// packages/core/dist/protobuf-contract.js
+var LABELS = /* @__PURE__ */ new Set(["optional", "required", "repeated"]);
+var BINDING_OPTIONS = [
+  "go_package",
+  "java_package",
+  "java_outer_classname",
+  "java_multiple_files",
+  "csharp_namespace",
+  "objc_class_prefix",
+  "php_namespace",
+  "php_metadata_namespace",
+  "ruby_package",
+  "swift_prefix"
+];
+function protobufEntries(content) {
+  const clean = content.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\r\n]*/g, " ");
+  const tokens = clean.match(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[A-Za-z_][\w.]*|-?\d[\w.+-]*|[{}()[\];=<>,]/g) ?? [];
+  const entries = [];
+  let index = 0;
+  const peek = () => tokens[index];
+  const next = () => tokens[index++];
+  const unquote2 = (token) => (token ?? "").replace(/^["']|["']$/g, "");
+  const skipStatement = () => {
+    let depth5 = 0;
+    while (index < tokens.length) {
+      const token = next();
+      if (token === "{")
+        depth5 += 1;
+      else if (token === "}") {
+        if (depth5 === 0) {
+          index -= 1;
+          return;
+        }
+        depth5 -= 1;
+        if (depth5 === 0)
+          return;
+      } else if (token === ";" && depth5 === 0)
+        return;
+    }
+  };
+  const openBlock = () => {
+    if (peek() === "{") {
+      index += 1;
+      return true;
+    }
+    skipStatement();
+    return false;
+  };
+  const readEnum = (name, scope) => {
+    const full = scope ? `${scope}.${name}` : name;
+    entries.push({ key: `type:${full}`, role: "type", signature: "enum" });
+    if (!openBlock())
+      return;
+    const numbers = /* @__PURE__ */ new Set();
+    while (index < tokens.length) {
+      const token = next();
+      if (token === "}")
+        return;
+      if (token === ";")
+        continue;
+      if (token === "option" || token === "reserved") {
+        skipStatement();
+        continue;
+      }
+      if (peek() === "=") {
+        index += 1;
+        const number = next() ?? "";
+        const key2 = numbers.has(number) ? `field:${full}#${number}:${token}` : `field:${full}#${number}`;
+        numbers.add(number);
+        entries.push({ key: key2, role: "field", signature: `enum-value ${token}` });
+      }
+      skipStatement();
+    }
+  };
+  const readField = (first, message2) => {
+    let label = "";
+    let type = first;
+    if (LABELS.has(type)) {
+      label = type;
+      type = next() ?? "";
+    }
+    if (type === "map" && peek() === "<") {
+      const parts = [];
+      while (index < tokens.length && peek() !== ">") {
+        const token = next();
+        if (token !== "<" && token !== ",")
+          parts.push(token);
+      }
+      index += 1;
+      type = `map<${parts.join(", ")}>`;
+    }
+    const name = next() ?? "";
+    if (peek() !== "=") {
+      skipStatement();
+      return;
+    }
+    index += 1;
+    const number = next() ?? "";
+    let jsonName = "";
+    if (peek() === "[") {
+      index += 1;
+      while (index < tokens.length && peek() !== "]") {
+        const option = next();
+        if (option === "json_name" && peek() === "=") {
+          index += 1;
+          jsonName = unquote2(next());
+        }
+      }
+      index += 1;
+    }
+    entries.push({ key: `field:${message2}#${number}`, role: "field", signature: `${label ? `${label} ` : ""}${type} ${name}${jsonName ? ` json_name=${jsonName}` : ""}` });
+    skipStatement();
+  };
+  const readMessageBody = (full) => {
+    while (index < tokens.length) {
+      const token = next();
+      if (token === "}")
+        return;
+      if (token === ";")
+        continue;
+      if (token === "message") {
+        readMessage(next() ?? "", full);
+        continue;
+      }
+      if (token === "enum") {
+        readEnum(next() ?? "", full);
+        continue;
+      }
+      if (token === "oneof") {
+        index += 1;
+        if (openBlock())
+          readMessageBody(full);
+        continue;
+      }
+      if (token === "option" || token === "reserved" || token === "extensions" || token === "extend" || token === "group") {
+        skipStatement();
+        continue;
+      }
+      readField(token, full);
+    }
+  };
+  const readMessage = (name, scope) => {
+    const full = scope ? `${scope}.${name}` : name;
+    entries.push({ key: `type:${full}`, role: "type", signature: "message" });
+    if (openBlock())
+      readMessageBody(full);
+  };
+  const readService = (name) => {
+    entries.push({ key: `type:${name}`, role: "type", signature: "service" });
+    if (!openBlock())
+      return;
+    while (index < tokens.length) {
+      const token = next();
+      if (token === "}")
+        return;
+      if (token !== "rpc") {
+        if (token !== ";")
+          skipStatement();
+        continue;
+      }
+      const rpc = next() ?? "";
+      const side = () => {
+        if (next() !== "(")
+          return "";
+        const parts = [];
+        while (index < tokens.length && peek() !== ")")
+          parts.push(next());
+        index += 1;
+        return parts.join(" ");
+      };
+      const input = side();
+      if (peek() === "returns")
+        index += 1;
+      const output = side();
+      entries.push({ key: `operation:${name}.${rpc}`, role: "operation", signature: `${input} -> ${output}` });
+      if (peek() === "{")
+        skipStatement();
+      else if (peek() === ";")
+        index += 1;
+    }
+  };
+  let packageName2 = "";
+  const options = /* @__PURE__ */ new Map();
+  while (index < tokens.length) {
+    const token = next();
+    if (token === "package") {
+      packageName2 = next() ?? "";
+      skipStatement();
+    } else if (token === "option") {
+      const name = next() ?? "";
+      if (BINDING_OPTIONS.includes(name) && peek() === "=") {
+        index += 1;
+        options.set(name, unquote2(next()));
+      }
+      skipStatement();
+    } else if (token === "message")
+      readMessage(next() ?? "", "");
+    else if (token === "enum")
+      readEnum(next() ?? "", "");
+    else if (token === "service")
+      readService(next() ?? "");
+    else if (token !== ";")
+      skipStatement();
+  }
+  entries.push({ key: "package", role: "type", signature: `package ${packageName2 || "(none)"}` });
+  for (const option of BINDING_OPTIONS) {
+    if (option === "go_package" || options.has(option))
+      entries.push({ key: `option:${option}`, role: "type", signature: `${option} ${options.get(option) || "(none)"}` });
+  }
+  return entries;
+}
+
 // packages/core/dist/identity-graph.js
 var ID_SCOPE = /^[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}$/;
 var FINGERPRINT = /^[A-Za-z0-9][A-Za-z0-9._:-]{5,255}$/;
@@ -9222,7 +9695,7 @@ function parseNode(state, indent, depth5) {
   if (splitKey(line.text))
     return parseMapping(state, line.indent, depth5);
   state.index += 1;
-  return parseInlineValue(line, line.text, state, line.indent, depth5);
+  return parseInlineValue(line, line.text, state, line.indent - 1, depth5);
 }
 function isSequenceItem(text2) {
   return text2 === "-" || text2.startsWith("- ");
@@ -9319,7 +9792,8 @@ function parseInlineValue(line, value, state, parentIndent, depth5) {
     let text3 = value;
     while (!flowBalanced(text3)) {
       const next = current(state);
-      if (!next || next.indent <= parentIndent)
+      const closes = next !== void 0 && next.indent === parentIndent && /^[\]}]/.test(next.text);
+      if (!next || next.indent <= parentIndent && !closes)
         fail(line, "unterminated flow collection");
       text3 += ` ${next.text}`;
       state.index += 1;
@@ -9454,19 +9928,32 @@ function parseQuoted(line, text2) {
 function flowBalanced(text2) {
   let depth5 = 0;
   let quote;
+  let valueStart = true;
   for (let index = 0; index < text2.length; index += 1) {
     const char = text2[index];
     if (quote) {
       if (quote === '"' && char === "\\")
         index += 1;
-      else if (char === quote)
+      else if (char === quote) {
         quote = void 0;
-    } else if (char === '"' || char === "'")
+        valueStart = false;
+      }
+      continue;
+    }
+    if ((char === '"' || char === "'") && valueStart)
       quote = char;
-    else if (char === "{" || char === "[")
+    else if (char === "{" || char === "[") {
       depth5 += 1;
-    else if (char === "}" || char === "]")
+      valueStart = true;
+    } else if (char === "}" || char === "]") {
       depth5 -= 1;
+      valueStart = false;
+    } else if (char === ",")
+      valueStart = true;
+    else if (char === ":" && /[\s,\]}]/.test(text2[index + 1] ?? " "))
+      valueStart = true;
+    else if (!/\s/.test(char))
+      valueStart = false;
   }
   return depth5 <= 0 && !quote;
 }
@@ -9595,7 +10082,12 @@ function inventoryContracts(sources, inheritedDiagnostics = []) {
     if (seenPaths.has(source.path))
       throw new Error(`Duplicate contract source path: ${source.path}`);
     seenPaths.add(source.path);
-    const result = parseContract(source);
+    let result;
+    try {
+      result = parseContract(source);
+    } catch (error) {
+      result = parseFailed(source, error instanceof Error ? error.message : String(error));
+    }
     if (result.surface)
       surfaces.push(result.surface);
     if (result.diagnostic)
@@ -9641,9 +10133,12 @@ function compareContractInventories(previous, current2) {
   const breaking = changes.filter((change) => change.compatibility === "breaking").length;
   const unknown = changes.filter((change) => change.compatibility === "unknown").length;
   const compatible = changes.length - breaking - unknown;
+  const surfacePaths = new Set([...previous.surfaces, ...current2.surfaces].map((surface) => surface.path));
+  const unreadable = [...unavailableBefore].filter((path) => unavailableAfter.has(path) && !surfacePaths.has(path)).sort();
+  const unreadableNote = unreadable.length === 0 ? "" : `Could not read ${unreadable.length} contract file${unreadable.length === 1 ? "" : "s"} on either side (${unreadable.slice(0, 3).join(", ")}${unreadable.length > 3 ? ", ..." : ""}), so ${unreadable.length === 1 ? "its" : "their"} compatibility is unknown.`;
   return {
     comparisonVersion: 1,
-    summary: changes.length === 0 ? "No supported contract surface changed." : `${changes.length} contract change${changes.length === 1 ? "" : "s"}: ${breaking} breaking, ${unknown} unknown, ${compatible} compatible.`,
+    summary: changes.length === 0 ? unreadableNote || "No supported contract surface changed." : `${changes.length} contract change${changes.length === 1 ? "" : "s"}: ${breaking} breaking, ${unknown} unknown, ${compatible} compatible.${unreadableNote ? ` ${unreadableNote}` : ""}`,
     changes,
     diagnostics: deduplicateDiagnostics([...previous.diagnostics, ...current2.diagnostics])
   };
@@ -9664,9 +10159,21 @@ function compareSurface(before, after, changes) {
   for (const [key2, entry2] of afterEntries) {
     if (beforeEntries.has(key2))
       continue;
-    const compatibility = additionCompatibility(entry2);
+    const parent = parentKey(entry2);
+    const compatibility = parent && !beforeEntries.has(parent) ? "compatible" : additionCompatibility(entry2);
     changes.push(contractChange(before, after, "entry-added", compatibility, additionReason(entry2), entry2));
   }
+}
+function parentKey(entry2) {
+  if (entry2.role === "argument") {
+    const match = /^argument:(.+):[^:]+:[^:]+$/.exec(entry2.key);
+    return match ? `operation:${match[1]}` : void 0;
+  }
+  if (entry2.role === "required-field" || entry2.role === "field") {
+    const match = /^field:([^.#]+)\./.exec(entry2.key);
+    return match ? `type:${match[1]}` : void 0;
+  }
+  return void 0;
 }
 function contractChange(before, after, change, compatibility, reason2, entry2, beforeSignature, afterSignature) {
   const surface = after ?? before;
@@ -9833,11 +10340,32 @@ function parseOpenApiJson(root) {
         const signature = scalarSignature(recordValue(parameter.schema));
         entries.push(entry(`argument:${operation}:${location}:${parameter.name}`, "argument", signature, parameter.required === true));
       }
+      appendRequestBodyEntries(entries, operation, recordValue(recordValue(operationValue).requestBody));
+      for (const status of Object.keys(recordValue(recordValue(operationValue).responses))) {
+        if (/^2(\d\d|XX)$/i.test(status))
+          entries.push(entry(`response:${operation}:${status}`, "response", "success"));
+      }
     }
   }
   const schemas = recordValue(recordValue(root.components).schemas);
   appendSchemaEntries(entries, schemas);
   return { ...titleFromRoot(root), entries };
+}
+function appendRequestBodyEntries(entries, operation, requestBody) {
+  if (Object.keys(requestBody).length === 0)
+    return;
+  entries.push(entry(`argument:${operation}:body:(body)`, "argument", "request body", requestBody.required === true));
+  const content = recordValue(requestBody.content);
+  const mediaType = Object.keys(content).sort().find((type) => /json/i.test(type));
+  if (!mediaType)
+    return;
+  const schema = recordValue(recordValue(content[mediaType]).schema);
+  if (typeof schema.$ref === "string")
+    return;
+  const required = new Set(Array.isArray(schema.required) ? schema.required.filter((value) => typeof value === "string") : []);
+  for (const [property, value] of Object.entries(recordValue(schema.properties))) {
+    entries.push(entry(`argument:${operation}:body:${property}`, "argument", scalarSignature(recordValue(value)), required.has(property)));
+  }
 }
 function parseAsyncApiJson(root) {
   const entries = [];
@@ -9910,30 +10438,7 @@ function parseGraphql(content) {
   return { entries };
 }
 function parseProtobuf(content) {
-  const entries = [];
-  const clean = content.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, "");
-  for (const match of clean.matchAll(/\bmessage\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const message2 = match[1];
-    entries.push(entry(`type:${message2}`, "type", "message"));
-    for (const field of (match[2] ?? "").matchAll(/\b(?:(?:optional|required|repeated)\s+)?([.A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s+([A-Za-z_]\w*)\s*=\s*(\d+)/g)) {
-      entries.push(entry(`field:${message2}#${field[3]}`, "field", `${field[1]} ${field[2]}`, false));
-    }
-  }
-  for (const match of clean.matchAll(/\benum\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const enumName = match[1];
-    entries.push(entry(`type:${enumName}`, "type", "enum"));
-    for (const value of (match[2] ?? "").matchAll(/\b([A-Za-z_]\w*)\s*=\s*(-?\d+)/g)) {
-      entries.push(entry(`field:${enumName}#${value[2]}`, "field", `enum-value ${value[1]}`));
-    }
-  }
-  for (const match of clean.matchAll(/\bservice\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const service = match[1];
-    entries.push(entry(`type:${service}`, "type", "service"));
-    for (const rpc of (match[2] ?? "").matchAll(/\brpc\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s+returns\s*\(([^)]*)\)/g)) {
-      entries.push(entry(`operation:${service}.${rpc[1]}`, "operation", `${rpc[2]?.trim()} -> ${rpc[3]?.trim()}`));
-    }
-  }
-  return { entries };
+  return { entries: protobufEntries(content).map((value) => entry(value.key, value.role, value.signature)) };
 }
 function parseMigration(content) {
   const entries = [];

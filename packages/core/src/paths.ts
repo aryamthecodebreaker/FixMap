@@ -1,6 +1,11 @@
 // Directories that never hold first-party source and can be large enough to exhaust the
 // scan budget on their own. These are skipped in every scan mode.
 export const ALWAYS_IGNORED_DIRS = new Set([".cache", ".git", ".venv", "node_modules"]);
+
+/** Whether a repository-relative path lies inside an always-ignored folder (checkout and historical scans alike). */
+export function isInAlwaysIgnoredDir(relativePath: string): boolean {
+  return relativePath.split("/").slice(0, -1).some((segment) => ALWAYS_IGNORED_DIRS.has(segment));
+}
 export const LOCKFILE_NAMES = new Set([
   "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb"
 ]);

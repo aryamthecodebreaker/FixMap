@@ -6,12 +6,12 @@
     "url": "https://github.com/aryamthecodebreaker/FixMap",
     "source": "github"
   },
-  "version": "0.9.16",
+  "version": "0.9.17",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@aryam/fixmap",
-      "version": "0.9.16",
+      "version": "0.9.17",
       "transport": {
         "type": "stdio"
       },

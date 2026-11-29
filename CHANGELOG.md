@@ -6,6 +6,23 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.17 - 2026-11-29
+
+### Evidence
+
+- **Verify and its plain-English narration leave preview.** Feature bench 4 (`benchmarks/feature-bench/PREREGISTRATION-4.md`): 104 of 104 fresh fixes passed (bar: every case), on a new cohort, `polyglot-heldout-4`, built by the same rules as earlier cohorts.
+- **Plans at an older commit (`fixmap plan --at <ref>`) leave preview.** Feature bench 5: 105 of 105 matched a checkout (bar: every case), on `polyglot-heldout-5`.
+- Reviewer suggestions missed on feature bench 5 (58% vs 66% for the three busiest committers) and stay in preview.
+- API contract checks, measured against oasdiff and buf on real commits that changed OpenAPI or protobuf files (`benchmarks/feature-bench-3/contracts*`): **API contract checks leave preview.** On the second fresh re-test, 160 commits from 49 repositories no earlier contract test used, FixMap caught 88% of breaking changes with 7% false alarms and 91% agreement (bars: 80%, 15%, above always-compatible at 65%). Protobuf: 97% caught, no false alarms. OpenAPI on its own: 72% caught, 14% false alarms. Two earlier fresh sets missed (64%, then 73%), and their misses drove the fixes below.
+- Sensitive-data flows, measured on 116 real fixes that stopped logging or leaking secrets, hand-labeled blind (`benchmarks/feature-bench-3/sensitive-data`): on the held-out cases FixMap flagged 41% of the fixed files at 1.6% of each repository against 79% at 5.2% for a keyword search. Missed; stays in preview. A two-tier design is written up in `docs/design/sensitive-data-tiers.md`.
+
+### Fixed
+
+- Plans at an older commit skip the same folders a checkout does (committed `node_modules` under `.github/actions` outranked source).
+- Protobuf contracts are read with a scope-aware parser: nested messages and enums, `oneof`, maps, `allow_alias`, `json_name`, the package and `go_package`; `csi.proto` no longer crashes the contract inventory, and a parser failure on one file is reported instead of thrown.
+- OpenAPI contracts: success responses and request bodies are checked; required inputs of new operations and schemas are no longer false alarms; multi-line YAML flow collections that open on their own line, close at the parent's indent, or contain an apostrophe are read; a contract that cannot be read on either side is reported as unknown, not "no change".
+- Sensitive-data flows only count when the secret visibly reaches the sink: log calls in every supported language, secret names by the head-noun rule (after ClueFinder and CodeQL), whole credential-carrying objects, short assignment chains, named logging wrappers and the same secret across an import.
+
 ## 0.9.16 - 2026-11-29
 
 ### Evidence

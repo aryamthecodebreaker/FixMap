@@ -1,3 +1,4 @@
+import { protobufEntries } from "./protobuf-contract.js";
 import type { RepoMap } from "./types.js";
 import { createGraphIdentity } from "./identity-graph.js";
 import type { IdentityGraphNode } from "./identity-graph.js";
@@ -5,7 +6,7 @@ import { markdownCode } from "./markdown.js";
 import { parseYamlSubset, YamlSubsetError } from "./yaml-subset.js";
 
 export type ContractKind = "openapi" | "asyncapi" | "graphql" | "protobuf" | "json-schema" | "migration";
-export type ContractEntryRole = "operation" | "type" | "field" | "argument" | "required-field" | "migration";
+export type ContractEntryRole = "operation" | "type" | "field" | "argument" | "required-field" | "response" | "migration";
 
 export type ContractSource = {
   path: string;
@@ -113,7 +114,13 @@ export function inventoryContracts(
     validateContractSource(source);
     if (seenPaths.has(source.path)) throw new Error(`Duplicate contract source path: ${source.path}`);
     seenPaths.add(source.path);
-    const result = parseContract(source);
+    // A parser bug on one file must not take down the whole inventory: report it as unreadable.
+    let result: ReturnType<typeof parseContract>;
+    try {
+      result = parseContract(source);
+    } catch (error) {
+      result = parseFailed(source, error instanceof Error ? error.message : String(error));
+    }
     if (result.surface) surfaces.push(result.surface);
     if (result.diagnostic) diagnostics.push(result.diagnostic);
   }
@@ -165,11 +172,17 @@ export function compareContractInventories(
   const breaking = changes.filter((change) => change.compatibility === "breaking").length;
   const unknown = changes.filter((change) => change.compatibility === "unknown").length;
   const compatible = changes.length - breaking - unknown;
+  // Unreadable on both sides leaves no surface to compare; saying "nothing changed" would read as safe.
+  const surfacePaths = new Set([...previous.surfaces, ...current.surfaces].map((surface) => surface.path));
+  const unreadable = [...unavailableBefore].filter((path) => unavailableAfter.has(path) && !surfacePaths.has(path)).sort();
+  const unreadableNote = unreadable.length === 0 ? "" :
+    `Could not read ${unreadable.length} contract file${unreadable.length === 1 ? "" : "s"} on either side (${unreadable.slice(0, 3).join(", ")}${unreadable.length > 3 ? ", ..." : ""}), ` +
+    `so ${unreadable.length === 1 ? "its" : "their"} compatibility is unknown.`;
   return {
     comparisonVersion: 1,
     summary: changes.length === 0
-      ? "No supported contract surface changed."
-      : `${changes.length} contract change${changes.length === 1 ? "" : "s"}: ${breaking} breaking, ${unknown} unknown, ${compatible} compatible.`,
+      ? unreadableNote || "No supported contract surface changed."
+      : `${changes.length} contract change${changes.length === 1 ? "" : "s"}: ${breaking} breaking, ${unknown} unknown, ${compatible} compatible.${unreadableNote ? ` ${unreadableNote}` : ""}`,
     changes,
     diagnostics: deduplicateDiagnostics([...previous.diagnostics, ...current.diagnostics])
   };
@@ -239,10 +252,25 @@ function compareSurface(before: ContractSurface, after: ContractSurface, changes
   }
   for (const [key, entry] of afterEntries) {
     if (beforeEntries.has(key)) continue;
-    const compatibility = additionCompatibility(entry);
+    // Required inputs of an operation or type that is itself new break no existing client.
+    const parent = parentKey(entry);
+    const compatibility = parent && !beforeEntries.has(parent) ? "compatible" : additionCompatibility(entry);
     changes.push(contractChange(before, after, "entry-added", compatibility,
       additionReason(entry), entry));
   }
+}
+
+/** The operation an argument belongs to, or the type a field belongs to (OpenAPI/AsyncAPI/JSON Schema keys). */
+function parentKey(entry: ContractEntry): string | undefined {
+  if (entry.role === "argument") {
+    const match = /^argument:(.+):[^:]+:[^:]+$/.exec(entry.key);
+    return match ? `operation:${match[1]}` : undefined;
+  }
+  if (entry.role === "required-field" || entry.role === "field") {
+    const match = /^field:([^.#]+)\./.exec(entry.key);
+    return match ? `type:${match[1]}` : undefined;
+  }
+  return undefined;
 }
 
 function contractChange(
@@ -420,11 +448,37 @@ function parseOpenApiJson(root: Record<string, unknown>): { name?: string; entri
         const signature = scalarSignature(recordValue(parameter.schema));
         entries.push(entry(`argument:${operation}:${location}:${parameter.name}`, "argument", signature, parameter.required === true));
       }
+      appendRequestBodyEntries(entries, operation, recordValue(recordValue(operationValue).requestBody));
+      // Success responses only: removing one breaks clients (oasdiff: response-success-status-removed);
+      // error responses are not something clients rely on succeeding.
+      for (const status of Object.keys(recordValue(recordValue(operationValue).responses))) {
+        if (/^2(\d\d|XX)$/i.test(status)) entries.push(entry(`response:${operation}:${status}`, "response", "success"));
+      }
     }
   }
   const schemas = recordValue(recordValue(root.components).schemas);
   appendSchemaEntries(entries, schemas);
   return { ...titleFromRoot(root), entries };
+}
+
+/**
+ * The request body as arguments of its operation: whether it is required, and the top-level
+ * properties of an inline JSON object schema (a `$ref` schema is covered by its component's fields).
+ * Making the body required, adding a required property, removing one or changing its type breaks
+ * existing callers.
+ */
+function appendRequestBodyEntries(entries: ContractEntry[], operation: string, requestBody: Record<string, unknown>): void {
+  if (Object.keys(requestBody).length === 0) return;
+  entries.push(entry(`argument:${operation}:body:(body)`, "argument", "request body", requestBody.required === true));
+  const content = recordValue(requestBody.content);
+  const mediaType = Object.keys(content).sort().find((type) => /json/i.test(type));
+  if (!mediaType) return;
+  const schema = recordValue(recordValue(content[mediaType]).schema);
+  if (typeof schema.$ref === "string") return;
+  const required = new Set(Array.isArray(schema.required) ? schema.required.filter((value): value is string => typeof value === "string") : []);
+  for (const [property, value] of Object.entries(recordValue(schema.properties))) {
+    entries.push(entry(`argument:${operation}:body:${property}`, "argument", scalarSignature(recordValue(value)), required.has(property)));
+  }
 }
 
 function parseAsyncApiJson(root: Record<string, unknown>): { name?: string; entries: ContractEntry[] } {
@@ -499,30 +553,7 @@ function parseGraphql(content: string): { entries: ContractEntry[] } {
 }
 
 function parseProtobuf(content: string): { entries: ContractEntry[] } {
-  const entries: ContractEntry[] = [];
-  const clean = content.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\r\n]*/g, "");
-  for (const match of clean.matchAll(/\bmessage\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const message = match[1]!;
-    entries.push(entry(`type:${message}`, "type", "message"));
-    for (const field of (match[2] ?? "").matchAll(/\b(?:(?:optional|required|repeated)\s+)?([.A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s+([A-Za-z_]\w*)\s*=\s*(\d+)/g)) {
-      entries.push(entry(`field:${message}#${field[3]}`, "field", `${field[1]} ${field[2]}`, false));
-    }
-  }
-  for (const match of clean.matchAll(/\benum\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const enumName = match[1]!;
-    entries.push(entry(`type:${enumName}`, "type", "enum"));
-    for (const value of (match[2] ?? "").matchAll(/\b([A-Za-z_]\w*)\s*=\s*(-?\d+)/g)) {
-      entries.push(entry(`field:${enumName}#${value[2]}`, "field", `enum-value ${value[1]}`));
-    }
-  }
-  for (const match of clean.matchAll(/\bservice\s+([A-Za-z_]\w*)\s*\{([\s\S]*?)\}/g)) {
-    const service = match[1]!;
-    entries.push(entry(`type:${service}`, "type", "service"));
-    for (const rpc of (match[2] ?? "").matchAll(/\brpc\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s+returns\s*\(([^)]*)\)/g)) {
-      entries.push(entry(`operation:${service}.${rpc[1]}`, "operation", `${rpc[2]?.trim()} -> ${rpc[3]?.trim()}`));
-    }
-  }
-  return { entries };
+  return { entries: protobufEntries(content).map((value) => entry(value.key, value.role, value.signature)) };
 }
 
 function parseMigration(content: string): { entries: ContractEntry[] } {

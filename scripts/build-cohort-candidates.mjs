@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Build a fresh, never-used candidate list per language for a held-out cohort, from GitHub
 // repository search metadata only (FixMap is not run). Usage:
-//   node scripts/build-cohort-candidates.mjs --suite <name> --per-language <n> [--record]
+//   node scripts/build-cohort-candidates.mjs --suite <name> --per-language <n> [--pages <n>] [--record]
 import { execFile } from "node:child_process";
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -30,13 +30,21 @@ for (const entry of await readdir(join(root, "benchmarks"), { withFileTypes: tru
 }
 for (const match of (await readFile(join(root, "benchmarks", "cases.json"), "utf8")).matchAll(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?["/]/g)) used.add(match[1].toLowerCase());
 
+// --pages <n> reads the first n*100 search results per language; earlier cohorts used the first 100,
+// which later cohorts nearly exhaust for Python and Java.
+const pages = process.argv.includes("--pages") ? Number(process.argv[process.argv.indexOf("--pages") + 1]) : 1;
+if (!Number.isInteger(pages) || pages < 1 || pages > 10) throw new Error("--pages must be an integer from 1 to 10.");
 const repositories = [];
 const counts = {};
 for (const [language, githubLanguage] of Object.entries(LANGUAGES)) {
-  const { stdout } = await exec("gh", ["api", "-X", "GET", "search/repositories",
-    "-f", `q=language:"${githubLanguage}"`, "-f", "sort=stars", "-f", "order=desc", "-f", "per_page=100"],
-    { cwd: root, maxBuffer: 64 * 1024 * 1024 });
-  const survivors = JSON.parse(stdout).items.filter((item) =>
+  const items = [];
+  for (let page = 1; page <= pages; page++) {
+    const { stdout } = await exec("gh", ["api", "-X", "GET", "search/repositories",
+      "-f", `q=language:"${githubLanguage}"`, "-f", "sort=stars", "-f", "order=desc", "-f", "per_page=100", "-f", `page=${page}`],
+      { cwd: root, maxBuffer: 64 * 1024 * 1024 });
+    items.push(...JSON.parse(stdout).items);
+  }
+  const survivors = items.filter((item) =>
     !item.archived && !item.fork &&
     !used.has(item.full_name.toLowerCase()) &&
     !NON_PRODUCT.test(`${item.name} ${item.description ?? ""}`)
@@ -49,7 +57,7 @@ const config = {
   status: "held-out",
   targetPerLanguage: 15,
   modifiedFilesOnly: true,
-  candidateRule: `For each language, GitHub repository search (language filter, sorted by stars, descending, first 100 results on ${new Date().toISOString().slice(0, 10)}), skipping archived repositories, forks, every repository listed or used by any earlier FixMap cohort, and repositories whose name or description matches ${NON_PRODUCT}. The first ${perLanguage} survivors per language are listed in star order.`,
+  candidateRule: `For each language, GitHub repository search (language filter, sorted by stars, descending, first ${pages * 100} results on ${new Date().toISOString().slice(0, 10)}), skipping archived repositories, forks, every repository listed or used by any earlier FixMap cohort, and repositories whose name or description matches ${NON_PRODUCT}. The first ${perLanguage} survivors per language are listed in star order.`,
   repositories
 };
 process.stdout.write(`${JSON.stringify(counts)}\n`);

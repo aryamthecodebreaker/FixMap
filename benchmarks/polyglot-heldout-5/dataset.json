@@ -1,0 +1,1661 @@
+{
+  "generatedAt": "2026-11-29",
+  "status": "held-out",
+  "taskTextRule": "Closing issue title plus the first 600 characters of its body.",
+  "selectionRule": "Per configured repository and language: the first of the 100 most recently updated merged pull requests that closes an issue with at least 80 body characters, is not docs-titled, changes no more than 20 files total, and modifies 1-3 non-test implementation files in that language. Every counted fixing source file must already exist at the base commit (added files are not counted, and a pull request that adds a source file in that language is not eligible). Candidates are walked in their configured order until 15 repositories per language yield a case; later candidates are not queried. The PR base commit and exact fixing source paths are frozen before FixMap is measured.",
+  "languages": [
+    "python",
+    "java",
+    "go",
+    "rust",
+    "ruby",
+    "php",
+    "dotnet"
+  ],
+  "cases": [
+    {
+      "slug": "pathwaycom/pathway",
+      "language": "python",
+      "repo": "https://github.com/pathwaycom/pathway.git",
+      "license": "NOASSERTION",
+      "sha": "0aa8f34707792fa9a3ad34c2e7d5d0b9589e3306",
+      "issue": 277,
+      "pullRequest": 278,
+      "task": "[Bug]: LLMReranker fails with Claude Opus 5.5 on Bedrock: hardcoded temperature=0 is rejected with ValidationException\n\nThanks for the Bedrock support in the LLM xpack: `BedrockChat` from #170, and the quick `top_k` fix in #248 after #244.\n\n`LLMReranker` sends `temperature=0` on every call. Claude Opus 5.5 on Bedrock accepts only the default `temperature` of 1 and returns a `ValidationException` for any other value, so the reranker can't be used with it, and there is no way to leave the argument out. Opus 5 behaves the same.\n\n| Case (pathway 0.33.0, us-east-1) | Today | Expected |\n|---|---|---|\n| `BedrockChat(\"us.anthropic.claude-opus-5-5\")`, plain call | ✅ `'ok'` | ✅ unchanged |\n| same, `temperature=1` | ✅ `'o",
+      "expected": [
+        "python/pathway/xpacks/llm/rerankers.py"
+      ]
+    },
+    {
+      "slug": "jamiepine/voicebox",
+      "language": "python",
+      "repo": "https://github.com/jamiepine/voicebox.git",
+      "license": "MIT",
+      "sha": "cfb4b359b0cf94c0bd41b399431b47d86c37037f",
+      "issue": 1262,
+      "pullRequest": 1302,
+      "task": "[Bug] PUT /profiles/{id} silently drops design_prompt — designed voice profiles cannot be edited\n\n## Environment\n\nVoicebox 0.6.0, Linux x86_64. Affects any client of the profiles API, including the in-app profile edit form (it submits to the same `PUT /profiles/{id}`).\n\n## Repro (deterministic, API-only)\n\n```bash\n# 1. Create a designed profile\ncurl -X POST :17493/profiles -H 'Content-Type: application/json' -d '{\n  \"name\": \"repro\", \"language\": \"en\", \"voice_type\": \"designed\",\n  \"design_prompt\": \"Original prompt\", \"default_engine\": \"qwen_voice_design\" }'\n# → design_prompt persisted: \"Original prompt\"\n\n# 2. Update it\ncurl -X PUT :17493/profiles/<id> -d '{ ...same fields..., \"design_prompt\": \"",
+      "expected": [
+        "backend/services/profiles.py"
+      ]
+    },
+    {
+      "slug": "crewAIInc/crewAI",
+      "language": "python",
+      "repo": "https://github.com/crewAIInc/crewAI.git",
+      "license": "MIT",
+      "sha": "7e663547cd247f5ce76567ec7b4a0322676e65a4",
+      "issue": 9751,
+      "pullRequest": 9756,
+      "task": "[BUG] crewai deploy list crashes or claims \"no Crews\" when the API returns an error\n\n## Description\n\n`DeployCommand.list_crews` (`lib/cli/src/crewai_cli/deploy/main.py:839`) parses the response body before checking the status code:\n\n```python\nresponse = self.plus_api_client.list_crews()\njson_response = response.json()\nif response.status_code == 200:\n    self._display_crews(json_response)\nelse:\n    self._display_no_crews_message()\n```\n\nOn a failing Enterprise API this either crashes or lies:\n\n- non-JSON error body (HTML from a proxy, empty body): `response.json()` raises `json.JSONDecodeError` and the command dies with a traceback instead of a message;\n- JSON error body with a ",
+      "expected": [
+        "lib/cli/src/crewai_cli/deploy/main.py"
+      ]
+    },
+    {
+      "slug": "karpathy/nanochat",
+      "language": "python",
+      "repo": "https://github.com/karpathy/nanochat.git",
+      "license": "MIT",
+      "sha": "0aaca56805eb13f6e6e1fff789a08086902f12ab",
+      "issue": 532,
+      "pullRequest": 533,
+      "task": "base_train.py crashes with raw AssertionError on small batch sizes instead of auto-aligning or providing actionable error\n\n### Description:\nWhen running ```scripts/base_train.py``` on consumer hardware (single GPU laptop) with small batch configurations, the script hard-crashes with a non-descriptive ```AssertionError```. This occurs when the ```--total-batch-size``` is smaller than, or not a multiple of, the tokens processed in a single forward/backward pass (```device_batch_size * max_seq_len * ddp_world_size```).\n\n### Environment & Hardware:\n**OS/Hardware**: Ubuntu 22.04 / Acer Predator PH315-53 (Laptop)\n\n**GPU:** NVIDIA GeForce RTX 3060 Laptop GPU (6GB VRAM)\n\n**Environment:** PyTorch 2.9.1 + CUDA 12.4\n\n**Comma",
+      "expected": [
+        "scripts/base_train.py",
+        "scripts/chat_sft.py"
+      ]
+    },
+    {
+      "slug": "MemPalace/mempalace",
+      "language": "python",
+      "repo": "https://github.com/MemPalace/mempalace.git",
+      "license": "MIT",
+      "sha": "51717e00dd6e12ed2200552afb9504bb7c480955",
+      "issue": 3041,
+      "pullRequest": 3042,
+      "task": "spellcheck: _load_known_names reads a missing 'entities' key, so registered names are never protected\n\n**What happened?**\n\n`_load_known_names()` in `mempalace/spellcheck.py` reads `reg._data.get(\"entities\", {})`, but `EntityRegistry` keeps names under `\"people\"` (keyed by name, with `aliases`). So the set of known names is always empty and registered people and their aliases are not protected from autocorrection.\n\n**How to reproduce:**\n\n```python\nfrom pathlib import Path\nfrom unittest.mock import patch\nfrom mempalace.entity_registry import EntityRegistry\nfrom mempalace.spellcheck import _load_known_names\n\ndata = EntityRegistry._empty()\ndata[\"people\"] = {\"Riley\": {\"aliases\": [\"Ri\"]}}\nreg = Entit",
+      "expected": [
+        "mempalace/spellcheck.py"
+      ]
+    },
+    {
+      "slug": "CorentinJ/Real-Time-Voice-Cloning",
+      "language": "python",
+      "repo": "https://github.com/CorentinJ/Real-Time-Voice-Cloning.git",
+      "license": "NOASSERTION",
+      "sha": "8f71d678d2457dffc4d07b52e75be11433313e15",
+      "issue": 36,
+      "pullRequest": 536,
+      "task": "Cuda Error with low_mem\n\nHi,\r\nI have come across the following error when using the toolbox in low memory mode.\r\n![image](https://user-images.githubusercontent.com/32742580/60677516-fa89b300-9e3e-11e9-89c4-f7a255a21eea.png)\r\nOn this computer, my GPU only has 2GB so I need to use this mode.\r\n\r\nI have tested this on another computer that has a GPU with 4GB RAM. The toolbox works perfectly in normal mode but when I turn on low_mem, I run into the same error.\r\n\r\nI'm not sure what other information you would need to look into this so please let me know what else I can provide to help out.",
+      "expected": [
+        "synthesizer/inference.py"
+      ]
+    },
+    {
+      "slug": "FoundationAgents/OpenManus",
+      "language": "python",
+      "repo": "https://github.com/FoundationAgents/OpenManus.git",
+      "license": "MIT",
+      "sha": "7cd3057ddab94989ec02f17060b1c7ed13b0bf92",
+      "issue": 1143,
+      "pullRequest": 1145,
+      "task": "run_mcp.py can not work correct ,OpenAI API error: Error code: 400 -  Invalid 'tools[0].function.name': string does not match pattern.\n\n### Bug Description\n\nHello, thank you for your work!\nI deployed the OpenManus project on my Ubuntu 22.04 server today. When I installed the environment according to the documentation and executed main.py, everything worked well, but when I executed run_mcp.py, this error occurred many times:\n```2025-05-27 16:23:30.424 | ERROR | app.llm:ask_tool:758 - OpenAI API error: Error code: 400 - {'error': {'message': \"Invalid 'tools[0].function.name': string does not match pattern. Expected a string that matches the pattern '^[a-zA-Z0-9_-]+$'.\", 'type': 'invalid_request_error', 'param': None, 'code': 'i",
+      "expected": [
+        "app/tool/mcp.py"
+      ]
+    },
+    {
+      "slug": "Imbad0202/academic-research-skills",
+      "language": "python",
+      "repo": "https://github.com/Imbad0202/academic-research-skills.git",
+      "license": "NOASSERTION",
+      "sha": "96925d2ab5f2f5d82cbffe7bada8fce163c6bfb4",
+      "issue": 1198,
+      "pullRequest": 1199,
+      "task": "formatter: the apa7 font stack names a CJK font that most systems do not have, so APA LaTeX builds stop\n\nFound while reviewing PR #1197. Not caused by that PR. Line numbers are for `academic-paper/agents/formatter_agent.md` on `main` at 96925d2a.\n\nThe APA 7.0 LaTeX rules are mandatory for APA output (`:719`). Their font stack (`:729-735`) always loads `xeCJK` and sets `\\setCJKmainfont{Source Han Serif TC VF}`, for English-only papers too. `references/latex_template_reference.md:117-120` has the same lines.\n\n`Source Han Serif TC VF` is the variable version of Adobe's Source Han Serif. It is not one of the fonts macOS ships (checked on a macOS 27 system), and as far as we know Windows and common Li",
+      "expected": [
+        "scripts/check_pipeline_boundary_semantics.py"
+      ]
+    },
+    {
+      "slug": "ultralytics/yolov5",
+      "language": "python",
+      "repo": "https://github.com/ultralytics/yolov5.git",
+      "license": "AGPL-3.0",
+      "sha": "d70d684dd39c85b915ce90302baab270d3edfee9",
+      "issue": 13508,
+      "pullRequest": 13883,
+      "task": "A problem about calculating confusion matrices\n\n### Search before asking\n\n- [x] I have searched the YOLOv5 [issues](https://github.com/ultralytics/yolov5/issues) and found no similar bug report.\n\n\n### YOLOv5 Component\n\n_No response_\n\n### Bug\n\nin yolov5/utils/metics.py\n\nclass ConfusionMatrix:\n    \"\"\"Generates and visualizes a confusion matrix for evaluating object detection classification performance.\"\"\"\n\n    def __init__(self, nc, conf=0.25, iou_thres=0.45):\n        \"\"\"Initializes ConfusionMatrix with given number of classes, confidence, and IoU threshold.\"\"\"\n        self.matrix = np.zeros((nc + 1, nc + 1))\n        self.nc = nc  # number of",
+      "expected": [
+        "utils/metrics.py"
+      ]
+    },
+    {
+      "slug": "Textualize/rich",
+      "language": "python",
+      "repo": "https://github.com/Textualize/rich.git",
+      "license": "MIT",
+      "sha": "e76f3c3ea78481342e21a7b3328075462ab69c2b",
+      "issue": 3567,
+      "pullRequest": 3180,
+      "task": "Incorrect word wrapping for Static widget with Chinese / Japanese characters\n\n## Description\r\nWord wrapping for Static widget seems not working properly with Chinese and Japanese characters.\r\n\r\nPlease continue reading for more details.\r\n\r\n## Reproducible Example\r\n```Python\r\nfrom textual.app import App, ComposeResult\r\nfrom textual.containers import Vertical\r\nfrom textual.widgets import Static\r\n\r\n\r\nclass ReproApp(App):\r\n    CSS = \"\"\"\r\n    .view {\r\n        width: 100%;\r\n        height: auto;\r\n        margin: 1;\r\n        border: heavy green;\r\n    }\r\n    \"\"\"\r\n\r\n    ENG_TEXT = \"Textual is a Rapid Application Development framework for Python. Build sophisticated user interface",
+      "expected": [
+        "rich/_wrap.py",
+        "rich/cells.py"
+      ]
+    },
+    {
+      "slug": "zylon-ai/private-gpt",
+      "language": "python",
+      "repo": "https://github.com/zylon-ai/private-gpt.git",
+      "license": "Apache-2.0",
+      "sha": "01ac43d72bc4c0b7565994197fe23476539059a7",
+      "issue": 2392,
+      "pullRequest": 2394,
+      "task": "[BUG]  Error uploading files\n\n### Pre-check\n\n- [x] I have searched the existing issues and none cover this bug.\n\n### Description\n\nAfter a fresh install from Docker container, I appear to be unable to upload files. Debug logs below on a test file called \"Test.txt\" with arbitrary data:\n\n21:03:39.002 [INFO    ] [AnyIO worker thread] private_gpt.artifact_index.vector_artifact_index - Initializing vector index for artifact: test-1790198167404\n21:03:39.002 [INFO    ] [AnyIO worker thread] private_gpt.artifact_index.vector_artifact_index - Initializing a new empty vector index\n21:03:39.004 [INFO    ] [AnyIO worker thread] private",
+      "expected": [
+        "private_gpt/components/vector_store/qdrant_client_builder.py"
+      ]
+    },
+    {
+      "slug": "microsoft/VibeVoice",
+      "language": "python",
+      "repo": "https://github.com/microsoft/VibeVoice.git",
+      "license": "MIT",
+      "sha": "3c976491d467698f13ebe4f096206812b91270b3",
+      "issue": 286,
+      "pullRequest": 287,
+      "task": "Fix: bare except in streamer.py masks unexpected exceptions\n\nThe `AudioBatchIterator.__next__` method uses a bare `except:` clause at line 131, which catches all exceptions including system-exiting exceptions like `KeyboardInterrupt` and `SystemExit`.\n\nThe code is intended to catch `queue.Empty` exception when the queue has no data, but should explicitly catch only that exception.\n\n## Impact\n\n- Bugs or errors in the queue retrieval logic get silently ignored\n- System-interrupting exceptions (Ctrl+C) may be swallowed, making debugging harder\n\n## Suggested Fix\n\nReplace the bare `except:` with `except queue.Empty:` to only catch the expected empty queue ex",
+      "expected": [
+        "vibevoice/modular/streamer.py"
+      ]
+    },
+    {
+      "slug": "freqtrade/freqtrade",
+      "language": "python",
+      "repo": "https://github.com/freqtrade/freqtrade.git",
+      "license": "GPL-3.0",
+      "sha": "e191b543fbb9662e60d72bfdd3d2a30d0ca91a05",
+      "issue": 13782,
+      "pullRequest": 13790,
+      "task": "Futures backtesting wallet drawdown excludes unrealized P&L\n\n## Describe your environment\n\n- Operating system: macOS 27.0.1 (arm64)\n- Python version: 3.14.10\n- CCXT version: 4.5.92\n- Freqtrade version: 2026.10\n\n## Describe the problem\n\nIn a minimal check of Freqtrade 2026.10, the wallet snapshots used for `Max Drawdown (wallet balance)` did not reflect an unrealized loss on an open futures position. The [backtesting documentation](https://www.freqtrade.io/en/latest/backtesting/#summary-metrics) states that wallet-based metrics account for unrealized profit and loss.\n\n### Steps to reproduce\n\n1. Set up a wallet with 10,000 USDT and an open 2× isolated fut",
+      "expected": [
+        "freqtrade/optimize/backtesting.py"
+      ]
+    },
+    {
+      "slug": "run-llama/llama_index",
+      "language": "python",
+      "repo": "https://github.com/run-llama/llama_index.git",
+      "license": "MIT",
+      "sha": "cb4c917ffe8ca575075b4869cf0e8bb42a20edb6",
+      "issue": 23404,
+      "pullRequest": 23405,
+      "task": "[Bug]: Support for GPT-6.1 Sol in `llama-index-llms-openai`\n\n### Feature Description\n\nGPT-6.1 Sol is not yet supported, which blocks development with the `llama-index-llms-openai` package. \n\n### Reason\n\nThe internal dictionaries in the `utils.py` file need to be updated or else initialization fails immediately. \n\n### Value of Feature\n\nNote: I initially opened this as a Feature Request, but it might be better classified as [Bug]. This fix would unblock development with the latest GPT-6.1 Sol model. ",
+      "expected": [
+        "llama-index-integrations/llms/llama-index-llms-openai/llama_index/llms/openai/utils.py"
+      ]
+    },
+    {
+      "slug": "roboflow/supervision",
+      "language": "python",
+      "repo": "https://github.com/roboflow/supervision.git",
+      "license": "MIT",
+      "sha": "c3be041db24638a88c0bf61e2df8ec4548b607cc",
+      "issue": 2950,
+      "pullRequest": 3098,
+      "task": "[Bug]: Soft-NMS decays a detection by a duplicate that was already decayed below it\n\n### Search before asking\n\n- [x] I have searched the Supervision [issues](https://github.com/roboflow/supervision/issues) and found no similar bug report. Searched issues and PRs for \"soft nms\", \"with_soft_nms\" and \"soft_non_max_suppression\"; only #1624 and #2790 came up.\n\n### Bug\n\n`sv.Detections.with_soft_nms`, `sv.box_soft_non_max_suppression` and `sv.mask_soft_non_max_suppression` decay scores in the order of the input scores. Soft-NMS ([Bodla et al., ICCV 2017](https://arxiv.org/abs/1704.04503), Figure 2) selects `m ← argmax S` in every iteration, on scores that earlier iterations have alre",
+      "expected": [
+        "src/supervision/detection/utils/nms.py"
+      ]
+    },
+    {
+      "slug": "Baseflow/PhotoView",
+      "language": "java",
+      "repo": "https://github.com/Baseflow/PhotoView.git",
+      "license": "Apache-2.0",
+      "sha": "9dd9fba55d10e742bbed16bd009e73deb1891af3",
+      "issue": 452,
+      "pullRequest": 515,
+      "task": "setScale not functioning when animate == false unless after long delay\n\nI'm currently trying to use `setScale` on an image in a `ViewPager` and I'm running into some trouble.\r\n\r\nI'm fully aware that I need to delay the calling of post and in the following example, this works as expected.\r\n```\r\n@Override\r\npublic PhotoView instantiateItem(ViewGroup container, int position) {\r\n        PhotoView view = (PhotoView) getLayoutInflater().inflate(R.layout.pager_item_image, container, false);\r\n        // Load image view image loader \r\n        photoView.setMaximumScale(50f);\r\n        photoView.setMediumScale(25f);\r\n        photoView.setMinimumScale(5f);\r\n        photoView.po",
+      "expected": [
+        "photoview/src/main/java/com/github/chrisbanes/photoview/PhotoView.java",
+        "photoview/src/main/java/com/github/chrisbanes/photoview/PhotoViewAttacher.java"
+      ]
+    },
+    {
+      "slug": "APIJSON/APIJSON",
+      "language": "java",
+      "repo": "https://github.com/APIJSON/APIJSON.git",
+      "license": "NOASSERTION",
+      "sha": "9bb9a4272caab527028f6c36d4d09942112986e5",
+      "issue": 648,
+      "pullRequest": 885,
+      "task": "[Bug] sqlserver查询聚合函数出错\n\n### APIJSON Version/APIJSON 版本号\r\n\r\n6.2\r\n\r\n### Database Type & Version/数据库类型及版本号\r\n\r\nsqlserver2012\r\n\r\n### Environment/环境信息\r\n\r\n```markdown\r\n- JDK/基础库:1.8\r\n- OS/系统:win11\r\n```\r\n\r\n\r\n### APIAuto Screenshots/APIAuto 请求与结果完整截屏\r\n\r\nhttps://github.com/fengdu126/appokgo/blob/master/c80f2d8b563540fc110e9232b1f3b5d.png\r\n\r\n### Current Behavior/问题描述\r\n\r\n```markdown\r\n {\r\n        \"Moment\": {\r\n             \"@column\":\"max(date):date\"\r\n        }\r\n}\r\n\r\n返回：{\"Moment\":{\"@column\":\"max(date):date\"},\"ok\":false,\"code\":500,\"msg\":\"数据库驱动执行异常SQLException，非 Log.DEBUG 模式下不显示详情，避免泄漏真实模式名、表名等隐私信息\"}\r\n\r\nlog提示：order by 子句 列id无效，因为该列没有",
+      "expected": [
+        "src/main/java/apijson/orm/AbstractSQLConfig.java"
+      ]
+    },
+    {
+      "slug": "ben-manes/caffeine",
+      "language": "java",
+      "repo": "https://github.com/ben-manes/caffeine.git",
+      "license": "Apache-2.0",
+      "sha": "bb172856ee4c7306d19afe0135d7b0772793069b",
+      "issue": 2012,
+      "pullRequest": 2015,
+      "task": "Nullness inconsistency in `LocalLoadingCache#get`\n\nCode:\n\nhttps://github.com/ben-manes/caffeine/blob/e3fad04bc635340ffc00b328449e88a0c6bdaa4b/caffeine/src/main/java/com/github/benmanes/caffeine/cache/LocalLoadingCache.java#L57-L60\n\n`V`'s upper bound is `@NonNull`, so the return type of `get` is `@NonNull`.  But, `mappingFunction` has type `Function<K, @Nullable V>`, so `computeIfAbsent` may return `null`, at least according to the types.  Not sure if a fix is needed or if a suppression should be used.\n\nFound while working on https://github.com/uber/NullAway/pull/1813",
+      "expected": [
+        "caffeine/src/main/java/com/github/benmanes/caffeine/cache/LocalLoadingCache.java"
+      ]
+    },
+    {
+      "slug": "questdb/questdb",
+      "language": "java",
+      "repo": "https://github.com/questdb/questdb.git",
+      "license": "Apache-2.0",
+      "sha": "cd59643d07f1f1cca7407865ef0a9fbbb347ff26",
+      "issue": 8298,
+      "pullRequest": 8340,
+      "task": "Period materialized view ignores DELAY for the period that ended before CREATE\n\nA period materialized view with a `DELAY` refreshes the period that ended just before `CREATE` at once, without waiting for the delay. The same view created earlier waits until the period end plus the delay. No rows are lost: rows written later still reach the view through incremental refreshes, but until the delay ends the view can show a partial aggregate for that period.\n\nFound while reviewing #8277. The test below fails every time on master `e3fcf1cd33`. The base (`2bb61a061b`) and head (`2f38d16d35`) of #8277 behave the same.\n\n### What happens\n\nView `refresh immediate period (length 1h de",
+      "expected": [
+        "core/src/main/java/io/questdb/cairo/mv/MatViewPeriods.java",
+        "core/src/main/java/io/questdb/cairo/mv/MatViewTimerJob.java",
+        "core/src/main/java/io/questdb/griffin/SqlCompilerImpl.java"
+      ]
+    },
+    {
+      "slug": "infinilabs/analysis-ik",
+      "language": "java",
+      "repo": "https://github.com/infinilabs/analysis-ik.git",
+      "license": "Apache-2.0",
+      "sha": "0e8ddbd749d94c6f91b2b329e760ddfb87568db4",
+      "issue": 485,
+      "pullRequest": 517,
+      "task": "First line in main.dic is not read properly\n\nIt looks like the first line of main.dic is not read properly. \r\n\r\n```\r\nPOST _analyze\r\n{\r\n  \"analyzer\": \"ik_max_word\", \r\n  \"text\" : \"一一列举\"          <---- this should be in main.dic\r\n}\r\n\r\nresult\r\n\r\n{\r\n  \"tokens\": [\r\n    {\r\n      \"token\": \"一一\",\r\n      \"start_offset\": 0,\r\n      \"end_offset\": 2,\r\n      \"type\": \"TYPE_CNUM\",\r\n      \"position\": 0\r\n    },\r\n    {\r\n      \"token\": \"一列\",\r\n      \"start_offset\": 1,\r\n      \"end_offset\": 3,\r\n      \"type\": \"CN_WORD\",\r\n      \"position\": 1\r\n    },\r\n    {\r\n      \"token\": \"列举\",\r\n      \"start_offset\": 2,\r\n      \"end_offset\": 4,\r\n      \"type\": \"CN_WORD\",\r\n      \"pos",
+      "expected": [
+        "src/main/java/org/wltea/analyzer/dic/Dictionary.java"
+      ]
+    },
+    {
+      "slug": "material-components/material-components-android",
+      "language": "java",
+      "repo": "https://github.com/material-components/material-components-android.git",
+      "license": "Apache-2.0",
+      "sha": "322cbaae8a922a6310e73b6f5f0c6a5b118abbcb",
+      "issue": 531,
+      "pullRequest": 533,
+      "task": "[MaterialButton] Icon animated selector doesn't play if setting text\n\n**Description:** If an animated state selector is used as the icon on the MaterialButton then the animation will play between states, but only if not also setting the text on the button (or anything that triggers updateIconPosition).\r\n\r\n**Expected behavior:** The animation of the icon should play whether or not the text is set. This is the behaviour of AppCompatButton/Button.\r\n\r\n**Source code:** Attached sample app demonstrating the issue.\r\n[issue.zip](https://github.com/material-components/material-components-android/files/3531136/issue.zip)\r\n\r\n**Android API version:** 28\r\n\r\n**Material Librar",
+      "expected": [
+        "lib/java/com/google/android/material/button/MaterialButton.java"
+      ]
+    },
+    {
+      "slug": "baomidou/mybatis-plus",
+      "language": "java",
+      "repo": "https://github.com/baomidou/mybatis-plus.git",
+      "license": "Apache-2.0",
+      "sha": "611766341bcbbc3b674586bb671f6e1906eeb00d",
+      "issue": 7249,
+      "pullRequest": 7250,
+      "task": "[错误报告]: CollectionUtils.split 在集合耗尽后仍遍历剩余 batchSize 次\n\n### 确认\n\n- [x] 使用最新版并通过插件确认无依赖版本冲突：已在 Maven Central 当前发布版 `3.5.18` 复现，并用 `maven-dependency-plugin:2.8:tree` 核对独立复现项目的依赖树。\n- [x] 已搜索现有 issue 和 PR，没有找到相同问题。\n- [x] 已按模板修改标题。\n\n### 当前程序版本\n\nMaven Central 当前发布版 `3.5.18`；另在 `3.0` 分支 commit `611766341bcbbc3b674586bb671f6e1906eeb00d` 上复现。JDK 17。\n\n独立复现项目的依赖树，没有同时引入多个版本：\n\n```text\nlocal.reproduction:collection-split-reproduction:jar:1.0\n\\- com.baomidou:mybatis-plus-core:jar:3.5.18:compile\n   +- com.baomidou:mybatis-plus-annotation:jar:3.5.18:compile\n   \\- org.mybatis:mybatis:jar:3.5.19:compile\n```\n\n### 问题描述\n\n`CollectionUtils.split` 在集合耗尽后仍会遍历本批剩余的 `IntStrea",
+      "expected": [
+        "mybatis-plus-core/src/main/java/com/baomidou/mybatisplus/core/toolkit/CollectionUtils.java"
+      ]
+    },
+    {
+      "slug": "openzipkin/zipkin",
+      "language": "java",
+      "repo": "https://github.com/openzipkin/zipkin.git",
+      "license": "Apache-2.0",
+      "sha": "7515eafa92e14731419096f4e4f0f4251bf54fc0",
+      "issue": 3742,
+      "pullRequest": 3745,
+      "task": "ZIPKIN_UI_BASEPATH doesn't seem to work with 3.1.0\n\nWe have upgraded to 3.1.0. We are using `ZIPKIN_UI_BASEPATH` to rewrite the base path for the UI, but it doesn't seem to work anymore. Tried running:\r\n\r\n```\r\ndocker run -p 9411:9411 openzipkin/zipkin:3.1.0\r\n```\r\n\r\nand the UI shows nicely on http://localhost:9411 (redirects to `http://localhost:9411/zipkin/`). With \r\n\r\n```\r\ndocker run -e ZIPKIN_UI_BASEPATH=/admin/zipkin -p 9411:9411 openzipkin/zipkin:3.1.0\r\n```\r\n\r\nit still redirects to `http://localhost:9411/zipkin/` but shows blank page. If I try `localhost:9411/admin/zipkin/` I get `404 Not Found`.\r\n\r\nPerhaps I am missing some configuration c",
+      "expected": [
+        "zipkin-server/src/main/java/zipkin2/server/internal/ui/ZipkinUiConfiguration.java"
+      ]
+    },
+    {
+      "slug": "alibaba/DataX",
+      "language": "java",
+      "repo": "https://github.com/alibaba/DataX.git",
+      "license": "NOASSERTION",
+      "sha": "18cf5729d202b933d0f5ede72beba39f7b40817d",
+      "issue": 2311,
+      "pullRequest": 2312,
+      "task": "[BUG]:OceanBase increments do not support primary key tables, which may cause data loss or duplication in the case of multiple primary keys\n\n[DESC]\nAfter testing, the task's SQL encapsulation methods buildFirstQuerySql and buildAppendQuerySql have not been considered for the case of primary keylessness. In the case of joint primary key, paging occurs when the amount of data exceeds the threshold set by readBatchSize. When the second page is self-increasing, the encapsulated increment sql is: where (pk1,pk2,pk3...)>(?,?,?...). This behavior is actually the logic of or, which can easily cause data duplication or loss when data hashing.",
+      "expected": [
+        "oceanbasev10reader/src/main/java/com/alibaba/datax/plugin/reader/oceanbasev10reader/util/ObReaderUtils.java",
+        "oceanbasev10reader/src/main/java/com/alibaba/datax/plugin/reader/oceanbasev10reader/util/TaskContext.java"
+      ]
+    },
+    {
+      "slug": "prestodb/presto",
+      "language": "java",
+      "repo": "https://github.com/prestodb/presto.git",
+      "license": "Apache-2.0",
+      "sha": "c755d1b164f986e1ab4b62e0608c66937ac50d29",
+      "issue": 28529,
+      "pullRequest": 28668,
+      "task": "Report total Prestissimo worker memory usage (calculated by LinuxMemoryChecker) via Presto coordinator endpoint\n\n## Problem / Context\nCurrently, there is no way to monitor the total memory usage of a Prestissimo worker process through the Presto Coordinator.\n\nExisting endpoints, such as `/v1/cluster/workerMemory`, `/v1/worker/<worker-id>/status`, and `/v1/info/metrics` (e.g., reading `presto_cpp_memory_manager_total_bytes`), only report memory tracked by active/running queries. They miss memory consumed by:\n* The `presto_server` executable itself\n* Shared libraries\n* Memory-mapped files\n* Other process-level overheads\n\nWhen no active queries are running, these endpoints report `reservedBytes: 0` and full",
+      "expected": [
+        "presto-main-base/src/main/java/com/facebook/presto/memory/MemoryInfo.java"
+      ]
+    },
+    {
+      "slug": "cryptomator/cryptomator",
+      "language": "java",
+      "repo": "https://github.com/cryptomator/cryptomator.git",
+      "license": "GPL-3.0",
+      "sha": "a589687a1e1ff86f87a3c93305bc7a684edc03cf",
+      "issue": 4400,
+      "pullRequest": 4401,
+      "task": "\"Visit Download Page\" does nothing while a vault is unlocked\n\n### Summary\n\nIn Preferences - Updates, when the update comes from the fallback mechanism, the \"Visit Download Page\" button is enabled and no \"lock your vaults\" hint is shown, but clicking it has no effect: no browser, no error, only a WARN in the log.\n\n### Please agree to the following\n\n- [x] I have searched [existing issues](https://github.com/cryptomator/cryptomator/issues?q=) for duplicates\n- [x] I agree to follow this project's [Code of Conduct](https://github.com/cryptomator/.github/blob/main/CODE_OF_CONDUCT.md)\n\n### What software is involved?\n\n- Operating System: Windows 11 (x64)\n- Crypt",
+      "expected": [
+        "src/main/java/org/cryptomator/ui/preferences/UpdatesPreferencesController.java"
+      ]
+    },
+    {
+      "slug": "zaproxy/zaproxy",
+      "language": "java",
+      "repo": "https://github.com/zaproxy/zaproxy.git",
+      "license": "Apache-2.0",
+      "sha": "bf190dcdfc149f44328453c2f94aa3d3ddbe6e00",
+      "issue": 9536,
+      "pullRequest": 9537,
+      "task": "HttpRequestConfig.builder(config) does not copy soTimeout\n\n### Describe the bug\n\nWhen creating a new HttpRequestConfig.Builder from an existing configuration via HttpRequestConfig.builder(HttpRequestConfig config), the builder constructor copies followRedirects, redirectionValidator, and notifyListeners, but does not copy soTimeout.\n\nAs a result, soTimeout remains unassigned and defaults to 0 (which represents infinite timeout), silently overriding the configured timeout or the default NO_VALUE_SET (-1).\n\n### Steps to reproduce\n\n`java\nHttpRequestConfig original = HttpRequestConfig.builder().setSoTimeout(5000).build();\nHttpRequestConfig copy = HttpRequ",
+      "expected": [
+        "zap/src/main/java/org/zaproxy/zap/network/HttpRequestConfig.java"
+      ]
+    },
+    {
+      "slug": "quarkusio/quarkus",
+      "language": "java",
+      "repo": "https://github.com/quarkusio/quarkus.git",
+      "license": "Apache-2.0",
+      "sha": "82c5616695e2e1c56a3a0775b9eeb414f869d19f",
+      "issue": 58862,
+      "pullRequest": 58863,
+      "task": "Native images disable the XML parser protections of the PostgreSQL JDBC driver\n\n### Describe the bug\n\nIn native images, `quarkus-jdbc-postgresql` replaces `org.postgresql.xml.DefaultPGXmlFactoryFactory#setFactoryProperties` with [`UnsupportedTransformerFactoryFeatures`](https://github.com/quarkusio/quarkus/blob/main/extensions/jdbc/jdbc-postgresql/runtime/src/main/java/io/quarkus/jdbc/postgresql/runtime/graal/UnsupportedTransformerFactoryFeatures.java). The substitute keeps `FEATURE_SECURE_PROCESSING`, but it comments out the features that the driver sets to harden its XML parsers:\n\n- `http://apache.org/xml/features/disallow-doctype-decl`\n- `http://apache.org/xml/features",
+      "expected": [
+        "extensions/jdbc/jdbc-postgresql/runtime/src/main/java/io/quarkus/jdbc/postgresql/runtime/graal/UnsupportedTransformerFactoryFeatures.java",
+        "integration-tests/jpa-postgresql-withxml/src/main/java/io/quarkus/it/jpa/postgresql/JPAFunctionalityTestEndpoint.java"
+      ]
+    },
+    {
+      "slug": "Konloch/bytecode-viewer",
+      "language": "java",
+      "repo": "https://github.com/Konloch/bytecode-viewer.git",
+      "license": "GPL-3.0",
+      "sha": "0d8206ea467d62560db1c85af58d54d2ec012974",
+      "issue": 487,
+      "pullRequest": 494,
+      "task": "webp-imageio needs Java 9\n\nI only noticed today that the new version of `webp-imageio` I included needs Java 9 in order to work.\r\nSo, I should either fork it and downgrade to retain compatibility with Java 8 or migrate to a different one or remove it.\r\nI would think it is much too overkill to fork it (as I did with dex2jar), just for the sake of providing a way to read webp images.\r\nAnd since I don't see any other properly updated fork, I would suggest removing it.",
+      "expected": [
+        "src/main/java/the/bytecode/club/bytecodeviewer/util/Dex2Jar.java"
+      ]
+    },
+    {
+      "slug": "apache/pulsar",
+      "language": "java",
+      "repo": "https://github.com/apache/pulsar.git",
+      "license": "Apache-2.0",
+      "sha": "48b41f428ffe2f2f6d46ef7520cc3a72059f27aa",
+      "issue": 27612,
+      "pullRequest": 27664,
+      "task": "[Bug][broker] A discarded topic policies cache initialization keeps cached policies whose deletion was compacted away\n\n### Search before reporting\n\n- [x] I searched in the [issues](https://github.com/apache/pulsar/issues) and found nothing similar.\n\nRelated:\n\n- #27369 fixes this for the path it adds. When a read-back timeout replaces a stalled `__change_events` reader, the broker drops the namespace's cached policies in the same step as the initialization. This issue tracks the other paths that discard an initialization. A reviewer asked for it in [this comment on #27369](https://github.com/apache/pulsar/pull/27369#issuecomment-6820508001).\n- #27368 tracks two other follow-ups of #27366, a liveness check for t",
+      "expected": [
+        "pulsar-broker-common/src/main/java/org/apache/pulsar/broker/ServiceConfiguration.java",
+        "pulsar-broker/src/main/java/org/apache/pulsar/broker/service/SystemTopicBasedTopicPoliciesService.java"
+      ]
+    },
+    {
+      "slug": "beego/beego",
+      "language": "go",
+      "repo": "https://github.com/beego/beego.git",
+      "license": "NOASSERTION",
+      "sha": "c55099756cc35004df695ebb772a7f21e760b3bf",
+      "issue": 5398,
+      "pullRequest": 5415,
+      "task": "serial use bigserial type\n\ncurrent auto type mapping `serial NOT NULL PRIMARY KEY`, `serial` default is interge type, when we hope use bigint, `serial` should is `bigserial`. ",
+      "expected": [
+        "client/orm/db_postgres.go"
+      ]
+    },
+    {
+      "slug": "kubernetes/minikube",
+      "language": "go",
+      "repo": "https://github.com/kubernetes/minikube.git",
+      "license": "Apache-2.0",
+      "sha": "8b8ffed8da13949d881b39110f26c3b37a9a5135",
+      "issue": 24002,
+      "pullRequest": 24004,
+      "task": "Remove unreachable PowerPC (darwin/ppc) branch from macOS driver list\n\n`pkg/minikube/driver/driver_darwin.go` has a branch that returns a separate list of supported drivers when minikube runs on a PowerPC Mac:\n\n```go\n// PowerPC does not support podman\nif strings.HasPrefix(runtime.GOARCH, \"ppc\") {\n\treturn []string{\n\t\tVirtualBox,\n\t\tParallels,\n\t\tVMware,\n\t\tDocker,\n\t\tSSH,\n\t}\n}\n```\n\nThis code can never run. Go has no `darwin/ppc` or `darwin/ppc64` target. The supported macOS targets are `darwin/amd64` and `darwin/arm64` ([Go install docs](https://go.dev/doc/install/source#environment)) and the only other macOS targets Go ever had were `darwin/386` and `darwin/arm`, whi",
+      "expected": [
+        "pkg/minikube/driver/driver_darwin.go"
+      ]
+    },
+    {
+      "slug": "dokku/dokku",
+      "language": "go",
+      "repo": "https://github.com/dokku/dokku.git",
+      "license": "MIT",
+      "sha": "96320ff377b4242e037878bcc13af66f3df8f144",
+      "issue": 9211,
+      "pullRequest": 9336,
+      "task": "nginx plugin: support HTTP/3 (QUIC) listeners\n\n### Description of feature\n\n### Description of feature\n\nAdd first-class support for serving apps over HTTP/3 (QUIC) when the host nginx supports it (nginx >= 1.25.0 built with `--with-http_v3_module`).\n\n### Current behavior\n\nI checked current master (d0c0e45): there is no reference to http3/quic/Alt-Svc anywhere in the repo, and `plugins/nginx-vhosts/templates/nginx.conf.sigil` only emits `listen ... ssl;` + `http2 on;` (or `ssl http2` on older nginx, gated by `HTTP2_DIRECTIVE_SUPPORTED` in `plugins/nginx-vhosts/functions`).\n\nThe only way to get HTTP/3 today is hand-written snippets in `nginx.",
+      "expected": [
+        "plugins/nginx-vhosts/nginx_vhosts.go",
+        "plugins/nginx-vhosts/report.go",
+        "plugins/nginx-vhosts/src/nginx-property/nginx-property.go"
+      ]
+    },
+    {
+      "slug": "abiosoft/colima",
+      "language": "go",
+      "repo": "https://github.com/abiosoft/colima.git",
+      "license": "MIT",
+      "sha": "bba803d3d6fa9372a60f747e5dad4c8e80db7cde",
+      "issue": 1244,
+      "pullRequest": 1643,
+      "task": "All inotify filesystem events are chmod/attribute events\n\n### Description\r\n\r\nAs reported [here](https://github.com/abiosoft/colima/issues/261#issuecomment-1731966093) by @ploxiln colima only seems to forward `ATTRIB` events, even when actually modifying files.\r\n\r\nSee this log:\r\n```\r\nroot@843c34dbbfff:/container# inotifywait -m .\r\nSetting up watches.\r\nWatches established.\r\n./ ATTRIB main.go\r\n./ ATTRIB main.go\r\n```\r\n\r\nI have a file watcher utility that ignores these and only recompiles on modify events, so it would be nice if this could be addressed.\r\n\r\n### Version\r\n\r\n```\r\ncolima version && limactl --version && qemu-img --version\r\ncolima version 0.8.1\r",
+      "expected": [
+        "daemon/process/inotify/events.go"
+      ]
+    },
+    {
+      "slug": "iawia002/lux",
+      "language": "go",
+      "repo": "https://github.com/iawia002/lux.git",
+      "license": "MIT",
+      "sha": "73af96659d7b8f1e725439dec6f5d34c28b72415",
+      "issue": 1411,
+      "pullRequest": 1423,
+      "task": "[download fail]: bilibili ep can't dl\n\n<!-- 请输入网站的名称 -->\n<!-- enter the website name -->\n\n**Website name**: bilibili\n\n<!-- 你的操作系统 -->\n<!-- your operating system -->\n\n**OS:**: Windows10\n\n<!-- 视频链接地址 -->\n<!-- the video url -->\n\n**Video URL:**: [url](https://www.bilibili.com/bangumi/play/ep1665563)\n\n<!-- 请输入下载时显示的错误信息 -->\n<!-- enter the error message when downloading -->\n\n**Stack overflow**\n\n```\nD:\\swap\\bili>lux -c b -i https://www.bilibili.com/bangumi/play/ep1665563\npanic: runtime error: index out of range [1] with length 0\n\ngoroutine 1 [running]:\ngithub.com/iawia002/lux/extractors/bilibili.extractBangumi({0xc000038390, 0x2f}, {0xc00",
+      "expected": [
+        "extractors/bilibili/bilibili.go"
+      ]
+    },
+    {
+      "slug": "gitleaks/gitleaks",
+      "language": "go",
+      "repo": "https://github.com/gitleaks/gitleaks.git",
+      "license": "MIT",
+      "sha": "87d96295d65a52f2bbeb6123a755b7d5f076f937",
+      "issue": 1907,
+      "pullRequest": 1952,
+      "task": "Airtable API Key Update\n\n**Describe the solution you'd like**\nIn Gitleaks, the Airtable API Key rule is currently looking for a 17-character alphanumeric string. However, Airtable API keys are now deprecated, and the access tokens use a completely different format. I believe this rule needs to be updated accordingly. I would have made the change myself, but I'm not familiar with the process for updating rules in such scenarios in Gitleaks.\n\n**Additional context**\nTruffleHog deprecated the AirTable API Key: https://github.com/trufflesecurity/trufflehog/pull/4266\nTruffleHog AirTable Access Token Detector: https://github",
+      "expected": [
+        "cmd/generate/config/main.go",
+        "cmd/generate/config/rules/airtable.go",
+        "cmd/generate/config/rules/notion.go"
+      ]
+    },
+    {
+      "slug": "opentofu/opentofu",
+      "language": "go",
+      "repo": "https://github.com/opentofu/opentofu.git",
+      "license": "MPL-2.0",
+      "sha": "9cea2cec67d7ae6e0448b52c72e85f3c78dd4617",
+      "issue": 4733,
+      "pullRequest": 4861,
+      "task": "Uninitialized symbol libraries cause crash\n\n### Community note\n\n> [!TIP]\n> 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.\n\n\n### OpenTofu Version\n\n```shell\n1.13.1\n```\n\n### OpenTofu Configuration Files\n\nAny containing a symbol library\n\n### Debug Output\n\n-\n\n### Expected Behavior\n\nNo crash.\n\n### Actual Behavior\n\nCrash.\n\n### Steps to Reproduce\n\n1. `tofu init`\n2. Delete symbol library from modules\n3. `tofu apply`\n\n```\n\n!!!!!!!!!!!!!!!!!!!!!!!!!!! OPENTOFU CRASH !!!!!!!!!!!!!!!!!!!!!!!!!",
+      "expected": [
+        "internal/configs/symlib/library.go"
+      ]
+    },
+    {
+      "slug": "chubin/wttr.in",
+      "language": "go",
+      "repo": "https://github.com/chubin/wttr.in.git",
+      "license": "Apache-2.0",
+      "sha": "c369bc45df4b140e8a9092c57b49e980b3a5c35e",
+      "issue": 1263,
+      "pullRequest": 1307,
+      "task": "\"t\" option giving error for PNG format\n\nCommand: wttr.in/Oymyakon_tqp0.png\n\nExpected Output:\n\n<img width=\"1024\" height=\"683\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/8fb6185e-94b2-4d23-a9d9-acd1eaa237af\" />\n\nAKA the example for the PNG format.\n\nReal Output:\n\nfailed to parse converted PNG query: ERR007: option requires a value: t (query was: 0=&p=&q=&t=)\n\nEverything works without the \"t\" and if there is only the \"t\" option is gives the same error.",
+      "expected": [
+        "internal/query/parse.go"
+      ]
+    },
+    {
+      "slug": "spf13/viper",
+      "language": "go",
+      "repo": "https://github.com/spf13/viper.git",
+      "license": "MIT",
+      "sha": "8fd6b8123b5ff4eab8af0d018ba2d998d8630cc8",
+      "issue": 2011,
+      "pullRequest": 2040,
+      "task": "Migrate off of gopkg.in/yaml.v3\n\n### Preflight Checklist\n\n- [x] I have searched the [issue tracker](https://www.github.com/spf13/viper/issues) for an issue that matches the one I want to file, without success.\n\n### Problem Description\n\nRecommended to move off of using the gopkg.in/yaml.v3 package. This package [is no longer maintained](https://github.com/go-yaml/yaml#this-project-is-unmaintained).\n\n### Proposed Solution\n\nOne option is to use sigs.k8s.io/yaml. That has minimal dependencies and should remain well maintained.\n\n### Alternatives Considered\n\n_No response_\n\n### Additional Information\n\n_No response_",
+      "expected": [
+        "internal/encoding/yaml/codec.go"
+      ]
+    },
+    {
+      "slug": "helm/helm",
+      "language": "go",
+      "repo": "https://github.com/helm/helm.git",
+      "license": "Apache-2.0",
+      "sha": "8edbd3cc1894e69fe0e7caa2f2e68fbf2ee476a8",
+      "issue": 32047,
+      "pullRequest": 32968,
+      "task": "Helm v4: pkg/chart/common pulls in testing in non-test builds\n\n### What happened?\n\nImporting `helm.sh/helm/v4/pkg/chart/common` introduces the Go `testing` package into non-test dependency graphs and binaries.\n\nReference: https://github.com/istio/istio/pull/59860\n\n\n\n### What did you expect to happen?\n\nWould it make sense to avoid pulling `testing` into non-test code paths (e.g., via build tags or restructuring), or is this package not intended for external use?\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\n### Reproducer\n\nhttps://gist.github.com/tsaarni/bf17f5320c6de20068fb9833748bf36e\n\n\n### Helm version\n\nv4.1.3\n\n\n### Kubernetes ",
+      "expected": [
+        "internal/version/version.go",
+        "pkg/chart/common/capabilities.go"
+      ]
+    },
+    {
+      "slug": "sipeed/picoclaw",
+      "language": "go",
+      "repo": "https://github.com/sipeed/picoclaw.git",
+      "license": "MIT",
+      "sha": "0df050ff2ea0206625dedb033059c3e7e1d39179",
+      "issue": 2878,
+      "pullRequest": 2879,
+      "task": "[BUG]load_image无法在config.json中配置\n\n## Quick Summary\n\n##  Environment & Tools\n- **PicoClaw Version:** (e.g., v0.2.8)\n- **Go Version:** (e.g., go 1.25)\n\n\n在源代码中，工具注册逻辑（agent_init.go:223-232）通过 cfg.Tools.IsToolEnabled(\"load_image\") 来决定是否注册 load_image 工具：\nif cfg.Tools.IsToolEnabled(\"load_image\") {\n    loadImageTool := tools.NewLoadImageTool(...)\n    agent.Tools.Register(loadImageTool)\n}\n然而，IsToolEnabled 函数（config.go:1702-1753）中 没有 case \"load_image\" 分支，所以它落到 default: return true，永远返回 true：\nfunc (t *ToolsConfig) IsToolEnabled(name string) bool {\n    switch name {\n    case \"web\":        return t.Web.Enabled\n    case \"send_file\":  retur",
+      "expected": [
+        "pkg/config/config.go",
+        "pkg/config/defaults.go"
+      ]
+    },
+    {
+      "slug": "hashicorp/consul",
+      "language": "go",
+      "repo": "https://github.com/hashicorp/consul.git",
+      "license": "NOASSERTION",
+      "sha": "9225feae6d51cb92b812926f811b6064653c1e3f",
+      "issue": 24049,
+      "pullRequest": 24163,
+      "task": "peerstream: failed or stale stream goroutines corrupt the active stream's status — consul_peering_healthy reports wrong health\n\nISSUE 1: Stream status corruption\n==================================================================\n\nTITLE:\npeerstream: failed or stale stream goroutines corrupt the active stream's status — consul_peering_healthy reports wrong health\n\nLABELS: bug, cluster-peering\n\nBODY:\n---\n\n#### Overview of the Issue\n\nThe `consul_peering_healthy` metric can report a peering as unhealthy while it is\nactively replicating (and vice versa), because the stream status tracked by the\npeerstream `Tracker` can be mutated by goroutines that never owned the active\nstream. Once the status is corrupted, it self-heals on",
+      "expected": [
+        "agent/consul/leader_peering.go",
+        "agent/grpc-external/services/peerstream/stream_resources.go",
+        "agent/grpc-external/services/peerstream/stream_tracker.go"
+      ]
+    },
+    {
+      "slug": "micro-editor/micro",
+      "language": "go",
+      "repo": "https://github.com/micro-editor/micro.git",
+      "license": "MIT",
+      "sha": "0e01c1a432ef3d0851b430cbdfdd75da452e99c1",
+      "issue": 4038,
+      "pullRequest": 4228,
+      "task": "\"plugin available\" should list descriptions\n\n### Description\n\ncurrently `plugin available` shows something like\n\n`editorconfig`\n\nbetter would be something like:\n\n`editorconfig - EditorConfig plugin for micro` (as found [here](https://raw.githubusercontent.com/10sr/editorconfig-micro/master/repo.json).\n\nif possible, perhaps making the name a hyperlink pointing to the repo.json file's `Website` field.",
+      "expected": [
+        "internal/config/plugin_installer.go"
+      ]
+    },
+    {
+      "slug": "goharbor/harbor",
+      "language": "go",
+      "repo": "https://github.com/goharbor/harbor.git",
+      "license": "Apache-2.0",
+      "sha": "7ab87806c1250a17c2bf794e8f42f37d88646820",
+      "issue": 24475,
+      "pullRequest": 24476,
+      "task": "Audit log middleware recompiles every resolver regex on each request\n\n**Expected behavior and actual behavior:**\n\nThe audit log middleware runs `PreCheckMetadata()` on every request, registry blob pulls included. That method loops over every registered resolver URL pattern and calls `regexp.MustCompile` on each one, every time. `Resolve()` does the same. So each request recompiles all the audit resolver patterns, even when none of them can match.\n\nThe resolver event code has the same habit: `ResourceIDPattern` is compiled on each `PreCheck` (delete) and `Resolve` call.\n\nExpected: patterns are compiled once, and a request that matches no resolver costs close to n",
+      "expected": [
+        "src/controller/event/metadata/commonevent/model.go",
+        "src/pkg/auditext/event/basic.go",
+        "src/pkg/auditext/event/login/login.go"
+      ]
+    },
+    {
+      "slug": "grafana/loki",
+      "language": "go",
+      "repo": "https://github.com/grafana/loki.git",
+      "license": "AGPL-3.0",
+      "sha": "2549d3309453bf81cb0f2aff602334b52d9cb30b",
+      "issue": 26538,
+      "pullRequest": 26557,
+      "task": "Ingester: GET requests to /flush and /ingester/shutdown trigger a flush or shutdown\n\n**Describe the bug**\n\nA plain `GET` request to `/flush` or `/ingester/shutdown` flushes the ingester or shuts it down. `pkg/loki/modules.go` registers both routes with `Methods(\"GET\", \"POST\")`. `ShutdownHandler` does not check the method, and it defaults to `flush=true` and `terminate=true`.\n\nThis makes the endpoints easy to trigger by accident. Examples are a link checker or crawler, a browser prefetch, or an HTTP client or proxy that only permits read requests. It also makes it impossible to give a caller read-only HTTP access to a Loki instance by allowing only `GET`. For example, Kubernete",
+      "expected": [
+        "pkg/ingester/ingester.go",
+        "pkg/loki/modules.go"
+      ]
+    },
+    {
+      "slug": "jj-vcs/jj",
+      "language": "rust",
+      "repo": "https://github.com/jj-vcs/jj.git",
+      "license": "Apache-2.0",
+      "sha": "30f8f265516906cb2e3cb76bfd24ecf85f1d9391",
+      "issue": 10318,
+      "pullRequest": 10360,
+      "task": "FR: Add an option to jj run to keep file changes on failure\n\n**Is your feature request related to a problem? Please describe.**\n\nI'm trying to run [Prek](https://prek.j178.dev/) via jj in a such a way that the overall jj run will fail if a file is changed by a hook or a hook fails, but will also apply those file changes to the revision. Similar to default Prek/Pre-Commit behaviour, but running across multiple revisions at once.\n\n**Describe the solution you'd like**\nA flag added to `jj run` so it will keep changes made even if the process exits with a failure.\n\n**Describe alternatives you've considered**\n\nAdding `|| true` to the end of the `prek run` com",
+      "expected": [
+        "cli/src/command_error.rs",
+        "cli/src/commands/run.rs"
+      ]
+    },
+    {
+      "slug": "emilk/egui",
+      "language": "rust",
+      "repo": "https://github.com/emilk/egui.git",
+      "license": "Apache-2.0",
+      "sha": "13e38025481264daf5cac275d754e72bd6a601e6",
+      "issue": 8946,
+      "pullRequest": 8947,
+      "task": "egui-winit: a full frame is drawn for every WindowEvent::Moved (window drag draws a frame per step)\n\nOn Windows, dragging the title bar runs a modal move loop inside `DefWindowProc`. winit sends a `WindowEvent::Moved` for every step of the drag. `egui-winit` answers it with `repaint: true` ([`crates/egui-winit/src/lib.rs:582-594`](https://github.com/emilk/egui/blob/35925b9190e6c937c02943a6b6702de195c6b99a/crates/egui-winit/src/lib.rs#L582-L594), the arm \"Things that may require repaint\", `WindowEvent::Moved(_)` at line 588), and eframe turns that into `EventResult::RepaintNext` ([`wgpu_integration.rs:1081-1085`](https://github.com/emilk/egui/blob/35925b9190e6c937c02943a6b6702de195c6b99a/crate",
+      "expected": [
+        "crates/egui-winit/src/lib.rs"
+      ]
+    },
+    {
+      "slug": "googleworkspace/cli",
+      "language": "rust",
+      "repo": "https://github.com/googleworkspace/cli.git",
+      "license": "Apache-2.0",
+      "sha": "37ab483840d01d8ba5c43068e673d5d4f1032cc5",
+      "issue": 96,
+      "pullRequest": 106,
+      "task": "Not fetching projects. I've also authenticated with gcloud\n\n<img width=\"616\" height=\"120\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/2b554275-81ca-44b1-bf9a-6753796a677d\" />\n\nWhen I try to auth the gws cli, it times out trying to get the projects from GCP. \n\n\n\n",
+      "expected": [
+        "src/setup.rs"
+      ]
+    },
+    {
+      "slug": "iced-rs/iced",
+      "language": "rust",
+      "repo": "https://github.com/iced-rs/iced.git",
+      "license": "MIT",
+      "sha": "72a29a62f29d882b097029c236e0af0c2df26eb0",
+      "issue": 3483,
+      "pullRequest": 3491,
+      "task": "text editor panics on resize when caret is vertically outside visible bounds\n\n### Is your issue REALLY a bug?\n\n- [x] My issue is indeed a bug!\n- [x] I am not crazy! I will not fill out this form just to ask a question or request a feature. Pinky promise.\n\n### Is there an existing issue for this?\n\n- [x] I have searched the existing issues.\n\n### Is this issue related to iced?\n\n- [x] My hardware is compatible and my graphics drivers are up-to-date.\n\n### What happened?\n\nWhen text editor is resized, if the caret is outside the visible boundaries vertically, the program panics. Only caret case is affected; selection doesn't panic under same steps.\n\nReproduces with the `editor",
+      "expected": [
+        "core/src/renderer/null.rs",
+        "core/src/text/editor.rs",
+        "graphics/src/text/editor.rs"
+      ]
+    },
+    {
+      "slug": "linera-io/linera-protocol",
+      "language": "rust",
+      "repo": "https://github.com/linera-io/linera-protocol.git",
+      "license": "Apache-2.0",
+      "sha": "5f083e28157586c1f07052c696ad5dbe72886066",
+      "issue": 2710,
+      "pullRequest": 6820,
+      "task": "Bytecodes compressed into multiple frames can't be decompressed in the web wallet\n\n# Motivation\r\n\r\nThe web wallet uses the `ruzstd` crate to decompress bytecodes. However, the crate requires special handling of multi-frame data (https://github.com/KillingSpark/zstd-rs/issues/57). The solution recommended in the [documentation](https://docs.rs/ruzstd/latest/ruzstd/streaming_decoder/struct.StreamingDecoder.html#caveat) is to recreate the `FrameDecoder` after decompressing each frame. This is currently not done in our code.\r\n\r\n# Proposal\r\n\r\nChange the current incorrect code (below) to apply the suggestion from the documentation:\r\n\r\nhttps://github.com/linera-io/linera-protocol/b",
+      "expected": [
+        "linera-base/src/data_types.rs"
+      ]
+    },
+    {
+      "slug": "nautechsystems/nautilus_trader",
+      "language": "rust",
+      "repo": "https://github.com/nautechsystems/nautilus_trader.git",
+      "license": "LGPL-3.0",
+      "sha": "067cfa2022336651a674e0d28a08ab4dd6e64cc6",
+      "issue": 5698,
+      "pullRequest": 5727,
+      "task": "[Kraken] Spot start aborts when trade history holds a stop-loss-limit fill\n\n## Confirmation\n\n**Before opening a bug report, please confirm:**\n\n- [x] I've re-read the relevant sections of the documentation.\n- [x] I've searched existing issues and discussions to avoid duplicates.\n- [x] I've reviewed or skimmed the source code (or examples) to confirm the behavior is not by design.\n- [x] I've tested this issue using a recent pre-release or development wheel (`2.0.0rcN`,\n      `dev` develop, or `a` nightly) and can still reproduce it.\n\nMeasured on `2.0.0rc9.dev20261106` (`df64cfe7b6`) by replaying Kraken's own rows for a filled stop-loss-limit through a local endpoint. De",
+      "expected": [
+        "crates/adapters/kraken/src/http/spot/models.rs"
+      ]
+    },
+    {
+      "slug": "t8y2/dbx",
+      "language": "rust",
+      "repo": "https://github.com/t8y2/dbx.git",
+      "license": "Apache-2.0",
+      "sha": "f4d040dd3a4ca23d90e159ae4540e82d9ea9f9c0",
+      "issue": 15891,
+      "pullRequest": 15904,
+      "task": "[Bug] 开启 Clash 系统代理后，已配置的 Nacos 连接会走系统代理\n\n## 数据库类型和版本 / Database type and version\n\nNacos（桌面端已配置的连接；服务端具体版本未记录）\n\n## 问题描述 / Problem description\n\n在 macOS 上开启 Clash（Clash Party / mihomo）系统代理后，DBX 里已配置的 Nacos 连接都会走系统代理，而不是直连 Nacos。关闭系统代理后恢复正常。\n\n1. 复现步骤 / Steps:\n   - 在 DBX 中配置并保存 Nacos 连接（目标一般为内网地址，期望直连）\n   - 开启 Clash 系统代理（本机为 HTTP/SOCKS `127.0.0.1:7890`）\n   - 使用该 Nacos 连接（连接 / 刷新 / 浏览配置等）\n\n2. 期望结果 / Expected:\n   未在 DBX 中为该连接显式配置代理时，Nacos 应直连目标地址；即使系统开启了 Clash 系统代理，也不应把 Nacos 请求送到系统代理。同类数据库 HTTP 客户端此前已用 `ClientBuilder::no_proxy()` 强制直连。\n\n3. 实际结果 / Actual:\n   已配置的 Nacos 连接都走了系统代理。\n\n4. 日志 / Logs:\n   未附具体错误日志。视网络/代理规则不同，可能表现为超时、502 或无法访问内网 Nac",
+      "expected": [
+        "crates/dbx-core/src/admin/nacos/http.rs"
+      ]
+    },
+    {
+      "slug": "vercel/turborepo",
+      "language": "rust",
+      "repo": "https://github.com/vercel/turborepo.git",
+      "license": "MIT",
+      "sha": "b911d19d45f60c96cb33c756b6e238ad4d32bb73",
+      "issue": 15094,
+      "pullRequest": 15107,
+      "task": "turbo prune fails on a Yarn link: dependency (\"Unable to find any locator\")\n\n### Verify canary release\n\n- [x] I verified that the issue exists in the latest Turborepo canary release.\n\n### Link to code that reproduces this issue\n\nhttps://github.com/MissieKahsay/turbo-prune-yarn-link\n\n### Which canary version will you have in your reproduction?\n\n2.11.14-canary.2\n\n### Environment information\n\n```\nturbo 2.11.14-canary.2 (same on 2.11.13)\nYarn 4.9.2, nodeLinker: node-modules\nNode 22.23.5\nLinux arm64 (node:22-bookworm image)\n```\n\n### Expected behavior\n\n`turbo prune a` writes the pruned repo to `out/`.\n\n### Actual behavior\n\nIt stops and exits 1:\n\n```\nGenerating pruned monorep",
+      "expected": [
+        "crates/turborepo-lockfiles/src/berry/identifiers.rs",
+        "crates/turborepo-lockfiles/src/berry/mod.rs"
+      ]
+    },
+    {
+      "slug": "wezterm/wezterm",
+      "language": "rust",
+      "repo": "https://github.com/wezterm/wezterm.git",
+      "license": "NOASSERTION",
+      "sha": "1026152aa1e6ed6f98e6dc73eda2a98a5c0ef575",
+      "issue": 8401,
+      "pullRequest": 8416,
+      "task": "WezTerm GUI tests fail to locate bundled fonts with Cargo 1.100's new build directory layout\n\n## Build Environment (please complete the following information):\n\n - OS: Linux Wayland\n - Linux: Arch Linux\n\n## Dependencies\n\nDid you run the `get-deps` script to install required system dependencies?\n\nNo. WezTerm was built through the Arch Linux AUR package wezterm-git, which declares its build and runtime dependencies in the PKGBUILD.\n\nIf building from the git repo, did you update the submodules? \n\nYes. The AUR PKGBUILD runs:\n\n```\ngit submodule update --init --recursive --depth=1\n```\n\n## The build output\n\nThe AUR PKGBUILD uses:\n\n```\ncargo build --frozen --release --features distro-defaults\n",
+      "expected": [
+        "config/src/lib.rs"
+      ]
+    },
+    {
+      "slug": "sharkdp/hyperfine",
+      "language": "rust",
+      "repo": "https://github.com/sharkdp/hyperfine.git",
+      "license": "Apache-2.0",
+      "sha": "ef86c830b509fd734b9f13d2f30cbe3e8c834276",
+      "issue": 787,
+      "pullRequest": 982,
+      "task": "Do not use an intermediate shell by default\n\nI'm opening this ticket to discuss a potential change in Hyperfine's default behavior. For now, we always use an intermediate shell to run benchmarked programs. This allows users to make use of the full shell syntax. For example, you can run things like `hyperfine ~/programs/abc` or `hyperfine \"abc && def\"` that wouldn't be possible without a shell. The shell-spawn time is automatically subtracted by Hyperfine. But it still adds noise to the benchmark.\r\n\r\nThe potential new default would be `--shell=none` which can already be used today. \r\n\r\nThis would have several advantages:\r\n* There is no ad",
+      "expected": [
+        "src/cli.rs",
+        "src/options.rs"
+      ]
+    },
+    {
+      "slug": "niri-wm/niri",
+      "language": "rust",
+      "repo": "https://github.com/niri-wm/niri.git",
+      "license": "GPL-3.0",
+      "sha": "b888f40f8219ff2464bbb3e1514024b6955e34e2",
+      "issue": 4766,
+      "pullRequest": 4819,
+      "task": "Add scope=\"...\" to focus-window-previous mirroring recent-windows\n\n`focus-window-previous` uses the recent-windows code nowadays, so it makes sense for it to have a `scope=\"...\"` property matching the one in the recent-windows binds.\n\n### Discussed in https://github.com/niri-wm/niri/discussions/4765\n\n<div type='discussions-op-text'>\n\n<sup>Originally posted by **Astarospace** November  4, 2026</sup>\nMy workflow is a dedicated single key for previous window within current workspace and another dedicated single key for previous workspace.\n\nI can switch to the previous workspace with this line:\n``` kdl\n    F8 { focus-workspace-previous; }\n```\n\nI would really like",
+      "expected": [
+        "niri-config/src/binds.rs",
+        "niri-ipc/src/lib.rs",
+        "src/input/mod.rs"
+      ]
+    },
+    {
+      "slug": "BloopAI/vibe-kanban",
+      "language": "rust",
+      "repo": "https://github.com/BloopAI/vibe-kanban.git",
+      "license": "Apache-2.0",
+      "sha": "80b80c4228301530e819b34f6ece5020ebd7af9d",
+      "issue": 3509,
+      "pullRequest": 3519,
+      "task": "Claude Code executor uses a hardcoded old @anthropic-ai/claude-code version that current models reject\n\n## Summary\n\nThe Claude Code executor launches the agent through `npx -y @anthropic-ai/claude-code@<hardcoded version>`. That hardcoded version is old, so sessions fail against current Claude models with:\n\n```\nAPI Error: 400 ... \"Claude Code 2.1.12 does not support this model; version 2.1.280 or newer is required. Run 'claude update' ...\" (error_code: claude_code_version_too_old)\n```\n\nInstalling or upgrading vibe-kanban does not fix this, because the old version is baked into the binary.\n\n## Environment\n\n- vibe-kanban: 0.1.46 (`npx vibe-kanban@latest` / `pnpm dlx vibe-kanban@latest`)\n- Linux x6",
+      "expected": [
+        "crates/executors/src/executors/claude.rs"
+      ]
+    },
+    {
+      "slug": "GraphiteEditor/Graphite",
+      "language": "rust",
+      "repo": "https://github.com/GraphiteEditor/Graphite.git",
+      "license": "Apache-2.0",
+      "sha": "6eec6ae17ccbe00e13bd23b9a213a0b5132a3f36",
+      "issue": 4618,
+      "pullRequest": 4680,
+      "task": "Extending from point allows a handle to be colinear with 2 others\n\n## Reproduction\n\n- New document\n- Use pen tool\n- Draw path containing an anchor with colinear handles (not an end point and not broken)\n- Extend from the anchor with colinear handles by clicking (do not drag)\n- Finish the path\n- Use path tool\n- Drag the handle noting how the handle tries to be colinear with two different handles causing strange behaviour.\n\n## Video\n\nhttps://github.com/user-attachments/assets/274bf06a-38c2-4ff4-9378-73171a9f6f68\n\n## Resolution\n\nWhen extending from an existing point that is already connected to two segments, do not make it colinear with the existing path. If the",
+      "expected": [
+        "editor/src/messages/tool/tool_messages/pen_tool.rs"
+      ]
+    },
+    {
+      "slug": "tokio-rs/axum",
+      "language": "rust",
+      "repo": "https://github.com/tokio-rs/axum.git",
+      "license": "MIT",
+      "sha": "a000c300848c0be7ba0f63ebabd5dbe0f6643067",
+      "issue": 3921,
+      "pullRequest": 3928,
+      "task": "Drop tower-log from the default features\n\n- [x] I have looked for existing issues (including closed) about this\n\n## Feature Request\ntower-log was added in #218 because tower 0.4 enabled its log feature (which turns on tracing/log) by default. axum disabled tower's defaults and exposed log as its own feature, and made it default since that's what tower did.\n\n\n\n\n\n### Motivation\ntower 0.5 doesn't have any default features anymore, so log is opt-in there now. axum still enables it by default though, so every app using axum's defaults gets tracing/log turned on for every crate in its dependency graph, even though tower itself stopped doing",
+      "expected": [
+        "axum/src/lib.rs"
+      ]
+    },
+    {
+      "slug": "tree-sitter/tree-sitter",
+      "language": "rust",
+      "repo": "https://github.com/tree-sitter/tree-sitter.git",
+      "license": "MIT",
+      "sha": "6df94c19bb3de7f16457bfb2e36002f96d5c1483",
+      "issue": 6189,
+      "pullRequest": 6192,
+      "task": "`tree-sitter complete --shell zsh` panics after removal of `--json` flags\n\n### AI Policy\n\n- [x] I have read the AI Policy and this issue complies with it.\n\n### Problem\n\nSince 127254c1 (\"fix(cli)!: remove `--json` flags\"), generating zsh completions panics:\n\n```\n$ tree-sitter complete --shell zsh\n\nthread 'main' panicked at .../clap_builder-4.6.7/src/builder/command.rs:4052:21:\nCommand::get_arg_conflicts_with: The passed arg conflicts with an arg unknown to the cmd\n```\n\n### Steps to reproduce\n\n```sh                                 \ngit clone https://github.com/tree-sitter/tree-sitter.git\ncd tree-sitter/crates/cli                                \ncargo run --release -- c",
+      "expected": [
+        "crates/cli/src/main.rs"
+      ]
+    },
+    {
+      "slug": "ankane/chartkick",
+      "language": "ruby",
+      "repo": "https://github.com/ankane/chartkick.git",
+      "license": "MIT",
+      "sha": "a953fde8948a600fc8574e32f34863bc2153ce26",
+      "issue": 579,
+      "pullRequest": 580,
+      "task": "importmap and 6.1.4.1\n\nI am using Rails 6.1.4.1 for this app still and get an `AssetNotPrecompiled` error for each of the JS files in the gem. I have been able to get it working though by using a CDN import and doing the following:\r\n\r\n```js\r\nimport Chartkick from \"chartkick\";\r\nimport { Chart, registerables } from \"chart.js\"\r\n\r\nChart.register(...registerables);\r\nChartkick.use(Chart)\r\n```",
+      "expected": [
+        "lib/chartkick/engine.rb"
+      ]
+    },
+    {
+      "slug": "alexreisner/geocoder",
+      "language": "ruby",
+      "repo": "https://github.com/alexreisner/geocoder.git",
+      "license": "MIT",
+      "sha": "c10bd701215110ebe65da1c8b8b410b124208fd2",
+      "issue": 1585,
+      "pullRequest": 1715,
+      "task": "Setting cache_options expiration without prefix causes prefix to default to nil instead of \"geocoder:\"\n\n### Expected behavior\r\n\r\nWith:\r\n\r\n```ruby\r\nGeocoder.configure(\r\n  cache_options: {\r\n    expiration: 1.days },\r\n)\r\n```\r\n\r\n```ruby\r\nGeocoder.config[:cache_options][:prefix]\r\n```\r\n should be `geocoder:`\r\n\r\n### Actual behavior\r\n\r\n```ruby\r\nGeocoder.config[:cache_options][:prefix]\r\n```\r\nis `nil`\r\n\r\n\r\n\r\n### Steps to reproduce\r\nUse \r\n```ruby\r\nGeocoder.configure(\r\n  cache_options: {\r\n    expiration: 1.days },\r\n)\r\n```\r\nas your config. Then call `Geocoder.config[:cache_options][:prefix]`\r\n\r\n### Environment info\r\n\r\n* Geocoder version: 1.8.0\r\n* Rails version: 6.1.3.2\r\n* Database (if applicable): \r\n* Lookup",
+      "expected": [
+        "lib/geocoder/configuration.rb"
+      ]
+    },
+    {
+      "slug": "hanami/hanami",
+      "language": "ruby",
+      "repo": "https://github.com/hanami/hanami.git",
+      "license": "MIT",
+      "sha": "b5a58165f704c6e05bbbf9f95e86c6518d3f7c66",
+      "issue": 1668,
+      "pullRequest": 1669,
+      "task": "Member routes on a resource use a different id param\n\n## Describe the bug\n\nI don't know if this is a bug or intentional - if the latter, I'd find an explanation interesting.\n\nIf I define a resourceful route with, say, `resources :books`, then the Show action is routed on `/books/:id` and the Action receives `params[:id]`.\n\nIf I nest a member route inside that resource: `get \"/read\", to: \"books.read\"`, then that action is routed on `/books/:book_id` and the Action receives `params[:book_id]` instead.\n\n## To Reproduce\n\n```ruby\nmodule MyApp\n  class Routes < Hanami::Routes\n    resources :books do\n      get \"/read\", to: \"books.read\"\n    end\n  end\nend\n",
+      "expected": [
+        "lib/hanami/slice/router.rb"
+      ]
+    },
+    {
+      "slug": "guard/guard",
+      "language": "ruby",
+      "repo": "https://github.com/guard/guard.git",
+      "license": "MIT",
+      "sha": "b20b7910245aee5cd4ee79fe8dc7984568afdbc4",
+      "issue": 1003,
+      "pullRequest": 1005,
+      "task": "DEPRECATION WARNING: Lumberjack.unit_of_work will be removed in version 2.0\n\n```\nDEPRECATION WARNING: Lumberjack.unit_of_work will be removed in version 2.0. Use Lumberjack::Logger#tag(unit_of_work: id) instead. Called from ~/.gem/ruby/3.3.6/gems/guard-2.19.1/lib/guard/runner.rb:18:in `run'\n```\n\nSaw it after upgrading lumberjack to v1.4.2",
+      "expected": [
+        "lib/guard/runner.rb"
+      ]
+    },
+    {
+      "slug": "norman/friendly_id",
+      "language": "ruby",
+      "repo": "https://github.com/norman/friendly_id.git",
+      "license": "MIT",
+      "sha": "ecfe968d60cd43ed8dc75187e5011f6eda85bce1",
+      "issue": 1019,
+      "pullRequest": 1020,
+      "task": "History does not use parse_friendly_id\n\nIf `parse_friendly_id` is used, say to downcase, it's used by the regular finder methods, but not by history:\r\n\r\nhttps://github.com/norman/friendly_id/blob/master/lib/friendly_id/history.rb#L94\r\n\r\n```ruby\r\n# history.rb:94   \r\ndef first_by_friendly_id(id)\r\n  super || slug_table_record(id)\r\nend\r\n```\r\n\r\n`super` calls [the finder method](https://github.com/norman/friendly_id/blob/master/lib/friendly_id/finder_methods.rb#L78) which uses `parse_friendly_id`, but if that fails (not found, nil), `slug_table_record` is called with the unparsed ID which results in a query something like this, which will",
+      "expected": [
+        "lib/friendly_id/history.rb"
+      ]
+    },
+    {
+      "slug": "ddollar/foreman",
+      "language": "ruby",
+      "repo": "https://github.com/ddollar/foreman.git",
+      "license": "MIT",
+      "sha": "92b842c62672f7c8ace1d9a452cff30aec8a1514",
+      "issue": 673,
+      "pullRequest": 674,
+      "task": "Forwarding user signals\n\nHi,\r\n\r\nI'm using foreman to run several processes in a docker container. I want to send a SIGUSR1 to these processes to perform special tasks using `docker kill`. Since foreman gets the signal it has to forward it to the child processes.\r\n\r\nRegards",
+      "expected": [
+        "lib/foreman/engine.rb"
+      ]
+    },
+    {
+      "slug": "zammad/zammad",
+      "language": "ruby",
+      "repo": "https://github.com/zammad/zammad.git",
+      "license": "AGPL-3.0",
+      "sha": "9cc1c471a30a8cd68102b10e88eb03ccb864eb8d",
+      "issue": 1613,
+      "pullRequest": 1617,
+      "task": "Adding attribute to object with Boolean type and default value gives SQL error\n\n<!--\r\nHi there - thanks for filling an issue. Please ensure the following things before creating an issue - thank you! 🤓\r\n\r\n- Search existing issues and the CHANGELOG.md for your issue - there might be a solution already\r\n- Make sure to use the latest version of Zammad if possible\r\n- Add the `log/production.log` file from your system. Attention: Make sure no confidential data is in it!\r\n- Please write the issue in english\r\n- Don't remove the template - otherwise we will close the issue without further comments\r\n- Ask questions about Zammad configuration and usage at our mailinglist. See: http",
+      "expected": [
+        "app/controllers/object_manager_attributes_controller.rb"
+      ]
+    },
+    {
+      "slug": "vcr/vcr",
+      "language": "ruby",
+      "repo": "https://github.com/vcr/vcr.git",
+      "license": "NOASSERTION",
+      "sha": "75d32dc816ca33556b5e8c44e55d3d41867bbd6b",
+      "issue": 779,
+      "pullRequest": 1086,
+      "task": "`update_content_length_header` breaks with HEAD request\n\nI have a tool that executes a HEAD request to a remote service, and compares the Content-Length to a previously cached copy of the Content-Length. If the Content-Length increased, then a GET request is issued for the additional bytes.\r\n\r\nI wrote some specs to modify the local cached copy of the Content-Length to simulate certain scenarios (remote file size increased, remote file size same, remote file size decreased). As the remote file can be large, I manually edited the cassettes to reduce the body sizes. This means the Content-Length in the cassette isn't accurate.\r\n\r\nIn this case I set `up",
+      "expected": [
+        "lib/vcr.rb",
+        "lib/vcr/configuration.rb"
+      ]
+    },
+    {
+      "slug": "venmo/synx",
+      "language": "ruby",
+      "repo": "https://github.com/venmo/synx.git",
+      "license": "MIT",
+      "sha": "0acb45307680034b01039b27ff6277d4fe5845f6",
+      "issue": 49,
+      "pullRequest": 51,
+      "task": "/Pods should be a default exclusion\n\nGreat tool! I think it would be beneficial to have Pods in the exclusion list by default. Thoughts?\n",
+      "expected": [
+        "lib/synx/project.rb"
+      ]
+    },
+    {
+      "slug": "lostisland/faraday",
+      "language": "ruby",
+      "repo": "https://github.com/lostisland/faraday.git",
+      "license": "MIT",
+      "sha": "9606f0da386ae80ddd88a186d593ee7d3907a8a4",
+      "issue": 1614,
+      "pullRequest": 1749,
+      "task": "Faraday should not automatically set `content-length` request header\n\nCont'd from [issue 51 on socketry/async-http-faraday](https://github.com/socketry/async-http-faraday/issues/51)\n\nCurrently Faraday sets a `Content-Length: 0` request header in `Faraday::Env#clear_body`, but this should likely be left for the underlying adapter to deal with.\n\nThis currently presents a problem with the `Async::HTTP::Faraday` adapter, since it results in two instances of the `content-length` header (one in lowercase, one capitalized), which is rejected by some webservers.\n\nTo figure out whether it's safe for Faraday to stop doing this, I wrote this test that changes the header Fa",
+      "expected": [
+        "lib/faraday/options/env.rb"
+      ]
+    },
+    {
+      "slug": "jnunemaker/httparty",
+      "language": "ruby",
+      "repo": "https://github.com/jnunemaker/httparty.git",
+      "license": "MIT",
+      "sha": "591b9f68d1cd9a1f08e554370f40e1c169bc78cd",
+      "issue": 742,
+      "pullRequest": 900,
+      "task": "Issue with SOAP api starting from v0.18.0\n\nHello,\r\n\r\nI've noticed that starting from version v0.18.0 there is an extra '/' added at the end of the request url. Is this something on purpose? Maybe it works for the REST api, but we are using SOAP api on our project and it does not accept '/' at the end. \r\n\r\n**Example of request with version 0.20.0:**\r\n```<- \"POST /LDBSVWS/ldbsv12.asmx/ HTTP/1.1\\r\\nContent-Type: text/xml\\r\\nAccept-Encoding: gzip;q=1.0,deflate;q=0.6,identity;q=0.3\\r\\nAccept: */*\\r\\nUser-Agent: Ruby\\r\\nConnection: close\\r\\nHost: [base_uri]\\r\\nContent-Length: 534\\r\\n\\r\\n\"```\r\nResponse: `-> \"HTTP/1.1 500 Internal Server Error",
+      "expected": [
+        "lib/httparty/request.rb"
+      ]
+    },
+    {
+      "slug": "dependabot/dependabot-core",
+      "language": "ruby",
+      "repo": "https://github.com/dependabot/dependabot-core.git",
+      "license": "MIT",
+      "sha": "072b2fb9d89521aa49a7b45bf112ef8435d4eb4b",
+      "issue": 14172,
+      "pullRequest": 15298,
+      "task": "CodeArtifact authentication works, but token is not available to `cargo` `credential-provider`\n\n### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Package ecosystem\n\ncargo\n\n### Package manager version\n\n1.93.0\n\n### Language version\n\n1.93.0\n\n### Manifest location and content before the Dependabot update\n\n_No response_\n\n### dependabot.yml content\n```\nversion: 2\n\nregistries:\n  # See: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/guidance-for-the-configuration-of-private-registries-for-dependabot#cargo\n  codeartifact:\n    type: cargo-registry\n    registry: <myregistry>\n    url: https://<myregistr",
+      "expected": [
+        "cargo/lib/dependabot/cargo/file_updater/lockfile_updater.rb",
+        "cargo/lib/dependabot/cargo/helpers.rb",
+        "cargo/lib/dependabot/cargo/update_checker/version_resolver.rb"
+      ]
+    },
+    {
+      "slug": "activerecord-hackery/ransack",
+      "language": "ruby",
+      "repo": "https://github.com/activerecord-hackery/ransack.git",
+      "license": "MIT",
+      "sha": "36d66941a8fc7a846ffe158d794e639c18119840",
+      "issue": 1811,
+      "pullRequest": 1812,
+      "task": "Case-insensitive predicates lower _ci columns on MySQL, defeating the index\n\nOn MySQL and MariaDB, the case-insensitive predicates (`i_cont`, `i_start`, `i_end` and their `not_` / `_any` / `_all` forms) wrap the column in `LOWER()`:\n\n```sql\nWHERE LOWER(`spree_orders`.`number`) LIKE 'r123%'\n```\n\nThe default MySQL collations (`utf8mb4_0900_ai_ci`, `utf8mb4_general_ci`, …) already make `LIKE` case-insensitive. On those columns `LOWER()` doesn't change the results, but it does stop a prefix `LIKE` from using the column's index:\n\n```\nEXPLAIN SELECT * FROM t WHERE number LIKE 'r1%';\n-> Index range scan on t using number ... with index condition: (t.number like 'r1%')\n\nEXPLAI",
+      "expected": [
+        "lib/ransack/active_record/context.rb",
+        "lib/ransack/active_record/dialect.rb",
+        "lib/ransack/nodes/condition.rb"
+      ]
+    },
+    {
+      "slug": "ruby-concurrency/concurrent-ruby",
+      "language": "ruby",
+      "repo": "https://github.com/ruby-concurrency/concurrent-ruby.git",
+      "license": "NOASSERTION",
+      "sha": "e674fb2688206bb7cb66dee108e1d08184413afb",
+      "issue": 1099,
+      "pullRequest": 1119,
+      "task": "Deadlock race when calling ScheduledTask#reschedule\n\nI believe I've found a deadlock in ScheduledTask / TimerSet, which appears to be present in both old (1.2.3) and current (1.3.6) concurrent-ruby.\n\nIf one creates a ScheduledTask, and calls reschedule() on it from the main thread on it right as the TimerSet background thread wakes up to run the `#process_tasks` loop, a deadlock can occur.\n\nThread 1: `ScheduledTask#reschedule` is called explicitly:\n1. **locks ScheduledTask**.synchronize ([scheduled_task.rb:265](https://github.com/ruby-concurrency/concurrent-ruby/blob/30dc89e4c7b61833126d762a9d6cec8de937d35f/lib/concurrent-ruby/concurrent/schedul",
+      "expected": [
+        "lib/concurrent-ruby/concurrent/scheduled_task.rb"
+      ]
+    },
+    {
+      "slug": "rack/rack-attack",
+      "language": "ruby",
+      "repo": "https://github.com/rack/rack-attack.git",
+      "license": "MIT",
+      "sha": "8d5b210fcd5b864300e90f70ad12f7a25bd71c03",
+      "issue": 672,
+      "pullRequest": 673,
+      "task": "Issue with reset! method and MemoryStore Cache\n\nhttps://github.com/rack/rack-attack/blob/0d40ea6538c95fb3c6f70862356d2cb54c02b02e/lib/rack/attack/cache.rb#L56-L59\r\n\r\nThis code calls `delete_matched` and passes in a string. However, MemoryStore for Rails.cache requires it to be a Regex. \r\n\r\nWhen calling the `reset!` method with Rails.cache set to MemoryStore, you will be greeted with this error: \r\n\r\n\r\n```bash\r\n     Failure/Error: # Rack::Attack.reset!\r\n\r\n     NoMethodError:\r\n       undefined method `source' for \"rack::attack*\":String\r\n\r\n                   source = pattern.source\r\n```",
+      "expected": [
+        "lib/rack/attack/cache.rb",
+        "lib/rack/attack/store_proxy/redis_cache_store_proxy.rb",
+        "lib/rack/attack/store_proxy/redis_proxy.rb"
+      ]
+    },
+    {
+      "slug": "kanboard/kanboard",
+      "language": "php",
+      "repo": "https://github.com/kanboard/kanboard.git",
+      "license": "MIT",
+      "sha": "77222c2acfbef99a4de50dd9df1a0be0aebca274",
+      "issue": 5798,
+      "pullRequest": 5999,
+      "task": "[Feature]: createLdapUser does not pull group memberships\n\n### Bug Summary\n\nwhen using the API to create a new user from LDAP username it does not include the group memberships, permissions based on group membership not working\n\n### Description\n\nI use an app to push tasks to the kanboard. When the username is not known it creates the user from the LDAP via API before pushing the task.\nKanboard is configured with proxy LDAP user. creating the user does work. The user has not the rights given by the group membership.\nAfter setting the user in the kanboard to a specific role it works. Removing the user permission it works not, even if the same role is gi",
+      "expected": [
+        "app/Api/Procedure/UserProcedure.php"
+      ]
+    },
+    {
+      "slug": "bobthecow/psysh",
+      "language": "php",
+      "repo": "https://github.com/bobthecow/psysh.git",
+      "license": "MIT",
+      "sha": "9a18c5dfa368108e227b94e5063f54293b5587b7",
+      "issue": 943,
+      "pullRequest": 944,
+      "task": "Exception formatting seems to be broken\n\nThe new regex to remove the `.../psysh/src/...` caller path when we get an error seems to match to many characters.\n\n```php\n        $message = \\preg_replace(\n            [\n                \"#(?:[A-Za-z]:)?[\\\\\\\\/][^\\\\r\\\\n]*?[\\\\\\\\/]src[\\\\\\\\/]Execution(?:Loop)?Closure\\\\.php\\\\(\\\\d+\\\\) : eval\\\\(\\\\)'d code#\",\n                \"#\\\\bsrc[\\\\\\\\/]Execution(?:Loop)?Closure\\\\.php\\\\(\\\\d+\\\\) : eval\\\\(\\\\)'d code#\",\n            ],\n            \"eval()'d code\",\n            $message\n        );\n```\nThe `[^\\\\r\\\\n]` part of the first pattern end up matching whitespaces so the error messages matches up until the first `",
+      "expected": [
+        "src/Shell.php"
+      ]
+    },
+    {
+      "slug": "googleapis/google-api-php-client",
+      "language": "php",
+      "repo": "https://github.com/googleapis/google-api-php-client.git",
+      "license": "Apache-2.0",
+      "sha": "058b9fb6b7f2f92acfe050ce2b3168bf190af5e4",
+      "issue": 6502,
+      "pullRequest": 2663,
+      "task": "Google\\Task\\Composer::cleanup doesn't remove all of ignored services\n\n\n#### Environment details\n\n  - OS: Mac OS, Linux (alpine, ubuntu and centos)\n  - PHP version: 7.2 - 8.3\n  - Package name and version:  \"google/apiclient\": \"2.18.2\", \"google/apiclient-services\": \"0.396.0\"\n\n#### Steps to reproduce\n\n  1. Create composer.json like this\n```json\n{\n    \"require\": {\n        \"google/apiclient\": \"2.18.2\",\n        \"google/apiclient-services\": \"0.396.0\"\n    },\n    \"extra\": {\n        \"google/apiclient-services\": [\n            \"Gmail\"\n        ],\n    },\n    \"config\": {\n        \"process-timeout\": 600\n    },\n    \"scripts\": {\n        \"pre-autoload-dump\": \"Google\\\\Task\\\\Composer",
+      "expected": [
+        "src/Task/Composer.php"
+      ]
+    },
+    {
+      "slug": "doctrine/dbal",
+      "language": "php",
+      "repo": "https://github.com/doctrine/dbal.git",
+      "license": "MIT",
+      "sha": "733584dee0675bb8f436205eb48f05c17308f839",
+      "issue": 3281,
+      "pullRequest": 7645,
+      "task": "listTables crashes when retrieving information on SQLite database with tables starting with sqlite_\n\n### Bug Report\r\n\r\n|    Q        |   A\r\n|------------ | ------\r\n| BC Break    | yes/no\r\n| Version     | doctrine/dbal 2.8\r\n\r\n#### Summary\r\n\r\nError :\r\n_Unknown database type  requested, Doctrine\\DBAL\\Platforms\\SqlitePlatform may not support it. at line 479 of AbstractPlatform.php_\r\n\r\n#### Current behaviour\r\n\r\nI have a SQLite database where I ran the command ANALYZE. This command generates an internal table  sqlite_stat1 (see also point 2.6.3 on https://www.sqlite.org/fileformat.html)\r\nWhen this table exists, the method listTables() crashes.\r\nStacktrace :\r\n$sm->listTables()\r\n              - listT",
+      "expected": [
+        "src/Platforms/SQLite/SQLiteMetadataProvider.php",
+        "src/Schema/SQLiteSchemaManager.php"
+      ]
+    },
+    {
+      "slug": "DenverCoder1/readme-typing-svg",
+      "language": "php",
+      "repo": "https://github.com/DenverCoder1/readme-typing-svg.git",
+      "license": "MIT",
+      "sha": "bd56571414f83b5b83a358fd30080d30444e9729",
+      "issue": 434,
+      "pullRequest": 447,
+      "task": "Missing icon on Toggle Theme button\n\n**Describe the bug**\nMissing icon on Toggle Theme button.\n\n**To Reproduce**\nSteps to reproduce the behavior:\n\n1. Go to demo page at https://readme-typing-svg.demolab.com/demo/\n2. Look at button on top-right.\n\n**Desktop (please complete the following information):**\n\n- OS: Linux Mint.\n- Browser: Chrome 141.0.7390.54, Brave 1.84.141 - Chromium: 142.0.7444.176.",
+      "expected": [
+        "src/demo/index.php"
+      ]
+    },
+    {
+      "slug": "pterodactyl/panel",
+      "language": "php",
+      "repo": "https://github.com/pterodactyl/panel.git",
+      "license": "NOASSERTION",
+      "sha": "1f342ed991566744bc27940b8adbdd5127f87b92",
+      "issue": 5631,
+      "pullRequest": 5644,
+      "task": "Bug: missing activity log entry for user creation (user:user.create)\n\n### Current Behavior\n\nWhen a new user is created in the Panel, no activity log entry is generated for the creation action itself.\n\nDuring a security incident investigation, we discovered that an attacker had created an administrator account (`admin@admin`).\nHowever, there was no corresponding activity entry such as `user:user.create`.\n\nThis made forensic analysis and attack timeline reconstruction significantly more difficult.\n\nSince administrator account creation is a security sensitive action, the absence of an audit/activity log entry appears to be a bug.\n\n### Expected Behavior\n\nCreating a ",
+      "expected": [
+        "app/Services/Users/UserCreationService.php",
+        "resources/lang/en/activity.php"
+      ]
+    },
+    {
+      "slug": "linuxserver/Heimdall",
+      "language": "php",
+      "repo": "https://github.com/linuxserver/Heimdall.git",
+      "license": "MIT",
+      "sha": "9ad5864a80d7025db1e6eab8eb2981c165b0ddff",
+      "issue": 1606,
+      "pullRequest": 1607,
+      "task": "php artisan register:app fails: \"There are no commands defined in the \"register\" namespace\"\n\n\nRegistering a private app as described in the Heimdall-Apps wiki no longer works. The command exists in `app/Console/Commands/RegisterApp.php`, but artisan does not know it.\n\n### Steps to reproduce\n\n1. Put a private app folder, e.g. `MyApp`, into `SupportedApps`.\n2. Run:\n   ```\n   docker exec -it heimdall php /app/www/artisan register:app MyApp\n   ```\n\n### Expected behaviour\n\n`Application Added - MyApp - <appid>`\n\n### Actual behaviour\n\n```\nERROR  There are no commands defined in the \"register\" namespace.\n```\n\n`php artisan list` does not show `register:app` either.\n\n### Cause\n\nSince the move t",
+      "expected": [
+        "app/Providers/AppServiceProvider.php"
+      ]
+    },
+    {
+      "slug": "dingo/api",
+      "language": "php",
+      "repo": "https://github.com/dingo/api.git",
+      "license": "BSD-3-Clause",
+      "sha": "e081cf618c1297c5cd0f45581ab5ea3663976cba",
+      "issue": 1736,
+      "pullRequest": 1777,
+      "task": "Header values must be RFC 7230 compatible strings\n\nIn a Laravel Controller, I am returning `$this->response->noContent()`, which returns a Dingo Response.\r\nThen, I'm running a validator on the response and I'm getting the following error:\r\n\r\n> Header values must be RFC 7230 compatible strings\r\n\r\nI see what is causing it is:\r\n```\r\n$defaultContentType = $this->headers->get('Content-Type');\r\n$this->headers->set('Content-Type', $formatter->getContentType());\r\n```\r\nin the `Dingo\\Api\\Http\\Response::morph()` method\r\nhttps://github.com/dingo/api/blob/42c5b78d010fbd97dc73aa01b259f05b1f033ce6/src/Http/Response.php#L145\r\n\r\nI think there should be a valid",
+      "expected": [
+        "src/Http/Response.php"
+      ]
+    },
+    {
+      "slug": "RSS-Bridge/rss-bridge",
+      "language": "php",
+      "repo": "https://github.com/RSS-Bridge/rss-bridge.git",
+      "license": "Unlicense",
+      "sha": "67b7a3d840daeb80258960d1004d5d6d1c882091",
+      "issue": 5200,
+      "pullRequest": 5203,
+      "task": "[Patreon] Requests fail with 308 Permanent Redirect error; `cw/` prefix required\n\n**Describe the bug**\nRecently, Patreon has started returning [308 Permanent Redirect](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/308) HTTP status codes, which causes the [`getContents`](https://github.com/RSS-Bridge/rss-bridge/blob/f14c39e0ed3cd001914622ca8c629dc9c8a9e32f/lib/contents.php#L137-L168) status code handler to throw an exception.\n\nFor all creators that I tested with, Patreon was always redirecting the request to `/cw/{$Creator}`. As a temporary workaround, using `cw/{$Creator}` as the input does cause results to return.\n\n**To Reproduce**\nSteps to reproduce t",
+      "expected": [
+        "bridges/PatreonBridge.php"
+      ]
+    },
+    {
+      "slug": "phpDocumentor/ReflectionDocBlock",
+      "language": "php",
+      "repo": "https://github.com/phpDocumentor/ReflectionDocBlock.git",
+      "license": "MIT",
+      "sha": "f3558a4c23426d12bffeaab463f8a8d8b681193c",
+      "issue": 393,
+      "pullRequest": 394,
+      "task": "Multiline @param description duplicating last line\n\nTest class/method/param:\r\n```php\r\nclass Foo {\r\n\r\n\t/**\r\n\t * @param int $baz Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas varius, tellus in cursus\r\n\t *     dictum, justo odio sagittis velit, id iaculis mi dui id nisi.\r\n\t */\r\n\tpublic function bar(int $baz): void {\r\n\r\n\t}\r\n}\r\n```\r\n\r\nResult of `getDescription()` on `@param` tag:\r\n```\r\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas varius, tellus in cursus\r\ndictum, justo odio sagittis velit, id iaculis mi dui id nisi.\r\ndictum, justo odio sagittis velit, id iaculis mi dui id nisi.\r\n```\r\n\r\nI've prepared a [reposi",
+      "expected": [
+        "src/DocBlock/Tags/Factory/AbstractPHPStanFactory.php"
+      ]
+    },
+    {
+      "slug": "PrestaShop/PrestaShop",
+      "language": "php",
+      "repo": "https://github.com/PrestaShop/PrestaShop.git",
+      "license": "NOASSERTION",
+      "sha": "6297dba61fc43de28f15e3057d3d18eb5ccd68fd",
+      "issue": 43545,
+      "pullRequest": 43546,
+      "task": "Configuration adapter does not respect explicit ShopConstraint when reading Multistore values\n\n### Prerequisites\n\n- [x] I understand and accept the project's [code of conduct](https://github.com/PrestaShop/PrestaShop/blob/develop/CODE_OF_CONDUCT.md).\n- [x] I have already [searched in existing issues](https://github.com/PrestaShop/PrestaShop/issues?q=is%3Aissue%20type%3ABug) and found no previous report of this bug.\n\n### Describe the bug and add attachments\n\nThe `src/Adapter/Configuration.php` adapter does not always respect the explicitly provided `ShopConstraint` when reading configuration values in Multistore mode.\n\nWhen requesting a global or shop group configuration value, the adapt",
+      "expected": [
+        "src/Adapter/Configuration.php",
+        "src/Adapter/Product/Combination/QueryHandler/GetCombinationForEditingHandler.php"
+      ]
+    },
+    {
+      "slug": "api-platform/api-platform",
+      "language": "php",
+      "repo": "https://github.com/api-platform/api-platform.git",
+      "license": "MIT",
+      "sha": "8e876e850b1ae5e4279dee247526fe7163dc7ba0",
+      "issue": 3022,
+      "pullRequest": 3026,
+      "task": "New projects don't work (unhealthy container restarting in a loop) because of Mercure version\n\n**API Platform version(s) affected**: v10.0.4\n\n**Description**  \nWhen creating a new project using the installer, the mercure version is not compatible with the default configuration generated by the installer. The php container is not healthy, it restarts in a loop.\n\n**How to reproduce**  \nCreate a new project using the installer.\n\n**Possible Solution**  \nI made it work with 3 fixes:\n1. adding `protocol_version_compatibility 8` in the Caddyfile:\n```\n\tmercure {\n\t\tprotocol_version_compatibility 8\n\t\t\n\t\t# Publisher JWT key\n\t\tpublisher_jwt {env.MERCURE_PUBLISHER_JWT_KEY} {env.MERCURE_PUBLISHER_JWT",
+      "expected": [
+        "src/Scaffold/SymfonyScaffold.php"
+      ]
+    },
+    {
+      "slug": "solidtime-io/solidtime",
+      "language": "php",
+      "repo": "https://github.com/solidtime-io/solidtime.git",
+      "license": "AGPL-3.0",
+      "sha": "bb5a7fb9f93fc76dacceaa8c1dbc02437279b998",
+      "issue": 1299,
+      "pullRequest": 1300,
+      "task": "Solidtime Docker Version \"server does not support SSL, but SSL was required\"\n\n### Description\n\nHi everyone,\n\nMy self-hosted doker Solidtime instance suddenly stopped working (after a reboot).\nAll the containers are up except the Soldtime APP container which always exit with an error code 1.\nThe problem is with the database connection (server does not support SSL, but SSL was required).\nI didn't change anything...\n\nDo you have a clue ?\n\nThanks\n\n### Steps To Reproduce\n\n1.\n2.\n3.\n...\n\n\n### Self-hosted or Cloud?\n\nSelf-Hosted\n\n### Version of solidtime: (for self-hosted)\n\nlatest\n\n### solidtime self-hosting guide: (for self-hosted)\n\n_No response_",
+      "expected": [
+        "config/database.php"
+      ]
+    },
+    {
+      "slug": "phpDocumentor/TypeResolver",
+      "language": "php",
+      "repo": "https://github.com/phpDocumentor/TypeResolver.git",
+      "license": "MIT",
+      "sha": "e2ac35944b0a76472a6d2245e8f8f8b23948c39d",
+      "issue": 256,
+      "pullRequest": 259,
+      "task": "Improve the conversion of `Callable` to a string\n\nCurrently, it always displays just `callable`. I plan to improve this.\n\nhttps://github.com/phpDocumentor/TypeResolver/blob/baf8970623869b5ffa822f37479d7a012d62cf7b/src/Types/Callable_.php#L53-L56",
+      "expected": [
+        "src/Types/CallableParameter.php",
+        "src/Types/Callable_.php"
+      ]
+    },
+    {
+      "slug": "ellite/Wallos",
+      "language": "php",
+      "repo": "https://github.com/ellite/Wallos.git",
+      "license": "GPL-3.0",
+      "sha": "c98f30305632cf040785cdddff47617e212e4ca6",
+      "issue": 867,
+      "pullRequest": 1280,
+      "task": "Notifications not translated into the system language\n\nWhen I receive notifications in email and on Telegram, the texts are not translated into my language, in this case Spanish.\nExample:\n \"octavi, the following subscriptions are up for renewal:\nQobuz for €14.99 (In 2 days)\"\n\nThanks for Wallos",
+      "expected": [
+        "endpoints/cronjobs/sendnotifications.php",
+        "includes/i18n/de.php",
+        "includes/i18n/en.php"
+      ]
+    },
+    {
+      "slug": "mRemoteNG/mRemoteNG",
+      "language": "dotnet",
+      "repo": "https://github.com/mRemoteNG/mRemoteNG.git",
+      "license": "GPL-2.0",
+      "sha": "35a042fd1f23bf940b7b0aa17111558679d48ff1",
+      "issue": 3644,
+      "pullRequest": 3646,
+      "task": "[Bug] Connection tabs do not size depending on the connection name length\n\nConnection tabs are always of the same fixed size, making it impossible to distinguish connections with names longer than five characters:\n\n<img width=\"682\" height=\"147\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/6faac10c-27a4-4520-878d-a9206df50497\" />\n\nTabs should resize according to the length of the connection name, so the name is fully shown.\n\nA maximum size may be defined to prevent rogue names from wrecking the tabs bar, but five characters is way too short (currently tabs are always 182 pixels wide).",
+      "expected": [
+        "mRemoteNG/UI/Tabs/DockPaneStripNG.cs"
+      ]
+    },
+    {
+      "slug": "dotnet/orleans",
+      "language": "dotnet",
+      "repo": "https://github.com/dotnet/orleans.git",
+      "license": "MIT",
+      "sha": "8a6b08112c06e2905a24dbefad3d7874d39f75e0",
+      "issue": 11623,
+      "pullRequest": 11622,
+      "task": "fix(ci): pin coverage test jobs to an Ubuntu image with libxml2.so.2\n\n## Problem\n\nThe `ubuntu-latest` runner has migrated to Ubuntu 26.04, whose image no longer supplies `libxml2.so.2`. The shared `setup-coverage` action requires this library for `dotnet-coverage` 18.11.2, so Linux test partitions fail before test discovery.\n\nObserved while validating #11622. The failure is independent of its Azure membership changes.\n\n## Evidence\n\n- CI run: https://github.com/dotnet/orleans/actions/runs/40930603175\n- Example BVT job: https://github.com/dotnet/orleans/actions/runs/40930603175/job/123647693446\n- Runner image: `ubuntu-26.04`, version `20261025.179.1`.\n- Error: `Th",
+      "expected": [
+        "src/Azure/Orleans.Clustering.AzureStorage/OrleansSiloInstanceManager.cs"
+      ]
+    },
+    {
+      "slug": "MudBlazor/MudBlazor",
+      "language": "dotnet",
+      "repo": "https://github.com/MudBlazor/MudBlazor.git",
+      "license": "MIT",
+      "sha": "e8bd7898ca81a51e8b65551367be18e98672e6b7",
+      "issue": 9831,
+      "pullRequest": 14301,
+      "task": "Allow dynamic toggling of groupings in MudDataGrid\n\n### Feature request type\n\nEnhance component\n\n### Component name\n\nMudDataGrid\n\n### Is your feature request related to a problem?\n\nI am currently trying to dynamically toggle the expansion of a grouping through code but the only available functionality is to ExpandAllGroups or CollapseAllGroups. \r\nThe goal is to be able to set the whole group row as clickable to toggle the expansion instead of just being able to use the button.\n\n### Describe the solution you'd like\n\nI would simply like a way to access the ToggleGroupExpansion method to manually set the expansion.\n\n### Have you seen this feature ",
+      "expected": [
+        "src/MudBlazor/Components/DataGrid/MudDataGrid.razor.cs"
+      ]
+    },
+    {
+      "slug": "studyzy/imewlconverter",
+      "language": "dotnet",
+      "repo": "https://github.com/studyzy/imewlconverter.git",
+      "license": "GPL-3.0",
+      "sha": "3303126b1dd8913cb80ae93644aa3606dc7d094b",
+      "issue": 237,
+      "pullRequest": 241,
+      "task": "v3.0搜狗输入法词库.bin文件转换任意格式均失败（默认设置）\n\n![image](https://user-images.githubusercontent.com/120267611/224233735-14dc83d8-e7c5-42ed-a850-4dba5c03f82a.png)\r\n",
+      "expected": [
+        "src/ImeWlConverterCore/IME/SougouPinyinBinFromPython.cs"
+      ]
+    },
+    {
+      "slug": "TechnitiumSoftware/DnsServer",
+      "language": "dotnet",
+      "repo": "https://github.com/TechnitiumSoftware/DnsServer.git",
+      "license": "GPL-3.0",
+      "sha": "e473b15bc8d4cb7cb258263bc7228cd5aa0ed886",
+      "issue": 2030,
+      "pullRequest": 2060,
+      "task": "Memory Leak\n\nmemory goes up to max after upgrade to new version,\n\n<img width=\"1920\" height=\"1042\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/f57c26b8-81d1-4bdb-9ca6-5889d4fd5a75\" />",
+      "expected": [
+        "DnsServerCore/Dns/StatsManager.cs"
+      ]
+    },
+    {
+      "slug": "runcat-dev/RunCat365",
+      "language": "dotnet",
+      "repo": "https://github.com/runcat-dev/RunCat365.git",
+      "license": "Apache-2.0",
+      "sha": "dc5fac2c93c8b8defff638cef5a0d58910756c94",
+      "issue": 236,
+      "pullRequest": 268,
+      "task": "[Bug]: .net error\n\n### App version\n\n3.1.0\n\n### Describe the bug\n\nThis error coming continuously. \n\n### How to reproduce\n\n1.\n2.\n3.\n...\n\n\n### Expected behavior\n\n.\n\n### Screenshots\n\n<img width=\"442\" height=\"341\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e60dceb2-87b5-4266-9431-90c804fb391e\" />\n\n### Check List\n\n- [x] Uninstalled App.\n- [x] Re-launched your computer.\n- [x] Checked that no similar issues already exist.",
+      "expected": [
+        "RunCat365/ContextMenuManager.cs"
+      ]
+    },
+    {
+      "slug": "0x7c13/Notepads",
+      "language": "dotnet",
+      "repo": "https://github.com/0x7c13/Notepads.git",
+      "license": "MIT",
+      "sha": "8ea2c902c1b1a35deb913503559c40e18708c9e5",
+      "issue": 773,
+      "pullRequest": 872,
+      "task": "[Bug] Tabs position in RTL locales \n\nThank you for the awesome notepad.\r\n\r\n**Describe the bug**\r\nTabs are mispositioned in RTL locales \r\n\r\n**To Reproduce**\r\nChange language to the newly added \"العربية (اليمن) [#772] , then restart Notepads\r\n\r\n**Expected behavior**\r\nClose & Maximize & Minimize buttons should be appear on the left and the tabs on the right ideally\r\n\r\n**Screenshots**\r\n![image](https://user-images.githubusercontent.com/7901330/107109358-797b7480-6848-11eb-93a8-a893f087bf6b.png)\r\n\r\nTabs should be beside the Close & Maximize & Minimize box or ideally on the right.\r\n\r\nalso the controls and texts align should be RTL too\r",
+      "expected": [
+        "src/Notepads/App.xaml.cs",
+        "src/Notepads/Views/MainPage/NotepadsMainPage.xaml.cs"
+      ]
+    },
+    {
+      "slug": "cefsharp/CefSharp",
+      "language": "dotnet",
+      "repo": "https://github.com/cefsharp/CefSharp.git",
+      "license": "NOASSERTION",
+      "sha": "26995e7318cf458f090f49bb2cbb8134c0f94c46",
+      "issue": 5002,
+      "pullRequest": 5003,
+      "task": "Crash when browser gets disposed during loading state change\n\n### Is there an existing issue for this?\r\n\r\n- [X] I have searched both open/closed issues, no issue already exists.\r\n\r\n### CefSharp Version\r\n\r\n131.2.70\r\n\r\n### Operating System\r\n\r\nWindows Server 2019\r\n\r\n### Architecture\r\n\r\nx64\r\n\r\n### .Net Version\r\n\r\nnet8.0\r\n\r\n### Implementation\r\n\r\nOffScreen\r\n\r\n### Reproduction Steps\r\n\r\nI currently only have this log from the app domain unhandled exception handler:\r\n```\r\nSystem.ObjectDisposedException: Cannot access a disposed object.\r\nObject name: 'This instance of CefSharp.IBrowserHost been disposed!'.\r\n   at CefSharp.Internals.CefBrowserHostWrapper.GetVisible",
+      "expected": [
+        "CefSharp/Internals/Partial/ChromiumWebBrowser.Partial.cs"
+      ]
+    },
+    {
+      "slug": "LuckyPennySoftware/AutoMapper",
+      "language": "dotnet",
+      "repo": "https://github.com/LuckyPennySoftware/AutoMapper.git",
+      "license": "NOASSERTION",
+      "sha": "6e8697bc44f02fb54ef6a556a7d134e63485299e",
+      "issue": 4660,
+      "pullRequest": 4663,
+      "task": "Strip all whitespace from the license key\n\nSub-issue of LuckyPennySoftware/AutoMapper#4659.\n\n## Problem\n\nA valid license key that contains whitespace fails with a misleading signature error:\n\n```\nMicrosoft.IdentityModel.Tokens.SecurityTokenInvalidSignatureException: IDX10511: Signature validation failed. Keys tried: 'Microsoft.IdentityModel.Tokens.RsaSecurityKey, KeyId: 'LuckyPennySoftwareLicenseKey/bbb13acb59904d89b4cb1c85f088ccf9' ...\n```\n\nThis happens often in practice:\n- Resellers deliver keys inside PDFs, and PDF renderers insert newlines. Both confirmed newline cases in support came from PDF delivery.\n- Email clients wrap the key",
+      "expected": [
+        "src/AutoMapper/Licensing/LicenseAccessor.cs"
+      ]
+    },
+    {
+      "slug": "HangfireIO/Hangfire",
+      "language": "dotnet",
+      "repo": "https://github.com/HangfireIO/Hangfire.git",
+      "license": "NOASSERTION",
+      "sha": "52ccefc8be1a98c0397c2767f67f149c99ac0b50",
+      "issue": 2563,
+      "pullRequest": 2564,
+      "task": "When specific number of filters is used, custom AutomaticRetryAttribute is ignored\n\nWe use several custom job filters (15+). Under certain conditions, our custom `AutomaticRetryAttribute` (with `Attempts` = 0, global) is ignored and the default `AutomaticRetryAttribute` (with `Attempts` = 10) is used.\n\nThe root cause appears to be unstable sorting in the [JobFilterProviderCollection.GetFilters](https://github.com/HangfireIO/Hangfire/blob/52ccefc8be1a98c0397c2767f67f149c99ac0b50/src/Hangfire.Core/Common/JobFilterProviderCollection.cs#L57) method. Both `AutomaticRetryAttribute` instances have the same `Order` and `JobFilterScope`, but it is not deterministic which instance is u",
+      "expected": [
+        "src/Hangfire.Core/Common/JobFilterProviderCollection.cs"
+      ]
+    },
+    {
+      "slug": "unoplatform/uno",
+      "language": "dotnet",
+      "repo": "https://github.com/unoplatform/uno.git",
+      "license": "Apache-2.0",
+      "sha": "df4a38a15640180189e720d32f0726c48c91d145",
+      "issue": 26760,
+      "pullRequest": 26761,
+      "task": "Given_TextBlock RTL alignment test fails on WASM before the Arabic fallback font loads\n\n### Current behavior 🐛\n\n`Given_TextBlock.When_FlowDirection_Then_TextAlignment_Is_Relative_To_It` fails on the \"WebAssembly Threads Skia Threads Runtime Tests 8\" shard, on master (builds 249448 and 249561) and on PRs (for example #26703, where all three attempts of the shard failed):\n\n```\nAssert.IsTrue failed. 'condition' expression: 'right >= 0'. No red ink: missing font or blank render. LeftToRight default 'مرحبا': ink [2147483647, -1] in 300x33 (300x33)\n```\n\nIn the browser, the Arabic fallback font is downloaded the first time it's needed (`FontFallback.MatchCharacterAsync`), and Arabic te",
+      "expected": [
+        "src/Uno.UI.RuntimeTests/Microsoft/UI/Xaml/Controls/Given_TextBlock.cs"
+      ]
+    },
+    {
+      "slug": "Humanizr/Humanizer",
+      "language": "dotnet",
+      "repo": "https://github.com/Humanizr/Humanizer.git",
+      "license": "NOASSERTION",
+      "sha": "ffc2b77c0f30d2fb176875841424379319d0ae9b",
+      "issue": 1962,
+      "pullRequest": 1968,
+      "task": "Various non-standard and incorrect plurals are currently in use\n\nI noticed that the rules for `Pluralize` currently result in many words being pluralised as something that is either wrong or highly non-standard. The list of words I'm proposing changing is:\n\noctopus, hippopotamus, premium, stadium, podium, ultimatum, condominium, euphonium, harmonium, criterium, spandex, himself, herself, itself, myself, oneself, all the \"-ium\" elements (e.g. aluminium, caesium).\n\nThe main one I first noticed was \"octopus\", which is currently pluralised as \"octopi\". That's...not *wrong*, per se, but it is the third-best option, and only an acceptable option at all because en",
+      "expected": [
+        "src/Humanizer/Inflections/Vocabularies.cs"
+      ]
+    },
+    {
+      "slug": "AutoDarkMode/Windows-Auto-Night-Mode",
+      "language": "dotnet",
+      "repo": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode.git",
+      "license": "GPL-3.0",
+      "sha": "34cc223d941a3a98d4c947fad3d33605dc74e2af",
+      "issue": 1105,
+      "pullRequest": 1259,
+      "task": "[UI] [Conditions] Process TokenizingTextBox doesn't filter processes while typing\n\nThe current implementation of TokenizingTextBox feels buggy and is not user friendly. \n \n- The list should appear already after the user just clicks on the field, not after he starts typing. If possible.\n- The list should filter while typing, just like shown in the example of Microsoft for the AutoSuggestbox. If i type \"adob\" the list should only show processes with the string \"adob\" in the title.\n\n<img width=\"1214\" height=\"1075\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d065f97e-33ea-4050-9ba5-2e5689a671de\" />",
+      "expected": [
+        "AutoDarkModeApp/Views/ConditionsPage.xaml.cs"
+      ]
+    },
+    {
+      "slug": "MahApps/MahApps.Metro",
+      "language": "dotnet",
+      "repo": "https://github.com/MahApps/MahApps.Metro.git",
+      "license": "MIT",
+      "sha": "2fa7605668d49ecb9ba37c78f92f875b781c1de2",
+      "issue": 4698,
+      "pullRequest": 4702,
+      "task": "[AutoSuggestBox] Opening full list on focus or when query deleted\n\n## Describe the feature\nI would like to request an option to open the results list when first focused and also when query is deleted. Basically show the user available options and only start filtering when an input is put in.\n<!-- \nDescribe your feature request.\nA clear and concise description of what you want to happen.\n-->\n",
+      "expected": [
+        "src/MahApps.Metro.Samples/MahApps.Metro.Gallery/Pages/AutoSuggestBoxPage.xaml.cs",
+        "src/MahApps.Metro/Controls/AutoSuggestBox/AutoSuggestBox.cs"
+      ]
+    },
+    {
+      "slug": "restsharp/RestSharp",
+      "language": "dotnet",
+      "repo": "https://github.com/restsharp/RestSharp.git",
+      "license": "Apache-2.0",
+      "sha": "64ee12995b8d7409a5863da7b71cddfa526ffb7a",
+      "issue": 2413,
+      "pullRequest": 2414,
+      "task": "Expose HTTP response trailers on RestResponse\n\n## Problem\n\n.NET exposes HTTP response trailer fields through HttpResponseMessage.TrailingHeaders, but RestSharp currently maps only the regular response headers and content headers to RestResponse. The internal HttpResponseMessage is disposed after execution, so callers using the standard ExecuteAsync path cannot access trailer fields.\n\nTrailer fields are useful for message integrity checks, signatures, delivery metrics, and post-processing status information. RFC 9110 also recommends storing them separately from the initial header section.\n\n## Proposed change\n\n- Add a TrailingHeaders collect",
+      "expected": [
+        "src/RestSharp/Response/RestResponse.cs",
+        "src/RestSharp/Response/RestResponseBase.cs"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "slug": "Gathin23/cleanyourtv",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "meta-llama/llama",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "K-Dense-AI/scientific-agent-skills",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "pathwaycom/serviette",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "deepfakes/faceswap",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "Zie619/n8n-workflows",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "ageitgey/face_recognition",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "soimort/you-get",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "odoo/odoo",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "bmad-code-org/BMAD-METHOD",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "Yuan1z0825/nature-skills",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "xai-org/grok-1",
+      "language": "python",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "antlr/antlr4",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "dianping/cat",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "LMAX-Exchange/disruptor",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "itwanger/toBeBetterJavaer",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "neo4j/neo4j",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "heibaiying/BigData-Notes",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "Grasscutters/Grasscutter",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "nostra13/Android-Universal-Image-Loader",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "shuzheng/zheng",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "apache/doris",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "android-hacker/VirtualXposed",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "apache/hadoop",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "theonedev/onedev",
+      "language": "java",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "netbirdio/netbird",
+      "language": "go",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "XIU2/CloudflareSpeedTest",
+      "language": "go",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "trufflesecurity/trufflehog",
+      "language": "go",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "authelia/authelia",
+      "language": "go",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "influxdata/influxdb",
+      "language": "rust",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "chroma-core/chroma",
+      "language": "rust",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "cloudflare/pingora",
+      "language": "rust",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "xai-org/grok-build",
+      "language": "rust",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "felixonmars/dnsmasq-china-list",
+      "language": "ruby",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "redmine/redmine",
+      "language": "ruby",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "github/markup",
+      "language": "ruby",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "hartator/wayback-machine-downloader",
+      "language": "ruby",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "symfony/console",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "crmeb/CRMEB",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "reactphp/reactphp",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "phpDocumentor/ReflectionCommon",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "fuzzdb-project/fuzzdb",
+      "language": "php",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "JiaFeiMiao-K-Cat/DiscImageStudio",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "dotnet/eShop",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "MathewSachin/Captura",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "egametang/ET",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    },
+    {
+      "slug": "Tianyu199509/DeskBox",
+      "language": "dotnet",
+      "reason": "no eligible fixing pull request among the 100 most recently updated merged PRs"
+    }
+  ]
+}

@@ -226,7 +226,8 @@ describe("sensitive-data evidence in verify", () => {
     const result = verifyPlan(plan("src/auth/session.ts"), repo, { sensitiveData: true });
     expect(result.sensitiveData?.introducedCheck).toBe("compared-with-diff");
     const flows = result.sensitiveData!.flows;
-    expect(flows.find((flow) => flow.source.path === "src/auth/session.ts")).toMatchObject({ relation: "same-file", introducedByDiff: true, source: { category: "token" }, sink: { category: "logging", line: 3 } });
+    // The literal "sk_live_SUPERSECRET..." also reads as credential vocabulary; check the token flow.
+    expect(flows.find((flow) => flow.source.path === "src/auth/session.ts" && flow.source.category === "token")).toMatchObject({ relation: "same-file", introducedByDiff: true, source: { category: "token" }, sink: { category: "logging", line: 3 } });
     expect(flows.find((flow) => flow.source.path === "src/payments/charge.ts")).not.toHaveProperty("introducedByDiff");
     const finding = result.findings.find((entry) => entry.code === "sensitive-data-flow-introduced");
     expect(finding).toMatchObject({ severity: "info", paths: ["src/auth/session.ts"] });
@@ -239,7 +240,8 @@ describe("sensitive-data evidence in verify", () => {
 
   it("marks a flow introduced by a new import as new", () => {
     const logger = file("src/auth/logger.ts", "export function write(message: string) { console.log(message); }\n");
-    const session = file("src/auth/session.ts", "import { write } from \"./logger\";\nconst password = readPassword();\nwrite(\"ok\");\n");
+    // The secret goes through the logging wrapper: write(password), not write("ok").
+    const session = file("src/auth/session.ts", "import { write } from \"./logger\";\nconst password = readPassword();\nwrite(password);\n");
     const diff = [
       "diff --git a/src/auth/session.ts b/src/auth/session.ts",
       "--- a/src/auth/session.ts",
