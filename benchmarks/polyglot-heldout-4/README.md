@@ -16,6 +16,9 @@ which re-judges the two features whose 0.9.16 misses were traced to bugs and fix
    from GitHub metadata only. FixMap is not run. `dataset.json` is committed.
 4. Feature bench 4 runs once on Linux (`eval/feature-bench-4`).
 
+Frozen 2026-11-29: 104 cases, 15 per language except Java (14; the Java candidate list ran out one
+short, recorded and not filled by loosening the rules).
+
 ## Candidate and case rules
 
 Identical to `polyglot-heldout-3` (see its README): repository search per language by stars,
