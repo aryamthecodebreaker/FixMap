@@ -6,6 +6,26 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.18 - 2026-11-30
+
+### Evidence
+
+- **Architecture drift (`fixmap history --from <ref> --to <ref>`) leaves preview.** Feature bench 6 (`benchmarks/feature-bench-6/`) checks the import edges a commit added and removed against import graphs built by `go list`, grimp and dependency-cruiser on real commits. On the second fresh set, 180 commits from 66 repositories no earlier FixMap test used, run once: precision 0.968, recall 0.998, 97.8% of commits exact, every language above its 0.85 floor (bars: 0.95, 0.95, 90%). Go and JavaScript were exact throughout; Python 0.949 precision, TypeScript 0.980.
+- The first held-out set missed (precision 0.685, TypeScript 0.532). Most of its extra edges were imports through an `@/` alias in a nested tsconfig the bench never gave dependency-cruiser, so FixMap was right there; the bench was corrected and a new set decided. Both sets and every development run are published.
+- Known limit: imports written inside functions deep in a file over 64 kB are not read.
+
+### Fixed
+
+Found by feature bench 6, which checks FixMap's import graph against go list, grimp and dependency-cruiser on real commits:
+
+- JavaScript and TypeScript imports of dotted module names resolve: `./app.module`, `./user.service`, `./vite.config` and vanilla-extract's `./theme.css` (for `theme.css.ts`). A dot in the last segment was read as a file extension, so Angular, NestJS and similar codebases lost internal edges.
+- `./draw-window.jsx` resolves to `draw-window.tsx`, as TypeScript does, and a declaration-only module (`api.d.ts`) resolves as a last resort.
+- Commented-out JavaScript and TypeScript imports (`//` and `/* */`) no longer create edges; strings, template literals and regex literals are skipped correctly.
+- Python `from pkg import submodule` links the submodule only, not also `pkg/__init__.py`, unless an imported name is defined by the package itself. The extra edge inflated coupling and could invent cycles.
+- Imports of files over 64 kB are read from the head of the file. They were read from search windows that start mid-file, sometimes inside a docstring, so example code such as `from fastapi import FastAPI` became an import.
+- tsconfig.json and jsconfig.json are read as JSON with comments and trailing commas, as TypeScript does. A commented config lost every path alias, so `@/` and `#/` imports had no edges.
+- When several copies of a Python package match an absolute import (`skills/docx/scripts/office` and `skills/xlsx/scripts/office`), only the copy nearest the importing file is linked, as Python loads it.
+
 ## 0.9.17 - 2026-11-29
 
 ### Evidence

@@ -132,7 +132,7 @@ inputs:
     default: "true"
   architecture-drift:
     description: >-
-      Preview. Plan mode only. On pull requests with both base and head refs fetched, compares
+      Plan mode only. On pull requests with both base and head refs fetched, compares
       the import architecture at the two exact commits from Git objects without a checkout, with
       the same Core engine as fixmap history, and adds a bounded "Architecture drift" section
       (added and removed edges, new cycles, policy violations, and decision disagreements).

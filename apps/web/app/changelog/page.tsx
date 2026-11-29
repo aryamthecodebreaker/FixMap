@@ -36,9 +36,32 @@ type Release = {
 
 const releases: Release[] = [
   {
+    version: "0.9.18",
+    date: "November 30, 2026",
+    label: "Latest release",
+    summary: "Architecture drift passed a fresh test and leaves preview. Building that test found seven bugs in how FixMap reads imports, all fixed.",
+    groups: [
+      {
+        label: "Evidence",
+        items: [
+          "Architecture drift was checked against go list, grimp and dependency-cruiser on 180 fresh commits from 66 repositories: 96.8% precision, 99.8% recall, 97.8% of commits exact.",
+          "The first fresh set missed, mostly because the reference tool could not see a path alias FixMap resolved correctly. The test was corrected and a new set decided. Both are published."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "Dotted JavaScript and TypeScript module names resolve (./app.module, ./vite.config, ./theme.css for theme.css.ts), as do .jsx specifiers of .tsx files.",
+          "Path aliases in tsconfig files with comments are read, and commented-out imports no longer count.",
+          "Python links from pkg import submodule to the submodule alone, and picks the copy of a package beside the importing file.",
+          "Example code inside docstrings of very large files is no longer read as imports."
+        ]
+      }
+    ]
+  },
+  {
     version: "0.9.17",
     date: "November 29, 2026",
-    label: "Latest release",
     summary: "Three features passed fresh tests and leave preview: plain-English Verify, plans at an older commit, and API contract checks. Reviewer suggestions and sensitive-data flows missed and stay in preview, published as measured.",
     groups: [
       {

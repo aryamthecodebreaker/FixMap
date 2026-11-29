@@ -34,3 +34,21 @@ All five met: architecture drift leaves preview. Otherwise it keeps the preview 
 
 Push `eval/architecture-2` once. The workflow runs
 `node scripts/evaluate-architecture.mjs --set architecture-2 --split all`.
+
+## Result (2026-11-29, run once on Linux, recorded as measured)
+
+`results-all.json`: 180 cases, 179 scored, 1 unavailable (a file missing from the esbuild checkout).
+**All five bars met; architecture drift leaves preview.**
+
+| | Scored | Drift edges (reference) | Precision | Recall | Exact cases |
+| --- | --- | --- | --- | --- | --- |
+| All | 179 | 554 | 0.968 | 0.998 | 175 (97.8%) |
+| Go | 44 | 23 | 1.000 | 1.000 | 44 |
+| Python | 45 | 261 | 0.949 | 0.996 | 43 |
+| TypeScript | 45 | 194 | 0.980 | 1.000 | 43 |
+| JavaScript | 45 | 76 | 1.000 | 1.000 | 45 |
+
+The four inexact cases, reported plainly: keras-team/keras (14 extra edges), bilibili/GPT-SoVITS (one
+missed edge), linshenkx/prompt-optimizer and styled-components/styled-components (two extra edges
+each). Known limit: imports written inside functions deep in a file over 64 kB are not read, since
+imports now come from the head sample only.

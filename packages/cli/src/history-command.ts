@@ -5,7 +5,7 @@ import { compareArchitectureRefs, type ArchitectureRefComparison } from "@aryam/
 
 export const HISTORY_USAGE = `Usage: fixmap history --from <git-ref> --to <git-ref> [--repo <dir>] [--coupling-delta <n>] [--no-policy] [--no-cache] [--format markdown|json] [--output <file>]
 
-Preview: Compares exact committed architecture snapshots through Git objects without checking out either ref or changing the worktree.
+Compares exact committed architecture snapshots through Git objects without checking out either ref or changing the worktree.
 Reports added/removed import edges, new/resolved cycles, .fixmap/policy.json boundary violations, coupling growth, and
 decision disagreements: edges at --to that break a fixmap-deny-imports rule stated by an accepted decision record.
 Snapshots are cached per exact commit outside the repository (FIXMAP_CACHE_DIR); --no-cache rebuilds them.
