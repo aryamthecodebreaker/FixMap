@@ -273,6 +273,39 @@ function resolveLanguageImport(
   return target ? [target] : [];
 }
 
+/**
+ * Top-level names of the Python standard library (sys.stdlib_module_names of CPython 3.12, plus
+ * annotationlib and compression from later versions). `import socket` names the standard module,
+ * so it must not fall back to some repository folder that happens to be called socket.
+ */
+const PYTHON_STDLIB = new Set([
+  "abc", "aifc", "annotationlib", "antigravity", "argparse", "array", "ast", "asyncio", "atexit",
+  "audioop", "base64", "bdb", "binascii", "bisect", "builtins", "bz2", "cProfile", "calendar",
+  "cgi", "cgitb", "chunk", "cmath", "cmd", "code", "codecs", "codeop", "collections", "colorsys",
+  "compileall", "compression", "concurrent", "configparser", "contextlib", "contextvars", "copy",
+  "copyreg", "crypt", "csv", "ctypes", "curses", "dataclasses", "datetime", "dbm", "decimal",
+  "difflib", "dis", "doctest", "email", "encodings", "ensurepip", "enum", "errno", "faulthandler",
+  "fcntl", "filecmp", "fileinput", "fnmatch", "fractions", "ftplib", "functools", "gc",
+  "genericpath", "getopt", "getpass", "gettext", "glob", "graphlib", "grp", "gzip", "hashlib",
+  "heapq", "hmac", "html", "http", "idlelib", "imaplib", "imghdr", "importlib", "inspect", "io",
+  "ipaddress", "itertools", "json", "keyword", "lib2to3", "linecache", "locale", "logging", "lzma",
+  "mailbox", "mailcap", "marshal", "math", "mimetypes", "mmap", "modulefinder", "msilib", "msvcrt",
+  "multiprocessing", "netrc", "nis", "nntplib", "nt", "ntpath", "nturl2path", "numbers", "opcode",
+  "operator", "optparse", "os", "ossaudiodev", "pathlib", "pdb", "pickle", "pickletools", "pipes",
+  "pkgutil", "platform", "plistlib", "poplib", "posix", "posixpath", "pprint", "profile", "pstats",
+  "pty", "pwd", "py_compile", "pyclbr", "pydoc", "pydoc_data", "pyexpat", "queue", "quopri",
+  "random", "re", "readline", "reprlib", "resource", "rlcompleter", "runpy", "sched", "secrets",
+  "select", "selectors", "shelve", "shlex", "shutil", "signal", "site", "smtplib", "sndhdr",
+  "socket", "socketserver", "spwd", "sqlite3", "sre_compile", "sre_constants", "sre_parse", "ssl",
+  "stat", "statistics", "string", "stringprep", "struct", "subprocess", "sunau", "symtable", "sys",
+  "sysconfig", "syslog", "tabnanny", "tarfile", "telnetlib", "tempfile", "termios", "textwrap",
+  "this", "threading", "time", "timeit", "tkinter", "token", "tokenize", "tomllib", "trace",
+  "traceback", "tracemalloc", "tty", "turtle", "turtledemo", "types", "typing", "unicodedata",
+  "unittest", "urllib", "uu", "uuid", "venv", "warnings", "wave", "weakref", "webbrowser",
+  "winreg", "winsound", "wsgiref", "xdrlib", "xml", "xmlrpc", "zipapp", "zipfile", "zipimport",
+  "zlib", "zoneinfo"
+]);
+
 function resolvePythonImport(fromPath: string, imported: LanguageImport, resolverIndex: ResolverIndex): string[] {
   const relativeMatch = /^(\.+)(.*)$/.exec(imported.specifier);
   let roots: string[];
@@ -291,18 +324,21 @@ function resolvePythonImport(fromPath: string, imported: LanguageImport, resolve
   // `from pkg import a, b` depends on the submodules pkg/a and pkg/b when they exist. It depends on
   // pkg/__init__.py only when some name is not a submodule (a star import, or a name the package
   // itself defines), which is how import-graph tools such as grimp record it.
+  // A standard-library module resolves only to a file at that exact path (a repository that
+  // shadows it on purpose); the suffix search would match any folder with the same name.
+  const allowSuffix = !relativeMatch && !PYTHON_STDLIB.has(imported.specifier.split(".")[0] ?? "");
   const targets = new Set<string>();
   let needsPackage = imported.importedNames.length === 0;
   for (const name of imported.importedNames) {
     const memberTargets = name === "*"
       ? []
-      : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, !relativeMatch, fromPath));
+      : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, allowSuffix, fromPath));
     if (memberTargets.length === 0) needsPackage = true;
     for (const candidate of memberTargets) targets.add(candidate);
   }
   if (needsPackage) {
     for (const root of roots) {
-      for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch, fromPath)) targets.add(candidate);
+      for (const candidate of pythonCandidates(root, resolverIndex, allowSuffix, fromPath)) targets.add(candidate);
     }
   }
   return [...targets].sort((a, b) => a.localeCompare(b));

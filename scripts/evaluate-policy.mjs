@@ -110,6 +110,9 @@ for (const entry of cases) {
     }
     record.status = "scored";
   } catch (error) {
+    // A case that failed in either mode is unavailable as a whole.
+    delete record.drop;
+    delete record.keep;
     record.status = "unavailable";
     record.reason = String(error.message).split("\n")[0].slice(0, 300);
   } finally {

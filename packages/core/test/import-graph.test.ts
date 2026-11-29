@@ -8,6 +8,20 @@ function codeFile(path: string, textSample: string): RepoFile {
 }
 
 describe("buildImportGraph", () => {
+  it("does not resolve a standard-library import to a repository folder of the same name", () => {
+    const graph = buildImportGraph([
+      codeFile("packages/net_addr/net_addr/ip4_address.py", "import socket\nimport logging\nimport email.message\nfrom net_addr import helpers\n"),
+      codeFile("packages/net_addr/net_addr/__init__.py", ""),
+      codeFile("packages/net_addr/net_addr/helpers.py", "x = 1\n"),
+      codeFile("packages/pytcp/pytcp/socket/__init__.py", ""),
+      codeFile("packages/pytcp/pytcp/runtime/email/message.py", ""),
+      codeFile("logging/__init__.py", "")
+    ]);
+    // logging/__init__.py sits at the repository root, so an exact match still counts.
+    expect([...(graph.imports.get("packages/net_addr/net_addr/ip4_address.py") ?? [])].sort())
+      .toEqual(["logging/__init__.py", "packages/net_addr/net_addr/helpers.py"]);
+  });
+
   it("resolves a Python absolute import to the package copy beside the importer", () => {
     const graph = buildImportGraph([
       codeFile("skills/docx/scripts/comment.py", "from office.helpers import rezip\n"),
