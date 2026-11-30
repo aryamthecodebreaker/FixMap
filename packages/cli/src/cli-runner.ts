@@ -1,3 +1,4 @@
+import { standaloneVersion } from "./standalone.js";
 import { readFileSync } from "node:fs";
 import { loadVerifyWorkspace } from "./workspace-command.js";
 import { realpath, stat, writeFile } from "node:fs/promises";
@@ -1516,6 +1517,7 @@ function quoteCliValue(value: string): string {
 }
 
 function readVersion(): string {
+  if (standaloneVersion) return standaloneVersion;
   const path = join(dirname(fileURLToPath(import.meta.url)), "..", "package.json");
   try {
     const packageJson = JSON.parse(readFileSync(path, "utf8")) as { version?: unknown };

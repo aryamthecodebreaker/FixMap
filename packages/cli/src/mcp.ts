@@ -1,3 +1,4 @@
+import { standaloneVersion } from "./standalone.js";
 import { readFileSync } from "node:fs";
 import { loadVerifyWorkspace } from "./workspace-command.js";
 import { ANNOTATION_TOOL, runAnnotationTool } from "./annotation-tool.js";
@@ -1834,6 +1835,7 @@ function toError(candidate: unknown): Error {
 }
 
 function readVersion(): string {
+  if (standaloneVersion) return standaloneVersion;
   const packageJson = JSON.parse(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "package.json"), "utf8")
   ) as { version: string };
