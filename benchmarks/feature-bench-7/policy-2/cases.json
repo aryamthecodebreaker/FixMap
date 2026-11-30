@@ -1,0 +1,1092 @@
+{
+  "benchmark": "feature-bench-7/policy-2",
+  "frozenAt": "2026-11-30T06:56:38.056Z",
+  "rules": "scripts/build-policy-cases.mjs header",
+  "excludedRepositoryCount": 485,
+  "counts": {
+    "development": 27,
+    "heldOut": 93
+  },
+  "cases": [
+    {
+      "repo": "commandoperator/cmdop-djangocfg",
+      "stars": 23,
+      "commit": "03a160e85b227948c6de2e4edf913742dd585188",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 138,
+      "split": "held-out"
+    },
+    {
+      "repo": "MarcusJellinghaus/mcp-tools-py",
+      "stars": 21,
+      "commit": "624c7d5a4800300f1bceb3cddf730e7533a62624",
+      "config": ".importlinter",
+      "contracts": 4,
+      "ignoreImports": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "wemake-services/imgproxykit",
+      "stars": 21,
+      "commit": "f2ab539b0fbd42f5d3861cd234206dcac84b8895",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "sensorkit/sensorkit",
+      "stars": 20,
+      "commit": "20e79071cf27d141c580f3e7e80cdb8320f8e65b",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "lubaskin/crudik",
+      "stars": 19,
+      "commit": "2e857b75a0fa21c9aefac1923a87085412d56a44",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "development"
+    },
+    {
+      "repo": "protoLabsAI/protoAgent",
+      "stars": 19,
+      "commit": "f2dcec37f7b2c3c12950ad772566ba600945fd55",
+      "config": "pyproject.toml",
+      "contracts": 5,
+      "ignoreImports": 9,
+      "split": "development"
+    },
+    {
+      "repo": "mcp-hangar/mcp-hangar",
+      "stars": 18,
+      "commit": "b2ce0d6c5a04bbf6e2d8aa6dfd0f25826d7389cb",
+      "config": ".importlinter",
+      "contracts": 2,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "MJ-CJM/tianshu",
+      "stars": 18,
+      "commit": "88462b2a6e46ae750e07697877613b9820bb5103",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "nemori-ai/langchain-dynamic-workflow",
+      "stars": 18,
+      "commit": "709971274e6895fc94234d94447d08dc2dce2477",
+      "config": "pyproject.toml",
+      "contracts": 4,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "NikolasMarkou/fsm_llm",
+      "stars": 18,
+      "commit": "c6016ea9921c378ec0420b3c0521842258b1bda9",
+      "config": ".importlinter",
+      "contracts": 34,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "PolicyEngine/policyengine-api",
+      "stars": 18,
+      "commit": "5ed914e5b71888c9587c2dd6fdfac242be4cc6d0",
+      "config": "pyproject.toml",
+      "contracts": 5,
+      "ignoreImports": 39,
+      "split": "held-out"
+    },
+    {
+      "repo": "elberi-io/dbimport",
+      "stars": 17,
+      "commit": "3e3218c4df9dd6bf40b2d7f128e3fbf90fabda96",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 1,
+      "split": "development"
+    },
+    {
+      "repo": "Kaoruha/GinkGO",
+      "stars": 17,
+      "commit": "743a124d8d27fbe77fc051751081ecd67dd08806",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "thnhdatle/footnote",
+      "stars": 16,
+      "commit": "f0524ddd3d59e6084ffe85793b0f47bae85980ef",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "development"
+    },
+    {
+      "repo": "BenchBox-dev/benchbox",
+      "stars": 15,
+      "commit": "f83e883f20495f5aa12b93517fe95525f96dadc8",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 46,
+      "split": "held-out"
+    },
+    {
+      "repo": "magnus919/SlopSearX",
+      "stars": 15,
+      "commit": "f320345c99de68d6da2b7439b00f0276f1ff089b",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "avishek-sen-gupta/red-dragon",
+      "stars": 14,
+      "commit": "b5a465da41ccd83cc4312d6abedd1e48ce6bc0d7",
+      "config": ".importlinter",
+      "contracts": 15,
+      "ignoreImports": 13,
+      "split": "development"
+    },
+    {
+      "repo": "kaitumisuuringute-keskus/brmspy",
+      "stars": 14,
+      "commit": "bf192b670ce8068cbc90cc5c5bbcd5a739fd20a2",
+      "config": ".importlinter",
+      "contracts": 9,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "PolusAI/sophios",
+      "stars": 14,
+      "commit": "bf14e30edb1e3519575e9645e4fbc85ecb4ef609",
+      "config": "pyproject.toml",
+      "contracts": 8,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "AImageLab-zip/Yggdrasil",
+      "stars": 13,
+      "commit": "543d790f2b42007dd18b21241e5a6955a1f699a4",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 152,
+      "split": "held-out"
+    },
+    {
+      "repo": "retospect/precis-mcp",
+      "stars": 13,
+      "commit": "18dbaf5de90ffaa2d5370af60b9ea6fc8d72e01d",
+      "config": "pyproject.toml",
+      "contracts": 11,
+      "ignoreImports": 40,
+      "split": "held-out"
+    },
+    {
+      "repo": "richie-rk/rag-app-azure",
+      "stars": 13,
+      "commit": "e7b4d3284f7581fda948e9fe7bb5c0e2d6a5b42e",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "unsigned123/unigym",
+      "stars": 13,
+      "commit": "9bba7f649cf9b6bb3e08f346fb28630bb4f8e374",
+      "config": "pyproject.toml",
+      "contracts": 22,
+      "ignoreImports": 18,
+      "split": "development"
+    },
+    {
+      "repo": "bearlike/Simple-Secrets-Manager",
+      "stars": 12,
+      "commit": "2717199de39b8b6f249591f2b51ff4e49eebfc6a",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "cortega26/rutificador",
+      "stars": 12,
+      "commit": "aca2ecedaa580c6a422a870b41dd4a5f67542a6c",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 2,
+      "split": "development"
+    },
+    {
+      "repo": "fubinf/sedrila",
+      "stars": 12,
+      "commit": "0d01f3aec8bc11f80035df79f926d6799acb5b6d",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 10,
+      "split": "held-out"
+    },
+    {
+      "repo": "ogunc/opensees-studio",
+      "stars": 12,
+      "commit": "38d8103cc26f3492650ecf6506fdec507aed7b1c",
+      "config": "pyproject.toml",
+      "contracts": 4,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "GEECS-BELLA/GEECS-Plugins",
+      "stars": 11,
+      "commit": "15b2f70bc372e6e485b2f5338536ddfc01245e2a",
+      "config": ".importlinter",
+      "contracts": 26,
+      "ignoreImports": 5,
+      "split": "development"
+    },
+    {
+      "repo": "issue-orchestrator/issue-orchestrator",
+      "stars": 11,
+      "commit": "d4a79824ccd806089cf3f70ec632d39b8ee255ea",
+      "config": "pyproject.toml",
+      "contracts": 10,
+      "ignoreImports": 7,
+      "split": "held-out"
+    },
+    {
+      "repo": "OmniNode-ai/omnibase_core",
+      "stars": 11,
+      "commit": "e10fb5af21792f7921d7bdc9cb004d8730003d07",
+      "config": ".importlinter",
+      "contracts": 7,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "synaptent/aragora",
+      "stars": 11,
+      "commit": "7bf2c9bab6f254cf978fa345e2f65730a413a65f",
+      "config": ".importlinter",
+      "contracts": 1,
+      "ignoreImports": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "Alberto-Codes/docvet",
+      "stars": 10,
+      "commit": "7a80e19f69732a28659117b253dba5b19bc89690",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "ang-ee/angee-django",
+      "stars": 10,
+      "commit": "55736c56d6b7b473b69779796ebee0bf9363312c",
+      "config": "pyproject.toml",
+      "contracts": 14,
+      "ignoreImports": 12,
+      "split": "held-out"
+    },
+    {
+      "repo": "jamiemills/perplexity-cli",
+      "stars": 10,
+      "commit": "e0fed2f81c4a7fef0842b0a111db29bd519068f6",
+      "config": ".importlinter",
+      "contracts": 13,
+      "ignoreImports": 63,
+      "split": "held-out"
+    },
+    {
+      "repo": "shimo4228/contemplative-agent",
+      "stars": 10,
+      "commit": "4895be441bd8149c4bfb1125c27428c88185dbb2",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "boozallen/agent-evals",
+      "stars": 9,
+      "commit": "327a49e105a2c71c13fe9210886afb8b8d85190c",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 7,
+      "split": "held-out"
+    },
+    {
+      "repo": "convictional/convictional",
+      "stars": 9,
+      "commit": "91bdcd3b8ed019541a468d42621b29dc703a38d6",
+      "config": ".importlinter",
+      "contracts": 12,
+      "ignoreImports": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "meaningfy-ws/rdf-fingerprinter",
+      "stars": 9,
+      "commit": "96f920c2e8ef82cea00747a90940b4c6a9b24424",
+      "config": ".importlinter",
+      "contracts": 10,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "NextGenContributions/django2pydantic",
+      "stars": 9,
+      "commit": "0af72f9f3f07c7fba0c74f56aca29e08419d74e9",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "fastly/fastly-log-analytics",
+      "stars": 8,
+      "commit": "f6667ceb4664096ed5e4c04872bac7a915bbbece",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "GiulioDER/RE-call",
+      "stars": 8,
+      "commit": "f88d824781c430e0bf668daa0f16907af10eed3b",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 10,
+      "split": "held-out"
+    },
+    {
+      "repo": "jaehyeon-kim/desflow",
+      "stars": 8,
+      "commit": "c3e00c53e6aab054664dd99769d4c8ed417ad195",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 10,
+      "split": "held-out"
+    },
+    {
+      "repo": "koval01/telegram-me",
+      "stars": 8,
+      "commit": "71f2b7261ff56d173a4435180ac9173dd0879532",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "mrkbac/robotic-tools",
+      "stars": 8,
+      "commit": "3c722d3c70e8f38505e49230677f311b23d7f196",
+      "config": "pyproject.toml",
+      "contracts": 13,
+      "ignoreImports": 62,
+      "split": "held-out"
+    },
+    {
+      "repo": "Om-Khode/TENKA",
+      "stars": 8,
+      "commit": "83907337cbb3017bff83097c6ea4b7083352ca51",
+      "config": "pyproject.toml",
+      "contracts": 9,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "vasilistotskas/grooveshop-django-api",
+      "stars": 8,
+      "commit": "e1312bc44b63cecc82402923190fa0c84f112aba",
+      "config": "pyproject.toml",
+      "contracts": 17,
+      "ignoreImports": 17,
+      "split": "held-out"
+    },
+    {
+      "repo": "1292917512/AnelfAgent",
+      "stars": 7,
+      "commit": "2e7652b53abf2666ceacdf53b35a5c225e1423fc",
+      "config": "pyproject.toml",
+      "contracts": 9,
+      "ignoreImports": 6,
+      "split": "development"
+    },
+    {
+      "repo": "arcanaland/tarot-canvas",
+      "stars": 7,
+      "commit": "3fc69d236511f7b0974b208c446998b9b73a03e4",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "CXH0920/mjs_agent_project",
+      "stars": 7,
+      "commit": "a2eee24aeafeb023aa0ccdd2c56ffdfc61ca4b98",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "dClimate/tessera-embeddings",
+      "stars": 7,
+      "commit": "3cb3732cd0ac70de5ea04f95d2c65d7dbfb232bb",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 4,
+      "split": "development"
+    },
+    {
+      "repo": "mordredagent/hermes-mordred",
+      "stars": 7,
+      "commit": "800b34c77d16821c60142769a1d5bcc7fd7de890",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 43,
+      "split": "held-out"
+    },
+    {
+      "repo": "punt-labs/quarry",
+      "stars": 7,
+      "commit": "3c8718747d50de2ff604447df1c9daffe7b14365",
+      "config": ".importlinter",
+      "contracts": 2,
+      "ignoreImports": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "Adm-TT/Astral-Toolkit",
+      "stars": 6,
+      "commit": "f0b3f87841b3175ae82744076623ebdff056d2df",
+      "config": "pyproject.toml",
+      "contracts": 8,
+      "ignoreImports": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "bajutsu-e2e/bajutsu",
+      "stars": 6,
+      "commit": "b78ed49b85d163a3b3f5cc8fde50b27223f2805d",
+      "config": "pyproject.toml",
+      "contracts": 4,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "chris0chris/league-manager",
+      "stars": 6,
+      "commit": "2cdf68435d8a7065bc4d4cfeb13391451fa04b37",
+      "config": ".importlinter",
+      "contracts": 1,
+      "ignoreImports": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "Enforcer/bottega-ddd-modulith",
+      "stars": 6,
+      "commit": "06945434c533a52097b8430fe08c8027574a1e72",
+      "config": ".importlinter",
+      "contracts": 2,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "gabfssilva/skyward",
+      "stars": 6,
+      "commit": "85ca629e48535d8543e3a6c8cdbe7a7ed0e261d2",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "glonorce/Blender_mcp",
+      "stars": 6,
+      "commit": "21e8048ec2e28f974e2d06d937bfd7d18182a52b",
+      "config": ".importlinter",
+      "contracts": 1,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "JosephAhn23/QuerySense-Cloud",
+      "stars": 6,
+      "commit": "a7acee1fff4b3821eeb6d6c467d77d93c3385009",
+      "config": "pyproject.toml",
+      "contracts": 5,
+      "ignoreImports": 5,
+      "split": "held-out"
+    },
+    {
+      "repo": "NeuroLang/NeuroLang",
+      "stars": 6,
+      "commit": "f212ec64bb4af514d4232fbb9c463ecce272c69f",
+      "config": ".importlinter",
+      "contracts": 5,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "neuron7x/Kuramoto-synchronization-model",
+      "stars": 6,
+      "commit": "2d96756164e14f9ea24abe9c5ba3a3ff27cc1780",
+      "config": ".importlinter",
+      "contracts": 6,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "NextGenContributions/django-ninja-crudl",
+      "stars": 6,
+      "commit": "fcc6ac2feeb2b3e987a0be3dad65b181b2d8ee42",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "nkswalih/skyrict",
+      "stars": 6,
+      "commit": "56b7248e3ce725894889d66611a327862ef718a5",
+      "config": "pyproject.toml",
+      "contracts": 5,
+      "ignoreImports": 13,
+      "split": "held-out"
+    },
+    {
+      "repo": "rodekruis/qualitative-feedback-analysis",
+      "stars": 6,
+      "commit": "613323aa86bc546f9841136e488a819a4dd5fd83",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "Roxabi/roxabi-factory",
+      "stars": 6,
+      "commit": "86257722e49d33a5e827ac81cbdfe7df498ccce8",
+      "config": ".importlinter",
+      "contracts": 15,
+      "ignoreImports": 25,
+      "split": "held-out"
+    },
+    {
+      "repo": "serjflint/saitenka",
+      "stars": 6,
+      "commit": "3c51e501053d6eab2a3e543319cbf849cc3db072",
+      "config": ".importlinter",
+      "contracts": 19,
+      "ignoreImports": 9,
+      "split": "development"
+    },
+    {
+      "repo": "Uhrendoktor/freecad-cloth",
+      "stars": 6,
+      "commit": "bf93a8eea6431b81acd6512f281852fd99e75c24",
+      "config": ".importlinter",
+      "contracts": 5,
+      "ignoreImports": 4,
+      "split": "development"
+    },
+    {
+      "repo": "architsharm/agentfox",
+      "stars": 5,
+      "commit": "141a29036d66817c7deb1addc2298fb1f483b56c",
+      "config": "pyproject.toml",
+      "contracts": 7,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "BESSER-PEARL/modeling-agent",
+      "stars": 5,
+      "commit": "e0e2210196e3434197550923f2214eda7913b919",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "breuerpeter/nexus",
+      "stars": 5,
+      "commit": "99213940939809411f94bcba9e820f329408f923",
+      "config": ".importlinter",
+      "contracts": 5,
+      "ignoreImports": 7,
+      "split": "held-out"
+    },
+    {
+      "repo": "chaoscypherinc/chaoscypher",
+      "stars": 5,
+      "commit": "126c635471561a481d6abb67e8c10fc714bc5f73",
+      "config": "pyproject.toml",
+      "contracts": 4,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "eman/nwp500-python",
+      "stars": 5,
+      "commit": "7dce9e2991979f39682c06025e82de5a56c01c08",
+      "config": "setup.cfg",
+      "contracts": 4,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "finecode-dev/finecode",
+      "stars": 5,
+      "commit": "351be09fea5a0ea156fe345e6e2fc481b496e2cc",
+      "config": "pyproject.toml",
+      "contracts": 7,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "gapilongo/SOC",
+      "stars": 5,
+      "commit": "e6e2f62ef5857c4b514b80c2b47b5d6cd651ce2f",
+      "config": "pyproject.toml",
+      "contracts": 14,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "JeppeKlitgaard/ezhpcy",
+      "stars": 5,
+      "commit": "5dec7a9bdcd8ada45a2cfd1a1ede96df82834202",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 3,
+      "split": "development"
+    },
+    {
+      "repo": "LegendEvent/darktrace-sdk",
+      "stars": 5,
+      "commit": "7a44134ccf8b61168a155400ce08aa8b8e8690bc",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "marqueskaio/atlas",
+      "stars": 5,
+      "commit": "c4d1b14e253e457010a6ff322dbb276263c882c9",
+      "config": "pyproject.toml",
+      "contracts": 37,
+      "ignoreImports": 10,
+      "split": "held-out"
+    },
+    {
+      "repo": "NatLabRockies/FuelLib",
+      "stars": 5,
+      "commit": "a2982fcc23cd04c19bbd62d52d2a2a5d82ca62eb",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "Peopl3s/litestar-hexagonal-architecture-example",
+      "stars": 5,
+      "commit": "6f269e7ca1e3e54e92a198dd22a5cf4d8cfb24cb",
+      "config": "pyproject.toml",
+      "contracts": 4,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "TalonT-Org/AutoSkillit",
+      "stars": 5,
+      "commit": "e58bcd71cfd24a2949a195e4ea5788fc6ed94b1d",
+      "config": "pyproject.toml",
+      "contracts": 9,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "the-vibey-project/vibey",
+      "stars": 5,
+      "commit": "9864f698cb6835dea8227e8b359a9f5cb66b24d3",
+      "config": ".importlinter",
+      "contracts": 7,
+      "ignoreImports": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "TimeToAlign/TimeToAlign",
+      "stars": 5,
+      "commit": "32b53d6947c01719a0c13f0683a6c84161956f3b",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 5,
+      "split": "held-out"
+    },
+    {
+      "repo": "UKHSA-Internal/data-dashboard-api",
+      "stars": 5,
+      "commit": "08d6f5ea3050dbacfd5cb48116151a1b196b71ad",
+      "config": "pyproject.toml",
+      "contracts": 13,
+      "ignoreImports": 39,
+      "split": "development"
+    },
+    {
+      "repo": "0xjgv/interlocks",
+      "stars": 4,
+      "commit": "f6d6bbf499ae91371a1841aa21bf8f5c09da2822",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "development"
+    },
+    {
+      "repo": "agentdecksdk/agentdeck",
+      "stars": 4,
+      "commit": "931bddb081550fd8bce9e2f8940d3d4f0d1b8098",
+      "config": ".importlinter",
+      "contracts": 12,
+      "ignoreImports": 7,
+      "split": "held-out"
+    },
+    {
+      "repo": "AnasImloul/domjudge-cli",
+      "stars": 4,
+      "commit": "57707d5ce661298bebab670b9a504342d71597d4",
+      "config": ".importlinter",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "bsrikumar855-dot/GradeMIND-Reloded",
+      "stars": 4,
+      "commit": "f03c107b0631e80506985f8f95ddf5ab459a4130",
+      "config": "pyproject.toml",
+      "contracts": 9,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "code-imstillalive/nimbus",
+      "stars": 4,
+      "commit": "ed256ace18bd3b3e2491c9f309a15cd962baf2f8",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 18,
+      "split": "development"
+    },
+    {
+      "repo": "deadislove/fastapi-modular-monolith-template",
+      "stars": 4,
+      "commit": "a4036cdd342fb2914543213c89245d8c5f4e1139",
+      "config": ".importlinter",
+      "contracts": 6,
+      "ignoreImports": 12,
+      "split": "development"
+    },
+    {
+      "repo": "e-lo/netstead",
+      "stars": 4,
+      "commit": "8023f5e4240fe3d23e11eaa2485ba62a3e2913e5",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "elliotboney/shelldon",
+      "stars": 4,
+      "commit": "85b333d4b91688f990b28d7eb9c33bece6c437d2",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "development"
+    },
+    {
+      "repo": "eventcally/eventcally",
+      "stars": 4,
+      "commit": "8a8b5bd268f7d9d3e175cc471066f689249ecff2",
+      "config": ".importlinter",
+      "contracts": 11,
+      "ignoreImports": 4,
+      "split": "development"
+    },
+    {
+      "repo": "FaultMaven/faultmaven",
+      "stars": 4,
+      "commit": "1c5c5fce449cc70f921a1040d07e8dd58d368878",
+      "config": ".importlinter",
+      "contracts": 18,
+      "ignoreImports": 39,
+      "split": "held-out"
+    },
+    {
+      "repo": "fjorka/tracks_interactions",
+      "stars": 4,
+      "commit": "d39f06457826a44e05c030971e057234f42f362b",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "funkelab/finn",
+      "stars": 4,
+      "commit": "ea54d8566826f7c2e5037a0f84104614c4767aca",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "hanlianlu/DlightRAG",
+      "stars": 4,
+      "commit": "609f0d2b21e4d10dfcc04452aafa9ece40ae2db2",
+      "config": "pyproject.toml",
+      "contracts": 33,
+      "ignoreImports": 5,
+      "split": "held-out"
+    },
+    {
+      "repo": "jakubro/dbprint",
+      "stars": 4,
+      "commit": "f4c4660a7dc6e3b183ce934a887eadbf878aa0a7",
+      "config": "pyproject.toml",
+      "contracts": 9,
+      "ignoreImports": 9,
+      "split": "development"
+    },
+    {
+      "repo": "lucaschf/homeflix",
+      "stars": 4,
+      "commit": "7dbb57016c564ba84bd91c6ef3fc5c95a2b2f321",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 12,
+      "split": "held-out"
+    },
+    {
+      "repo": "manwithacat/dazzle",
+      "stars": 4,
+      "commit": "dfd67dfbfc896f3d87ae97114ed849315fb00ba6",
+      "config": "pyproject.toml",
+      "contracts": 6,
+      "ignoreImports": 2,
+      "split": "development"
+    },
+    {
+      "repo": "Parvaz-Jamei/codontrace-genesis",
+      "stars": 4,
+      "commit": "7997806e5a03a474a24e096aee5690de3d0166f6",
+      "config": ".importlinter",
+      "contracts": 4,
+      "ignoreImports": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "pinkllo/autospider",
+      "stars": 4,
+      "commit": "6c993f2efd6b85780239761f9286933ece709ca8",
+      "config": ".importlinter",
+      "contracts": 7,
+      "ignoreImports": 5,
+      "split": "development"
+    },
+    {
+      "repo": "qnbhd/agentsparty",
+      "stars": 4,
+      "commit": "ad306bcde0d098187744b3c089db56eb6331f2e8",
+      "config": ".importlinter",
+      "contracts": 19,
+      "ignoreImports": 7,
+      "split": "held-out"
+    },
+    {
+      "repo": "shi00/qTrading",
+      "stars": 4,
+      "commit": "4780791a158b26dca2e9e2854f12495fcae9b46e",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 20,
+      "split": "held-out"
+    },
+    {
+      "repo": "sqllocks/shape",
+      "stars": 4,
+      "commit": "ba6e44fce4e0cb8bdbab2b03f71c66b2f2f4cb6e",
+      "config": "pyproject.toml",
+      "contracts": 1,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "sweetcornna/corlinman",
+      "stars": 4,
+      "commit": "27bdf9c8f7a8f103aff82fde8fc822d8695e0906",
+      "config": ".importlinter",
+      "contracts": 2,
+      "ignoreImports": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "takkub/agent-takkub",
+      "stars": 4,
+      "commit": "308b8a2b345bfd75c9b53a6cbfb49bc825535497",
+      "config": "pyproject.toml",
+      "contracts": 31,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "yarvod/ThzDAQ",
+      "stars": 4,
+      "commit": "55eb937ef83f4dd6ec10ca035efccb72a1c50262",
+      "config": "pyproject.toml",
+      "contracts": 11,
+      "ignoreImports": 1,
+      "split": "development"
+    },
+    {
+      "repo": "AI-Riksarkivet/rask",
+      "stars": 3,
+      "commit": "dc6c30a3525f02424da8ef765dbdb5cfe8a690a1",
+      "config": ".importlinter",
+      "contracts": 14,
+      "ignoreImports": 69,
+      "split": "development"
+    },
+    {
+      "repo": "alexxb2mg-svg/Mosaic",
+      "stars": 3,
+      "commit": "1081c6d16207d40e6252efc68744f770c9c3b83f",
+      "config": ".importlinter",
+      "contracts": 2,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "ancientnerds/AncientMap",
+      "stars": 3,
+      "commit": "7e4bee2d9fbffa11ca31706f0fb2b94bc4635dbe",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 30,
+      "split": "held-out"
+    },
+    {
+      "repo": "andrewbolster/bolster",
+      "stars": 3,
+      "commit": "b30531d34a035345fe6aa864cc7fdd6511d69e1d",
+      "config": ".importlinter",
+      "contracts": 1,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "asgersvenning/mini_trainer",
+      "stars": 3,
+      "commit": "12398b5e6bacbfecca2ffd8095ba3af60f198d22",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 2,
+      "split": "development"
+    },
+    {
+      "repo": "BanerjeeProsun/REIv2.0",
+      "stars": 3,
+      "commit": "e1264d8eba3fcc7f338617c3a697315dc5b85ace",
+      "config": ".importlinter",
+      "contracts": 5,
+      "ignoreImports": 7,
+      "split": "held-out"
+    },
+    {
+      "repo": "bennischober/ShrinkRay",
+      "stars": 3,
+      "commit": "cb1af72d3f1d16db17b9baee9558b1cbc1882f14",
+      "config": "pyproject.toml",
+      "contracts": 2,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "BioMicroCenter/NExtSEEK",
+      "stars": 3,
+      "commit": "e61b4c831a00ccb6aeb2b9997f4645d3f4f61c94",
+      "config": "pyproject.toml",
+      "contracts": 4,
+      "ignoreImports": 33,
+      "split": "development"
+    },
+    {
+      "repo": "Blue-Ocean-Technologies-Inc/Microdrop",
+      "stars": 3,
+      "commit": "89fa21fc887f6d2829a5465618955614244330ef",
+      "config": ".importlinter",
+      "contracts": 1,
+      "ignoreImports": 20,
+      "split": "development"
+    },
+    {
+      "repo": "communitiesuk/funding-service",
+      "stars": 3,
+      "commit": "b26d3b171ac480eeac4b7b5ee7e4dcc58e23c9e5",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "Counterphase-Labs/ha-saj-local",
+      "stars": 3,
+      "commit": "bb5965ecb2a58252d29a5ee825cba22a4b986886",
+      "config": "pyproject.toml",
+      "contracts": 3,
+      "ignoreImports": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "data-director-agent/data-director",
+      "stars": 3,
+      "commit": "02d7110a14fa393c14b6e5571af16f840fb653fc",
+      "config": "pyproject.toml",
+      "contracts": 28,
+      "ignoreImports": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "fccn/openedx-platform",
+      "stars": 3,
+      "commit": "652757069fa0fe379b3a7275f980312c1d393dd7",
+      "config": "setup.cfg",
+      "contracts": 4,
+      "ignoreImports": 36,
+      "split": "held-out"
+    }
+  ]
+}
