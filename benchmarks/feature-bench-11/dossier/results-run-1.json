@@ -1,0 +1,628 @@
+{
+  "benchmark": "feature-bench-11/dossier",
+  "evaluatedAt": "2026-11-30T17:11:57.350Z",
+  "summary": {
+    "cases": 60,
+    "scored": 60,
+    "unavailable": 0,
+    "passed": 58,
+    "filesMatch": 58,
+    "validates": 60,
+    "verifies": 60,
+    "tamperRejected": 60,
+    "meetsBar": false
+  },
+  "results": [
+    {
+      "repo": "FaserF/hassio-addons",
+      "pullRequest": 1092,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "Yoast/wordpress-seo",
+      "pullRequest": 23867,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "HTTPArchive/httparchive.org",
+      "pullRequest": 1387,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "i18next/i18next-http-middleware",
+      "pullRequest": 151,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "ioBroker/ioBroker.repositories",
+      "pullRequest": 7237,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "octokit/graphql-schema",
+      "pullRequest": 1042,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "Dreamlinerm/Netflix-Prime-Auto-Skip",
+      "pullRequest": 277,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "aeonfun/opendia",
+      "pullRequest": 108,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "aeonfun/aeon",
+      "pullRequest": 1365,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "ether/ep_webrtc",
+      "pullRequest": 314,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "openwisp/openwisp-wifi-login-pages",
+      "pullRequest": 1258,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "Fmarzochi/EGC",
+      "pullRequest": 2180,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "Acode-Foundation/Acode",
+      "pullRequest": 3126,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "up-for-grabs/up-for-grabs.net",
+      "pullRequest": 6492,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "GSA/touchpoints",
+      "pullRequest": 2187,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "ansibleforms/ansibleforms",
+      "pullRequest": 1557,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "duckduckgo/duckduckgo-privacy-extension",
+      "pullRequest": 3827,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "nearform/autocannon-ui",
+      "pullRequest": 1846,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "gchq/CyberChef",
+      "pullRequest": 2972,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "wearerequired/lint-action",
+      "pullRequest": 1071,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "MinBZK/Baseline-Informatiebeveiliging-Overheid",
+      "pullRequest": 551,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "goodjoblife/GoodJobShare",
+      "pullRequest": 1920,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "box/boxcli",
+      "pullRequest": 734,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "oracle-devrel/oci-devops-examples",
+      "pullRequest": 103,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "moo-man/WFRP4e-FoundryVTT",
+      "pullRequest": 2887,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "immerjs/immer",
+      "pullRequest": 1386,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "webpack/webpack-dev-middleware",
+      "pullRequest": 2515,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "longhorn/longhorn-ui",
+      "pullRequest": 1095,
+      "status": "scored",
+      "filesMatch": false,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": false,
+      "listed": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "expected": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "kawaiier/browserating",
+      "pullRequest": 173,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "nodejs/node-core-utils",
+      "pullRequest": 1257,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "streetsidesoftware/vscode-spell-checker",
+      "pullRequest": 5599,
+      "status": "scored",
+      "filesMatch": false,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": false,
+      "listed": [],
+      "expected": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "neutralinojs/neutralino.js",
+      "pullRequest": 307,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "DIYgod/RSSHub",
+      "pullRequest": 24080,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "slackapi/bolt-js",
+      "pullRequest": 2456,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "glific/glific-frontend",
+      "pullRequest": 3865,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "sergiodxa/remix-i18next",
+      "pullRequest": 572,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "ingres-si/ingressi",
+      "pullRequest": 418,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "podkrepi-bg/frontend",
+      "pullRequest": 2241,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "chhoumann/MetaEdit",
+      "pullRequest": 247,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "nativewind/react-native-css",
+      "pullRequest": 589,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "awslabs/threat-composer",
+      "pullRequest": 387,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "elchininet/isometric",
+      "pullRequest": 391,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "elchininet/ColorTranslator",
+      "pullRequest": 389,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "chhoumann/notetweet_obsidian",
+      "pullRequest": 97,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "adopted-ember-addons/ember-data-model-fragments",
+      "pullRequest": 550,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "native-html/plugins",
+      "pullRequest": 82,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "Heavrnl/nexus-terminal",
+      "pullRequest": 177,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "danileau/prettypleaseprint",
+      "pullRequest": 131,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "FirebaseExtended/reactfire",
+      "pullRequest": 847,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "sigle/sigle",
+      "pullRequest": 1471,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "custom-cards/button-card",
+      "pullRequest": 1165,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "MBombeck/HealthLog",
+      "pullRequest": 1707,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "tanle-mtr/ChinaStudyFree",
+      "pullRequest": 22,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "mxz7/nypsi",
+      "pullRequest": 2724,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "meta/lexical",
+      "pullRequest": 9995,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "turkerdev/fastify-type-provider-zod",
+      "pullRequest": 345,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "The-DevOps-Daily/devops-daily",
+      "pullRequest": 2284,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "pwltr/tauthy",
+      "pullRequest": 317,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "CaoMeiYouRen/push-all-in-one",
+      "pullRequest": 578,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    },
+    {
+      "repo": "discordjs/discord-api-types",
+      "pullRequest": 1909,
+      "status": "scored",
+      "filesMatch": true,
+      "validates": true,
+      "verifies": true,
+      "tamperRejected": true,
+      "pass": true
+    }
+  ]
+}
