@@ -16,6 +16,7 @@ import architectureRules from "../../../../benchmarks/feature-bench-7/policy-2/r
 import dependencyRisk from "../../../../benchmarks/feature-bench-8/dependency-risk-2/results-held-out.json";
 import workspaceLinks from "../../../../benchmarks/feature-bench-9/workspace/results-held-out.json";
 import agentConflicts from "../../../../benchmarks/feature-bench-10/conflicts/results-held-out.json";
+import changeDossier from "../../../../benchmarks/feature-bench-11/dossier/results-run-2.json";
 import cli from "../../../../packages/cli/package.json";
 
 type EvaluationCase = {
@@ -150,6 +151,7 @@ export const siteStats = {
       meetsBar: scored >= 80 && (fixmap.recall ?? 0) >= 0.9 && precision >= 1.5 * (sharedFileBaseline.precision ?? 0) && (fixmap.accuracy ?? 0) >= 0.65
     };
   })(),
+  changeDossier: { scored: changeDossier.summary.scored, passed: changeDossier.summary.passed, meetsBar: changeDossier.summary.meetsBar },
   version: cli.version,
   medianSeconds: (savings.performance.medianScanAndRankMs / 1000).toFixed(2),
   confidenceCalibration,

@@ -126,6 +126,7 @@ export default function EvidencePage() {
                   <tr><td>Dependency risk names the advisory a real security fix resolved (vs osv-scanner)</td><td className="num">{siteStats.dependencyRisk.passed}/{siteStats.dependencyRisk.scored} ({rate(siteStats.dependencyRisk.passRate)})</td><td>at least 80%</td><td>{siteStats.dependencyRisk.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Agent conflicts flag the pull-request pairs Git conflicts on</td><td className="num">{rate(siteStats.agentConflicts.recall)} of {siteStats.agentConflicts.realConflicts} found, {rate(siteStats.agentConflicts.precision)} of warnings real</td><td>at least 90% found, warnings 1.5 times as precise as &quot;same file&quot; ({rate(siteStats.agentConflicts.baselinePrecision)})</td><td>{siteStats.agentConflicts.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Multiple repositories link the packages a lockfile links</td><td className="num">{rate(siteStats.workspaceLinks.recall)} found, {rate(siteStats.workspaceLinks.precision)} of reported links in the lockfile</td><td>at least 97% found, 90% in the lockfile</td><td>{siteStats.workspaceLinks.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Change dossiers record a real pull request correctly (files, validation, signature, tamper check)</td><td className="num">{siteStats.changeDossier.passed}/{siteStats.changeDossier.scored}</td><td>every case</td><td>{siteStats.changeDossier.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Sensitive-data flows point at real leak fixes</td><td className="num">{rate(siteStats.sensitiveData.fixmap.recall)}</td><td>at least keyword search ({rate(siteStats.sensitiveData.baseline.recall)})</td><td>{siteStats.sensitiveData.bars.meetsBar ? "Met" : "Missed"}</td></tr>
                 </tbody>
               </table>
@@ -141,7 +142,8 @@ export default function EvidencePage() {
               <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-7`}>architecture rules</a>,{" "}
               <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-8`}>dependency risk</a>,{" "}
               <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-9`}>multiple repositories</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-10`}>agent conflicts</a>.
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-10`}>agent conflicts</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-11`}>change dossiers</a>.
             </p>
 
             <h2 id="labels">Confidence labels</h2>
