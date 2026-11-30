@@ -1,0 +1,40 @@
+# Feature bench 8, dependency risk, set 2: pre-registration
+
+Same feature, ground truth and measure as set 1 (`../dependency-risk/PREREGISTRATION.md`), on a new
+set of repositories. Set 1 was abandoned before any held-out run because 36 of its 40 development
+cases were plain version bumps with no advisory to score.
+
+## Cases
+
+`cases.json` is frozen by `scripts/build-dependency-cases.mjs` (rules 1-5 in its header, committed
+before the case list, now requiring the pull request to cite a GitHub advisory with `"GHSA-"`):
+218 merged Dependabot security pull requests that changed only dependency manifests and lockfiles,
+one per repository, none from a repository any earlier benchmark used (set 1 included). By language:
+JavaScript 30, TypeScript 30, Python 23, Go 30, Java 30, Ruby 15, PHP 30, Rust 30. Development: 56,
+held out: 162. **Held-out cases run once and are published as measured.** No case is added, removed
+or edited after `cases.json` is committed.
+
+## Ground truth
+
+osv-scanner v2.7.1 (pinned, Linux workflow only) scans the base commit and the merge commit. An
+advisory group (ids osv-scanner joins as aliases) reported at the base and gone at the merge commit
+was resolved by the pull request. A case with no resolved advisory is **unscorable** and listed as
+such; it is neither a pass nor a failure.
+
+## FixMap and the measure
+
+FixMap plans at the base commit with the pull request title as the task and the base osv-scanner
+report as `--supply-chain`. A scored case **passes** when the plan's supply-chain findings include a
+resolved advisory (by any id of its group) whose manifest paths include a file the pull request
+changed. Also reported: surfaced (the advisory appears at all) and located (it points at a changed
+file). A case is unavailable when a checkout, osv-scanner or FixMap fails.
+
+## Bars
+
+_To be set from the development cases and committed before the held-out run._
+
+## How it runs
+
+Push `eval/dependency-development` (repeatable) and `eval/dependency-held-out` (once). The workflow
+runs `node scripts/evaluate-dependency.mjs --split development|held-out` (default set
+`dependency-risk-2`).
