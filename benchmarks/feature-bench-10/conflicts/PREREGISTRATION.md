@@ -61,3 +61,9 @@ Push `eval/conflicts-development` (repeatable) and `eval/conflicts-held-out` (on
    the only files an edit-edit conflict can involve). The workflow also did not upload this
    bench's results file; it does now.
 2. Second run: 36 scored, 1 unavailable; recall 1.0 (8 of 8), precision 0.444, accuracy 0.722. Bars set from it.
+
+## Held-out result (run once, 30 Nov 2026): passed
+
+120 of 123 cases scored (3 unavailable, 2.4%). FixMap reported all 33 pairs Git conflicts on
+(recall 1.0) with 19 false alarms: precision 0.635 against 0.275 for the shared-file baseline
+(bar: 0.41), accuracy 0.842 (bar: 0.65). Every bar is met. `results-held-out.json` is the run.

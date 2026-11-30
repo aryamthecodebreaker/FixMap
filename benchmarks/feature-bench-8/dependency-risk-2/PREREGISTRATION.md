@@ -84,3 +84,11 @@ runs `node scripts/evaluate-dependency.mjs --split development|held-out` (defaul
    advisory is in the bundle with a fixed version but ranks 86th of 94 and 73rd of 75, below other
    fixable advisories of higher severity. The title gives no way to single it out, so tuning stops
    here; this is recorded as a known limit under Bars. `results-development.json` is this run.
+
+## Held-out run 1 lost (30 Nov 2026)
+
+GitHub Actions run 46422950177 (`eval/dependency-held-out`) stopped after 65 minutes inside the
+evaluation step, before the results file was written or uploaded; its steps report no conclusion,
+so the runner was lost rather than the evaluator failing. No held-out outcome was seen. The
+held-out set is rerun once, unchanged, in 0.9.21, with the evaluator writing results as it goes so
+a lost runner cannot lose them again.
