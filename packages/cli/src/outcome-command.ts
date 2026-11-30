@@ -19,6 +19,7 @@ import {
   saveStoredOutcome,
   scanRepo,
   summarizeOutcomeCalibration,
+  summarizeOutcomeCohorts,
   validateFixMapReport,
   type ChangeDossier,
   type ChangeDossierInput,
@@ -37,7 +38,7 @@ export const OUTCOME_USAGE = `Usage:
   fixmap outcome list [--format markdown|json]
   fixmap outcome show <id> [--format markdown|json]
   fixmap outcome remove <id>
-  fixmap outcome calibrate [--format markdown|json]
+  fixmap outcome calibrate [--by week|month] [--format markdown|json]
   fixmap outcome prune --older-than <days>
 
 Saves what a plan predicted next to what was actually edited, one file per record under
@@ -80,7 +81,7 @@ type ChangeSource = { diffSpec?: string; workingTree?: boolean; includeUntracked
 type Parsed = { action: string; positional: string[]; values: Map<string, string[]>; flags: Set<string> };
 
 const VALUE_FLAGS = new Set(["--repo", "--report", "--diff", "--command-result", "--assessment", "--status", "--reason",
-  "--task-id", "--task", "--pr", "--commit", "--format", "--older-than", "--key", "--signature", "--allowed-signers", "--identity"]);
+  "--task-id", "--task", "--pr", "--commit", "--format", "--older-than", "--key", "--signature", "--allowed-signers", "--identity", "--by"]);
 const BOOLEAN_FLAGS = new Set(["--working-tree", "--include-untracked", "--redact"]);
 const REPEATABLE = new Set(["--command-result"]);
 const ACTION_OPTIONS: Record<string, readonly string[]> = {
@@ -88,7 +89,7 @@ const ACTION_OPTIONS: Record<string, readonly string[]> = {
   "outcome list": ["--repo", "--format"],
   "outcome show": ["--repo", "--format"],
   "outcome remove": ["--repo"],
-  "outcome calibrate": ["--repo", "--format"],
+  "outcome calibrate": ["--repo", "--format", "--by"],
   "outcome prune": ["--repo", "--older-than"],
   "dossier create": ["--repo", "--report", "--task", "--diff", "--working-tree", "--include-untracked", "--command-result", "--pr", "--commit", "--redact"],
   "dossier list": ["--repo", "--format"],
@@ -131,7 +132,11 @@ async function run(group: "outcome" | "dossier", usage: string, args: string[], 
         case "list": return print(io, format, await readStoredOutcomes(repoRoot), renderOutcomeList);
         case "show": return show(io, format, await readStoredOutcome(repoRoot, id), renderOutcome);
         case "remove": await deleteStoredOutcome(repoRoot, id); io.stdout(`Removed .fixmap/outcomes/${id}.json.\n`); return 0;
-        case "calibrate": return calibrate(io, format, await readStoredOutcomes(repoRoot));
+        case "calibrate": {
+          const by = one(parsed, "--by");
+          if (by !== undefined && by !== "week" && by !== "month") return fail("--by must be week or month.");
+          return by ? cohorts(io, format, by, await readStoredOutcomes(repoRoot)) : calibrate(io, format, await readStoredOutcomes(repoRoot));
+        }
         default: return await prune(repoRoot, parsed, io, fail);
       }
     }
@@ -305,6 +310,27 @@ async function prune(repoRoot: string, parsed: Parsed, io: RecordCommandIo, fail
   const result = await pruneStoredOutcomes(repoRoot, cutoff);
   io.stdout(`Removed ${result.removed.length} outcome record(s) recorded before ${cutoff.toISOString()}; kept ${result.kept}.\n` +
     result.removed.map((id) => `- ${id}\n`).join("") + renderProblems(result.problems));
+  return 0;
+}
+
+function cohorts(io: RecordCommandIo, format: string, by: "week" | "month", stored: { records: OutcomeRecord[]; problems: StoredRecordProblem[] }): number {
+  const result = summarizeOutcomeCohorts({ outcomeStoreVersion: 1, records: stored.records }, { by });
+  if (format === "json") {
+    io.stdout(`${JSON.stringify({ ...result, problems: stored.problems }, null, 2)}\n`);
+    return 0;
+  }
+  const rows = result.cohorts.map((cohort) =>
+    `| ${cohort.period}${cohort.small ? " (small)" : ""} | ${cohort.records} | ${percent(cohort.precision)} (${cohort.correctlyPredictedEdits}/${cohort.predictedPaths}) | ${percent(cohort.recall)} (${cohort.correctlyPredictedEdits}/${cohort.editedPaths}) | ${cohort.taskAssessments.succeeded} / ${cohort.taskAssessments.failed} / ${cohort.taskAssessments.partial} / ${cohort.taskAssessments.unknown} |`);
+  io.stdout([
+    `# FixMap Outcome Calibration by ${by}`, "",
+    ...(rows.length === 0 ? ["No outcome records."] : [
+      "| Period | Records | Precision | Recall | Tasks succeeded / failed / partial / unknown |",
+      "| --- | --- | --- | --- | --- |",
+      ...rows
+    ]), "",
+    `Periods with fewer than ${result.smallCohortThreshold} records are marked small; their rates move a lot with one record. FixMap reports each period and draws no trend.`,
+    "Report only: ranking weights are never changed automatically (automaticWeightChanges: false).", ""
+  ].join("\n") + renderProblems(stored.problems));
   return 0;
 }
 

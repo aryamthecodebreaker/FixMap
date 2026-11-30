@@ -133,6 +133,17 @@ describe("fixmap outcome", () => {
     const empty = io();
     expect(await runOutcomeCommand(["calibrate", `--repo=${(await setup()).root}`], empty.io)).toBe(0);
     expect(empty.out()).toContain("Precision: n/a");
+
+    const weekly = io();
+    expect(await runOutcomeCommand(["calibrate", `--repo=${root}`, "--by=week", "--format=json"], weekly.io)).toBe(0);
+    expect(JSON.parse(weekly.out()).cohorts.map((cohort: { period: string; records: number }) => [cohort.period, cohort.records])).toEqual([["2026-W47", 2]]);
+    const monthly = io();
+    expect(await runOutcomeCommand(["calibrate", `--repo=${root}`, "--by", "month"], monthly.io)).toBe(0);
+    expect(monthly.out()).toContain("| 2026-11 (small) | 2 | 75.0% (3/4) | 75.0% (3/4) | 0 / 1 / 0 / 1 |");
+    expect(monthly.out()).toContain("draws no trend");
+    const bad = io();
+    expect(await runOutcomeCommand(["calibrate", `--repo=${root}`, "--by=day"], bad.io)).toBe(1);
+    expect(bad.err()).toContain("--by must be week or month");
   });
 
   it("prunes records older than a number of days", async () => {
@@ -306,6 +317,8 @@ describe("read-only MCP record tools", () => {
     expect(JSON.parse(shown.content[0]!.text).id).toBe(id);
     const calibration = JSON.parse((await runOutcomesTool({ action: "calibrate", repo: root }, root)).content[0]!.text);
     expect(calibration).toMatchObject({ records: 1, precision: 0.5, recall: 1, automaticWeightChanges: false });
+    const monthly = JSON.parse((await runOutcomesTool({ action: "calibrate", repo: root, by: "month" }, root)).content[0]!.text);
+    expect(monthly).toMatchObject({ outcomeCohortsVersion: 1, by: "month", cohorts: [{ period: "2026-11", records: 1 }] });
     const dossiers = JSON.parse((await runDossierTool({ action: "list" }, root)).content[0]!.text);
     expect(dossiers.records).toHaveLength(1);
 
@@ -316,6 +329,8 @@ describe("read-only MCP record tools", () => {
       [runDossierTool, { action: "show" }, "id is required"],
       [runOutcomesTool, { action: "list", id }, "id only applies"],
       [runOutcomesTool, { action: "list", olderThan: "3" }, "not allowed"],
+      [runOutcomesTool, { action: "list", by: "week" }, "only applies to calibrate"],
+      [runDossierTool, { action: "list", by: "week" }, "not allowed"],
       [runOutcomesTool, { action: "show", id: "--repo=/" }, "cannot begin"],
       [runDossierTool, { action: "list", repo: "https://example.com/r" }, "local directory"]
     ] as const) {

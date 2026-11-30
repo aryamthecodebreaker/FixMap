@@ -14,6 +14,7 @@ export const OUTCOMES_TOOL = {
       action: { type: "string", enum: ["list", "show", "calibrate"] },
       repo: { type: "string", description: "Local repository directory" },
       id: { type: "string", description: "Outcome record id (show only)" },
+      by: { type: "string", enum: ["week", "month"], description: "Calibrate per calendar week or month (calibrate only)" },
       format: { type: "string", enum: ["markdown", "json"] }
     },
     required: ["action"], additionalProperties: false
@@ -57,13 +58,14 @@ async function runReadTool(
   const args = value as Record<string, unknown>;
   if (!actions.includes(String(args.action))) return failure(`action must be ${actions.join(", ")}.`);
   for (const [key, entry] of Object.entries(args)) {
-    if (!["action", "repo", "id", "format"].includes(key)) return failure(`field ${key} is not allowed.`);
+    if (!["action", "repo", "id", "format", ...(command === runOutcomeCommand ? ["by"] : [])].includes(key)) return failure(`field ${key} is not allowed.`);
     if (typeof entry !== "string" || !entry.trim() || entry.length > 4_096) return failure(`${key} must be a bounded non-empty string.`);
   }
   if ((args.action === "show") !== (args.id !== undefined)) return failure(args.action === "show" ? "id is required for show." : "id only applies to show.");
   if (typeof args.id === "string" && args.id.startsWith("-")) return failure("id cannot begin with '-'.");
   if (args.repo && /^[a-z][a-z0-9+.-]*:\/\//i.test(String(args.repo))) return failure("repo must be a local directory.");
-  const cliArgs = [String(args.action), ...(args.id ? [String(args.id)] : []), `--repo=${args.repo ?? defaultRepo}`, `--format=${args.format ?? "json"}`];
+  if (args.by !== undefined && (args.action !== "calibrate" || !["week", "month"].includes(String(args.by)))) return failure("by must be week or month and only applies to calibrate.");
+  const cliArgs = [String(args.action), ...(args.id ? [String(args.id)] : []), `--repo=${args.repo ?? defaultRepo}`, `--format=${args.format ?? "json"}`, ...(args.by ? [`--by=${String(args.by)}`] : [])];
   const output: string[] = [];
   const errors: string[] = [];
   const code = await command(cliArgs, { stdout: (text) => { output.push(text); }, stderr: (text) => { errors.push(text); } });
