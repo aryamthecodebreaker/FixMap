@@ -231,7 +231,13 @@ export function renderCapabilityDiffSection(diff: CapabilityHistoryDiff): string
     if (entry.added.length + entry.removed.length + entry.modified.length === 0) continue;
     lines.push(`- ${label}: +${entry.added.length} −${entry.removed.length} ~${entry.modified.length}`);
   }
+  const renamed = diff.selected.renamed.length + diff.affected.renamed.length;
+  if (renamed > 0) lines.push(`- Renamed paths: ${renamed.toLocaleString()}`);
   const pathChanges = [
+    ...diff.anchorRenames.filter((entry) => !entry.followed)
+      .map((entry) => `stale anchor ${markdownCode(entry.from)}, renamed to ${markdownCode(entry.to)}`),
+    ...diff.selected.renamed.map((entry) => `renamed selected ${markdownCode(entry.from)} -> ${markdownCode(entry.to)}`),
+    ...diff.affected.renamed.map((entry) => `renamed affected ${markdownCode(entry.from)} -> ${markdownCode(entry.to)}`),
     ...diff.selected.added.map((path) => `added selected ${markdownCode(path)}`),
     ...diff.selected.removed.map((path) => `removed selected ${markdownCode(path)}`),
     ...diff.affected.added.map((path) => `added affected ${markdownCode(path)}`),

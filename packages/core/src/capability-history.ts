@@ -1,8 +1,12 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { scanRepoAtRef } from "./architecture-history.js";
 import type { HistoricalRepoMap } from "./architecture-history.js";
 import { buildCapabilityMap, capabilityStoreFromRepo } from "./capabilities.js";
 import type { CapabilityDefinition, CapabilityMap } from "./capabilities.js";
 import { markdownCode } from "./markdown.js";
+
+const exec = promisify(execFile);
 
 export type CapabilityRefSnapshot = {
   requestedRef: string;
@@ -14,11 +18,32 @@ export type CapabilityRefSnapshot = {
   reason?: string;
 };
 
+export type CapabilityPathRename = {
+  from: string;
+  to: string;
+  /** The renamed file's content fingerprint differs between the two refs. */
+  contentChanged: boolean;
+};
+
 export type CapabilityPathDiff = {
   added: string[];
   removed: string[];
   modified: string[];
   unchanged: string[];
+  /** Paths Git reports as renamed between the two commits; they appear in neither added nor removed. */
+  renamed: CapabilityPathRename[];
+};
+
+/**
+ * An anchor whose file Git reports as renamed between the two refs. `followed` is true when the
+ * capability definition at the newer ref anchors the new path, so the capability keeps its scope;
+ * false when the definition still names the old path (a stale anchor the owner should update).
+ */
+export type CapabilityAnchorRename = {
+  operation: "touch" | "add";
+  from: string;
+  to: string;
+  followed: boolean;
 };
 
 export type CapabilityEntityDiff = {
@@ -41,6 +66,7 @@ export type CapabilityHistoryDiff = {
   testAssociations: CapabilityEntityDiff;
   reviewers: CapabilityEntityDiff;
   architectureFindings: CapabilityEntityDiff;
+  anchorRenames: CapabilityAnchorRename[];
   summary: string;
 };
 
@@ -61,8 +87,15 @@ export async function compareCapabilityRefs(input: {
   ]);
   const from = capabilitySnapshot(historicalFrom, id, input.asOf);
   const to = capabilitySnapshot(historicalTo, id, input.asOf);
-  const selected = comparePaths(from.map?.scope.selected ?? [], to.map?.scope.selected ?? []);
-  const affected = comparePaths(from.map?.scope.affected ?? [], to.map?.scope.affected ?? []);
+  const renames = await gitRenames(input.repoRoot, from.commit, to.commit);
+  const selected = comparePaths(from.map?.scope.selected ?? [], to.map?.scope.selected ?? [], renames);
+  const affected = comparePaths(from.map?.scope.affected ?? [], to.map?.scope.affected ?? [], renames);
+  const anchorRenames = (from.capability?.anchors ?? []).flatMap((anchor): CapabilityAnchorRename[] => {
+    const renamedTo = renames.get(anchor.path);
+    if (!renamedTo) return [];
+    const followed = (to.capability?.anchors ?? []).some((entry) => entry.path === renamedTo);
+    return [{ operation: anchor.operation, from: anchor.path, to: renamedTo, followed }];
+  });
   const contracts = compareEntities(
     from.map?.scope.contracts.map((entry) => ({ id: entry.id, fingerprint: `${entry.sourceFingerprint}\0${canonicalize(entry.entries)}` })) ?? [],
     to.map?.scope.contracts.map((entry) => ({ id: entry.id, fingerprint: `${entry.sourceFingerprint}\0${canonicalize(entry.entries)}` })) ?? []
@@ -79,7 +112,12 @@ export async function compareCapabilityRefs(input: {
   const architectureFindings = compareEntities(findingEntities(from.map), findingEntities(to.map));
   const definitionChanged = canonicalize(from.capability ?? null) !== canonicalize(to.capability ?? null);
   const totalChanges = [selected, affected, contracts, decisions, testAssociations, reviewers, architectureFindings]
-    .reduce((total, diff) => total + diff.added.length + diff.removed.length + diff.modified.length, definitionChanged ? 1 : 0);
+    .reduce((total, diff) => total + diff.added.length + diff.removed.length + diff.modified.length, definitionChanged ? 1 : 0) +
+    selected.renamed.length + affected.renamed.length;
+  const stale = to.state === "present" ? anchorRenames.filter((entry) => !entry.followed) : [];
+  const staleNote = stale.length === 0
+    ? ""
+    : ` ${stale.length === 1 ? "Anchor" : "Anchors"} ${stale.map((entry) => `${entry.from} -> ${entry.to}`).join(", ")} ${stale.length === 1 ? "was" : "were"} renamed, but the definition at ${to.commit} still names the old ${stale.length === 1 ? "path" : "paths"}; update the capability anchors.`;
   return {
     capabilityHistoryVersion: 1,
     id,
@@ -93,9 +131,10 @@ export async function compareCapabilityRefs(input: {
     testAssociations,
     reviewers,
     architectureFindings,
-    summary: totalChanges === 0
+    anchorRenames,
+    summary: (totalChanges === 0
       ? `Capability ${id} has no evidenced change between ${from.commit} and ${to.commit}.`
-      : `Capability ${id} has ${totalChanges.toLocaleString()} evidenced ${totalChanges === 1 ? "change" : "changes"} between ${from.commit} and ${to.commit}.`
+      : `Capability ${id} has ${totalChanges.toLocaleString()} evidenced ${totalChanges === 1 ? "change" : "changes"} between ${from.commit} and ${to.commit}.`) + staleNote
   };
 }
 
@@ -136,6 +175,12 @@ export function renderCapabilityHistoryMarkdown(diff: CapabilityHistoryDiff): st
     "## Architecture findings",
     "",
     ...renderDiff(diff.architectureFindings),
+    "",
+    "## Anchor renames",
+    "",
+    ...(diff.anchorRenames.length > 0
+      ? diff.anchorRenames.map((entry) => `- ${entry.operation} ${markdownCode(entry.from)} -> ${markdownCode(entry.to)}: ${entry.followed ? "definition follows the new path" : "definition still names the old path"}`)
+      : ["- No anchored file was renamed"]),
     "",
     "Both sides were read from immutable Git objects. FixMap did not check out either ref or interpret product semantics.",
     ""
@@ -180,23 +225,62 @@ function capabilitySnapshot(historical: HistoricalRepoMap, id: string, asOf: str
   };
 }
 
+/** Old path -> new path for every file Git detects as renamed between two commits (default similarity). */
+async function gitRenames(repoRoot: string, fromCommit: string, toCommit: string): Promise<Map<string, string>> {
+  const renames = new Map<string, string>();
+  if (fromCommit === toCommit) return renames;
+  const { stdout } = await exec("git", ["diff", "-z", "--name-status", "--find-renames", "--no-ext-diff", fromCommit, toCommit, "--"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+    maxBuffer: 256 * 1024 * 1024
+  });
+  const fields = stdout.split("\0");
+  for (let index = 0; index < fields.length;) {
+    const status = fields[index++];
+    if (!status) continue;
+    if (status.startsWith("R") || status.startsWith("C")) {
+      const oldPath = fields[index++]!;
+      const newPath = fields[index++]!;
+      if (status.startsWith("R")) renames.set(oldPath, newPath);
+    } else {
+      index++;
+    }
+  }
+  return renames;
+}
+
 function comparePaths(
   previous: Array<{ path: string; sourceFingerprint?: string }>,
-  current: Array<{ path: string; sourceFingerprint?: string }>
+  current: Array<{ path: string; sourceFingerprint?: string }>,
+  renames: ReadonlyMap<string, string>
 ): CapabilityPathDiff {
-  return compareMaps(
-    new Map(previous.map((entry) => [entry.path, entry.sourceFingerprint ?? "unknown"])),
-    new Map(current.map((entry) => [entry.path, entry.sourceFingerprint ?? "unknown"]))
-  );
+  const before = new Map(previous.map((entry) => [entry.path, entry.sourceFingerprint ?? "unknown"]));
+  const after = new Map(current.map((entry) => [entry.path, entry.sourceFingerprint ?? "unknown"]));
+  const result = compareMaps(before, after);
+  const added = new Set(result.added);
+  for (const path of result.removed) {
+    const target = renames.get(path);
+    if (target === undefined || !added.has(target)) continue;
+    result.renamed.push({ from: path, to: target, contentChanged: before.get(path) !== after.get(target) });
+    added.delete(target);
+  }
+  const renamedFrom = new Set(result.renamed.map((entry) => entry.from));
+  result.added = result.added.filter((path) => added.has(path));
+  result.removed = result.removed.filter((path) => !renamedFrom.has(path));
+  return result;
 }
 
 function compareEntities(previous: Array<{ id: string; fingerprint: string }>, current: Array<{ id: string; fingerprint: string }>): CapabilityEntityDiff {
-  return compareMaps(new Map(previous.map((entry) => [entry.id, entry.fingerprint])), new Map(current.map((entry) => [entry.id, entry.fingerprint])));
+  const { added, removed, modified, unchanged } = compareMaps(
+    new Map(previous.map((entry) => [entry.id, entry.fingerprint])),
+    new Map(current.map((entry) => [entry.id, entry.fingerprint]))
+  );
+  return { added, removed, modified, unchanged };
 }
 
 function compareMaps(previous: Map<string, string>, current: Map<string, string>): CapabilityPathDiff {
   const keys = [...new Set([...previous.keys(), ...current.keys()])].sort();
-  const result: CapabilityPathDiff = { added: [], removed: [], modified: [], unchanged: [] };
+  const result: CapabilityPathDiff = { added: [], removed: [], modified: [], unchanged: [], renamed: [] };
   for (const key of keys) {
     if (!previous.has(key)) result.added.push(key);
     else if (!current.has(key)) result.removed.push(key);
@@ -222,6 +306,7 @@ function findingEntities(map: CapabilityMap | undefined): Array<{ id: string; fi
 
 function renderDiff(diff: CapabilityPathDiff | CapabilityEntityDiff): string[] {
   const lines = [
+    ...("renamed" in diff ? diff.renamed : []).map((entry) => `- renamed ${markdownCode(entry.from)} -> ${markdownCode(entry.to)}${entry.contentChanged ? " (content changed)" : ""}`),
     ...diff.added.map((entry) => `- added ${markdownCode(entry)}`),
     ...diff.removed.map((entry) => `- removed ${markdownCode(entry)}`),
     ...diff.modified.map((entry) => `- modified ${markdownCode(entry)}`)
