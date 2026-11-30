@@ -1,0 +1,2874 @@
+{
+  "benchmark": "feature-bench-10/conflicts",
+  "frozenAt": "2026-11-30T13:26:44.598Z",
+  "rules": "scripts/build-conflict-cases.mjs header",
+  "excludedRepositoryCount": 988,
+  "counts": {
+    "development": 37,
+    "heldOut": 123
+  },
+  "cases": [
+    {
+      "repo": "affaan-m/ECC",
+      "language": "JavaScript",
+      "stars": 313296,
+      "pullRequests": [
+        3106,
+        3880
+      ],
+      "heads": [
+        "e413166c50e85fb205b988b5e78874b5a88ea4d2",
+        "a3875d6200717c83863c320f1f1c3b03c9b2d232"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "affaan-m/ECC",
+      "language": "JavaScript",
+      "stars": 313296,
+      "pullRequests": [
+        2857,
+        3939
+      ],
+      "heads": [
+        "e70034a4d55bc807a86796403f8ce9d9532fe28b",
+        "080bfd714b933f13b01c886180965e074df536f9"
+      ],
+      "sharedFiles": [
+        "manifests/context-packs/skill-triggers@1.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "affaan-m/ECC",
+      "language": "JavaScript",
+      "stars": 313296,
+      "pullRequests": [
+        3862,
+        3938
+      ],
+      "heads": [
+        "fc7ec24d567abaf5c6771efe20c901dbc3dcbd1a",
+        "b2fa2d93eed9e138b4a60fd4ac5bf9b96b8f2ca7"
+      ],
+      "sharedFiles": [
+        "scripts/hooks/gateguard-fact-force.js",
+        "tests/hooks/gateguard-fact-force.test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "affaan-m/ECC",
+      "language": "JavaScript",
+      "stars": 313296,
+      "pullRequests": [
+        3954,
+        4026
+      ],
+      "heads": [
+        "05d705d2ccf0b307d410a73f0221a6d43df0d92e",
+        "bff45a89453c91549d68a815e7292d008373231a"
+      ],
+      "sharedFiles": [
+        "agents/rag-pipeline-reviewer.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "morluto/rea",
+      "language": "TypeScript",
+      "stars": 484139,
+      "pullRequests": [
+        5275,
+        15059
+      ],
+      "heads": [
+        "81af64c968be1f32f2d50873cd4d551cb64c9e5e",
+        "df73fc97c962dcb018c1cbde8bfeeccc5ecf6cc9"
+      ],
+      "sharedFiles": [
+        "src/application/Doctor.test.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "morluto/rea",
+      "language": "TypeScript",
+      "stars": 484139,
+      "pullRequests": [
+        7154,
+        14105
+      ],
+      "heads": [
+        "8ff6c56921b3e2b1f2343a02afde2f7c39280eac",
+        "7075ec87047cb37de0d0eb70d38a093c31bd90b8"
+      ],
+      "sharedFiles": [
+        "docs/reference/mcp-contracts.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "morluto/rea",
+      "language": "TypeScript",
+      "stars": 484139,
+      "pullRequests": [
+        15210,
+        15219
+      ],
+      "heads": [
+        "0d34971a43bc3b61acaa1c2901efd08d9350e08e",
+        "24b7022379933cc5a672fe62228f6e20e6a602a7"
+      ],
+      "sharedFiles": [
+        "src/application/binary/BinarySessionPort.ts",
+        "src/application/binary/BinarySessionRecords.ts",
+        "src/application/investigation/InvestigationRecords.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "morluto/rea",
+      "language": "TypeScript",
+      "stars": 484139,
+      "pullRequests": [
+        9261,
+        9487
+      ],
+      "heads": [
+        "4c27201f6ddf8fe65d9e009231e69fd1546fb808",
+        "abb99f3e405014aff5ae7a40f4e6a11c8ea2056d"
+      ],
+      "sharedFiles": [
+        "src/resources/ArtifactReader.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "public-apis/public-apis",
+      "language": "Python",
+      "stars": 502179,
+      "pullRequests": [
+        9475,
+        9575
+      ],
+      "heads": [
+        "3488d6b527481ea50873552f47acbe967fde7e93",
+        "e4eb6b110376eb2e6c202148e577a2c6dff654bf"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "public-apis/public-apis",
+      "language": "Python",
+      "stars": 502179,
+      "pullRequests": [
+        9479,
+        9574
+      ],
+      "heads": [
+        "2c14c341885bc2afc797e95cd047009546aed830",
+        "16366a72d4620bb2fd39eba94877efdff5857bf0"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "public-apis/public-apis",
+      "language": "Python",
+      "stars": 502179,
+      "pullRequests": [
+        9480,
+        9570
+      ],
+      "heads": [
+        "b1597f02f7199997f88e03f9e16e76fbba2e76f8",
+        "e22cc5c71356fbf5d9ee1d5461be695b3d1f42ca"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "public-apis/public-apis",
+      "language": "Python",
+      "stars": 502179,
+      "pullRequests": [
+        9483,
+        9569
+      ],
+      "heads": [
+        "5e89e07f7dccd9b42d7f69f7e831424b056c1ac0",
+        "53da7c7208d71bd2c92a96dc5a2e19d8483a5337"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "avelino/awesome-go",
+      "language": "Go",
+      "stars": 196821,
+      "pullRequests": [
+        6824,
+        6939
+      ],
+      "heads": [
+        "5a08cdddcfc6c429cf1e3a6ecbf8a8b669f6c543",
+        "7fa1551ae7cf69ee5085f77e3f8af490146697bd"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "avelino/awesome-go",
+      "language": "Go",
+      "stars": 196821,
+      "pullRequests": [
+        6783,
+        6828
+      ],
+      "heads": [
+        "34f837eb8bb77f4936765db559e5630e139b70a4",
+        "c4012d1519ea518f82944750bffbd2d34f890eab"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "avelino/awesome-go",
+      "language": "Go",
+      "stars": 196821,
+      "pullRequests": [
+        6936,
+        6938
+      ],
+      "heads": [
+        "b9a6756dcd5792edcf01d0a78bd30883f3b80b3c",
+        "045be546adfe9de40e019febe1dc49c2b1091369"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "avelino/awesome-go",
+      "language": "Go",
+      "stars": 196821,
+      "pullRequests": [
+        6739,
+        6765
+      ],
+      "heads": [
+        "a7a68b4e69890d208d2aab4828628f4317022c25",
+        "12ee79e0f8e5f1bbe9b2cad650743c6e644e16c6"
+      ],
+      "sharedFiles": [
+        ".github/workflows/pr-quality-check.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "NationalSecurityAgency/ghidra",
+      "language": "Java",
+      "stars": 101751,
+      "pullRequests": [
+        9774,
+        9787
+      ],
+      "heads": [
+        "6302a7b73f5a648522b44b27c2e8385d0fb7c981",
+        "7ca8a6d12f30fa3492a435f8df5e7fe5dab6ed7d"
+      ],
+      "sharedFiles": [
+        "Ghidra/Features/PyGhidra/src/main/py/src/pyghidra/api.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "NationalSecurityAgency/ghidra",
+      "language": "Java",
+      "stars": 101751,
+      "pullRequests": [
+        10183,
+        10187
+      ],
+      "heads": [
+        "b138248bd84c4bb106d8bfde0b0ebca73a4bc94d",
+        "e6811be5e06ecb67c69434cf949748277360bd93"
+      ],
+      "sharedFiles": [
+        "Ghidra/Features/Base/src/main/java/ghidra/app/util/opinion/NeLoader.java"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "NationalSecurityAgency/ghidra",
+      "language": "Java",
+      "stars": 101751,
+      "pullRequests": [
+        9958,
+        10182
+      ],
+      "heads": [
+        "681a47350e606d7edb1e437ab0eb89bceff0e7f0",
+        "e695df9b474f7edec7002060065babe11ed58128"
+      ],
+      "sharedFiles": [
+        "Ghidra/Features/Base/src/main/java/ghidra/app/util/headless/HeadlessAnalyzer.java"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rails/rails",
+      "language": "Ruby",
+      "stars": 59114,
+      "pullRequests": [
+        59369,
+        59923
+      ],
+      "heads": [
+        "f5e35938a26fffce5bf3c0d04514b83322fc1564",
+        "b7d76e576806a5d8195779afb6540482384921ff"
+      ],
+      "sharedFiles": [
+        "activesupport/CHANGELOG.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rails/rails",
+      "language": "Ruby",
+      "stars": 59114,
+      "pullRequests": [
+        60022,
+        60023
+      ],
+      "heads": [
+        "61fbf4dcbb5c1f347978012b4631b68822e223da",
+        "65bcb4485bf5dc3a3fbb1ee443045e446c27a6b7"
+      ],
+      "sharedFiles": [
+        "actionpack/CHANGELOG.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "rails/rails",
+      "language": "Ruby",
+      "stars": 59114,
+      "pullRequests": [
+        59416,
+        59807
+      ],
+      "heads": [
+        "8cd2639971a7f58cdc5b14f45030c87f6ab130ba",
+        "2bc0e431b8f9a6c123a95a30af0680051e80973c"
+      ],
+      "sharedFiles": [
+        "activerecord/CHANGELOG.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rails/rails",
+      "language": "Ruby",
+      "stars": 59114,
+      "pullRequests": [
+        59498,
+        60015
+      ],
+      "heads": [
+        "3ffce2e699c4fadb1ca846ecd62bd63afa1c2913",
+        "b803dd36aeaa6e9f70d87a9e8721198bf773791d"
+      ],
+      "sharedFiles": [
+        "activemodel/lib/active_model/errors.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "danielmiessler/SecLists",
+      "language": "PHP",
+      "stars": 75052,
+      "pullRequests": [
+        1286,
+        1287
+      ],
+      "heads": [
+        "7278337aeb20e5b43d3e18959e82080b5961783d",
+        "34d804136aad4726b56f8e75522a340793c0ab4d"
+      ],
+      "sharedFiles": [
+        "Discovery/Web-Content/quickhits.txt"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ultraworkers/claw-code",
+      "language": "Rust",
+      "stars": 194694,
+      "pullRequests": [
+        3387,
+        3388
+      ],
+      "heads": [
+        "5cc1178a2108192dc975f4a3052469f268800531",
+        "2cf2a62b347f92bdcc62af5b348f841dd253accf"
+      ],
+      "sharedFiles": [
+        "rust/crates/runtime/src/file_ops.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ultraworkers/claw-code",
+      "language": "Rust",
+      "stars": 194694,
+      "pullRequests": [
+        3357,
+        3358
+      ],
+      "heads": [
+        "78989ba330c02ef212fef0725075a3bf72b2aebe",
+        "14d6c8487f33915e5b598ef50c0134e2f181cce0"
+      ],
+      "sharedFiles": [
+        "rust/crates/runtime/src/usage.rs"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "ultraworkers/claw-code",
+      "language": "Rust",
+      "stars": 194694,
+      "pullRequests": [
+        3335,
+        3339
+      ],
+      "heads": [
+        "ab839bcfdaa48c13a5067186dc2ec0f72208eed6",
+        "d6b82027382d1f852f83b4a19ff09cda9dcd44a3"
+      ],
+      "sharedFiles": [
+        "rust/crates/rusty-claude-cli/src/main.rs"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "ultraworkers/claw-code",
+      "language": "Rust",
+      "stars": 194694,
+      "pullRequests": [
+        3338,
+        3341
+      ],
+      "heads": [
+        "9fadb1620435fa75d23f7399f3d19707adbd09f4",
+        "dfa1e4f71e3a8c6732bd248d7577f1321c61466c"
+      ],
+      "sharedFiles": [
+        "rust/crates/rusty-claude-cli/src/main.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "react/react",
+      "language": "JavaScript",
+      "stars": 252964,
+      "pullRequests": [
+        37589,
+        37634
+      ],
+      "heads": [
+        "2ba5ce3869187f0b3520ccd1d70e7a3019e0c65b",
+        "de5bc2c733e9f049fb5e7fe9483020bec036d4dd"
+      ],
+      "sharedFiles": [
+        "packages/react-server/src/ReactFlightServer.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "react/react",
+      "language": "JavaScript",
+      "stars": 252964,
+      "pullRequests": [
+        37592,
+        37594
+      ],
+      "heads": [
+        "c7673c7eecb50bd46814d1d7e4bdd736802badd5",
+        "6ec11b314a3f8c884594537c4bc8eda974e905a8"
+      ],
+      "sharedFiles": [
+        "packages/react-server-dom-turbopack/src/__tests__/ReactFlightTurbopackLedgers-test.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "react/react",
+      "language": "JavaScript",
+      "stars": 252964,
+      "pullRequests": [
+        37588,
+        37593
+      ],
+      "heads": [
+        "6f5c73e296f33c497cf84d451048110dd757ddf6",
+        "bf913a35fd7ca63d1141c42cf8832258daa84154"
+      ],
+      "sharedFiles": [
+        "packages/react/src/ReactServer.experimental.development.js",
+        "packages/react/src/ReactServer.experimental.js"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "react/react",
+      "language": "JavaScript",
+      "stars": 252964,
+      "pullRequests": [
+        37590,
+        37591
+      ],
+      "heads": [
+        "e875d6d39e3cd922b9e050d52638f880aa226a5b",
+        "6c5325ab3097a0202b79918b8833a11524f52bca"
+      ],
+      "sharedFiles": [
+        "packages/react-server/src/ReactFlightLedgers.js",
+        "packages/react-server/src/ReactFlightServer.js",
+        "packages/react/src/ReactLedgers.js"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "language": "TypeScript",
+      "stars": 459756,
+      "pullRequests": [
+        71518,
+        71540
+      ],
+      "heads": [
+        "4c9f042ceea10d57e76f0baaf55e854c11737d7a",
+        "6388c87530d56ed91cdfc1c59828441c588a7773"
+      ],
+      "sharedFiles": [
+        ".github/workflows/node.js-tests.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "language": "TypeScript",
+      "stars": 459756,
+      "pullRequests": [
+        71364,
+        71732
+      ],
+      "heads": [
+        "8d6df23cb6fa2ab3746819ee2f442f347dcb5d84",
+        "a1ad2ebb1b81c781e60cfb977195a981d03bb035"
+      ],
+      "sharedFiles": [
+        "pnpm-lock.yaml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "language": "TypeScript",
+      "stars": 459756,
+      "pullRequests": [
+        66731,
+        71523
+      ],
+      "heads": [
+        "484d1b2bcfde1c573a7d9c8634a431a17400cfc7",
+        "f40422263339a2a9e430c17f2c2c1c475c3a73dd"
+      ],
+      "sharedFiles": [
+        "client/i18n/locales/english/intro.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "language": "TypeScript",
+      "stars": 459756,
+      "pullRequests": [
+        71647,
+        71650
+      ],
+      "heads": [
+        "67cbed09c3c5433b118123bd892961c26287e221",
+        "4158f5ab97909aab859f90954f93aebf6001506f"
+      ],
+      "sharedFiles": [
+        "client/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "EbookFoundation/free-programming-books",
+      "language": "Python",
+      "stars": 402511,
+      "pullRequests": [
+        13676,
+        13677
+      ],
+      "heads": [
+        "5c4401e98341e9781142c06db01a31df172ce24b",
+        "6c470f176e96344e401b6be6468a4e905ab608b5"
+      ],
+      "sharedFiles": [
+        "books/free-programming-books-subjects.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "EbookFoundation/free-programming-books",
+      "language": "Python",
+      "stars": 402511,
+      "pullRequests": [
+        13604,
+        13650
+      ],
+      "heads": [
+        "edafad49162f593daec0dbdc6e1492ce562b9053",
+        "8a365ec89770c955093be2d5962101b9e64d2c28"
+      ],
+      "sharedFiles": [
+        "books/free-programming-books-langs.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "EbookFoundation/free-programming-books",
+      "language": "Python",
+      "stars": 402511,
+      "pullRequests": [
+        13642,
+        13654
+      ],
+      "heads": [
+        "36db311effffbfd32db5f2452f605bfeefb341b9",
+        "b4bcc720091e1c79d210fdabe7cd0f72230043df"
+      ],
+      "sharedFiles": [
+        "books/free-programming-books-langs.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "EbookFoundation/free-programming-books",
+      "language": "Python",
+      "stars": 402511,
+      "pullRequests": [
+        13605,
+        13616
+      ],
+      "heads": [
+        "c42c72beddd15bbfe71bce342b7987853b14a141",
+        "077954bfafc8d2e787bd89a1c31cb51ce96709ab"
+      ],
+      "sharedFiles": [
+        "books/free-programming-books-es.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "ollama/ollama",
+      "language": "Go",
+      "stars": 188592,
+      "pullRequests": [
+        19663,
+        19678
+      ],
+      "heads": [
+        "011fb63fb8975375ff31e457c9edf4b2c1d6e624",
+        "7cbe1d50f0517b423acdac55bb0c5d1851a15871"
+      ],
+      "sharedFiles": [
+        "mlxrunner/scheduler.go",
+        "mlxrunner/scheduler_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ollama/ollama",
+      "language": "Go",
+      "stars": 188592,
+      "pullRequests": [
+        19636,
+        19640
+      ],
+      "heads": [
+        "6c5ddf9f7213cebac6d03e6dcc2be7ed89b902cf",
+        "3eee5c0f69cc08586eca37311913e20374a56e27"
+      ],
+      "sharedFiles": [
+        "llm/llama_server.go",
+        "llm/llama_server_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ollama/ollama",
+      "language": "Go",
+      "stars": 188592,
+      "pullRequests": [
+        19409,
+        19575
+      ],
+      "heads": [
+        "3bbb9521ad07282b45051d4d99e9d74ef4f0d636",
+        "2dfc80b3b1b459ff6956a978e0c98ceb7ff2c9a6"
+      ],
+      "sharedFiles": [
+        "cmd/launch/launch.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "iluwatar/java-design-patterns",
+      "language": "Java",
+      "stars": 94910,
+      "pullRequests": [
+        3597,
+        3599
+      ],
+      "heads": [
+        "5e4e26ca66117d441ce5050445c0c93ce4665794",
+        "8ce89eadf79920f0d0947fe9f552d225612108c5"
+      ],
+      "sharedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "iluwatar/java-design-patterns",
+      "language": "Java",
+      "stars": 94910,
+      "pullRequests": [
+        3573,
+        3574
+      ],
+      "heads": [
+        "5b82964582655db2fb0f93b01c15e3fd43887a06",
+        "a74cc724b447f044d158b882099a1bf539656ead"
+      ],
+      "sharedFiles": [
+        "microservices-messaging/pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "iluwatar/java-design-patterns",
+      "language": "Java",
+      "stars": 94910,
+      "pullRequests": [
+        3550,
+        3582
+      ],
+      "heads": [
+        "2a4303616f423e32357e7703c876f58ec31294e5",
+        "e604256708ff66a6d44ce9c3a23d4d933e657d78"
+      ],
+      "sharedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "iluwatar/java-design-patterns",
+      "language": "Java",
+      "stars": 94910,
+      "pullRequests": [
+        3532,
+        3564
+      ],
+      "heads": [
+        "49fa99df236ddf43ca8289f9855151cdf387279a",
+        "8ab7473b030f5dd4e67b1a4697ca4fced781a2f6"
+      ],
+      "sharedFiles": [
+        "pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "jekyll/jekyll",
+      "language": "Ruby",
+      "stars": 51803,
+      "pullRequests": [
+        9776,
+        9829
+      ],
+      "heads": [
+        "b24afbace58ed1edadd69a66854e19296e24fc1a",
+        "b8450ff03ff93bca454b1362f24f4f95b5b07228"
+      ],
+      "sharedFiles": [
+        "lib/jekyll/tags/post_url.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "jekyll/jekyll",
+      "language": "Ruby",
+      "stars": 51803,
+      "pullRequests": [
+        9671,
+        9740
+      ],
+      "heads": [
+        "77675f4cc53bc14d3e853de9e78f388f00458994",
+        "d9bb1ce3ba112335af4b477f71a71e71a66869a6"
+      ],
+      "sharedFiles": [
+        "jekyll.gemspec"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "coollabsio/coolify",
+      "language": "PHP",
+      "stars": 67329,
+      "pullRequests": [
+        12698,
+        12705
+      ],
+      "heads": [
+        "dc2498e14e454a99471ba0fddb100108ca0730e7",
+        "9b2d749c2329d0254eecf6f76f557cc2e56060e8"
+      ],
+      "sharedFiles": [
+        "app/Services/ProjectConfig/Adapters/ApplicationAdapter.php",
+        "app/Services/ProjectConfig/Adapters/ServiceAdapter.php",
+        "app/Services/ProjectConfig/Adapters/StandaloneDatabaseAdapter.php",
+        "app/Services/ProjectConfig/ConfigPlanner.php"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "coollabsio/coolify",
+      "language": "PHP",
+      "stars": 67329,
+      "pullRequests": [
+        12541,
+        12710
+      ],
+      "heads": [
+        "b853a9e91acdc5c921f9d0d7e75cfd20d40343d8",
+        "1c36994ccbec64d9ec2bb358476b4e623e51736d"
+      ],
+      "sharedFiles": [
+        "app/Http/Controllers/Api/ApplicationsController.php",
+        "app/Jobs/ApplicationDeploymentJob.php",
+        "app/Models/Application.php",
+        "app/Services/DeploymentConfiguration/ApplicationConfigurationSnapshot.php",
+        "bootstrap/helpers/api.php",
+        "bootstrap/helpers/docker.php",
+        "docs/server-transfer-full-coverage.md",
+        "openapi.json",
+        "openapi.yaml",
+        "tests/Feature/Api/ApplicationSettingsApiTest.php",
+        "tests/Unit/ServerTransfer/ServerTransferExporterImporterTest.php"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "coollabsio/coolify",
+      "language": "PHP",
+      "stars": 67329,
+      "pullRequests": [
+        12082,
+        12625
+      ],
+      "heads": [
+        "6b5727004cc2a1ce55301d906510e17b4cae77c9",
+        "03dc8c535785f8ce09e724ab17731ec12671efac"
+      ],
+      "sharedFiles": [
+        "AGENTS.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "coollabsio/coolify",
+      "language": "PHP",
+      "stars": 67329,
+      "pullRequests": [
+        11274,
+        11787
+      ],
+      "heads": [
+        "64747b8428ab30eaf3636efee571939a351f558d",
+        "9f877e0a5be2b64dc083cc14d573bd750ae22223"
+      ],
+      "sharedFiles": [
+        "templates/service-templates-latest.json",
+        "templates/service-templates.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "farion1231/cc-switch",
+      "language": "Rust",
+      "stars": 158167,
+      "pullRequests": [
+        9999,
+        10102
+      ],
+      "heads": [
+        "e074b0e23dc3313482205e70d367668b36c31210",
+        "8946711e456027adb751f048301c390c307534b3"
+      ],
+      "sharedFiles": [
+        "src-tauri/src/agy_config.rs",
+        "src-tauri/src/commands/agy_account.rs",
+        "src-tauri/src/services/agy_account/mod.rs",
+        "src-tauri/src/services/agy_account/tests.rs",
+        "src/components/providers/forms/hooks/useManagedAuth.ts",
+        "src/components/settings/auth/ManagedAccountsGroup.tsx",
+        "tests/components/AgyOAuthSection.test.tsx",
+        "tests/hooks/useManagedAuth.test.tsx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "farion1231/cc-switch",
+      "language": "Rust",
+      "stars": 158167,
+      "pullRequests": [
+        9667,
+        9966
+      ],
+      "heads": [
+        "32407efa9bb78006d44bd862a46103b592bd50a7",
+        "bdc71c778f10245bd9cef5ca8df1e7b6e357ff58"
+      ],
+      "sharedFiles": [
+        "tests/config/backendConstants.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "farion1231/cc-switch",
+      "language": "Rust",
+      "stars": 158167,
+      "pullRequests": [
+        9998,
+        10080
+      ],
+      "heads": [
+        "ecb9b1759154f6eef4200cfa25669fa0f33d2a25",
+        "7648d5d6ad84fba58a4ddbe2f554ad57ce355bf6"
+      ],
+      "sharedFiles": [
+        "src-tauri/src/proxy/copilot_optimizer.rs"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "farion1231/cc-switch",
+      "language": "Rust",
+      "stars": 158167,
+      "pullRequests": [
+        8122,
+        8986
+      ],
+      "heads": [
+        "441c6f3c122c5dd479f9d136c412972c4bce54ec",
+        "03bda9a60151c891b5496c01758e24fc24a4bc09"
+      ],
+      "sharedFiles": [
+        "src-tauri/src/services/session_usage_pi.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "CyC2018/CS-Notes",
+      "language": "JavaScript",
+      "stars": 186621,
+      "pullRequests": [
+        1484,
+        1485
+      ],
+      "heads": [
+        "f702b72924acc7e802cb7384ab7ea230ba343f85",
+        "046c4a075513ca9d6cb7e609d74fd2e4f3ce8cd4"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "CyC2018/CS-Notes",
+      "language": "JavaScript",
+      "stars": 186621,
+      "pullRequests": [
+        1468,
+        1470
+      ],
+      "heads": [
+        "83cd03ec30ffac5210b880e9467efe2fa0cf5369",
+        "483e467fda4ba3284e4898fbf4b42828e801a094"
+      ],
+      "sharedFiles": [
+        "notes/计算机网络 - 传输层.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "language": "TypeScript",
+      "stars": 395455,
+      "pullRequests": [
+        209048,
+        209075
+      ],
+      "heads": [
+        "6501cbd96fb14b2793c664771b22397adb7f24d8",
+        "aaf7edcb3b5162dd1746a0f8ab4872c6e3d952b3"
+      ],
+      "sharedFiles": [
+        "apps/ios/Resources/Localizable.xcstrings"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "language": "TypeScript",
+      "stars": 395455,
+      "pullRequests": [
+        209000,
+        209171
+      ],
+      "heads": [
+        "865879b63736f83adae19d5cec8a690710bf3a06",
+        "a444be9eaa7ca95e8fda2c2eb353cc5f44bd1141"
+      ],
+      "sharedFiles": [
+        "config/session-identity-allowlist.txt"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "language": "TypeScript",
+      "stars": 395455,
+      "pullRequests": [
+        209083,
+        209106
+      ],
+      "heads": [
+        "dd3dd90e82864524da1770be131f095c2a10e89e",
+        "77d895a4f5f798f6b9d5323e5699bfca945ab585"
+      ],
+      "sharedFiles": [
+        "config/test-mock-exports-baseline.txt"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "language": "TypeScript",
+      "stars": 395455,
+      "pullRequests": [
+        207462,
+        209098
+      ],
+      "heads": [
+        "f3024021210664b654c6007138ca1bf5b5b7519f",
+        "ec9c93854aa412e7613d86e0e84a17385035c98d"
+      ],
+      "sharedFiles": [
+        "apps/.i18n/native-source.json",
+        "apps/ios/Sources/RootTabs.swift"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "language": "Python",
+      "stars": 338084,
+      "pullRequests": [
+        3353,
+        3355
+      ],
+      "heads": [
+        "db20970cf714833ec44b51480289cf9a9d03fc3e",
+        "00f27b74bf8620e7ecda8a19fc55b910a522281b"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "language": "Python",
+      "stars": 338084,
+      "pullRequests": [
+        3393,
+        3395
+      ],
+      "heads": [
+        "f3ab8230142fb1d90e19b39acc1b587b9d127198",
+        "9f823f456fec479465ae947d5314c83febdad475"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "language": "Python",
+      "stars": 338084,
+      "pullRequests": [
+        3366,
+        3372
+      ],
+      "heads": [
+        "b9a91fc79f2658d9de0f1fb3d0db5f9c951c19e4",
+        "6e44a071d168306e3af17158570080ef38b07223"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "language": "Python",
+      "stars": 338084,
+      "pullRequests": [
+        3365,
+        3367
+      ],
+      "heads": [
+        "7121c048b889774342126a375493b00931bfbb2f",
+        "9318846ec5a25ae6a210b2a4bf8d04828cb13e37"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "spring-projects/spring-boot",
+      "language": "Java",
+      "stars": 81911,
+      "pullRequests": [
+        52913,
+        52915
+      ],
+      "heads": [
+        "58d08b330f048918031f0c4f5443fd26f4775d95",
+        "f4bd2fe4c551a60036792d7624aeb15b50c1261f"
+      ],
+      "sharedFiles": [
+        "antora/package-lock.json",
+        "antora/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "spring-projects/spring-boot",
+      "language": "Java",
+      "stars": 81911,
+      "pullRequests": [
+        52832,
+        52842
+      ],
+      "heads": [
+        "6ec1abce87e31b20577886990cee5df1c1359346",
+        "95df1894b5f017091b4d21e05df72e474488ab88"
+      ],
+      "sharedFiles": [
+        "module/spring-boot-mongodb/src/main/java/org/springframework/boot/mongodb/docker/compose/MongoDockerComposeConnectionDetailsFactory.java",
+        "module/spring-boot-mongodb/src/test/java/org/springframework/boot/mongodb/docker/compose/MongoDockerComposeConnectionDetailsFactoryTests.java"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "spring-projects/spring-boot",
+      "language": "Java",
+      "stars": 81911,
+      "pullRequests": [
+        52829,
+        52831
+      ],
+      "heads": [
+        "cf778e5b353782023f481e1df6342af68b15d763",
+        "304f9d7cec474ed35e411f9b9b82d071afd27338"
+      ],
+      "sharedFiles": [
+        "core/spring-boot-autoconfigure/src/test/java/org/springframework/boot/autoconfigure/context/MessageSourceAutoConfigurationTests.java"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "spring-projects/spring-boot",
+      "language": "Java",
+      "stars": 81911,
+      "pullRequests": [
+        52586,
+        52587
+      ],
+      "heads": [
+        "f989cad273392a6e82a60516203d98dd9cdb6c9b",
+        "7e196cfb9668875eb9b9e33b921429a462e24efe"
+      ],
+      "sharedFiles": [
+        ".github/workflows/verify.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "huginn/huginn",
+      "language": "Ruby",
+      "stars": 50672,
+      "pullRequests": [
+        3850,
+        3851
+      ],
+      "heads": [
+        "0842216bfec8401b4e7d84740ecbe05e42a80b74",
+        "bffd351510a15ad72c36d3cc8c254bc0731ab6f9"
+      ],
+      "sharedFiles": [
+        "app/models/agents/telegram_agent.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "huginn/huginn",
+      "language": "Ruby",
+      "stars": 50672,
+      "pullRequests": [
+        3860,
+        3861
+      ],
+      "heads": [
+        "f1e2be4fd2f5b1eb52e3e369156ca1e5ebcaa0b7",
+        "041e67c44b10a3af18b7cd357aa02fe82e583172"
+      ],
+      "sharedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "huginn/huginn",
+      "language": "Ruby",
+      "stars": 50672,
+      "pullRequests": [
+        3862,
+        3863
+      ],
+      "heads": [
+        "2f6e42500af576f70c016f5a77b6cd2e4974228a",
+        "747792ba4628a54fdd0d68e628ace79f6d8a2045"
+      ],
+      "sharedFiles": [
+        "Gemfile",
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "huginn/huginn",
+      "language": "Ruby",
+      "stars": 50672,
+      "pullRequests": [
+        3848,
+        3852
+      ],
+      "heads": [
+        "c7fab574d35b02c950fe4e012a885df2725a4b24",
+        "46c09db317615ef9231c5a2899b073becd191081"
+      ],
+      "sharedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "filamentphp/filament",
+      "language": "PHP",
+      "stars": 32611,
+      "pullRequests": [
+        21193,
+        21196
+      ],
+      "heads": [
+        "e62a7410329b352b2f36123e669ff1fc6aa97e0f",
+        "cdd99386fcf31d37ac1f2e6713468a4be7245353"
+      ],
+      "sharedFiles": [
+        ".github/workflows/zizmor.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "filamentphp/filament",
+      "language": "PHP",
+      "stars": 32611,
+      "pullRequests": [
+        21194,
+        21195
+      ],
+      "heads": [
+        "b2749b6d4f899e0362ba8d53d635d5a9b83eebb1",
+        "ba682f88d3c748afec1951ceb3c4aba96a98cfeb"
+      ],
+      "sharedFiles": [
+        ".github/workflows/zizmor.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "filamentphp/filament",
+      "language": "PHP",
+      "stars": 32611,
+      "pullRequests": [
+        21103,
+        21161
+      ],
+      "heads": [
+        "9def5f0e27d12c4a99ad34f3e7d599ef6dee8512",
+        "df50f388fdecca07d84ffb12a5771d9eb05f0f49"
+      ],
+      "sharedFiles": [
+        "packages/panels/dist/theme.css"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "filamentphp/filament",
+      "language": "PHP",
+      "stars": 32611,
+      "pullRequests": [
+        21104,
+        21105
+      ],
+      "heads": [
+        "d5c10b2e313dc3201cbaeb576d92b4dcb85568e8",
+        "4865658393da730cc535e4b6a0aa86817249d351"
+      ],
+      "sharedFiles": [
+        "packages/forms/src/Components/Repeater.php",
+        "tests/src/Forms/Components/RepeaterTest.php"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "language": "JavaScript",
+      "stars": 175121,
+      "pullRequests": [
+        39291,
+        42358
+      ],
+      "heads": [
+        "0c0885868fda53689a021ec181758212431831f0",
+        "bb03c097ada303ef423351e878a83c67a631c61f"
+      ],
+      "sharedFiles": [
+        "site/src/content/docs/components/carousel.mdx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "language": "JavaScript",
+      "stars": 175121,
+      "pullRequests": [
+        42360,
+        43224
+      ],
+      "heads": [
+        "12d9f5262487c7def86852920b755cded8c62ef1",
+        "5f1b9fcf8775537640c3ce7bf095da7f89bf1c63"
+      ],
+      "sharedFiles": [
+        "site/src/content/docs/components/toasts.mdx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "language": "JavaScript",
+      "stars": 175121,
+      "pullRequests": [
+        39498,
+        41421
+      ],
+      "heads": [
+        "bf154edf53230140e9b323aa3fcd911de80512dd",
+        "08e29e28cc49e6b86526ec395e814ce83fe4fd43"
+      ],
+      "sharedFiles": [
+        "scss/_reboot.scss"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "language": "JavaScript",
+      "stars": 175121,
+      "pullRequests": [
+        41474,
+        42713
+      ],
+      "heads": [
+        "21e79eeedff1c42700ded90970612549d89109da",
+        "c562bf6f2d8bffa59f70a85a059c1ce41c63a119"
+      ],
+      "sharedFiles": [
+        ".bundlewatch.config.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "nilbuild/developer-roadmap",
+      "language": "TypeScript",
+      "stars": 373057,
+      "pullRequests": [
+        10629,
+        10632
+      ],
+      "heads": [
+        "57e93864fa56983eedde1972dba5025ade9807ac",
+        "42465f091cfc8184cadb92322110265f2538fa95"
+      ],
+      "sharedFiles": [
+        "roadmaps/terraform/content/providers@ZRVv9onD7KGz1cJLcsnwy.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "language": "Go",
+      "stars": 129382,
+      "pullRequests": [
+        144215,
+        144216
+      ],
+      "heads": [
+        "c6333bdf27559235ac8b1b0418617496fa25de98",
+        "8a8456ed2cc5a6a6e36a938583b2cd072386241b"
+      ],
+      "sharedFiles": [
+        "staging/src/k8s.io/apiserver/pkg/util/webhook/authentication.go",
+        "staging/src/k8s.io/apiserver/pkg/util/webhook/authentication_test.go",
+        "staging/src/k8s.io/apiserver/pkg/util/webhook/client.go",
+        "staging/src/k8s.io/apiserver/pkg/util/webhook/client_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "language": "Go",
+      "stars": 129382,
+      "pullRequests": [
+        143621,
+        143626
+      ],
+      "heads": [
+        "eb8a5274b2ea0a476fa38ddd90bbfc3ed6c1bda8",
+        "2a71249e4d127d1ea8d1fc1762394a6252596e5e"
+      ],
+      "sharedFiles": [
+        "cmd/kubeadm/app/phases/kubeconfig/kubeconfig.go",
+        "cmd/kubeadm/app/phases/kubeconfig/kubeconfig_test.go"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "language": "Go",
+      "stars": 129382,
+      "pullRequests": [
+        144204,
+        144206
+      ],
+      "heads": [
+        "c7d682c6a38bc211ae29430c093b2cd5afbc4d67",
+        "5a1812cbd2bdb44f77b88dea560e5384c13cd5be"
+      ],
+      "sharedFiles": [
+        "pkg/scheduler/eventhandlers.go",
+        "pkg/scheduler/eventhandlers_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "language": "Go",
+      "stars": 129382,
+      "pullRequests": [
+        144249,
+        144250
+      ],
+      "heads": [
+        "71b391bb06049b87cad40cf07809a0cd691f7832",
+        "539c19ba16b4379f90316e50ac0b84fe85eeaf0f"
+      ],
+      "sharedFiles": [
+        "staging/src/k8s.io/apiserver/pkg/endpoints/filters/authentication_test.go",
+        "staging/src/k8s.io/apiserver/pkg/server/filters/goaway_test.go"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "mastodon/mastodon",
+      "language": "Ruby",
+      "stars": 50601,
+      "pullRequests": [
+        41960,
+        41964
+      ],
+      "heads": [
+        "b4603c34a14c8ce3f7297bc36274508d109db078",
+        "4de22d64b46c83c78d60a7857320894dc0da978d"
+      ],
+      "sharedFiles": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "mastodon/mastodon",
+      "language": "Ruby",
+      "stars": 50601,
+      "pullRequests": [
+        41970,
+        41971
+      ],
+      "heads": [
+        "dee9572ad11f01215d63523487ce32f5b7357823",
+        "56b8210227c2ca8b3b7b72646bd23cdd71a6097f"
+      ],
+      "sharedFiles": [
+        "yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "mastodon/mastodon",
+      "language": "Ruby",
+      "stars": 50601,
+      "pullRequests": [
+        41980,
+        41987
+      ],
+      "heads": [
+        "679dc3677b1f76b6f48ef46420f5ab360ed5970e",
+        "2aecdb406926297ff894a62b68d87a4697800ec4"
+      ],
+      "sharedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "mastodon/mastodon",
+      "language": "Ruby",
+      "stars": 50601,
+      "pullRequests": [
+        41976,
+        41989
+      ],
+      "heads": [
+        "051124a33bbfb150321e41533665ead0f8ab1acb",
+        "36e9622598ac0146249a680ff74becbe79fc327d"
+      ],
+      "sharedFiles": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "composer/composer",
+      "language": "PHP",
+      "stars": 29600,
+      "pullRequests": [
+        13315,
+        13316
+      ],
+      "heads": [
+        "d9078b3f677da72ee9894870c1d0ebbb76cf0c51",
+        "25e57925d06d6a69e5f96b8a4d36a1a3641f50cc"
+      ],
+      "sharedFiles": [
+        "src/Composer/Command/BaseCommand.php",
+        "src/Composer/Command/BaseDependencyCommand.php",
+        "src/Composer/Command/CheckPlatformReqsCommand.php",
+        "src/Composer/Command/RunScriptCommand.php",
+        "src/Composer/IO/ConsoleIO.php",
+        "src/Composer/Repository/VcsRepository.php",
+        "tests/Composer/Test/IO/ConsoleIOTest.php"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "composer/composer",
+      "language": "PHP",
+      "stars": 29600,
+      "pullRequests": [
+        13294,
+        13295
+      ],
+      "heads": [
+        "1f7e1fd6ff7e8a5957ec5c1c83d960151a50a55a",
+        "92ef1bf7df56c6bc34d3697f6c48c4a834ded5d9"
+      ],
+      "sharedFiles": [
+        "src/Composer/Util/RemoteFilesystem.php",
+        "tests/Composer/Test/Util/RemoteFilesystemTest.php"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "composer/composer",
+      "language": "PHP",
+      "stars": 29600,
+      "pullRequests": [
+        13269,
+        13292
+      ],
+      "heads": [
+        "45986a0e6c6514c4cc6808e39e28e08b4e84b205",
+        "17fd10f7a77e41f4cfc4aaada292f9f6da889ff4"
+      ],
+      "sharedFiles": [
+        "src/Composer/Advisory/Auditor.php",
+        "tests/Composer/Test/Command/AuditCommandTest.php"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "composer/composer",
+      "language": "PHP",
+      "stars": 29600,
+      "pullRequests": [
+        13265,
+        13293
+      ],
+      "heads": [
+        "b82a4fd0a46dbe0a9276f031898829f4be186dee",
+        "84f2c131b35aee459396a35d192a75b63004bc60"
+      ],
+      "sharedFiles": [
+        "src/Composer/Command/ShowCommand.php"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rustdesk/rustdesk",
+      "language": "Rust",
+      "stars": 132179,
+      "pullRequests": [
+        17213,
+        17235
+      ],
+      "heads": [
+        "61a270bd5e25c113cedce0db3c6a125ed3291288",
+        "54d2236a97b6569073d67eaa2b9d63e850a9afcb"
+      ],
+      "sharedFiles": [
+        "src/platform/linux.rs"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "rustdesk/rustdesk",
+      "language": "Rust",
+      "stars": 132179,
+      "pullRequests": [
+        17256,
+        17278
+      ],
+      "heads": [
+        "0ecc3d923ba4830054ce9cf420444e8d15a38359",
+        "29eb38e8833949e647154ab4e0c76b212a0ac5cd"
+      ],
+      "sharedFiles": [
+        "libs/base/src/config/keys.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rustdesk/rustdesk",
+      "language": "Rust",
+      "stars": 132179,
+      "pullRequests": [
+        17294,
+        17300
+      ],
+      "heads": [
+        "9e9b74a36d5a5ff51fda957fbd4809e1e31d7269",
+        "719931da0576e7e6f01256c5abe7c62891b3a164"
+      ],
+      "sharedFiles": [
+        ".github/workflows/bridge.yml",
+        ".github/workflows/flutter-build.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rustdesk/rustdesk",
+      "language": "Rust",
+      "stars": 132179,
+      "pullRequests": [
+        17298,
+        17299
+      ],
+      "heads": [
+        "9ad60004ad70d8d0c6d9da8c3fbd8bd1097931e3",
+        "045cd5048594c847fbfc4b6d2ea48d43a049b2b7"
+      ],
+      "sharedFiles": [
+        ".github/workflows/flutter-build.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "language": "Python",
+      "stars": 211779,
+      "pullRequests": [
+        17857,
+        17937
+      ],
+      "heads": [
+        "ee310cb01cd3ef3051c2bf1a1798831bb85b67bc",
+        "042faed522a2927788709788612fdd3ab82c64c0"
+      ],
+      "sharedFiles": [
+        "test/test_utils.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "language": "Python",
+      "stars": 211779,
+      "pullRequests": [
+        18124,
+        18126
+      ],
+      "heads": [
+        "e2377b38c60fff5b9a7681b4d176310f19e4e6d0",
+        "6208b1f8823e322a1fdf48f8deb251722e01cabe"
+      ],
+      "sharedFiles": [
+        "yt_dlp/extractor/youtube/_video.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "language": "Python",
+      "stars": 211779,
+      "pullRequests": [
+        15525,
+        17980
+      ],
+      "heads": [
+        "9cc62cc86c814d061772fdb014b826168fb4a398",
+        "b9e00ffb8f276e81452ecd53daba2af46788e510"
+      ],
+      "sharedFiles": [
+        "yt_dlp/extractor/drtv.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "yt-dlp/yt-dlp",
+      "language": "Python",
+      "stars": 211779,
+      "pullRequests": [
+        17569,
+        17866
+      ],
+      "heads": [
+        "e9a862159458fb4946dba0c5cbb3001068a3742b",
+        "78d7316ae66cdedcd59f740c4513ffc0a78ef1af"
+      ],
+      "sharedFiles": [
+        "README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "language": "Go",
+      "stars": 111947,
+      "pullRequests": [
+        65701,
+        65702
+      ],
+      "heads": [
+        "8f06e0c9c78e0c2fb50c4e2f077e9829b9010865",
+        "04657358d3a331a1b723c40a83ea41403868d4a0"
+      ],
+      "sharedFiles": [
+        "tsc/internal/transformers/moduletransforms/commonjsmodule.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "language": "Go",
+      "stars": 111947,
+      "pullRequests": [
+        63905,
+        64239
+      ],
+      "heads": [
+        "222a5ce39e181c28be3bc11bf55908a052d10254",
+        "ddd33e9be1b9bea455ba0733120f6bac9f123ac1"
+      ],
+      "sharedFiles": [
+        "tsc/internal/checker/checker.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "language": "Go",
+      "stars": 111947,
+      "pullRequests": [
+        65658,
+        65664
+      ],
+      "heads": [
+        "88d504927f65bf113c09d8550c5924810a3a3470",
+        "34b172405dbe120378fe4ed3d583c5cf57186eca"
+      ],
+      "sharedFiles": [
+        "tsc/internal/checker/checker.go"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "language": "Go",
+      "stars": 111947,
+      "pullRequests": [
+        65647,
+        65649
+      ],
+      "heads": [
+        "399a95c9715b0cdf77aa8a23cf9cf557d8585b41",
+        "e57db76447b80846779f044f9e81347a05418ec8"
+      ],
+      "sharedFiles": [
+        "packages/typescript/src/api/async/api.ts",
+        "packages/typescript/src/api/proto.generated.ts",
+        "packages/typescript/src/api/sync/api.ts",
+        "packages/typescript/src/ast/utils.ts",
+        "packages/typescript/test/async/api.test.ts",
+        "packages/typescript/test/sync/api.test.ts",
+        "tsc/internal/api/session.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "language": "Java",
+      "stars": 78852,
+      "pullRequests": [
+        167943,
+        167958
+      ],
+      "heads": [
+        "6d7a78f9c85d2015f0e96aeefa45dbe145092286",
+        "81fe6ad86692db544361cba6215198cfa5da2689"
+      ],
+      "sharedFiles": [
+        "muted-tests.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "language": "Java",
+      "stars": 78852,
+      "pullRequests": [
+        164653,
+        167183
+      ],
+      "heads": [
+        "95c1b78e2fc750daae2c1ab2e13249b62274a019",
+        "36777277f6959879cfad5f68493c8c164463eac4"
+      ],
+      "sharedFiles": [
+        "docs/reference/elasticsearch/mapping-reference/dense-vector.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "language": "Java",
+      "stars": 78852,
+      "pullRequests": [
+        167494,
+        167750
+      ],
+      "heads": [
+        "0665c44dde0f6161194a662f59fae51e51a17b4b",
+        "08faa750af27fa1b5893a6a15c98393dcb977a0a"
+      ],
+      "sharedFiles": [
+        "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/analysis/VerifierTests.java"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "language": "Java",
+      "stars": 78852,
+      "pullRequests": [
+        167909,
+        167912
+      ],
+      "heads": [
+        "44a7055664f74b725039ed743bff99d879a9fce8",
+        "7e9694a97a60d1418ac20d2cd9235f26b698f78e"
+      ],
+      "sharedFiles": [
+        "TESTING.asciidoc",
+        "build-tools-internal/src/main/groovy/elasticsearch.fwc-test.gradle",
+        "build-tools-internal/src/main/groovy/elasticsearch.runtime-jdk-provision.gradle",
+        "build-tools-internal/src/main/groovy/elasticsearch.stateless.gradle",
+        "build-tools-internal/src/main/java/org/elasticsearch/gradle/internal/checks/ValidateBuildGradleScriptsTask.java",
+        "build-tools-internal/src/main/java/org/elasticsearch/gradle/internal/esql/EsqlCsvSpecTestsPlugin.java",
+        "build-tools-internal/src/main/java/org/elasticsearch/gradle/internal/test/rest/RestTestUtil.java",
+        "build-tools-internal/src/test/java/org/elasticsearch/gradle/internal/checks/ValidateBuildGradleScriptsTaskTests.java",
+        "build.gradle"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Homebrew/brew",
+      "language": "Ruby",
+      "stars": 50488,
+      "pullRequests": [
+        24826,
+        24830
+      ],
+      "heads": [
+        "d3890c7f7e809bb6d1f603946337ca90177fc3b8",
+        "22e91ddec3f7d4c635dd5df85b042762170634ac"
+      ],
+      "sharedFiles": [
+        "Library/Homebrew/test/cask/ci/runner_matrix_spec.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Homebrew/brew",
+      "language": "Ruby",
+      "stars": 50488,
+      "pullRequests": [
+        24827,
+        24829
+      ],
+      "heads": [
+        "61254c831957a6e26cb39c80e292b580df3ae613",
+        "19be9e8b1dedda65261fb921f72b7b4b9a1b42f8"
+      ],
+      "sharedFiles": [
+        "Library/Homebrew/dev-cmd/generate-cask-ci-matrix.rb",
+        "completions/bash/brew",
+        "completions/fish/brew.fish",
+        "completions/zsh/_brew",
+        "docs/BrewTestBot.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Homebrew/brew",
+      "language": "Ruby",
+      "stars": 50488,
+      "pullRequests": [
+        24802,
+        24818
+      ],
+      "heads": [
+        "4d30c4715189ca022f8de9534a93a008555bd733",
+        "9ba9d6150d783a844c7b7267ecdbcb3eaeaa1724"
+      ],
+      "sharedFiles": [
+        ".github/workflows/sbom.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Homebrew/brew",
+      "language": "Ruby",
+      "stars": 50488,
+      "pullRequests": [
+        24794,
+        24800
+      ],
+      "heads": [
+        "285fe218953721a9de5c68f0959938f4e7f60766",
+        "e8abe98db03e077432c9dd8632adbe4787edb7ff"
+      ],
+      "sharedFiles": [
+        "Library/Homebrew/bump.rb",
+        "Library/Homebrew/test/dev-cmd/bump_spec.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "bagisto/bagisto",
+      "language": "PHP",
+      "stars": 28434,
+      "pullRequests": [
+        11588,
+        11595
+      ],
+      "heads": [
+        "e62cb46201d5102b098a9c8192913c03e209aac7",
+        "4335be846cd11e3724a929691d03790ee17b08ef"
+      ],
+      "sharedFiles": [
+        "CHANGELOG.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "bagisto/bagisto",
+      "language": "PHP",
+      "stars": 28434,
+      "pullRequests": [
+        11596,
+        11599
+      ],
+      "heads": [
+        "df93d53ffc7e943e9d1c69af96913686e0e6c4c0",
+        "0c19f187d1c36f4057ccd22a06b9163d2524c4f1"
+      ],
+      "sharedFiles": [
+        "CHANGELOG.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "bagisto/bagisto",
+      "language": "PHP",
+      "stars": 28434,
+      "pullRequests": [
+        11576,
+        11577
+      ],
+      "heads": [
+        "6b9fed065ed2ca00e5234a8e140e1fb42b063057",
+        "a535bef83b9fbaa6ac38f74356e45f0338c0a08f"
+      ],
+      "sharedFiles": [
+        "CHANGELOG.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "bagisto/bagisto",
+      "language": "PHP",
+      "stars": 28434,
+      "pullRequests": [
+        11548,
+        11549
+      ],
+      "heads": [
+        "33f760374ba74f429400c58c561f9e3fa7bc4508",
+        "a3d4f5c01849e2183a3e3c4eac53b32d2df41240"
+      ],
+      "sharedFiles": [
+        "CHANGELOG.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "language": "Rust",
+      "stars": 122632,
+      "pullRequests": [
+        166355,
+        166755
+      ],
+      "heads": [
+        "2d0666765fac9ea5b9432b12298b4ec6407dfd52",
+        "93c26067278de5d22c344b307f09e20f99113214"
+      ],
+      "sharedFiles": [
+        "src/tools/miri/src/lib.rs",
+        "src/tools/miri/src/shims/files.rs",
+        "src/tools/miri/src/shims/unix/fs.rs",
+        "src/tools/miri/src/shims/windows/fs.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "language": "Rust",
+      "stars": 122632,
+      "pullRequests": [
+        166441,
+        166693
+      ],
+      "heads": [
+        "0eaa50c154fb4db41dee4ead4e61cbefda0d82b5",
+        "6ef36b5ca9d2455381a4b8950bb5a97c2401e44c"
+      ],
+      "sharedFiles": [
+        "compiler/rustc_codegen_llvm/src/llvm/ffi.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "language": "Rust",
+      "stars": 122632,
+      "pullRequests": [
+        165877,
+        166773
+      ],
+      "heads": [
+        "543ef8a9d56448f8d3eb88d1d797b8e3b2ba3bd9",
+        "3d1305859008f5ad4752522eb7ea0fea5d733f87"
+      ],
+      "sharedFiles": [
+        "compiler/rustc_codegen_ssa/src/mir/intrinsic.rs",
+        "tests/assembly-llvm/intrinsics.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "language": "Rust",
+      "stars": 122632,
+      "pullRequests": [
+        166741,
+        166754
+      ],
+      "heads": [
+        "dc08970b421571503378770f359642c819f96ac6",
+        "e768f0b023ca4ba99703971c8f52c798b541ad82"
+      ],
+      "sharedFiles": [
+        "src/tools/miri/tests/pass-dep/libc/fs.rs"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "vercel/next.js",
+      "language": "JavaScript",
+      "stars": 143853,
+      "pullRequests": [
+        102521,
+        102528
+      ],
+      "heads": [
+        "0423dad2707ff4559c977fdc7d8110538b2089a0",
+        "b7de3a3f7a4a3eecb049f6fb6ab0cd76b10ee95e"
+      ],
+      "sharedFiles": [
+        "packages/next/src/lib/upgrade/secret-input.ts",
+        "test/unit/hidden-setup-input.test.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "vercel/next.js",
+      "language": "JavaScript",
+      "stars": 143853,
+      "pullRequests": [
+        102511,
+        102515
+      ],
+      "heads": [
+        "5ba6727470287e8464994ccf27db4f98f216ef70",
+        "14e6f2935dcc4ac33594de858cd94d490960e0bf"
+      ],
+      "sharedFiles": [
+        "docs/01-app/02-guides/upgrading/agent-upgrade.mdx"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "vercel/next.js",
+      "language": "JavaScript",
+      "stars": 143853,
+      "pullRequests": [
+        102377,
+        102462
+      ],
+      "heads": [
+        "a2f8e48f8788d45bd67f5f48075cdcd77aa35aa7",
+        "dbdf8948ab4a574ae814019575b70b2b31208506"
+      ],
+      "sharedFiles": [
+        "packages/next/src/server/config-shared.ts",
+        "packages/next/src/server/config.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "vercel/next.js",
+      "language": "JavaScript",
+      "stars": 143853,
+      "pullRequests": [
+        102405,
+        102505
+      ],
+      "heads": [
+        "30139b5a05438a72ffd4d9e3055862670206eeab",
+        "ed1f8f34e27420a146c64154f6a520eca4377f20"
+      ],
+      "sharedFiles": [
+        "packages/next/src/server/next-server.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "anomalyco/opencode",
+      "language": "TypeScript",
+      "stars": 230132,
+      "pullRequests": [
+        67318,
+        67319
+      ],
+      "heads": [
+        "2edb44e2d72f8114f887be26ec5e4080f1d2b1eb",
+        "e3b88b0eb68aaa68111e368a7661ff25d24ad040"
+      ],
+      "sharedFiles": [
+        "bun.lock",
+        "package.json",
+        "packages/cli-rs/.cargo/config.toml",
+        "packages/cli-rs/Cargo.lock",
+        "packages/cli-rs/Cargo.toml",
+        "packages/cli-rs/assets/queries/manifest.json",
+        "packages/cli-rs/crates/plugin/src/pipe/compat.js",
+        "packages/cli-rs/crates/plugin/src/pipe/compat/opentui.gen.ts",
+        "packages/cli-rs/script/opentui-native.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "anomalyco/opencode",
+      "language": "TypeScript",
+      "stars": 230132,
+      "pullRequests": [
+        66845,
+        66849
+      ],
+      "heads": [
+        "9216a1c5b7e7298b75e16127e6ac1d41431b626c",
+        "66f8cc2c96770bc9f78f0a14926a6518f2c41a7b"
+      ],
+      "sharedFiles": [
+        "packages/app/src/usage/format.ts",
+        "packages/app/src/usage/limits.test.ts",
+        "packages/app/src/usage/limits.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "anomalyco/opencode",
+      "language": "TypeScript",
+      "stars": 230132,
+      "pullRequests": [
+        66847,
+        66848
+      ],
+      "heads": [
+        "b3c9b0cf7a0990e831d58369c0b6d981b92d1753",
+        "8a0f3709b87ebab3627a1a0a68f06e867a44303d"
+      ],
+      "sharedFiles": [
+        "packages/app/e2e/regression/composer.spec.ts",
+        "packages/app/src/providers/models/select-dialog.tsx",
+        "packages/app/src/runtime/i18n/en.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "anomalyco/opencode",
+      "language": "TypeScript",
+      "stars": 230132,
+      "pullRequests": [
+        67039,
+        67159
+      ],
+      "heads": [
+        "7d15ad57ad0fc021c0a66c962ad9488b5ec286a5",
+        "091729ba85581c6ae63d0bbc2d6d5d059586cb2d"
+      ],
+      "sharedFiles": [
+        "packages/core/src/shell.ts"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "language": "Go",
+      "stars": 94934,
+      "pullRequests": [
+        22976,
+        22991
+      ],
+      "heads": [
+        "a5b04d4bd27b2e2fc29b665cfe94991e31d276b0",
+        "bacd9eea8792232686bf869eaf7f13bd48452c63"
+      ],
+      "sharedFiles": [
+        "internal/ingestion/component/vision_enhancement.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "language": "Go",
+      "stars": 94934,
+      "pullRequests": [
+        22866,
+        22914
+      ],
+      "heads": [
+        "5c6ceba8168ace419cf9f14a62187947fe2f38a2",
+        "6f77ff8457e7bc4af18b174c745405afb98761a1"
+      ],
+      "sharedFiles": [
+        "internal/dao/database.go"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "language": "Go",
+      "stars": 94934,
+      "pullRequests": [
+        22844,
+        22906
+      ],
+      "heads": [
+        "e66ed9318916505fd84e94386c0494a0260f2c48",
+        "76885fb343b6011172c765e19d6482aaa3dee170"
+      ],
+      "sharedFiles": [
+        "internal/ingestion/component/chunker/general.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "language": "Go",
+      "stars": 94934,
+      "pullRequests": [
+        22915,
+        22916
+      ],
+      "heads": [
+        "5a0faae4946b0da459f7a2b022e6025a906d15cf",
+        "f51b433fb384454bcb2d7c014f99dd824f7063d0"
+      ],
+      "sharedFiles": [
+        "web/src/locales/en.ts",
+        "web/src/locales/zh.ts"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "TheAlgorithms/Java",
+      "language": "Java",
+      "stars": 67360,
+      "pullRequests": [
+        7749,
+        7750
+      ],
+      "heads": [
+        "d214dc152cc89c8f32c4f415ef89192b9bc92447",
+        "f36eef897edbc7ea1653b19b0c22210ccc0b5f4f"
+      ],
+      "sharedFiles": [
+        ".github/workflows/codeql.yml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "TheAlgorithms/Java",
+      "language": "Java",
+      "stars": 67360,
+      "pullRequests": [
+        7700,
+        7727
+      ],
+      "heads": [
+        "126c88599bffe8a82a2b0eebcc75b54f45b01031",
+        "2e52c7849bafd97913ef80795c50802bb5b15519"
+      ],
+      "sharedFiles": [
+        "pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "discourse/discourse",
+      "language": "Ruby",
+      "stars": 48138,
+      "pullRequests": [
+        45600,
+        46811
+      ],
+      "heads": [
+        "0a474cfb93363296261a5613904378128f8d5d1d",
+        "6b989ad2e536631f83e3fd42397f0eb33bff4f78"
+      ],
+      "sharedFiles": [
+        "app/controllers/json_api_kit/base_controller/request_input.rb",
+        "plugins/discourse-data-explorer/app/controllers/discourse_data_explorer/queries_controller.rb",
+        "plugins/discourse-data-explorer/app/controllers/discourse_data_explorer/query_controller.rb",
+        "plugins/discourse-data-explorer/config/routes.rb",
+        "plugins/discourse-data-explorer/spec/requests/api/queries_spec.rb",
+        "plugins/discourse-data-explorer/spec/requests/query_controller_spec.rb",
+        "spec/lib/service_spec.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "discourse/discourse",
+      "language": "Ruby",
+      "stars": 48138,
+      "pullRequests": [
+        46909,
+        46951
+      ],
+      "heads": [
+        "2f0ff3d4b6e249566c717572d6a5a2ece3e967ad",
+        "be5b89dce38e8db9ee9f9d9e0faa8698609dded0"
+      ],
+      "sharedFiles": [
+        "config/locales/client.en.yml",
+        "config/locales/server.en.yml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "discourse/discourse",
+      "language": "Ruby",
+      "stars": 48138,
+      "pullRequests": [
+        46982,
+        46988
+      ],
+      "heads": [
+        "27cddd4cb38e9f653893669937c2a9e16b526d67",
+        "4f5591058c8d315291bf0b03040a99722eb40950"
+      ],
+      "sharedFiles": [
+        "plugins/discourse-ai/lib/agents/tools/read_artifact.rb",
+        "plugins/discourse-ai/lib/agents/tools/tool.rb",
+        "plugins/discourse-ai/spec/lib/agents/tool_runner/http_spec.rb",
+        "plugins/discourse-ai/spec/lib/agents/tools/read_artifact_spec.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "discourse/discourse",
+      "language": "Ruby",
+      "stars": 48138,
+      "pullRequests": [
+        46986,
+        46987
+      ],
+      "heads": [
+        "aa50967564131e62c18f94b07b4112224597326c",
+        "b1d637d5c5ef8f9f3712cc6c248b3ff981bfa634"
+      ],
+      "sharedFiles": [
+        "plugins/discourse-ai/app/models/rag_document_source.rb",
+        "plugins/discourse-ai/lib/agents/tools/read_artifact.rb",
+        "plugins/discourse-ai/lib/agents/tools/tool.rb",
+        "plugins/discourse-ai/lib/rag/web_page_fetcher.rb",
+        "plugins/discourse-ai/spec/lib/agents/tool_runner/http_spec.rb",
+        "plugins/discourse-ai/spec/lib/agents/tools/read_artifact_spec.rb",
+        "plugins/discourse-ai/spec/lib/rag/web_page_fetcher_spec.rb",
+        "plugins/discourse-ai/spec/models/rag_document_source_spec.rb"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "monicahq/monica",
+      "language": "PHP",
+      "stars": 25872,
+      "pullRequests": [
+        8075,
+        8078
+      ],
+      "heads": [
+        "5c9bfb403dd0bad0c2be52a4cd4cabc23235a2f8",
+        "284dcad4e8946adf0a794a012ca49f5138abb629"
+      ],
+      "sharedFiles": [
+        "tests/Feature/Controllers/App/Docs/ApiDocsControllerTest.php"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "monicahq/monica",
+      "language": "PHP",
+      "stars": 25872,
+      "pullRequests": [
+        8002,
+        8003
+      ],
+      "heads": [
+        "9ad283cd2994ec55236bff34b04260257c8eb7eb",
+        "ed2d4d1a458c5937e3707dc7223acbb40bba7cda"
+      ],
+      "sharedFiles": [
+        ".github/workflows/static.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "monicahq/monica",
+      "language": "PHP",
+      "stars": 25872,
+      "pullRequests": [
+        7996,
+        7997
+      ],
+      "heads": [
+        "f03ab663b9bdd3353a98d53520d650b783bae33b",
+        "e9fd998a85644c5e2102faf3c65bba3df411215c"
+      ],
+      "sharedFiles": [
+        "lang/bn_BD.json",
+        "lang/ca_ES.json",
+        "lang/da_DK.json",
+        "lang/de_DE.json",
+        "lang/el_GR.json",
+        "lang/en.json",
+        "lang/es_ES.json",
+        "lang/fi_FI.json",
+        "lang/fil_PH.json",
+        "lang/fr_FR.json",
+        "lang/ga_IE.json",
+        "lang/hi_IN.json",
+        "lang/hu_HU.json",
+        "lang/is_IS.json",
+        "lang/it_IT.json",
+        "lang/ja_JP.json",
+        "lang/ko_KR.json",
+        "lang/lt_LT.json",
+        "lang/nb_NO.json",
+        "lang/nl_NL.json",
+        "lang/pl_PL.json",
+        "lang/pt_BR.json",
+        "lang/pt_PT.json",
+        "lang/ru_RU.json",
+        "lang/si_LK.json",
+        "lang/sv_SE.json",
+        "lang/ta_IN.json",
+        "lang/th_TH.json",
+        "lang/tr_TR.json",
+        "lang/uz_UZ.json",
+        "lang/vi_VN.json",
+        "lang/zh_CN.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "language": "Rust",
+      "stars": 119266,
+      "pullRequests": [
+        1685,
+        1688
+      ],
+      "heads": [
+        "fe0e703a62bd6e69bd917d2a29814665c576d5f2",
+        "b060f90bdb094966794e520f5d0d1b582835438b"
+      ],
+      "sharedFiles": [
+        "crates/cli/src/foundations.rs",
+        "crates/cli/tests/foundations.rs"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "language": "Rust",
+      "stars": 119266,
+      "pullRequests": [
+        1079,
+        1686
+      ],
+      "heads": [
+        "c00517ba52e1dacd850ef7ab82286829924bf83e",
+        "5aeda293660447e2c008799d2a625c688a221af3"
+      ],
+      "sharedFiles": [
+        "docs/CLI-CONTRACT.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "language": "Rust",
+      "stars": 119266,
+      "pullRequests": [
+        1505,
+        1661
+      ],
+      "heads": [
+        "9f29fc0cd1792a93c239c2d49a4b7f3e8ee96fef",
+        "e2114581aa01c3f0c760346575c29152cadcb4f4"
+      ],
+      "sharedFiles": [
+        "README.md",
+        "docs/CLI-CONTRACT.md"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "language": "Rust",
+      "stars": 119266,
+      "pullRequests": [
+        1676,
+        1680
+      ],
+      "heads": [
+        "1881fcdf3dabfa741011ae916f4eb89117dd9d78",
+        "236d2ea8f10dd27c21823878a7063d7e5fb434ef"
+      ],
+      "sharedFiles": [
+        "docs/CLI-CONTRACT.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Chalarangelo/30-seconds-of-code",
+      "language": "JavaScript",
+      "stars": 129642,
+      "pullRequests": [
+        2161,
+        2162
+      ],
+      "heads": [
+        "4c0ff0e3ba3d0e57fb5c8daf57a259b5a61c2dc6",
+        "2b761991b1b5d90de954313376b3ad32951b9f0f"
+      ],
+      "sharedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Chalarangelo/30-seconds-of-code",
+      "language": "JavaScript",
+      "stars": 129642,
+      "pullRequests": [
+        2164,
+        2165
+      ],
+      "heads": [
+        "8a68d8c28c677404c5c1c294861d507d97f5e795",
+        "aa86126e528ff1baad332b706e892e6f9da71a33"
+      ],
+      "sharedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Chalarangelo/30-seconds-of-code",
+      "language": "JavaScript",
+      "stars": 129642,
+      "pullRequests": [
+        2158,
+        2159
+      ],
+      "heads": [
+        "f17d5bc16180ff83ec33ebc11433bdbfeebd26c3",
+        "7a3e9ffde6378f6bbb8dd66f5f05bf7a246978fc"
+      ],
+      "sharedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Chalarangelo/30-seconds-of-code",
+      "language": "JavaScript",
+      "stars": 129642,
+      "pullRequests": [
+        2142,
+        2147
+      ],
+      "heads": [
+        "6908153f0ebe495b4ae6dac6833f5b6782c0be3f",
+        "914e9c300a9c0a39eaa59d975d973566e92538c9"
+      ],
+      "sharedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "language": "Python",
+      "stars": 188231,
+      "pullRequests": [
+        17489,
+        17569
+      ],
+      "heads": [
+        "f6ac93e095ec1cc8f2bb6236d1e0ace0e9effe43",
+        "d8061596ff7023efef56a1a6aff2aa3142767339"
+      ],
+      "sharedFiles": [
+        "autogpt_platform/backend/backend/data/graph.py",
+        "autogpt_platform/backend/backend/executor/utils.py"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "language": "Python",
+      "stars": 188231,
+      "pullRequests": [
+        17554,
+        17568
+      ],
+      "heads": [
+        "268430702528a13a06851663d55ddfb4a18de8af",
+        "f383c8951964e8f6891a3def8183605ea234529a"
+      ],
+      "sharedFiles": [
+        ".github/workflows/platform-fullstack-ci.yml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "language": "Python",
+      "stars": 188231,
+      "pullRequests": [
+        17561,
+        17564
+      ],
+      "heads": [
+        "84f09de517ba73c0d601032d05f4ad67c0a11bfc",
+        "c755130bbb5813d1e1983c66b5de29ce88ed7354"
+      ],
+      "sharedFiles": [
+        "autogpt_platform/frontend/src/playwright/journeys/README.md"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "language": "Python",
+      "stars": 188231,
+      "pullRequests": [
+        16673,
+        16728
+      ],
+      "heads": [
+        "f773bee91594b1cf801c79b52b28bdf4cf69f59c",
+        "919573a25610ec6eaff4cdf680a8d8b3fa9c3b01"
+      ],
+      "sharedFiles": [
+        "autogpt_platform/frontend/src/app/api/openapi.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "language": "Go",
+      "stars": 91051,
+      "pullRequests": [
+        10810,
+        10839
+      ],
+      "heads": [
+        "e186874e54825a09d93e052ac772fbdf1790aa42",
+        "18d0f73e99315b572e0a99a153042c58c1ef70dd"
+      ],
+      "sharedFiles": [
+        "cmd/syncthing/main.go"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "language": "Go",
+      "stars": 91051,
+      "pullRequests": [
+        10925,
+        10926
+      ],
+      "heads": [
+        "5bb4f1f8b2344bee0ef74458ebc70d825411f5c3",
+        "e9a613a0678a1445efb38821dafe3ce5ba869ab3"
+      ],
+      "sharedFiles": [
+        "lib/model/folder_sendrecv.go",
+        "lib/model/folder_sendrecv_test.go"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "language": "Go",
+      "stars": 91051,
+      "pullRequests": [
+        10838,
+        10864
+      ],
+      "heads": [
+        "8346bd491aab35c9129c6387d5e9d1f6cfd39c58",
+        "bfb09adb73f2c07827cb8746f9bd0adaab4c19f5"
+      ],
+      "sharedFiles": [
+        "go.mod"
+      ],
+      "split": "held-out"
+    }
+  ]
+}
