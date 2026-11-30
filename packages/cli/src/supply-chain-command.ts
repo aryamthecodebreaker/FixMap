@@ -10,7 +10,7 @@ import {
   validateSupplyChainEvidenceBundle,
   type SupplyChainEvidenceBundle
 } from "@aryam/fixmap-core";
-import { decodeInputText, describeInputReadError, readDecodedTextFile } from "./decode-input.js";
+import { decodeInputText, describeInputReadError } from "./decode-input.js";
 
 export const SUPPLY_CHAIN_USAGE = `Usage: fixmap supply-chain --input <report.json> [--format markdown|json] [--output <file>]
 

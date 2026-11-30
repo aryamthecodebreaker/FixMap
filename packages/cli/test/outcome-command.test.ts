@@ -269,7 +269,9 @@ describe("fixmap dossier", () => {
     // Tampering: rebuild the dossier with a different request; it stays valid but no longer matches the signature.
     const file = join(root, ".fixmap", "dossiers", `${id}.json`);
     const stored = JSON.parse(await readFile(file, "utf8"));
-    const { changeDossierVersion: _version, fingerprint: _fingerprint, ...input } = stored;
+    const input = { ...stored };
+    delete input.changeDossierVersion;
+    delete input.fingerprint;
     await writeFile(file, JSON.stringify(buildChangeDossier({ ...input, request: { ...input.request, summary: "Something else" } }), null, 2));
     const tampered = io();
     expect(await runDossierCommand(["verify", id, `--repo=${root}`, `--allowed-signers=${allowed}`, "--identity=reviewer@example.test"], tampered.io)).toBe(1);
