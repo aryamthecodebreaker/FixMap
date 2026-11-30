@@ -86,6 +86,10 @@ for (const { lockfile, query } of QUERIES) {
     for (let page = 1; page <= 10; page++) {
       const result = gh("search/code", { q: `${query} ${slice}`, per_page: 100, page });
       sleep(7_000);
+      // A page that failed after every retry is not the end of the results: stop loudly rather
+      // than freeze a set silently cut short by rate limits.
+      if (!result) throw new Error(`Code search failed for "${query} ${slice}" page ${page}; rerun later.`);
+      console.error(`search ${lockfile} ${slice} page ${page}: ${result.items.length} items, ${lockfileByRepo.size} repositories so far`);
       for (const item of result?.items ?? []) {
         if (item.path !== lockfile) continue;
         if (!lockfileByRepo.has(item.repository.full_name)) lockfileByRepo.set(item.repository.full_name, lockfile);
@@ -100,6 +104,7 @@ for (const repo of [...lockfileByRepo.keys()].sort()) {
   if (used.has(repo.toLowerCase())) continue;
   const meta = gh(`repos/${repo}`);
   if (!meta || meta.fork || meta.archived || meta.stargazers_count < 100) continue;
+  if (candidates.length % 50 === 0) console.error(`${candidates.length} candidates with 100+ stars`);
   candidates.push({ repo, stars: meta.stargazers_count, branch: meta.default_branch, lockfile: lockfileByRepo.get(repo) });
 }
 candidates.sort((a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo));
