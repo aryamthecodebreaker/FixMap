@@ -225,28 +225,58 @@ function capabilitySnapshot(historical: HistoricalRepoMap, id: string, asOf: str
   };
 }
 
+/**
+ * Renames since the capability store was last committed: committed renames from that commit to
+ * HEAD, then staged ones, chained (a -> b -> c gives a -> c). Empty when Git is unavailable, the
+ * store was never committed, or nothing was renamed. Read-only.
+ */
+export async function capabilityRenamesSinceDefinition(repoRoot: string): Promise<Map<string, string>> {
+  const git = async (args: string[]) => (await exec("git", args, { cwd: repoRoot, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 })).stdout;
+  try {
+    const storeCommit = (await git(["log", "-1", "--format=%H", "--", ".fixmap/capabilities.json"])).trim();
+    if (!storeCommit) return new Map();
+    const steps: Array<[string, string]> = [];
+    // --reverse lists oldest first, so chained renames apply in order.
+    const committed = await git(["log", "--reverse", "--format=", "-z", "--name-status", "--find-renames", "--diff-filter=R", `${storeCommit}..HEAD`, "--"]);
+    steps.push(...parseRenames(committed));
+    steps.push(...parseRenames(await git(["diff", "--cached", "-z", "--name-status", "--find-renames", "--diff-filter=R", "HEAD", "--"])));
+    const renames = new Map<string, string>();
+    for (const [from, to] of steps) {
+      for (const [origin, current] of renames) if (current === from) renames.set(origin, to);
+      if (!renames.has(from)) renames.set(from, to);
+    }
+    return renames;
+  } catch {
+    return new Map();
+  }
+}
+
+function parseRenames(stdout: string): Array<[string, string]> {
+  const fields = stdout.split("\0");
+  const result: Array<[string, string]> = [];
+  for (let index = 0; index < fields.length;) {
+    const status = fields[index++]!.trim();
+    if (!status) continue;
+    if (status.startsWith("R") || status.startsWith("C")) {
+      const from = fields[index++]!;
+      const to = fields[index++]!;
+      if (status.startsWith("R")) result.push([from, to]);
+    } else {
+      index++;
+    }
+  }
+  return result;
+}
+
 /** Old path -> new path for every file Git detects as renamed between two commits (default similarity). */
 async function gitRenames(repoRoot: string, fromCommit: string, toCommit: string): Promise<Map<string, string>> {
-  const renames = new Map<string, string>();
-  if (fromCommit === toCommit) return renames;
+  if (fromCommit === toCommit) return new Map();
   const { stdout } = await exec("git", ["diff", "-z", "--name-status", "--find-renames", "--no-ext-diff", fromCommit, toCommit, "--"], {
     cwd: repoRoot,
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024
   });
-  const fields = stdout.split("\0");
-  for (let index = 0; index < fields.length;) {
-    const status = fields[index++];
-    if (!status) continue;
-    if (status.startsWith("R") || status.startsWith("C")) {
-      const oldPath = fields[index++]!;
-      const newPath = fields[index++]!;
-      if (status.startsWith("R")) renames.set(oldPath, newPath);
-    } else {
-      index++;
-    }
-  }
-  return renames;
+  return new Map(parseRenames(stdout));
 }
 
 function comparePaths(

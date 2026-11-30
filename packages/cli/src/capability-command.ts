@@ -3,6 +3,7 @@ import { lstat, mkdir, open, readFile, realpath, rename, rm, stat, writeFile } f
 import { basename, isAbsolute, relative, resolve, sep } from "node:path";
 import {
   buildCapabilityMap,
+  capabilityRenamesSinceDefinition,
   capabilityStoreFromRepo,
   compareCapabilityRefs,
   isFixMapArtifact,
@@ -111,7 +112,8 @@ export async function runCapabilityCommand(args: string[], io: CommandIO = {}): 
     const repo = await scanForCapabilities(options);
     const result = buildCapabilityMap(repo, {
       id,
-      asOf: (io.now ?? (() => new Date().toISOString()))()
+      asOf: (io.now ?? (() => new Date().toISOString()))(),
+      renames: await capabilityRenamesSinceDefinition(repo.root)
     });
     const rendered = options.format === "json" ? `${JSON.stringify(result, null, 2)}\n` : renderCapabilityMapMarkdown(result);
     await emit(rendered, options.output, stdout, io.writeOutput);

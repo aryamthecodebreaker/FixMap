@@ -1,6 +1,7 @@
 import { basename } from "node:path";
 import {
   buildCapabilityMap,
+  capabilityRenamesSinceDefinition,
   buildChangeScope,
   capabilityStoreFromRepo,
   compareCapabilityRefs,
@@ -191,7 +192,7 @@ async function buildCapabilitySection(
   const warnings: string[] = [];
   let map: CapabilityMap | undefined;
   try {
-    map = buildCapabilityMap(repo, { id, asOf: context.asOf });
+    map = buildCapabilityMap(repo, { id, asOf: context.asOf, renames: await capabilityRenamesSinceDefinition(context.repoRoot) });
   } catch (error) {
     const detail = message(error);
     lines.push(`Capability map unavailable: ${detail}`, "");
