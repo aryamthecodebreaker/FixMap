@@ -37,6 +37,8 @@ jobs:
             echo "kind=architecture" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^policy-(development|held-out|all|[0-9]+)$ ]]; then
             echo "kind=policy" >> "$GITHUB_OUTPUT"
+          elif [[ "$suite" =~ ^dependency-(development|held-out|all|[0-9]+)$ ]]; then
+            echo "kind=dependency" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^feature-bench(-[0-9]+)?$ ]] && [[ -f "benchmarks/feature-bench/PREREGISTRATION${suite#feature-bench}.md" ]]; then
             echo "kind=features" >> "$GITHUB_OUTPUT"
           elif [[ ! "$suite" =~ ^[a-z0-9-]+$ ]] || [[ ! -f "benchmarks/$suite/dataset.json" ]]; then
@@ -47,7 +49,7 @@ jobs:
       - run: npm ci
       - run: npm run build:core
       - name: Build the CLI (architecture bench runs fixmap history)
-        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy'
+        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy' || steps.suite.outputs.kind == 'dependency'
         run: npm run build:cli
       - name: Install pinned contract checkers (bench only)
         if: steps.suite.outputs.kind == 'contracts'
@@ -72,6 +74,12 @@ jobs:
           "$RUNNER_TEMP/policyvenv/bin/pip" install --quiet import-linter==2.16
           echo "PYTHON=$RUNNER_TEMP/policyvenv/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/policyvenv/bin/lint-imports" --help | head -1
+      - name: Install pinned osv-scanner (bench only)
+        if: steps.suite.outputs.kind == 'dependency'
+        run: |
+          # go install verifies module checksums against sum.golang.org.
+          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Evaluate once
         env:
           # The feature bench looks up pull request heads with gh (read-only public data).
@@ -92,6 +100,14 @@ jobs:
               node scripts/evaluate-architecture.mjs --set "$suite" --split all 2>&1 | tee evaluation.log
             else
               node scripts/evaluate-architecture.mjs --split "${suite#architecture-}" 2>&1 | tee evaluation.log
+            fi
+          elif [[ "${{ steps.suite.outputs.kind }}" == "dependency" ]]; then
+            osv-scanner --version
+            suite="${GITHUB_REF_NAME#eval/}"
+            if [[ "$suite" =~ ^dependency-[0-9]+$ ]]; then
+              node scripts/evaluate-dependency.mjs --set "dependency-risk-${suite#dependency-}" --split all 2>&1 | tee evaluation.log
+            else
+              node scripts/evaluate-dependency.mjs --split "${suite#dependency-}" 2>&1 | tee evaluation.log
             fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "policy" ]]; then
             suite="${GITHUB_REF_NAME#eval/}"
@@ -118,5 +134,6 @@ jobs:
             benchmarks/feature-bench-3/sensitive-data/results-*.json
             benchmarks/feature-bench-6/*/results-*.json
             benchmarks/feature-bench-7/*/results-*.json
+            benchmarks/feature-bench-8/*/results-*.json
             evaluation.log
           if-no-files-found: warn
