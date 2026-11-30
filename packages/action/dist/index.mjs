@@ -5693,13 +5693,14 @@ function buildReportSupplyChain(bundle, documentSha256, focusPaths, taskText = "
     const component = components.get(finding.componentId);
     return component !== void 0 && isNamed(finding, component.name);
   }) ? void 0 : dependencyTaskScope(taskText);
+  const ecosystems = scope === void 0 ? void 0 : taskEcosystems(taskText);
   for (const finding of bundle.findings) {
     const component = components.get(finding.componentId);
     if (!component)
       continue;
     const named_ = isNamed(finding, component.name);
     const focused = component.paths.filter((path) => focusPaths.has(path));
-    const inScope = scope === void 0 ? [] : component.paths.filter((path) => scope === "" || path.startsWith(`${scope}/`));
+    const inScope = scope === void 0 || !inEcosystems(component.purl, ecosystems) ? [] : component.paths.filter((path) => scope === "" || path.startsWith(`${scope}/`));
     const manifestPaths = named_ ? component.paths : focused.length > 0 ? focused : inScope;
     if (manifestPaths.length === 0)
       continue;
@@ -5722,7 +5723,8 @@ function buildReportSupplyChain(bundle, documentSha256, focusPaths, taskText = "
       ...finding.sourceUrl ? { sourceUrl: finding.sourceUrl } : {}
     });
   }
-  const findings = [...named, ...relevant, ...scoped].slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
+  const fixableFirst = [...scoped].sort((a, b) => Number(b.fixedVersion !== void 0) - Number(a.fixedVersion !== void 0));
+  const findings = [...named, ...relevant, ...fixableFirst].slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
   return {
     supplyChainVersion: 1,
     source: {
@@ -5783,6 +5785,43 @@ function dependencyTaskScope(taskText) {
     return void 0;
   const directory = taskText.match(/\bin\s+\/([^\s,;:()'"`]*)/)?.[1]?.replace(/\/+$/, "") ?? "";
   return directory.split("/").some((part) => part === ".." || part === ".") ? "" : directory;
+}
+var ECOSYSTEM_PURL_TYPES = {
+  npm_and_yarn: "npm",
+  npm: "npm",
+  yarn: "npm",
+  pnpm: "npm",
+  bun: "npm",
+  cargo: "cargo",
+  composer: "composer",
+  pip: "pypi",
+  uv: "pypi",
+  poetry: "pypi",
+  pipenv: "pypi",
+  bundler: "gem",
+  bundle: "gem",
+  gomod: "golang",
+  go_modules: "golang",
+  maven: "maven",
+  gradle: "maven",
+  nuget: "nuget",
+  pub: "pub",
+  mix: "hex",
+  hex: "hex",
+  swift: "swift"
+};
+function taskEcosystems(taskText) {
+  const named = [
+    taskText.match(/\bbump(?:s|ed|ing)? the ([\w-]+) group\b/i)?.[1],
+    taskText.match(/\b(npm|yarn|pnpm|cargo|pip|bundle) audit\b/i)?.[1]
+  ].map((word) => word && ECOSYSTEM_PURL_TYPES[word.toLowerCase()]).filter((type) => Boolean(type));
+  return named.length > 0 ? new Set(named) : void 0;
+}
+function inEcosystems(purl, ecosystems) {
+  if (!ecosystems || !purl)
+    return true;
+  const type = purl.match(/^pkg:([a-z0-9.+-]+)\//i)?.[1]?.toLowerCase();
+  return type === void 0 || ecosystems.has(type);
 }
 function namesAdvisory(taskText, advisoryId) {
   if (!taskText || advisoryId.length < 6)
@@ -11320,6 +11359,113 @@ async function contractBaselineOrError(repo, input) {
   }
 }
 
+// packages/core/dist/workspace-services.js
+var CATALOG_FILE = /(?:^|\/)catalog-info\.ya?ml$/i;
+var MAX_CATALOG_FILES = 200;
+var MAX_DOCUMENTS = 500;
+function discoverWorkspaceServices(inputs) {
+  const declared = [];
+  const diagnostics = [];
+  for (const input of inputs) {
+    const files = input.repo.files.filter((file) => CATALOG_FILE.test(file.path)).slice(0, MAX_CATALOG_FILES);
+    for (const file of files) {
+      if (!file.textSampleComplete) {
+        diagnostics.push({ code: "catalog-unparseable", message: `${input.id}: ${file.path} was not read completely, so its entities are not used.`, repositories: [input.id] });
+        continue;
+      }
+      for (const [index, text3] of splitDocuments(file.textSample).entries()) {
+        let document;
+        try {
+          document = parseYamlSubset(text3);
+        } catch (error) {
+          diagnostics.push({
+            code: "catalog-unparseable",
+            message: `${input.id}: ${file.path} document ${index + 1} could not be read: ${error instanceof Error ? error.message : String(error)}`,
+            repositories: [input.id]
+          });
+          continue;
+        }
+        const entity = asEntity(document);
+        if (entity)
+          declared.push({ repository: input.id, path: file.path, ...entity });
+      }
+    }
+  }
+  if (declared.length === 0 && diagnostics.length === 0)
+    return void 0;
+  const owners = /* @__PURE__ */ new Map();
+  const own = (ref, repository, path) => {
+    const byRepository = owners.get(ref) ?? /* @__PURE__ */ new Map();
+    if (!byRepository.has(repository))
+      byRepository.set(repository, path);
+    owners.set(ref, byRepository);
+  };
+  for (const entity of declared) {
+    own(entity.ref, entity.repository, entity.path);
+    for (const api of refs(entity.spec.providesApis, "api"))
+      own(api, entity.repository, entity.path);
+  }
+  const links = /* @__PURE__ */ new Map();
+  const ambiguous = /* @__PURE__ */ new Set();
+  for (const entity of declared) {
+    const uses = [
+      ...refs(entity.spec.consumesApis, "api").map((ref) => [ref, "consumes-api", "consumesApis"]),
+      ...refs(entity.spec.dependsOn, "component").map((ref) => [ref, "depends-on", "dependsOn"])
+    ];
+    for (const [ref, relation, field] of uses) {
+      const providers = [...owners.get(ref) ?? /* @__PURE__ */ new Map()].filter(([repository]) => repository !== entity.repository);
+      if (providers.length === 0 || (owners.get(ref)?.has(entity.repository) ?? false))
+        continue;
+      if (providers.length > 1) {
+        if (!ambiguous.has(ref))
+          diagnostics.push({
+            code: "catalog-ref-ambiguous",
+            message: `${ref} is declared by ${providers.map(([repository]) => repository).sort().join(", ")}; FixMap links no repository to it.`,
+            repositories: providers.map(([repository]) => repository).sort()
+          });
+        ambiguous.add(ref);
+        continue;
+      }
+      const [providerRepository, providerPath] = providers[0];
+      const key2 = `${entity.repository}\0${providerRepository}\0${ref}\0${relation}`;
+      const link = links.get(key2) ?? { consumerRepository: entity.repository, providerRepository, entity: ref, relation, evidence: [] };
+      link.evidence.push({ path: entity.path, detail: `${entity.ref} lists ${ref} in spec.${field}.` });
+      const declaration = { path: providerPath, detail: `${providerRepository} declares ${ref}.` };
+      if (!link.evidence.some((entry2) => entry2.path === declaration.path && entry2.detail === declaration.detail))
+        link.evidence.push(declaration);
+      links.set(key2, link);
+    }
+  }
+  return {
+    entities: declared.map(({ ref, repository, path }) => ({ ref, repository, path })).sort((a, b) => a.ref.localeCompare(b.ref) || a.repository.localeCompare(b.repository)),
+    links: [...links.values()].sort((a, b) => a.consumerRepository.localeCompare(b.consumerRepository) || a.providerRepository.localeCompare(b.providerRepository) || a.entity.localeCompare(b.entity)),
+    diagnostics
+  };
+}
+function splitDocuments(text3) {
+  return text3.replace(/\r\n/g, "\n").split(/^---[ \t]*$/m).map((part) => part.replace(/^\.\.\.[ \t]*$/m, "")).filter((part) => part.trim()).slice(0, MAX_DOCUMENTS);
+}
+function asEntity(value) {
+  if (!isRecord11(value) || typeof value.apiVersion !== "string" || !/^backstage\.io\//i.test(value.apiVersion))
+    return void 0;
+  if (typeof value.kind !== "string" || !isRecord11(value.metadata) || typeof value.metadata.name !== "string")
+    return void 0;
+  const kind = value.kind.toLowerCase();
+  const namespace = typeof value.metadata.namespace === "string" ? value.metadata.namespace.toLowerCase() : "default";
+  const name = value.metadata.name.toLowerCase();
+  return { kind, name, ref: `${kind}:${namespace}/${name}`, spec: isRecord11(value.spec) ? value.spec : {} };
+}
+function refs(value, defaultKind) {
+  const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+  return [...new Set(list.filter((entry2) => typeof entry2 === "string" && entry2.trim().length > 0).map((entry2) => {
+    const match = entry2.trim().toLowerCase().match(/^(?:([a-z0-9-]+):)?(?:([^/]+)\/)?(.+)$/);
+    return `${match[1] ?? defaultKind}:${match[2] ?? "default"}/${match[3]}`;
+  }))];
+}
+function isRecord11(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 // packages/core/dist/workspace.js
 var REPOSITORY_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 function buildWorkspaceMap(inputs, options) {
@@ -11395,6 +11541,7 @@ function buildWorkspaceMap(inputs, options) {
     };
   }).sort((a, b) => a.consumerRepository.localeCompare(b.consumerRepository) || a.providerRepository.localeCompare(b.providerRepository) || a.package.localeCompare(b.package));
   const identityGraph = buildWorkspaceIdentityGraph(options, ordered, repositories, packages, dependencies, diagnostics);
+  const services = discoverWorkspaceServices(ordered);
   return {
     workspaceVersion: 1,
     workspace: options.workspace,
@@ -11402,10 +11549,25 @@ function buildWorkspaceMap(inputs, options) {
     packages,
     dependencies,
     identityGraph,
-    diagnostics: deduplicateDiagnostics2(diagnostics)
+    diagnostics: deduplicateDiagnostics2(diagnostics),
+    ...services ? { services } : {}
   };
 }
 function buildWorkspaceImpact(workspace, seedRepositories) {
+  const edges = [
+    ...workspace.dependencies.map((edge) => ({
+      provider: edge.providerRepository,
+      consumer: edge.consumerRepository,
+      via: `${edge.consumerRepository} depends on ${edge.package} from ${edge.providerRepository}`,
+      evidence: edge.evidence
+    })),
+    ...(workspace.services?.links ?? []).map((link) => ({
+      provider: link.providerRepository,
+      consumer: link.consumerRepository,
+      via: `${link.consumerRepository} ${link.relation === "consumes-api" ? "consumes" : "depends on"} ${link.entity} from ${link.providerRepository} (catalog)`,
+      evidence: link.evidence.map((entry2) => ({ kind: "catalog", path: entry2.path, detail: entry2.detail }))
+    }))
+  ];
   const known = new Set(workspace.repositories.map((repository) => repository.id));
   const seeds = [...new Set(seedRepositories)].filter((seed) => known.has(seed)).sort();
   const queue = seeds.map((repository) => ({ repository, distance: 0 }));
@@ -11413,18 +11575,13 @@ function buildWorkspaceImpact(workspace, seedRepositories) {
   const impacted = [];
   while (queue.length > 0) {
     const current2 = queue.shift();
-    for (const edge of workspace.dependencies.filter((candidate) => candidate.providerRepository === current2.repository)) {
-      if (visited.has(edge.consumerRepository))
+    for (const edge of edges.filter((candidate) => candidate.provider === current2.repository)) {
+      if (visited.has(edge.consumer))
         continue;
-      visited.add(edge.consumerRepository);
+      visited.add(edge.consumer);
       const distance = current2.distance + 1;
-      impacted.push({
-        repository: edge.consumerRepository,
-        distance,
-        via: `${edge.consumerRepository} depends on ${edge.package} from ${edge.providerRepository}`,
-        evidence: edge.evidence
-      });
-      queue.push({ repository: edge.consumerRepository, distance });
+      impacted.push({ repository: edge.consumer, distance, via: edge.via, evidence: edge.evidence });
+      queue.push({ repository: edge.consumer, distance });
     }
   }
   return {
@@ -11512,6 +11669,28 @@ function buildWorkspaceVerifyNarrative(workspace, repository, changedPaths) {
       });
     }
   }
+  for (const link of workspace.services?.links ?? []) {
+    if (link.providerRepository !== repository || direct.has(link.consumerRepository))
+      continue;
+    const declaration = link.evidence.find((entry2) => entry2.detail === `${repository} declares ${link.entity}.`);
+    if (!declaration)
+      continue;
+    const folder = manifestDirectory(declaration.path);
+    const changed = changedPaths.filter((path) => containsPath(folder, path));
+    if (changed.length === 0)
+      continue;
+    direct.add(link.consumerRepository);
+    const shown = changed.slice(0, 4);
+    const consumer = link.evidence.find((entry2) => entry2 !== declaration);
+    statements.push({
+      classification: "inference",
+      text: `${link.consumerRepository} ${link.relation === "consumes-api" ? "consumes" : "depends on"} ${link.entity}, declared by ${declaration.path} in ${repository}, and this diff changes ${changed.length} file${changed.length === 1 ? "" : "s"} under it: ${shown.join(", ")}${changed.length > shown.length ? ", ..." : ""}.`,
+      evidence: [
+        ...shown.map((path) => ({ kind: "changed-file", path, detail: `Under ${declaration.path} in ${repository}.` })),
+        { kind: "cross-repository", path: consumer.path, detail: `${link.consumerRepository}: ${consumer.detail}` }
+      ]
+    });
+  }
   if (direct.size > 0) {
     const transitive = buildWorkspaceImpact(workspace, [...direct]).repositories.filter((entry2) => entry2.repository !== repository && !direct.has(entry2.repository));
     for (const entry2 of transitive)
@@ -11582,7 +11761,7 @@ function extractManifestDependencies(input) {
       const manifest = parseJson2(file.textSample);
       for (const section3 of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
         const dependencies = manifest?.[section3];
-        if (!isRecord11(dependencies))
+        if (!isRecord12(dependencies))
           continue;
         for (const [dependency, version] of Object.entries(dependencies)) {
           if (typeof version !== "string")
@@ -11930,7 +12109,7 @@ function xmlValue(text3, tag) {
 function parseJson2(text3) {
   try {
     const parsed2 = JSON.parse(text3);
-    return isRecord11(parsed2) ? parsed2 : void 0;
+    return isRecord12(parsed2) ? parsed2 : void 0;
   } catch {
     return void 0;
   }
@@ -11964,7 +12143,7 @@ function deduplicateDiagnostics2(diagnostics) {
     return true;
   }).sort((a, b) => a.code.localeCompare(b.code) || a.message.localeCompare(b.message));
 }
-function isRecord11(candidate) {
+function isRecord12(candidate) {
   return typeof candidate === "object" && candidate !== null && !Array.isArray(candidate);
 }
 
@@ -12851,7 +13030,7 @@ var CAPABILITY_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 var MAX_CAPABILITIES = 256;
 var MAX_ANCHORS2 = 64;
 function validateCapabilityStore(candidate) {
-  if (!isRecord12(candidate) || candidate.capabilityStoreVersion !== 1 || typeof candidate.workspace !== "string" || typeof candidate.repository !== "string" || !Array.isArray(candidate.capabilities)) {
+  if (!isRecord13(candidate) || candidate.capabilityStoreVersion !== 1 || typeof candidate.workspace !== "string" || typeof candidate.repository !== "string" || !Array.isArray(candidate.capabilities)) {
     throw new Error("Capability store must be a version-1 object with workspace, repository, and capabilities fields.");
   }
   assertOnlyKeys(candidate, ["capabilityStoreVersion", "workspace", "repository", "capabilities"], "capability store");
@@ -12943,7 +13122,7 @@ function followRenames(repo, anchors, renames) {
   return result;
 }
 function validateDefinition(candidate, index) {
-  if (!isRecord12(candidate))
+  if (!isRecord13(candidate))
     throw new Error(`Capability at index ${index} must be an object.`);
   assertOnlyKeys(candidate, ["id", "name", "anchors", "traversal"], `capability at index ${index}`);
   if (typeof candidate.id !== "string" || !CAPABILITY_ID.test(candidate.id)) {
@@ -12972,7 +13151,7 @@ function validateDefinition(candidate, index) {
   };
 }
 function validateAnchor(candidate, capability, index) {
-  if (!isRecord12(candidate))
+  if (!isRecord13(candidate))
     throw new Error(`Capability ${capability} anchor at index ${index} must be an object.`);
   assertOnlyKeys(candidate, ["operation", "path"], `capability ${capability} anchor at index ${index}`);
   if (candidate.operation !== "touch" && candidate.operation !== "add") {
@@ -12984,7 +13163,7 @@ function validateAnchor(candidate, capability, index) {
   return { operation: candidate.operation, path };
 }
 function validateTraversal(candidate, capability) {
-  if (!isRecord12(candidate))
+  if (!isRecord13(candidate))
     throw new Error(`Capability ${capability} traversal must be an object.`);
   assertOnlyKeys(candidate, ["direction", "maxDepth", "maxNodes"], `capability ${capability} traversal`);
   const direction = candidate.direction;
@@ -13023,7 +13202,7 @@ function assertOnlyKeys(record4, allowed, label) {
   if (unknown.length > 0)
     throw new Error(`${label} has unknown field${unknown.length === 1 ? "" : "s"}: ${unknown.join(", ")}.`);
 }
-function isRecord12(candidate) {
+function isRecord13(candidate) {
   return typeof candidate === "object" && candidate !== null && !Array.isArray(candidate);
 }
 
@@ -13032,7 +13211,7 @@ var ID2 = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 var FINGERPRINT2 = /^[A-Za-z0-9][A-Za-z0-9._:-]{5,255}$/;
 var MAX_ENTRIES = 5e3;
 function validateChangeDossier(candidate) {
-  if (!isRecord13(candidate) || candidate.changeDossierVersion !== 1 || typeof candidate.fingerprint !== "string" || !/^dossier:[a-f0-9]{16}$/.test(candidate.fingerprint)) {
+  if (!isRecord14(candidate) || candidate.changeDossierVersion !== 1 || typeof candidate.fingerprint !== "string" || !/^dossier:[a-f0-9]{16}$/.test(candidate.fingerprint)) {
     throw new Error("Invalid change dossier envelope.");
   }
   const normalized = normalizeInput(candidate);
@@ -13127,7 +13306,7 @@ function normalizeDiff(value) {
   };
 }
 function normalizeReleaseIdentifiers(value) {
-  if (!isRecord13(value))
+  if (!isRecord14(value))
     throw new Error("Invalid dossier release identifiers.");
   const result = {};
   for (const key2 of ["commit", "pullRequest", "deployment", "version"]) {
@@ -13188,7 +13367,7 @@ function stableHash6(value) {
   }
   return hash.toString(16).padStart(16, "0");
 }
-function isRecord13(value) {
+function isRecord14(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 function renderChangeDossierMarkdown(dossier, options = {}) {
@@ -13332,7 +13511,7 @@ var SHA256 = /^sha256:[a-f0-9]{64}$/i;
 var MAX_COMPONENTS = 5e4;
 var MAX_FINDINGS = 1e5;
 function validateSupplyChainEvidenceBundle(candidate) {
-  if (!isRecord14(candidate) || candidate.supplyChainBundleVersion !== 1 || typeof candidate.generatedAt !== "string" || !Number.isFinite(Date.parse(candidate.generatedAt)) || !isRecord14(candidate.source) || !bounded2(candidate.source.tool, 100) || !bounded2(candidate.source.toolVersion, 100) || candidate.source.databaseVersion !== void 0 && !bounded2(candidate.source.databaseVersion, 200) || typeof candidate.source.documentFingerprint !== "string" || !SHA256.test(candidate.source.documentFingerprint) || !Array.isArray(candidate.components) || candidate.components.length > MAX_COMPONENTS || !Array.isArray(candidate.findings) || candidate.findings.length > MAX_FINDINGS) {
+  if (!isRecord15(candidate) || candidate.supplyChainBundleVersion !== 1 || typeof candidate.generatedAt !== "string" || !Number.isFinite(Date.parse(candidate.generatedAt)) || !isRecord15(candidate.source) || !bounded2(candidate.source.tool, 100) || !bounded2(candidate.source.toolVersion, 100) || candidate.source.databaseVersion !== void 0 && !bounded2(candidate.source.databaseVersion, 200) || typeof candidate.source.documentFingerprint !== "string" || !SHA256.test(candidate.source.documentFingerprint) || !Array.isArray(candidate.components) || candidate.components.length > MAX_COMPONENTS || !Array.isArray(candidate.findings) || candidate.findings.length > MAX_FINDINGS) {
     throw new Error("Invalid supply-chain evidence bundle envelope.");
   }
   const components = candidate.components.map((value, index) => validateComponent(value, index));
@@ -13363,7 +13542,7 @@ function validateSupplyChainEvidenceBundle(candidate) {
   });
 }
 function validateComponent(value, index) {
-  if (!isRecord14(value) || typeof value.id !== "string" || !ID3.test(value.id) || !bounded2(value.name, 300) || value.version !== void 0 && !bounded2(value.version, 300) || value.purl !== void 0 && (typeof value.purl !== "string" || !value.purl.startsWith("pkg:") || value.purl.length > 1e3) || !stringArray(value.licenses, 100, 200) || !pathArray(value.paths, 100)) {
+  if (!isRecord15(value) || typeof value.id !== "string" || !ID3.test(value.id) || !bounded2(value.name, 300) || value.version !== void 0 && !bounded2(value.version, 300) || value.purl !== void 0 && (typeof value.purl !== "string" || !value.purl.startsWith("pkg:") || value.purl.length > 1e3) || !stringArray(value.licenses, 100, 200) || !pathArray(value.paths, 100)) {
     throw new Error(`Invalid supply-chain component at index ${index}.`);
   }
   return {
@@ -13376,7 +13555,7 @@ function validateComponent(value, index) {
   };
 }
 function validateFinding(value, index, componentIds) {
-  if (!isRecord14(value) || typeof value.id !== "string" || !ID3.test(value.id) || !["vulnerability", "outdated-version", "license-policy"].includes(String(value.kind)) || !["info", "low", "medium", "high", "critical", "unknown"].includes(String(value.severity)) || !["low", "medium", "high"].includes(String(value.confidence)) || typeof value.componentId !== "string" || !componentIds.has(value.componentId) || !bounded2(value.summary, 1e3) || !optionalBounded(value.advisoryId, 300) || !optionalBounded(value.fixedVersion, 300) || !optionalBounded(value.licenseId, 200) || !optionalBounded(value.policy, 500) || value.sourceUrl !== void 0 && (typeof value.sourceUrl !== "string" || value.sourceUrl.length > 1e3 || !safeHttpsUrl(value.sourceUrl))) {
+  if (!isRecord15(value) || typeof value.id !== "string" || !ID3.test(value.id) || !["vulnerability", "outdated-version", "license-policy"].includes(String(value.kind)) || !["info", "low", "medium", "high", "critical", "unknown"].includes(String(value.severity)) || !["low", "medium", "high"].includes(String(value.confidence)) || typeof value.componentId !== "string" || !componentIds.has(value.componentId) || !bounded2(value.summary, 1e3) || !optionalBounded(value.advisoryId, 300) || !optionalBounded(value.fixedVersion, 300) || !optionalBounded(value.licenseId, 200) || !optionalBounded(value.policy, 500) || value.sourceUrl !== void 0 && (typeof value.sourceUrl !== "string" || value.sourceUrl.length > 1e3 || !safeHttpsUrl(value.sourceUrl))) {
     throw new Error(`Invalid supply-chain finding at index ${index}.`);
   }
   return {
@@ -13423,7 +13602,7 @@ function safeHttpsUrl(value) {
 function severityOrder3(value) {
   return ["critical", "high", "medium", "low", "info", "unknown"].indexOf(value);
 }
-function isRecord14(value) {
+function isRecord15(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -13457,7 +13636,7 @@ function validateFixMapReport(candidate, label) {
   }
   const versioned = record4.reportVersion === 1;
   const contextFiles = candidate.contextFiles;
-  const unsafeContextPath = contextFiles.findIndex((file) => isRecord15(file) && typeof file.path === "string" && file.path.trim().length > 0 && !isRepositoryRelativePath(file.path));
+  const unsafeContextPath = contextFiles.findIndex((file) => isRecord16(file) && typeof file.path === "string" && file.path.trim().length > 0 && !isRepositoryRelativePath(file.path));
   if (unsafeContextPath !== -1) {
     const path = contextFiles[unsafeContextPath].path;
     return {
@@ -13466,7 +13645,7 @@ function validateFixMapReport(candidate, label) {
     };
   }
   const invalid = contextFiles.findIndex((file) => {
-    if (!isRecord15(file))
+    if (!isRecord16(file))
       return true;
     const ranked = file;
     if (!isRepositoryRelativePath(ranked.path))
@@ -13509,7 +13688,7 @@ function validateFixMapReport(candidate, label) {
   }
   const testRoutes = record4.testRoutes;
   const invalidRoute = testRoutes.findIndex((route) => {
-    if (!isRecord15(route))
+    if (!isRecord16(route))
       return true;
     return typeof route.command !== "string" || !route.command.trim() || !isRepositoryRelativePathArray(route.relatedFiles) || (versioned || route.kind !== void 0) && route.kind !== "test" && route.kind !== "validation" || (versioned || route.reason !== void 0) && typeof route.reason !== "string";
   });
@@ -13521,7 +13700,7 @@ function validateFixMapReport(candidate, label) {
   }
   const risks = record4.risks;
   const invalidRisk = risks.findIndex((risk) => {
-    if (!isRecord15(risk))
+    if (!isRecord16(risk))
       return true;
     return typeof risk.area !== "string" || !risk.area.trim() || (versioned || risk.reason !== void 0) && typeof risk.reason !== "string" || (versioned || risk.severity !== void 0) && risk.severity !== "low" && risk.severity !== "medium" && risk.severity !== "high";
   });
@@ -13533,14 +13712,14 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.impact !== void 0) {
     const impact = record4.impact;
-    const history = isRecord15(impact) ? impact.history : void 0;
-    if (!isRecord15(impact) || !isRepositoryRelativePathArray(impact.seeds) || !Array.isArray(impact.files) || !isRepositoryRelativePathArray(impact.inspectionOrder) || !isRecord15(history) || typeof history.available !== "boolean" || typeof history.eligibleCommits !== "number" || !Number.isSafeInteger(history.eligibleCommits) || history.eligibleCommits < 0 || typeof history.shallow !== "boolean" || typeof history.truncated !== "boolean") {
+    const history = isRecord16(impact) ? impact.history : void 0;
+    if (!isRecord16(impact) || !isRepositoryRelativePathArray(impact.seeds) || !Array.isArray(impact.files) || !isRepositoryRelativePathArray(impact.inspectionOrder) || !isRecord16(history) || typeof history.available !== "boolean" || typeof history.eligibleCommits !== "number" || !Number.isSafeInteger(history.eligibleCommits) || history.eligibleCommits < 0 || typeof history.shallow !== "boolean" || typeof history.truncated !== "boolean") {
       return { success: false, message: `${label} has an invalid impact graph envelope.` };
     }
     const invalidImpact = impact.files.findIndex((file) => {
-      if (!isRecord15(file) || !isRepositoryRelativePath(file.path) || typeof file.score !== "number" || !Number.isFinite(file.score) || file.score < 0 || file.confidence !== "high" && file.confidence !== "medium" && file.confidence !== "low" || !Array.isArray(file.evidence))
+      if (!isRecord16(file) || !isRepositoryRelativePath(file.path) || typeof file.score !== "number" || !Number.isFinite(file.score) || file.score < 0 || file.confidence !== "high" && file.confidence !== "medium" && file.confidence !== "low" || !Array.isArray(file.evidence))
         return true;
-      return file.evidence.some((evidence) => !isRecord15(evidence) || !["imports", "imported-by", "co-change", "test-route"].includes(String(evidence.kind)) || !isRepositoryRelativePath(evidence.seed) || typeof evidence.reason !== "string" || !evidence.reason.trim() || evidence.occurrences !== void 0 && (!Number.isSafeInteger(evidence.occurrences) || evidence.occurrences < 0) || evidence.seedChanges !== void 0 && (!Number.isSafeInteger(evidence.seedChanges) || evidence.seedChanges < 0));
+      return file.evidence.some((evidence) => !isRecord16(evidence) || !["imports", "imported-by", "co-change", "test-route"].includes(String(evidence.kind)) || !isRepositoryRelativePath(evidence.seed) || typeof evidence.reason !== "string" || !evidence.reason.trim() || evidence.occurrences !== void 0 && (!Number.isSafeInteger(evidence.occurrences) || evidence.occurrences < 0) || evidence.seedChanges !== void 0 && (!Number.isSafeInteger(evidence.seedChanges) || evidence.seedChanges < 0));
     });
     if (invalidImpact !== -1) {
       return { success: false, message: `${label} has an invalid impact.files entry at index ${invalidImpact}.` };
@@ -13549,7 +13728,7 @@ function validateFixMapReport(candidate, label) {
       const primaryPaths = new Set(contextFiles.map((file) => file.path));
       const seenEdges = /* @__PURE__ */ new Set();
       if (!Array.isArray(impact.primaryImports) || impact.primaryImports.some((edge) => {
-        if (!isRecord15(edge) || !isRepositoryRelativePath(edge.from) || !isRepositoryRelativePath(edge.to) || edge.from === edge.to || !primaryPaths.has(edge.from) || !primaryPaths.has(edge.to))
+        if (!isRecord16(edge) || !isRepositoryRelativePath(edge.from) || !isRepositoryRelativePath(edge.to) || edge.from === edge.to || !primaryPaths.has(edge.from) || !primaryPaths.has(edge.to))
           return true;
         const key2 = JSON.stringify([edge.from, edge.to]);
         if (seenEdges.has(key2))
@@ -13566,8 +13745,8 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.evidence !== void 0) {
     const evidence = record4.evidence;
-    const validSubject = (subject) => isRecord15(subject) && typeof subject.kind === "string" && (subject.path === void 0 || isRepositoryRelativePath(subject.path));
-    if (!isRecord15(evidence) || evidence.evidenceVersion !== 1 || typeof evidence.collectedAt !== "string" || !Array.isArray(evidence.sources) || !evidence.sources.every((source) => isRecord15(source) && typeof source.provider === "string" && typeof source.version === "string" && (source.documentSha256 === void 0 || typeof source.documentSha256 === "string" && /^[a-f0-9]{64}$/.test(source.documentSha256))) || !Array.isArray(evidence.items) || evidence.items.length > 50 || !evidence.items.every((item2) => isRecord15(item2) && typeof item2.id === "string" && typeof item2.summary === "string" && typeof item2.kind === "string" && ["high", "medium", "low"].includes(String(item2.confidence)) && isRecord15(item2.provider) && Array.isArray(item2.subjects) && item2.subjects.length > 0 && item2.subjects.every(validSubject)) || !Number.isSafeInteger(evidence.omittedItems) || evidence.omittedItems < 0 || !Array.isArray(evidence.diagnostics)) {
+    const validSubject = (subject) => isRecord16(subject) && typeof subject.kind === "string" && (subject.path === void 0 || isRepositoryRelativePath(subject.path));
+    if (!isRecord16(evidence) || evidence.evidenceVersion !== 1 || typeof evidence.collectedAt !== "string" || !Array.isArray(evidence.sources) || !evidence.sources.every((source) => isRecord16(source) && typeof source.provider === "string" && typeof source.version === "string" && (source.documentSha256 === void 0 || typeof source.documentSha256 === "string" && /^[a-f0-9]{64}$/.test(source.documentSha256))) || !Array.isArray(evidence.items) || evidence.items.length > 50 || !evidence.items.every((item2) => isRecord16(item2) && typeof item2.id === "string" && typeof item2.summary === "string" && typeof item2.kind === "string" && ["high", "medium", "low"].includes(String(item2.confidence)) && isRecord16(item2.provider) && Array.isArray(item2.subjects) && item2.subjects.length > 0 && item2.subjects.every(validSubject)) || !Number.isSafeInteger(evidence.omittedItems) || evidence.omittedItems < 0 || !Array.isArray(evidence.diagnostics)) {
       return { success: false, message: `${label} has invalid evidence; it needs evidenceVersion 1, sources, at most 50 items with safe repository-relative subjects, omittedItems, and diagnostics.` };
     }
   }
@@ -13579,17 +13758,17 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.languageAdapters !== void 0) {
     const adapters = record4.languageAdapters;
-    if (!Array.isArray(adapters) || adapters.length > 32 || !adapters.every((adapter) => isRecord15(adapter) && Object.keys(adapter).every((key2) => key2 === "id" || key2 === "version" || key2 === "extensions") && typeof adapter.id === "string" && /^custom:[a-z][a-z0-9-]{0,63}$/.test(adapter.id) && typeof adapter.version === "string" && /^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/.test(adapter.version) && Array.isArray(adapter.extensions) && adapter.extensions.length > 0 && adapter.extensions.length <= 32 && adapter.extensions.every((extension) => typeof extension === "string" && /^\.[a-z0-9][a-z0-9_-]{0,15}$/.test(extension)))) {
+    if (!Array.isArray(adapters) || adapters.length > 32 || !adapters.every((adapter) => isRecord16(adapter) && Object.keys(adapter).every((key2) => key2 === "id" || key2 === "version" || key2 === "extensions") && typeof adapter.id === "string" && /^custom:[a-z][a-z0-9-]{0,63}$/.test(adapter.id) && typeof adapter.version === "string" && /^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/.test(adapter.version) && Array.isArray(adapter.extensions) && adapter.extensions.length > 0 && adapter.extensions.length <= 32 && adapter.extensions.every((extension) => typeof extension === "string" && /^\.[a-z0-9][a-z0-9_-]{0,15}$/.test(extension)))) {
       return { success: false, message: `${label} has invalid languageAdapters; each entry needs a custom: id, a version, and lowercase extensions.` };
     }
   }
   if (record4.annotations !== void 0) {
     const annotations = record4.annotations;
-    if (!isRecord15(annotations) || typeof annotations.asOf !== "string" || !Number.isFinite(Date.parse(annotations.asOf)) || !isRepositoryRelativePath(annotations.sourcePath) || typeof annotations.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(annotations.sourceFingerprint) || !Array.isArray(annotations.entries)) {
+    if (!isRecord16(annotations) || typeof annotations.asOf !== "string" || !Number.isFinite(Date.parse(annotations.asOf)) || !isRepositoryRelativePath(annotations.sourcePath) || typeof annotations.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(annotations.sourceFingerprint) || !Array.isArray(annotations.entries)) {
       return { success: false, message: `${label} has an invalid annotations envelope.` };
     }
     const invalidAnnotation = annotations.entries.findIndex((assessment) => {
-      if (!isRecord15(assessment) || !isRecord15(assessment.annotation) || typeof assessment.message !== "string" || !["active", "expired", "missing-target", "renamed-target"].includes(String(assessment.status)) || assessment.suggestedPath !== void 0 && !isRepositoryRelativePath(assessment.suggestedPath))
+      if (!isRecord16(assessment) || !isRecord16(assessment.annotation) || typeof assessment.message !== "string" || !["active", "expired", "missing-target", "renamed-target"].includes(String(assessment.status)) || assessment.suggestedPath !== void 0 && !isRepositoryRelativePath(assessment.suggestedPath))
         return true;
       try {
         validateAnnotationStore({ annotationStoreVersion: 1, annotations: [assessment.annotation] });
@@ -13606,12 +13785,12 @@ function validateFixMapReport(candidate, label) {
     if (!Array.isArray(record4.decisions))
       return { success: false, message: `${label} has invalid decisions; expected an array.` };
     const invalidDecision = record4.decisions.findIndex((decision) => {
-      if (!isRecord15(decision) || typeof decision.id !== "string" || !/^decision:[a-f0-9]{16}$/.test(decision.id) || !isRepositoryRelativePath(decision.path) || typeof decision.title !== "string" || !decision.title.trim() || !["proposed", "accepted", "rejected", "deprecated", "superseded", "unknown"].includes(String(decision.status)) || typeof decision.decision !== "string" || !decision.decision.trim() || typeof decision.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(decision.sourceFingerprint) || !Array.isArray(decision.targets) || !Array.isArray(decision.supersedes) || !decision.supersedes.every((value) => typeof value === "string" && value.trim()) || decision.date !== void 0 && (typeof decision.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(decision.date)) || decision.context !== void 0 && typeof decision.context !== "string" || decision.authoredStatus !== void 0 && (typeof decision.authoredStatus !== "string" || !decision.authoredStatus.trim() || decision.authoredStatus.length > 500 || decision.authoredStatus.includes("\0")) || decision.consequences !== void 0 && typeof decision.consequences !== "string" || decision.dependencyRules !== void 0 && (!Array.isArray(decision.dependencyRules) || !decision.dependencyRules.every((rule) => isRecord15(rule) && typeof rule.from === "string" && rule.from.trim() && typeof rule.deny === "string" && rule.deny.trim())))
+      if (!isRecord16(decision) || typeof decision.id !== "string" || !/^decision:[a-f0-9]{16}$/.test(decision.id) || !isRepositoryRelativePath(decision.path) || typeof decision.title !== "string" || !decision.title.trim() || !["proposed", "accepted", "rejected", "deprecated", "superseded", "unknown"].includes(String(decision.status)) || typeof decision.decision !== "string" || !decision.decision.trim() || typeof decision.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(decision.sourceFingerprint) || !Array.isArray(decision.targets) || !Array.isArray(decision.supersedes) || !decision.supersedes.every((value) => typeof value === "string" && value.trim()) || decision.date !== void 0 && (typeof decision.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(decision.date)) || decision.context !== void 0 && typeof decision.context !== "string" || decision.authoredStatus !== void 0 && (typeof decision.authoredStatus !== "string" || !decision.authoredStatus.trim() || decision.authoredStatus.length > 500 || decision.authoredStatus.includes("\0")) || decision.consequences !== void 0 && typeof decision.consequences !== "string" || decision.dependencyRules !== void 0 && (!Array.isArray(decision.dependencyRules) || !decision.dependencyRules.every((rule) => isRecord16(rule) && typeof rule.from === "string" && rule.from.trim() && typeof rule.deny === "string" && rule.deny.trim())))
         return true;
-      if (decision.source !== void 0 && (!isRecord15(decision.source) || decision.source.kind !== "pull-request" || decision.source.verification !== "unverified-local-attribution" || !isDecisionPullRequestUrl(decision.source.url)))
+      if (decision.source !== void 0 && (!isRecord16(decision.source) || decision.source.kind !== "pull-request" || decision.source.verification !== "unverified-local-attribution" || !isDecisionPullRequestUrl(decision.source.url)))
         return true;
       return decision.targets.some((target) => {
-        if (!isRecord15(target) || !["explicit", "literal-mention"].includes(String(target.evidence)))
+        if (!isRecord16(target) || !["explicit", "literal-mention"].includes(String(target.evidence)))
           return true;
         if (target.kind === "file")
           return !isRepositoryRelativePath(target.path);
@@ -13625,13 +13804,13 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.policy !== void 0) {
     const policy = record4.policy;
-    if (!isRecord15(policy) || typeof policy.policyFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(policy.policyFingerprint) || !Array.isArray(policy.findings)) {
+    if (!isRecord16(policy) || typeof policy.policyFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(policy.policyFingerprint) || !Array.isArray(policy.findings)) {
       return { success: false, message: `${label} has an invalid architecture policy envelope.` };
     }
     const invalidPolicyFinding = policy.findings.findIndex((finding) => {
-      if (!isRecord15(finding) || !["boundary-violation", "required-test-missing", "review-required", "breaking-contract"].includes(String(finding.code)) || !["info", "warning", "error"].includes(String(finding.severity)) || typeof finding.ruleId !== "string" || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(finding.ruleId) || typeof finding.message !== "string" || !finding.message.trim() || !isRepositoryRelativePathArray(finding.paths) || !Array.isArray(finding.evidence))
+      if (!isRecord16(finding) || !["boundary-violation", "required-test-missing", "review-required", "breaking-contract"].includes(String(finding.code)) || !["info", "warning", "error"].includes(String(finding.severity)) || typeof finding.ruleId !== "string" || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(finding.ruleId) || typeof finding.message !== "string" || !finding.message.trim() || !isRepositoryRelativePathArray(finding.paths) || !Array.isArray(finding.evidence))
         return true;
-      return finding.evidence.some((evidence) => !isRecord15(evidence) || !["import", "changed-file", "test-pattern", "reviewer", "contract-change", "decision-record"].includes(String(evidence.kind)) || typeof evidence.detail !== "string" || !evidence.detail.trim() || evidence.path !== void 0 && !isRepositoryRelativePath(evidence.path) || evidence.relatedPath !== void 0 && !isRepositoryRelativePath(evidence.relatedPath));
+      return finding.evidence.some((evidence) => !isRecord16(evidence) || !["import", "changed-file", "test-pattern", "reviewer", "contract-change", "decision-record"].includes(String(evidence.kind)) || typeof evidence.detail !== "string" || !evidence.detail.trim() || evidence.path !== void 0 && !isRepositoryRelativePath(evidence.path) || evidence.relatedPath !== void 0 && !isRepositoryRelativePath(evidence.relatedPath));
     });
     if (invalidPolicyFinding !== -1) {
       return { success: false, message: `${label} has an invalid architecture policy finding at index ${invalidPolicyFinding}.` };
@@ -13639,7 +13818,7 @@ function validateFixMapReport(candidate, label) {
   }
   const diagnostics = record4.diagnostics;
   const invalidDiagnostic = diagnostics.findIndex((diagnostic) => {
-    if (!isRecord15(diagnostic))
+    if (!isRecord16(diagnostic))
       return true;
     return typeof diagnostic.code !== "string" || !diagnostic.code.trim() || typeof diagnostic.message !== "string" || diagnostic.severity !== "info" && diagnostic.severity !== "warning" && diagnostic.severity !== "error" || diagnostic.paths !== void 0 && !isRepositoryRelativePathArray(diagnostic.paths);
   });
@@ -13651,21 +13830,21 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.analysis !== void 0) {
     const analysis = record4.analysis;
-    const grounding = isRecord15(analysis) ? analysis.grounding : void 0;
-    const specificity = isRecord15(grounding) ? grounding.specificity : void 0;
+    const grounding = isRecord16(analysis) ? analysis.grounding : void 0;
+    const specificity = isRecord16(grounding) ? grounding.specificity : void 0;
     if (specificity !== "anchored" && specificity !== "descriptive" && specificity !== "vague") {
       return {
         success: false,
         message: `${label} has invalid analysis.grounding.specificity; expected anchored, descriptive, or vague.`
       };
     }
-    if (!isRecord15(analysis) || !isRecord15(grounding) || !Array.isArray(grounding.identifiers) || !isStringArray(grounding.unresolvedIdentifiers) || !isStringArray(grounding.partiallyResolvedIdentifiers) || !isStringArray(grounding.unverifiedIdentifiers) || typeof grounding.scanComplete !== "boolean" || !isRecord15(analysis.ranking) || !isNullableFiniteNumber(analysis.ranking.topScore) || !isNullableFiniteNumber(analysis.ranking.runnerUpScore) || !isNullableFiniteNumber(analysis.ranking.topGap) || typeof analysis.ranking.clustered !== "boolean" || typeof analysis.nextAction !== "string") {
+    if (!isRecord16(analysis) || !isRecord16(grounding) || !Array.isArray(grounding.identifiers) || !isStringArray(grounding.unresolvedIdentifiers) || !isStringArray(grounding.partiallyResolvedIdentifiers) || !isStringArray(grounding.unverifiedIdentifiers) || typeof grounding.scanComplete !== "boolean" || !isRecord16(analysis.ranking) || !isNullableFiniteNumber(analysis.ranking.topScore) || !isNullableFiniteNumber(analysis.ranking.runnerUpScore) || !isNullableFiniteNumber(analysis.ranking.topGap) || typeof analysis.ranking.clustered !== "boolean" || typeof analysis.nextAction !== "string") {
       return {
         success: false,
         message: `${label} has incomplete or invalid analysis grounding, ranking, or nextAction fields.`
       };
     }
-    const invalidIdentifier = grounding.identifiers.findIndex((identifier) => !isRecord15(identifier) || typeof identifier.identifier !== "string" || !identifier.identifier.trim() || !isIdentifierStatus(identifier.status) || !isRepositoryRelativePathArray(identifier.matchedFiles));
+    const invalidIdentifier = grounding.identifiers.findIndex((identifier) => !isRecord16(identifier) || typeof identifier.identifier !== "string" || !identifier.identifier.trim() || !isIdentifierStatus(identifier.status) || !isRepositoryRelativePathArray(identifier.matchedFiles));
     if (invalidIdentifier !== -1) {
       return {
         success: false,
@@ -13674,15 +13853,15 @@ function validateFixMapReport(candidate, label) {
     }
     if (analysis.retrievalRanking !== void 0) {
       const retrievalRanking = analysis.retrievalRanking;
-      if (!isRecord15(retrievalRanking) || !isNullableFiniteNumber(retrievalRanking.topFusionScore) || !isNullableFiniteNumber(retrievalRanking.runnerUpFusionScore) || !isNullableFiniteNumber(retrievalRanking.topGap)) {
+      if (!isRecord16(retrievalRanking) || !isNullableFiniteNumber(retrievalRanking.topFusionScore) || !isNullableFiniteNumber(retrievalRanking.runnerUpFusionScore) || !isNullableFiniteNumber(retrievalRanking.topGap)) {
         return { success: false, message: `${label} has invalid analysis.retrievalRanking fields.` };
       }
     }
   }
   if (record4.retrieval !== void 0) {
     const retrieval = record4.retrieval;
-    const weights = isRecord15(retrieval) ? retrieval.weights : void 0;
-    if (!isRecord15(retrieval) || retrieval.mode !== "structural-lexical" && retrieval.mode !== "structural-lexical-semantic" || !isRecord15(weights) || !isPositiveFiniteNumber(weights.structural) || !isPositiveFiniteNumber(weights.lexical) || !isPositiveFiniteNumber(weights.semantic) || !isPositiveFiniteNumber(weights.reciprocalRankConstant)) {
+    const weights = isRecord16(retrieval) ? retrieval.weights : void 0;
+    if (!isRecord16(retrieval) || retrieval.mode !== "structural-lexical" && retrieval.mode !== "structural-lexical-semantic" || !isRecord16(weights) || !isPositiveFiniteNumber(weights.structural) || !isPositiveFiniteNumber(weights.lexical) || !isPositiveFiniteNumber(weights.semantic) || !isPositiveFiniteNumber(weights.reciprocalRankConstant)) {
       return { success: false, message: `${label} has an invalid retrieval envelope.` };
     }
     if (retrieval.mode === "structural-lexical-semantic" && !isSemanticProvenance(retrieval.semantic)) {
@@ -13694,7 +13873,7 @@ function validateFixMapReport(candidate, label) {
   }
   return { success: true, report: candidate };
 }
-function isRecord15(candidate) {
+function isRecord16(candidate) {
   return typeof candidate === "object" && candidate !== null && !Array.isArray(candidate);
 }
 function isStringArray(candidate) {
@@ -13710,7 +13889,7 @@ function isIdentifierStatus(candidate) {
   return candidate === "exact-definition" || candidate === "exact-text" || candidate === "partial-definition" || candidate === "not-found" || candidate === "unverified";
 }
 function isRetrievalSignal(candidate) {
-  if (!isRecord15(candidate))
+  if (!isRecord16(candidate))
     return false;
   const ranks = [candidate.structuralRank, candidate.lexicalRank, candidate.semanticRank];
   if (ranks.every((rank) => rank === void 0))
@@ -13722,7 +13901,7 @@ function isRetrievalSignal(candidate) {
   return candidate.semanticSimilarity === void 0 || typeof candidate.semanticSimilarity === "number" && Number.isFinite(candidate.semanticSimilarity) && candidate.semanticSimilarity >= -1 && candidate.semanticSimilarity <= 1;
 }
 function isSemanticProvenance(candidate) {
-  if (!isRecord15(candidate))
+  if (!isRecord16(candidate))
     return false;
   return typeof candidate.id === "string" && candidate.id.trim().length > 0 && typeof candidate.version === "string" && candidate.version.trim().length > 0 && typeof candidate.model === "string" && candidate.model.trim().length > 0 && typeof candidate.artifactHash === "string" && /^[a-f0-9]{64}$/.test(candidate.artifactHash) && typeof candidate.runtime === "string" && candidate.runtime.trim().length > 0 && Number.isSafeInteger(candidate.dimensions) && Number(candidate.dimensions) > 0 && (candidate.normalization === "l2" || candidate.normalization === "none") && typeof candidate.local === "boolean" && typeof candidate.cacheKey === "string" && candidate.cacheKey.trim().length > 0 && Number.isSafeInteger(candidate.indexedFiles) && Number(candidate.indexedFiles) >= 0 && Number.isSafeInteger(candidate.truncatedFiles) && Number(candidate.truncatedFiles) >= 0;
 }
@@ -13741,7 +13920,7 @@ var MAX_REASON = 500;
 var ECOSYSTEMS = /* @__PURE__ */ new Set(["node", "python", "maven"]);
 var ALIAS_KEYS = /* @__PURE__ */ new Set(["consumer", "ecosystem", "package", "provider", "providerPackage", "reason"]);
 function parseWorkspaceConfig(value) {
-  if (!isRecord16(value))
+  if (!isRecord17(value))
     throw new Error("Workspace config must be a JSON object.");
   if (value.workspaceConfigVersion !== 1) {
     throw new Error("Workspace config workspaceConfigVersion must be 1.");
@@ -13751,7 +13930,7 @@ function parseWorkspaceConfig(value) {
     throw new Error("Workspace config repositories must contain 1-32 entries.");
   }
   const repositories = value.repositories.map((entry2, index) => {
-    if (!isRecord16(entry2))
+    if (!isRecord17(entry2))
       throw new Error(`Workspace repository ${index + 1} must be an object.`);
     const id = stringField(entry2.id, `repositories[${index}].id`);
     if (!REPOSITORY_ID2.test(id))
@@ -13773,7 +13952,7 @@ function parseAliases(value, repositoryIds) {
   const seen = /* @__PURE__ */ new Set();
   return value.map((entry2, index) => {
     const where = `aliases[${index}]`;
-    if (!isRecord16(entry2))
+    if (!isRecord17(entry2))
       throw new Error(`Workspace config ${where} must be an object.`);
     const unknown = Object.keys(entry2).filter((key3) => !ALIAS_KEYS.has(key3));
     if (unknown.length > 0)
@@ -13813,7 +13992,7 @@ function packageName(value, name) {
 function parseRelationship(value, repository) {
   if (value === void 0)
     return void 0;
-  if (!isRecord16(value) || value.kind !== "checkout" && value.kind !== "submodule") {
+  if (!isRecord17(value) || value.kind !== "checkout" && value.kind !== "submodule") {
     throw new Error(`Workspace repository ${repository} relationship.kind must be checkout or submodule.`);
   }
   if (value.kind === "checkout")
@@ -13898,7 +14077,7 @@ function stringField(value, name) {
     throw new Error(`Workspace config ${name} must be a non-blank string.`);
   return value.trim();
 }
-function isRecord16(value) {
+function isRecord17(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -14586,16 +14765,16 @@ function canonicalize6(value) {
 }
 
 // packages/core/dist/supply-chain-formats.js
-var isRecord17 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var isRecord18 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 var text2 = (value, max) => typeof value === "string" && value.trim() ? value.trim().replace(/\s+/g, " ").slice(0, max) : void 0;
 function detectSupplyChainFormat(value) {
-  if (!isRecord17(value))
+  if (!isRecord18(value))
     return void 0;
   if (value.supplyChainBundleVersion !== void 0)
     return "fixmap";
   if (value.bomFormat === "CycloneDX")
     return "cyclonedx";
-  if (Array.isArray(value.results) && value.results.every((result) => isRecord17(result) && (Array.isArray(result.packages) || result.packages === void 0)))
+  if (Array.isArray(value.results) && value.results.every((result) => isRecord18(result) && (Array.isArray(result.packages) || result.packages === void 0)))
     return "osv-scanner";
   return void 0;
 }
@@ -14677,15 +14856,15 @@ function finalize(components, findings, source, generatedAt) {
   return { supplyChainBundleVersion: 1, generatedAt, source, components, findings };
 }
 function supplyChainBundleFromOsvScanner(value, options) {
-  if (detectSupplyChainFormat(value) !== "osv-scanner" || !isRecord17(value))
+  if (detectSupplyChainFormat(value) !== "osv-scanner" || !isRecord18(value))
     throw new Error("Not osv-scanner JSON output.");
   const entries = /* @__PURE__ */ new Map();
   for (const result of value.results) {
-    if (!isRecord17(result))
+    if (!isRecord18(result))
       continue;
-    const sourcePath = isRecord17(result.source) ? repoPath2(result.source.path, options.pathBase) : void 0;
+    const sourcePath = isRecord18(result.source) ? repoPath2(result.source.path, options.pathBase) : void 0;
     for (const item2 of Array.isArray(result.packages) ? result.packages : []) {
-      if (!isRecord17(item2) || !isRecord17(item2.package))
+      if (!isRecord18(item2) || !isRecord18(item2.package))
         continue;
       const name = text2(item2.package.name, 300);
       if (!name)
@@ -14697,11 +14876,11 @@ function supplyChainBundleFromOsvScanner(value, options) {
       if (sourcePath)
         entry2.paths.add(sourcePath);
       for (const vulnerability of Array.isArray(item2.vulnerabilities) ? item2.vulnerabilities : []) {
-        if (isRecord17(vulnerability) && typeof vulnerability.id === "string")
+        if (isRecord18(vulnerability) && typeof vulnerability.id === "string")
           entry2.vulnerabilities.set(vulnerability.id, vulnerability);
       }
       for (const group of Array.isArray(item2.groups) ? item2.groups : [])
-        if (isRecord17(group))
+        if (isRecord18(group))
           entry2.groups.push(group);
       entries.set(key2, entry2);
     }
@@ -14715,7 +14894,7 @@ function supplyChainBundleFromOsvScanner(value, options) {
     components.push({ id, name: entry2.name, ...entry2.version ? { version: entry2.version } : {}, ...purl ? { purl } : {}, licenses: [], paths: [...entry2.paths].sort().slice(0, 100) });
     for (const [advisory, vulnerability] of [...entry2.vulnerabilities].sort(([a], [b]) => a.localeCompare(b))) {
       const group = entry2.groups.find((candidate) => Array.isArray(candidate.ids) && candidate.ids.includes(advisory));
-      const severity2 = severityFromLabel(isRecord17(vulnerability.database_specific) ? vulnerability.database_specific.severity : void 0) ?? severityFromScore(group?.max_severity) ?? "unknown";
+      const severity2 = severityFromLabel(isRecord18(vulnerability.database_specific) ? vulnerability.database_specific.severity : void 0) ?? severityFromScore(group?.max_severity) ?? "unknown";
       const fixed = fixedVersionFor(vulnerability, entry2.name);
       findings.push({
         id: `osv-${String(findings.length + 1).padStart(5, "0")}`,
@@ -14734,13 +14913,13 @@ function supplyChainBundleFromOsvScanner(value, options) {
 }
 function fixedVersionFor(vulnerability, name) {
   for (const affected of Array.isArray(vulnerability.affected) ? vulnerability.affected : []) {
-    if (!isRecord17(affected) || isRecord17(affected.package) && affected.package.name !== name)
+    if (!isRecord18(affected) || isRecord18(affected.package) && affected.package.name !== name)
       continue;
     for (const range of Array.isArray(affected.ranges) ? affected.ranges : []) {
-      if (!isRecord17(range))
+      if (!isRecord18(range))
         continue;
       for (const event of Array.isArray(range.events) ? range.events : []) {
-        const fixed = isRecord17(event) ? text2(event.fixed, 300) : void 0;
+        const fixed = isRecord18(event) ? text2(event.fixed, 300) : void 0;
         if (fixed)
           return fixed;
       }
@@ -14749,12 +14928,12 @@ function fixedVersionFor(vulnerability, name) {
   return void 0;
 }
 function supplyChainBundleFromCycloneDx(value, options) {
-  if (detectSupplyChainFormat(value) !== "cyclonedx" || !isRecord17(value))
+  if (detectSupplyChainFormat(value) !== "cyclonedx" || !isRecord18(value))
     throw new Error("Not a CycloneDX JSON BOM.");
   const flat = [];
   const walk = (list) => {
     for (const component of Array.isArray(list) ? list : []) {
-      if (!isRecord17(component))
+      if (!isRecord18(component))
         continue;
       flat.push(component);
       walk(component.components);
@@ -14771,9 +14950,9 @@ function supplyChainBundleFromCycloneDx(value, options) {
     const version = text2(component.version, 300);
     const purl = typeof component.purl === "string" && component.purl.startsWith("pkg:") && component.purl.length <= 1e3 ? component.purl : void 0;
     const licenses = (Array.isArray(component.licenses) ? component.licenses : []).flatMap((entry2) => {
-      if (!isRecord17(entry2))
+      if (!isRecord18(entry2))
         return [];
-      const license = isRecord17(entry2.license) ? text2(entry2.license.id, 200) ?? text2(entry2.license.name, 200) : void 0;
+      const license = isRecord18(entry2.license) ? text2(entry2.license.id, 200) ?? text2(entry2.license.name, 200) : void 0;
       return license ? [license] : text2(entry2.expression, 200) ? [text2(entry2.expression, 200)] : [];
     }).slice(0, 100);
     components.push({ id, name: [component.group, name].filter((part) => typeof part === "string" && part).join("/").slice(0, 300) || name, ...version ? { version } : {}, ...purl ? { purl } : {}, licenses, paths: [] });
@@ -14782,16 +14961,16 @@ function supplyChainBundleFromCycloneDx(value, options) {
   });
   const findings = [];
   for (const vulnerability of Array.isArray(value.vulnerabilities) ? value.vulnerabilities : []) {
-    if (!isRecord17(vulnerability))
+    if (!isRecord18(vulnerability))
       continue;
     const advisory = text2(vulnerability.id, 300);
-    const ratings = Array.isArray(vulnerability.ratings) ? vulnerability.ratings.filter(isRecord17) : [];
+    const ratings = Array.isArray(vulnerability.ratings) ? vulnerability.ratings.filter(isRecord18) : [];
     const severities = ratings.map((rating) => severityFromLabel(rating.severity) ?? severityFromScore(rating.score)).filter((entry2) => Boolean(entry2));
     const order = ["critical", "high", "medium", "low", "info"];
     const severity2 = order.find((level) => severities.includes(level)) ?? "unknown";
-    const url = isRecord17(vulnerability.source) && typeof vulnerability.source.url === "string" && /^https:\/\//.test(vulnerability.source.url) ? vulnerability.source.url : void 0;
+    const url = isRecord18(vulnerability.source) && typeof vulnerability.source.url === "string" && /^https:\/\//.test(vulnerability.source.url) ? vulnerability.source.url : void 0;
     for (const affected of Array.isArray(vulnerability.affects) ? vulnerability.affects : []) {
-      const componentId = isRecord17(affected) && typeof affected.ref === "string" ? idByRef.get(affected.ref) : void 0;
+      const componentId = isRecord18(affected) && typeof affected.ref === "string" ? idByRef.get(affected.ref) : void 0;
       if (!componentId)
         continue;
       findings.push({
@@ -14806,9 +14985,9 @@ function supplyChainBundleFromCycloneDx(value, options) {
       });
     }
   }
-  const metadata = isRecord17(value.metadata) ? value.metadata : {};
-  const tools = Array.isArray(metadata.tools) ? metadata.tools : isRecord17(metadata.tools) && Array.isArray(metadata.tools.components) ? metadata.tools.components : [];
-  const tool = tools.find(isRecord17);
+  const metadata = isRecord18(value.metadata) ? value.metadata : {};
+  const tools = Array.isArray(metadata.tools) ? metadata.tools : isRecord18(metadata.tools) && Array.isArray(metadata.tools.components) ? metadata.tools.components : [];
+  const tool = tools.find(isRecord18);
   const generatedAt = typeof metadata.timestamp === "string" && Number.isFinite(Date.parse(metadata.timestamp)) ? metadata.timestamp : options.generatedAt;
   return finalize(components, findings, {
     tool: text2(tool?.name, 100) ?? "cyclonedx",
