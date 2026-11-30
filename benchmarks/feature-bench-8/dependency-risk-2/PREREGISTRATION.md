@@ -31,7 +31,21 @@ file). A case is unavailable when a checkout, osv-scanner or FixMap fails.
 
 ## Bars
 
-_To be set from the development cases and committed before the held-out run._
+Set from the development runs (final: 20 of 22 scored cases passed, 90.9%) and committed before the
+held-out run. The held-out run **passes** when all three hold:
+
+1. At least 30 held-out cases are scored. With fewer, the result is reported as inconclusive.
+2. At least 80% of scored held-out cases pass (the resolved advisory is surfaced and located on a
+   file the pull request changed). The bar sits below the development rate to allow for sampling
+   error on about 60 cases.
+3. At most 10% of held-out cases are unavailable.
+
+Also reported, without a bar: surfaced rate, located rate, and pass rate by language.
+
+Known limit, from the development failures: a Dependabot group update ("bump the composer group with
+2 updates") names no package, so in a repository with more than 50 open advisories in that
+ecosystem the advisory it fixed can fall past the 50-finding listing limit (ranked 86th of 94 and
+73rd of 75 in the two development failures).
 
 ## How it runs
 
@@ -66,3 +80,7 @@ runs `node scripts/evaluate-dependency.mjs --split development|held-out` (defaul
 6. Fourth run: unchanged, 20 of 22 (90.9%); the same 2 failures. The evaluator now records, for a
    failed case only, where the resolved advisories sit in the imported bundle. This is diagnosis
    and changes no score.
+7. Fifth run (with diagnosis): unchanged, 20 of 22. Both failures are group updates whose resolved
+   advisory is in the bundle with a fixed version but ranks 86th of 94 and 73rd of 75, below other
+   fixable advisories of higher severity. The title gives no way to single it out, so tuning stops
+   here; this is recorded as a known limit under Bars. `results-development.json` is this run.
