@@ -86,3 +86,30 @@ and recall 0.997 (354 violations), 31 of 33 exact; keep mode 33 of 33 exact.
 
 Push `eval/policy-development` (repeatable) and `eval/policy-held-out` (once). The workflow runs
 `node scripts/evaluate-policy.mjs --split development|held-out`.
+
+## Held-out result (2026-11-30, run once on Linux, recorded as measured)
+
+`results-held-out.json`: 87 cases, 82 scored, 5 unavailable (5.7%). **Bars 1, 3 and 4 missed;
+architecture rules keep the preview label.**
+
+| Mode | Violations (reference) | Precision | Recall | Exact cases |
+| --- | --- | --- | --- | --- |
+| Drop | 3,966 | 0.365 | 0.978 | 66 of 82 (80.5%) |
+| Keep | 159 | 0.023 | 0.969 | 70 of 82 (85.4%) |
+
+Bar 1 (drop precision 0.95) missed; bar 2 (drop recall 0.95) met; bar 3 (85% exact, drop) missed;
+bar 4 (90% exact, keep) missed; bar 5 (at most 15% unavailable) met.
+
+What the misses were, found after the run and not used to change this result:
+
+- 6,096 of the 6,743 extra violations come from one repository (maycuatroi1/evo-agents) whose
+  contract forbids `evo_agents.hub.server` to `evo_agents.hub.*`. import-linter expands the
+  wildcard to concrete modules and skips `evo_agents.hub.server` itself as a source; FixMap turned
+  the wildcard into a glob that also covered `hub/server/`, so every import inside it was flagged.
+  rjmurillo/ai-agents has the same shape on the forbidden side (`scripts.*`).
+- Unavailable: two checkouts would not take the scratch commit of `.fixmap/policy.json`, one
+  translation exceeded the policy's 500-rule bound, and import-linter itself failed on two
+  repositories (a missing optional dependency; grimp's own repository shadowing grimp).
+
+These cases become development cases. A new set of repositories no case has used decides:
+`../policy-2/`.
