@@ -104,6 +104,20 @@ inputs:
       fixmap dossier list). Adds a "Change dossier" section rendered exactly as fixmap dossier
       show renders it; a missing or invalid dossier degrades to a warning. Read-only.
     required: false
+  supply-chain:
+    description: >-
+      Preview. Plan mode only. Path inside the job workspace to a scanner report written by an
+      earlier step: osv-scanner JSON, a CycloneDX BOM with vulnerabilities, or a FixMap
+      supply-chain bundle. Findings for packages declared in the plan's manifests (and packages the
+      task names) are added to the comment, as fixmap plan --supply-chain does. The Action runs no
+      scanner and fetches nothing.
+    required: false
+  evidence:
+    description: >-
+      Preview. Plan mode only. Newline- or comma-separated paths inside the job workspace to FixMap
+      evidence bundles from other tools. Their findings about files in the plan are shown as
+      supplied, as fixmap plan --evidence does; nothing is executed or verified.
+    required: false
   workspace:
     description: >-
       Preview. Plan mode only. Path to a fixmap workspace config inside the job workspace that

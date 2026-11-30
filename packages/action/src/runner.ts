@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { buildWorkspaceSection, resolveWorkspaceInput } from "./workspace-section.js";
+import { readEvidenceInputs, readSupplyChainInput, resolveJobFile } from "./evidence-inputs.js";
 import { runAnnotationAction } from "./annotations.js";
 import { appendFileSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
@@ -72,7 +73,7 @@ export type ActionDependencies = {
   now?: () => string;
 };
 
-const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "dossier", "workspace"] as const;
+const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "dossier", "workspace", "supply-chain", "evidence"] as const;
 
 /**
  * Boolean preview inputs default to "false" (and reviewers-history-authors to "true") in
@@ -206,6 +207,15 @@ export async function runAction(
   }
 
   const repoRoot = (dependencies.cwd ?? process.cwd)();
+  // Imported findings, read before the scan so a bad or misplaced file fails as a workflow error.
+  const jobRoot = env.GITHUB_WORKSPACE || repoRoot;
+  const supplyChainInput = readInput("supply-chain", env);
+  const supplyChain = supplyChainInput
+    ? readSupplyChainInput(resolveJobFile("supply-chain", supplyChainInput, repoRoot, jobRoot), repoRoot)
+    : undefined;
+  const evidenceSources = await readEvidenceInputs(
+    splitPathListInput(readInput("evidence", env)).map((path) => resolveJobFile("evidence", path, repoRoot, jobRoot))
+  );
   const report = await (dependencies.buildReport ?? buildFixMapReport)({
     repoRoot,
     issueText: issue,
@@ -216,7 +226,9 @@ export async function runAction(
     includeUntracked,
     useCache: !noCache,
     limit,
-    exclude
+    exclude,
+    ...(evidenceSources.length > 0 ? { evidenceSources } : {}),
+    ...(supplyChain ? { supplyChain } : {})
   });
   if (issueSource) {
     report.diagnostics.unshift({
