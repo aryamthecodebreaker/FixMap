@@ -39,3 +39,13 @@ _To be set from the development cases and committed before the held-out run._
 ## How it runs
 
 Push `eval/conflicts-development` (repeatable) and `eval/conflicts-held-out` (once).
+
+## Development runs (before any held-out run)
+
+1. First run: 34 scored, 3 unavailable. FixMap found all 6 real conflicts (recall 1.0) with 10 false
+   alarms (precision 0.375, accuracy 0.706); the shared-file baseline has precision and accuracy
+   0.176. Two evaluator bugs made the 3 cases unavailable and were fixed before any held-out run:
+   a path containing spaces kept the tab Git appends on `---` lines, and a long-lived branch
+   exceeded FixMap's 1,000 zones per intent (each intent now declares only files both sides change,
+   the only files an edit-edit conflict can involve). The workflow also did not upload this
+   bench's results file; it does now.

@@ -47,7 +47,8 @@ function editZones(dir, base, head) {
   let path;
   for (const line of diff.split("\n")) {
     if (line.startsWith("--- ")) {
-      path = line === "--- /dev/null" ? undefined : line.slice(6);
+      // Git ends a path containing spaces with a tab on the ---/+++ lines.
+      path = line === "--- /dev/null" ? undefined : line.slice(6).replace(/\t$/, "");
       if (path && !zones.has(path)) zones.set(path, []);
       continue;
     }
@@ -103,8 +104,13 @@ for (const entry of cases) {
     const merge = spawnSync("git", ["-C", dir, "merge-tree", "--write-tree", "--name-only", "--no-messages", entry.heads[0], entry.heads[1]], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
     if (merge.status !== 0 && merge.status !== 1) throw new Error(`merge-tree failed: ${(merge.stderr || "").trim().split("\n")[0]}`);
     const conflicted = merge.status === 1 ? merge.stdout.trim().split("\n").slice(1).filter(Boolean).sort() : [];
-    const zonesA = editZones(dir, base, entry.heads[0]);
-    const zonesB = editZones(dir, base, entry.heads[1]);
+    // Only files both sides change can produce an edit-edit conflict, so each intent declares those
+    // (a long-lived branch can otherwise exceed FixMap's 1,000 zones per intent).
+    const allA = editZones(dir, base, entry.heads[0]);
+    const allB = editZones(dir, base, entry.heads[1]);
+    const zonesA = new Map([...allA].filter(([path]) => allB.has(path)));
+    const zonesB = new Map([...allB].filter(([path]) => allA.has(path)));
+    record.sharedChangedFiles = zonesA.size;
     const analysis = detectChangeConflicts([intent(`pr-${a}`, zonesA, `commit:${base}`), intent(`pr-${b}`, zonesB, `commit:${base}`)]);
     const errors = analysis.conflicts.filter((conflict) => conflict.kind === "edit-edit");
     const warnings = analysis.conflicts.filter((conflict) => conflict.kind === "edit-disjoint-ranges");

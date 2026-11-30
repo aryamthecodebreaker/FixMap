@@ -155,5 +155,6 @@ jobs:
             benchmarks/feature-bench-7/*/results-*.json
             benchmarks/feature-bench-8/*/results-*.json
             benchmarks/feature-bench-9/*/results-*.json
+            benchmarks/feature-bench-10/*/results-*.json
             evaluation.log
           if-no-files-found: warn
