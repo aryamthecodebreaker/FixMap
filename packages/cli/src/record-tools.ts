@@ -24,7 +24,7 @@ export const OUTCOMES_TOOL = {
 export const DOSSIER_TOOL = {
   name: "fixmap_dossier",
   title: "FixMap change dossiers",
-  description: `${PREVIEW}Read saved change dossiers from .fixmap/dossiers/: list them or show one with its request, plan and graph fingerprints, ADRs, diff, commands, and commit/PR identifiers. ` +
+  description: `Read saved change dossiers from .fixmap/dossiers/: list them or show one with its request, plan and graph fingerprints, ADRs, diff, commands, and commit/PR identifiers. ` +
     "Read-only; create dossiers with the fixmap dossier CLI.",
   annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
   inputSchema: {

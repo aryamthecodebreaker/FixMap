@@ -1,0 +1,22 @@
+{
+  "agentIntentVersion": 1,
+  "id": "compat",
+  "agent": "agent-a",
+  "task": "fix reset",
+  "baseCommit": "716072d62858373849cde8c9eafbeb5c4d0fb7c0",
+  "createdAt": "2026-11-30T17:04:14.771Z",
+  "expiresAt": "2026-11-30T19:04:14.771Z",
+  "edits": [
+    {
+      "path": "src/auth/reset.ts",
+      "ranges": [
+        {
+          "start": 1,
+          "end": 3
+        }
+      ]
+    }
+  ],
+  "impacts": [],
+  "contracts": []
+}

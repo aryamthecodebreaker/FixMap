@@ -1,4 +1,4 @@
-# Outcomes and change dossiers (preview)
+# Outcomes (preview) and change dossiers
 
 Preview: these commands may change before v0.10.0.
 

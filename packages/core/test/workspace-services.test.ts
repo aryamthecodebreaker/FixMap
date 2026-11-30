@@ -162,3 +162,14 @@ describe("workspace maps with repeated or missing packages", () => {
     expect(map.diagnostics).toContainEqual(expect.objectContaining({ code: "empty-repository", severity: "warning", repositories: ["empty"] }));
   });
 });
+
+describe("declared and import-only workspace links", () => {
+  it("marks a link declared when a manifest lists the package and import-only when only code imports it", () => {
+    const map = buildWorkspaceMap([
+      { id: "lib", repo: repo("/l", [file("package.json", JSON.stringify({ name: "@acme/lib", version: "1.0.0" })), file("src/index.ts", "export const lib = 1;\n")]) },
+      { id: "app", repo: repo("/a", [file("package.json", JSON.stringify({ name: "app", dependencies: { "@acme/lib": "^1.0.0" } }))]) },
+      { id: "docs", repo: repo("/d", [file("package.json", JSON.stringify({ name: "docs" })), { ...file("example.ts", "import { lib } from '@acme/lib';\nexport default lib;\n"), kind: "code" }]) }
+    ], { workspace: "shop" });
+    expect(map.dependencies.map((dependency) => [dependency.consumerRepository, dependency.basis])).toEqual([["app", "declared"], ["docs", "import-only"]]);
+  });
+});

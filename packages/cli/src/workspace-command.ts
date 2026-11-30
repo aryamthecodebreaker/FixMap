@@ -185,7 +185,7 @@ export function renderWorkspaceReport(report: WorkspaceCommandReport): string {
     "# FixMap workspace impact",
     "",
     `Workspace: ${code(report.workspace)}`,
-    `Repositories: ${report.repositories.length} · packages: ${report.packages.length} · cross-repository dependencies: ${report.dependencies.length}`,
+    `Repositories: ${report.repositories.length} · packages: ${report.packages.length} · cross-repository dependencies: ${report.dependencies.filter((dependency) => dependency.basis === "declared").length} declared, ${report.dependencies.filter((dependency) => dependency.basis === "import-only").length} import-only`,
     "",
     "## Repositories",
     "",
@@ -205,7 +205,7 @@ export function renderWorkspaceReport(report: WorkspaceCommandReport): string {
     "",
     ...(report.dependencies.length > 0
       ? report.dependencies.map((dependency) =>
-        `- ${code(dependency.consumerRepository)} depends on ${code(dependency.package)} from ${code(dependency.providerRepository)} via ${dependency.evidence.map((entry) => code(entry.path)).join(", ")}${dependency.alias ? ` (reviewed alias: declared as ${code(dependency.alias.declaredPackage)})` : ""}`
+        `- ${code(dependency.consumerRepository)} depends on ${code(dependency.package)} from ${code(dependency.providerRepository)} via ${dependency.evidence.map((entry) => code(entry.path)).join(", ")}${dependency.alias ? ` (reviewed alias: declared as ${code(dependency.alias.declaredPackage)})` : ""}${dependency.basis === "import-only" ? " (import-only: no manifest declares it)" : ""}`
       )
       : ["No cross-repository package or import dependency was resolved."])
   ];

@@ -15,11 +15,24 @@ function unquote(value) {
   return value.trim().replace(/^['"]|['"]$/g, "");
 }
 
+// pnpm 11+ can write pnpm-lock.yaml as several YAML documents (pnpm's own environment lockfile
+// first, then the project lockfile), each with its own importers section; read them all.
 function pnpmLinks(text) {
-  const lines = text.replace(/\r\n/g, "\n").split("\n");
-  const start = lines.findIndex((line) => /^importers:\s*$/.test(line));
-  if (start === -1) throw new Error("no importers");
+  const documents = text.replace(/\r\n/g, "\n").split(/^---[ \t]*$/m);
   const importers = new Map();
+  let found = false;
+  for (const document of documents) {
+    const lines = document.split("\n");
+    const start = lines.findIndex((line) => /^importers:\s*$/.test(line));
+    if (start === -1) continue;
+    found = true;
+    readImporters(lines, start, importers);
+  }
+  if (!found) throw new Error("no importers");
+  return linksFromImporters(importers);
+}
+
+function readImporters(lines, start, importers) {
   let importer, section, pkg;
   for (let index = start + 1; index < lines.length; index++) {
     const line = lines[index];
@@ -30,7 +43,7 @@ function pnpmLinks(text) {
     if (indent === 2) {
       // `packages/a:` or, for an importer without dependencies, `packages/config: {}`.
       importer = unquote((body.match(/^('[^']+'|"[^"]+"|[^:]+):/) ?? [body, body])[1]);
-      importers.set(importer, new Set());
+      if (!importers.has(importer)) importers.set(importer, new Set());
       section = pkg = undefined;
     } else if (indent === 4) {
       section = body.replace(/:\s*$/, "");
@@ -48,7 +61,10 @@ function pnpmLinks(text) {
       if (match && unquote(match[1]).startsWith("link:")) importers.get(importer)?.add(unquote(match[1]).slice(5));
     }
   }
-  const workspaces = [...importers.keys()].filter((key) => key !== ".");
+}
+
+function linksFromImporters(importers) {
+  const workspaces =[...importers.keys()].filter((key) => key !== ".");
   const known = new Set(workspaces);
   const edges = new Set();
   for (const [consumer, targets] of importers) {

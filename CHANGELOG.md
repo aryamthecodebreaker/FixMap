@@ -6,6 +6,25 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.22 - 2026-11-30
+
+Change dossiers leave preview, saved files from every release since 0.9.0 are proven readable, and cross-repository links now say whether a manifest declares them.
+
+### Evidence
+
+- Change dossiers: on 60 fresh merged pull requests, every dossier listed exactly the files its diff changed, validated, verified after signing, and rejected a one-field edit (60 of 60). An earlier run on 60 other pull requests scored 58 of 60 against GitHub's file list; in both misses git's own diff of the same commits agreed with the dossier, so the check now uses git's diff. Both runs are published.
+- Compatibility: real saved files from 12 published releases (0.9.0 to 0.9.21, all 8 kinds from 0.9.8 on) are read by this release, and no field was dropped or changed type between releases.
+- Multiple repositories: each link now says whether a manifest declares it or code only imports it. The retest on fresh projects moves to the next release; the feature stays in preview.
+
+### Added
+
+- `fixmap workspace` marks each cross-repository link `declared` (a manifest lists the package) or `import-only` (code imports it without declaring it), and the report counts each.
+- The Evidence page shows dependency risk, agent conflicts and multiple repositories, in plainer words.
+
+### Changed
+
+- `fixmap dossier` and MCP `fixmap_dossier` are no longer previews.
+
 ## 0.9.21 - 2026-11-30
 
 Agent coordination and dependency risk leave preview after passing tests on projects they had never seen, FixMap ships as a standalone executable, and the multiple-repositories test is published as a miss.
