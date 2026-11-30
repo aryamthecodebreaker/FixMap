@@ -1,0 +1,1023 @@
+{
+  "benchmark": "feature-bench-10/conflicts",
+  "split": "development",
+  "evaluatedAt": "2026-11-30T13:41:11.307Z",
+  "summary": {
+    "cases": 37,
+    "scored": 36,
+    "unavailable": 1,
+    "realConflicts": 8,
+    "fixmap": {
+      "tp": 8,
+      "fp": 10,
+      "fn": 0,
+      "tn": 18,
+      "precision": 0.444,
+      "recall": 1,
+      "accuracy": 0.722
+    },
+    "sharedFileBaseline": {
+      "precision": 0.222,
+      "recall": 1,
+      "accuracy": 0.222
+    }
+  },
+  "results": [
+    {
+      "repo": "morluto/rea",
+      "pullRequests": [
+        5275,
+        15059
+      ],
+      "heads": [
+        "81af64c968be1f32f2d50873cd4d551cb64c9e5e",
+        "df73fc97c962dcb018c1cbde8bfeeccc5ecf6cc9"
+      ],
+      "sharedChangedFiles": 2,
+      "status": "scored",
+      "base": "dcbee09daeed306d44479e2ed9e664026046b4df",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "src/application/Doctor.test.ts",
+        "src/application/Doctor.ts"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "public-apis/public-apis",
+      "pullRequests": [
+        9483,
+        9569
+      ],
+      "heads": [
+        "5e89e07f7dccd9b42d7f69f7e831424b056c1ac0",
+        "53da7c7208d71bd2c92a96dc5a2e19d8483a5337"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "9fb3bdb62643400aaebee03a2ecce0cd1ec934eb",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "README.md"
+      ]
+    },
+    {
+      "repo": "rails/rails",
+      "pullRequests": [
+        60022,
+        60023
+      ],
+      "heads": [
+        "61fbf4dcbb5c1f347978012b4631b68822e223da",
+        "65bcb4485bf5dc3a3fbb1ee443045e446c27a6b7"
+      ],
+      "sharedChangedFiles": 0,
+      "status": "scored",
+      "base": "61fbf4dcbb5c1f347978012b4631b68822e223da",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "ultraworkers/claw-code",
+      "pullRequests": [
+        3357,
+        3358
+      ],
+      "heads": [
+        "78989ba330c02ef212fef0725075a3bf72b2aebe",
+        "14d6c8487f33915e5b598ef50c0134e2f181cce0"
+      ],
+      "sharedChangedFiles": 3,
+      "status": "scored",
+      "base": "6d7412d958ebc338722e112d08c5e46d7cd458e1",
+      "truthConflict": true,
+      "conflictedFiles": [
+        "rust/crates/runtime/src/usage.rs"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "rust/crates/api/src/types.rs",
+        "rust/crates/api/tests/client_integration.rs",
+        "rust/crates/runtime/src/usage.rs"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "ultraworkers/claw-code",
+      "pullRequests": [
+        3335,
+        3339
+      ],
+      "heads": [
+        "ab839bcfdaa48c13a5067186dc2ec0f72208eed6",
+        "d6b82027382d1f852f83b4a19ff09cda9dcd44a3"
+      ],
+      "sharedChangedFiles": 2,
+      "status": "scored",
+      "base": "cf18dac3ee0ed15b87db48e47ca79eb241b4ce73",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "rust/Cargo.lock",
+        "rust/crates/rusty-claude-cli/src/main.rs"
+      ]
+    },
+    {
+      "repo": "react/react",
+      "pullRequests": [
+        37588,
+        37593
+      ],
+      "heads": [
+        "6f5c73e296f33c497cf84d451048110dd757ddf6",
+        "bf913a35fd7ca63d1141c42cf8832258daa84154"
+      ],
+      "sharedChangedFiles": 9,
+      "status": "scored",
+      "base": "71f725593739d2cb5866a282a1075d581831722f",
+      "truthConflict": true,
+      "conflictedFiles": [
+        "packages/react-server/src/ReactFlightLedgers.js",
+        "packages/react/src/ReactLedgers.js",
+        "packages/react/src/ReactServer.experimental.development.js",
+        "packages/react/src/ReactServer.experimental.js"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "packages/react/src/ReactServer.experimental.development.js",
+        "packages/react/src/ReactServer.experimental.js",
+        "packages/shared/ReactFeatureFlags.js",
+        "packages/shared/forks/ReactFeatureFlags.native-fb.js",
+        "packages/shared/forks/ReactFeatureFlags.native-oss.js",
+        "packages/shared/forks/ReactFeatureFlags.test-renderer.js",
+        "packages/shared/forks/ReactFeatureFlags.test-renderer.native-fb.js",
+        "packages/shared/forks/ReactFeatureFlags.test-renderer.www.js",
+        "packages/shared/forks/ReactFeatureFlags.www.js"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "freeCodeCamp/freeCodeCamp",
+      "pullRequests": [
+        71364,
+        71732
+      ],
+      "heads": [
+        "8d6df23cb6fa2ab3746819ee2f442f347dcb5d84",
+        "a1ad2ebb1b81c781e60cfb977195a981d03bb035"
+      ],
+      "sharedChangedFiles": 3,
+      "status": "scored",
+      "base": "085eff34ff3c447bb13a3458cd289eba551390bf",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "packages/challenge-builder/package.json",
+        "packages/challenge-builder/src/transformers.js",
+        "pnpm-lock.yaml"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "EbookFoundation/free-programming-books",
+      "pullRequests": [
+        13605,
+        13616
+      ],
+      "heads": [
+        "c42c72beddd15bbfe71bce342b7987853b14a141",
+        "077954bfafc8d2e787bd89a1c31cb51ce96709ab"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "8bc5e371226d32ce14ee85ce304f56d4ba190a1c",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "books/free-programming-books-es.md"
+      ]
+    },
+    {
+      "repo": "iluwatar/java-design-patterns",
+      "pullRequests": [
+        3532,
+        3564
+      ],
+      "heads": [
+        "49fa99df236ddf43ca8289f9855151cdf387279a",
+        "8ab7473b030f5dd4e67b1a4697ca4fced781a2f6"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "fcdf639b15f09acb163e2f0d7772f13f184b52da",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "pom.xml"
+      ]
+    },
+    {
+      "repo": "jekyll/jekyll",
+      "pullRequests": [
+        9671,
+        9740
+      ],
+      "heads": [
+        "77675f4cc53bc14d3e853de9e78f388f00458994",
+        "d9bb1ce3ba112335af4b477f71a71e71a66869a6"
+      ],
+      "sharedChangedFiles": 2,
+      "status": "scored",
+      "base": "409034449bdea20a27a3e5054eff11cae8c3a3e5",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        ".github/workflows/ci.yml",
+        "jekyll.gemspec"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "farion1231/cc-switch",
+      "pullRequests": [
+        9998,
+        10080
+      ],
+      "heads": [
+        "ecb9b1759154f6eef4200cfa25669fa0f33d2a25",
+        "7648d5d6ad84fba58a4ddbe2f554ad57ce355bf6"
+      ],
+      "sharedChangedFiles": 3,
+      "status": "scored",
+      "base": "711f32d53edd30c0f4ed9c3a310759082abf4321",
+      "truthConflict": true,
+      "conflictedFiles": [
+        "src-tauri/src/proxy/copilot_optimizer.rs"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "src-tauri/src/proxy/copilot_optimizer.rs",
+        "src-tauri/src/proxy/providers/copilot_auto.rs",
+        "src-tauri/src/proxy/providers/copilot_model_map.rs"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "CyC2018/CS-Notes",
+      "pullRequests": [
+        1468,
+        1470
+      ],
+      "heads": [
+        "83cd03ec30ffac5210b880e9467efe2fa0cf5369",
+        "483e467fda4ba3284e4898fbf4b42828e801a094"
+      ],
+      "sharedChangedFiles": 0,
+      "status": "scored",
+      "base": "483e467fda4ba3284e4898fbf4b42828e801a094",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "pullRequests": [
+        209083,
+        209106
+      ],
+      "heads": [
+        "dd3dd90e82864524da1770be131f095c2a10e89e",
+        "77d895a4f5f798f6b9d5323e5699bfca945ab585"
+      ],
+      "sharedChangedFiles": 10,
+      "status": "scored",
+      "base": "b29e76635050e8ec25185bb9ef8855c9547226c5",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "config/test-mock-exports-baseline.txt",
+        "src/agents/embedded-agent-runner/prepared-compaction-runtime.ts",
+        "src/agents/embedded-agent-runner/run/attempt-system-prompt-prepare.ts",
+        "src/agents/runtime-prompt.test.ts",
+        "src/agents/runtime-prompt.ts",
+        "src/agents/shell-utils.test.ts",
+        "src/agents/shell-utils.ts",
+        "src/auto-reply/reply/commands-system-prompt.test.ts",
+        "src/auto-reply/reply/commands-system-prompt.ts",
+        "src/worker/embedded-agent.runtime.ts"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "pullRequests": [
+        207462,
+        209098
+      ],
+      "heads": [
+        "f3024021210664b654c6007138ca1bf5b5b7519f",
+        "ec9c93854aa412e7613d86e0e84a17385035c98d"
+      ],
+      "sharedChangedFiles": 9,
+      "status": "scored",
+      "base": "1d97b9c0b1b11622575dadb490b22584b9d171e1",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "apps/.i18n/native-source.json",
+        "apps/ios/Sources/Chat/AppleReviewDemoChatTransport.swift",
+        "apps/ios/Sources/Design/ChatProTab.swift",
+        "apps/ios/Sources/RootTabs.swift",
+        "apps/ios/UITests/OpenClawSnapshotUITests+SessionRows.swift",
+        "apps/shared/OpenClawKit/Sources/OpenClawChatUI/ChatMarkdownInlineChips.swift",
+        "apps/shared/OpenClawKit/Sources/OpenClawChatUI/ChatSourcePreviews.swift",
+        "apps/shared/OpenClawKit/Sources/OpenClawChatUI/ChatViewModel+AgentNavigation.swift",
+        "apps/shared/OpenClawKit/Sources/OpenClawChatUI/ChatViewModel+SourcePreviews.swift"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "pullRequests": [
+        3393,
+        3395
+      ],
+      "heads": [
+        "f3ab8230142fb1d90e19b39acc1b587b9d127198",
+        "9f823f456fec479465ae947d5314c83febdad475"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "9beb5d68b55ebe1c50a7b8aebc005d74f34a9f36",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "README.md"
+      ]
+    },
+    {
+      "repo": "vinta/awesome-python",
+      "pullRequests": [
+        3366,
+        3372
+      ],
+      "heads": [
+        "b9a91fc79f2658d9de0f1fb3d0db5f9c951c19e4",
+        "6e44a071d168306e3af17158570080ef38b07223"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "bb79ec0e5a192503667da329a59a6ca16ef0e750",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "README.md"
+      ]
+    },
+    {
+      "repo": "spring-projects/spring-boot",
+      "pullRequests": [
+        52832,
+        52842
+      ],
+      "heads": [
+        "6ec1abce87e31b20577886990cee5df1c1359346",
+        "95df1894b5f017091b4d21e05df72e474488ab88"
+      ],
+      "sharedChangedFiles": 0,
+      "status": "scored",
+      "base": "6ec1abce87e31b20577886990cee5df1c1359346",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "twbs/bootstrap",
+      "pullRequests": [
+        39498,
+        41421
+      ],
+      "heads": [
+        "bf154edf53230140e9b323aa3fcd911de80512dd",
+        "08e29e28cc49e6b86526ec395e814ce83fe4fd43"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "fe81888aac63a2b46288adc4292dc6733e4e057a",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "scss/_reboot.scss"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "nilbuild/developer-roadmap",
+      "pullRequests": [
+        10629,
+        10632
+      ],
+      "heads": [
+        "57e93864fa56983eedde1972dba5025ade9807ac",
+        "42465f091cfc8184cadb92322110265f2538fa95"
+      ],
+      "sharedChangedFiles": 41,
+      "status": "scored",
+      "base": "021a43be70649846384648a19ab0f669b124c169",
+      "truthConflict": true,
+      "conflictedFiles": [
+        "roadmaps/terraform/content/providers@ZRVv9onD7KGz1cJLcsnwy.md"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "roadmaps/aws/content/introduction@Py9nst2FDJ1_hoXeX_qSF.md",
+        "roadmaps/c/content/concurrency@_MtErgneJKhjg8PD9sThs.md",
+        "roadmaps/cloudflare/content/similarity-search@pg3GtykCegK411DYDN8sN.md",
+        "roadmaps/computer-science/content/avl-trees@OUistS7H7hQQxVV-lOg39.md",
+        "roadmaps/computer-science/content/binary-search-tree@et7l85gnxjvzD2tDyHT_T.md",
+        "roadmaps/computer-science/content/boyer-moore@p6qub32jcaGloHXUDUrlG.md",
+        "roadmaps/computer-science/content/brute-force-search@g3b0kt1fCAjjYyS2WelWi.md",
+        "roadmaps/computer-science/content/concurrency-in-multiple-cores@xUo5Ox_HTgGyeQMDIkVyK.md",
+        "roadmaps/computer-science/content/knuth-morris-pratt@8abFKMfaV9H8F38I0DcMT.md",
+        "roadmaps/computer-science/content/rabin-karp-algorithm@l5--4opvZoc_seVn__5R3.md",
+        "roadmaps/computer-science/content/robin-karp@Km5LvcJpyntrW2iA8h5e3.md",
+        "roadmaps/computer-science/content/search-pattern-in-text@L4M5yFRKKR2axKXGcIA7d.md",
+        "roadmaps/computer-science/content/suffix-arrays@Ld1TUNS8713coMNvwhNIJ.md",
+        "roadmaps/computer-science/content/the-knights-tour-problem@NcKW_3vJWL_rVlDBB_Qjs.md",
+        "roadmaps/computer-science/content/tries@4qUVacMEz3XFiL_dMre6P.md",
+        "roadmaps/cyber-security/content/dumpster-diving@Iu0Qtk13RjrhHpSlm0uyh.md",
+        "roadmaps/cyber-security/content/phishing@7obusm5UtHwWMcMMEB3lt.md",
+        "roadmaps/cyber-security/content/troubleshooting@xeRWOX1fWQDLNLWMAFTEe.md",
+        "roadmaps/devops-beginner/content/aws@1ieK6B_oqW8qOC6bdmiJe.md",
+        "roadmaps/devops/content/gcp-functions@JXsctlXUUS1ie8nNEgIk9.md"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "pullRequests": [
+        143621,
+        143626
+      ],
+      "heads": [
+        "eb8a5274b2ea0a476fa38ddd90bbfc3ed6c1bda8",
+        "2a71249e4d127d1ea8d1fc1762394a6252596e5e"
+      ],
+      "sharedChangedFiles": 721,
+      "status": "scored",
+      "base": "ea0dce1df19a58d006a8a1d81dd3a412e707e0c5",
+      "truthConflict": true,
+      "conflictedFiles": [
+        "CHANGELOG/CHANGELOG-1.35.md",
+        "build/build-image/cross/VERSION",
+        "build/dependencies.yaml",
+        "cmd/kubeadm/app/cmd/phases/init/certs.go",
+        "cmd/kubeadm/app/cmd/phases/init/certs_test.go",
+        "cmd/kubeadm/app/cmd/phases/init/data_test.go",
+        "cmd/kubeadm/app/phases/upgrade/staticpods.go",
+        "cmd/kubeadm/app/util/arguments.go",
+        "cmd/kubeadm/app/util/arguments_test.go",
+        "cmd/kubeadm/app/util/config/cluster.go",
+        "cmd/kubeadm/app/util/config/cluster_test.go",
+        "cmd/kubeadm/app/util/copy_unix.go",
+        "cmd/kubeadm/app/util/copy_windows.go",
+        "cmd/kubeadm/app/util/etcd/etcd_test.go",
+        "go.mod",
+        "go.sum",
+        "go.work.sum",
+        "hack/unwanted-dependencies.json",
+        "pkg/apis/networking/util/helpers.go",
+        "pkg/controller/devicetainteviction/device_taint_eviction_test.go"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        ".go-version",
+        "CHANGELOG/CHANGELOG-1.10.md",
+        "CHANGELOG/CHANGELOG-1.11.md",
+        "CHANGELOG/CHANGELOG-1.12.md",
+        "CHANGELOG/CHANGELOG-1.13.md",
+        "CHANGELOG/CHANGELOG-1.14.md",
+        "CHANGELOG/CHANGELOG-1.15.md",
+        "CHANGELOG/CHANGELOG-1.16.md",
+        "CHANGELOG/CHANGELOG-1.17.md",
+        "CHANGELOG/CHANGELOG-1.18.md",
+        "CHANGELOG/CHANGELOG-1.19.md",
+        "CHANGELOG/CHANGELOG-1.2.md",
+        "CHANGELOG/CHANGELOG-1.20.md",
+        "CHANGELOG/CHANGELOG-1.21.md",
+        "CHANGELOG/CHANGELOG-1.22.md",
+        "CHANGELOG/CHANGELOG-1.23.md",
+        "CHANGELOG/CHANGELOG-1.24.md",
+        "CHANGELOG/CHANGELOG-1.25.md",
+        "CHANGELOG/CHANGELOG-1.26.md",
+        "CHANGELOG/CHANGELOG-1.27.md"
+      ],
+      "fixmapDisjointFiles": [
+        "cmd/kubeadm/app/phases/upgrade/staticpods_test.go",
+        "pkg/proxy/nftables/proxier.go",
+        "pkg/scheduler/framework/plugins/interpodaffinity/filtering_test.go",
+        "test/integration/scheduler/filters/filters_test.go"
+      ]
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "pullRequests": [
+        144249,
+        144250
+      ],
+      "heads": [
+        "71b391bb06049b87cad40cf07809a0cd691f7832",
+        "539c19ba16b4379f90316e50ac0b84fe85eeaf0f"
+      ],
+      "sharedChangedFiles": 482,
+      "status": "scored",
+      "base": "b31119d205a839aab40b2d819a58d4fabacd9b47",
+      "truthConflict": true,
+      "conflictedFiles": [
+        "CHANGELOG/CHANGELOG-1.36.md",
+        "build/build-image/cross/VERSION",
+        "build/dependencies.yaml",
+        "cmd/kubeadm/app/cmd/phases/init/certs.go",
+        "cmd/kubeadm/app/cmd/phases/init/certs_test.go",
+        "cmd/kubeadm/app/util/config/cluster.go",
+        "cmd/kubeadm/app/util/config/cluster_test.go",
+        "cmd/kubeadm/app/util/etcd/etcd_test.go",
+        "go.mod",
+        "go.sum",
+        "go.work.sum",
+        "pkg/controller/job/job_controller_test.go",
+        "pkg/kubelet/cadvisor/cadvisor_linux.go",
+        "pkg/kubelet/kuberuntime/kuberuntime_manager.go",
+        "pkg/kubelet/kuberuntime/kuberuntime_manager_test.go",
+        "pkg/kubelet/prober/prober_manager_test.go",
+        "pkg/proxy/conntrack/sysctls.go",
+        "pkg/proxy/conntrack/sysctls_test.go",
+        "pkg/proxy/winkernel/hns_test.go",
+        "pkg/proxy/winkernel/proxier_test.go"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        ".go-version",
+        "CHANGELOG/CHANGELOG-1.10.md",
+        "CHANGELOG/CHANGELOG-1.11.md",
+        "CHANGELOG/CHANGELOG-1.12.md",
+        "CHANGELOG/CHANGELOG-1.13.md",
+        "CHANGELOG/CHANGELOG-1.14.md",
+        "CHANGELOG/CHANGELOG-1.15.md",
+        "CHANGELOG/CHANGELOG-1.16.md",
+        "CHANGELOG/CHANGELOG-1.17.md",
+        "CHANGELOG/CHANGELOG-1.18.md",
+        "CHANGELOG/CHANGELOG-1.19.md",
+        "CHANGELOG/CHANGELOG-1.2.md",
+        "CHANGELOG/CHANGELOG-1.20.md",
+        "CHANGELOG/CHANGELOG-1.21.md",
+        "CHANGELOG/CHANGELOG-1.22.md",
+        "CHANGELOG/CHANGELOG-1.23.md",
+        "CHANGELOG/CHANGELOG-1.24.md",
+        "CHANGELOG/CHANGELOG-1.25.md",
+        "CHANGELOG/CHANGELOG-1.26.md",
+        "CHANGELOG/CHANGELOG-1.27.md"
+      ],
+      "fixmapDisjointFiles": [
+        "pkg/kubelet/cm/dra/manager_test.go",
+        "pkg/scheduler/framework/plugins/interpodaffinity/filtering_test.go",
+        "test/integration/scheduler/filters/filters_test.go"
+      ]
+    },
+    {
+      "repo": "composer/composer",
+      "pullRequests": [
+        13315,
+        13316
+      ],
+      "heads": [
+        "d9078b3f677da72ee9894870c1d0ebbb76cf0c51",
+        "25e57925d06d6a69e5f96b8a4d36a1a3641f50cc"
+      ],
+      "sharedChangedFiles": 111,
+      "status": "scored",
+      "base": "2152b20a9483ea72243008ab95ae6e3bd639b759",
+      "truthConflict": true,
+      "conflictedFiles": [
+        ".github/workflows/continuous-integration.yml",
+        ".github/workflows/lint.yml",
+        ".github/workflows/phpstan.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/zizmor.yml",
+        "CHANGELOG.md",
+        "composer.json",
+        "composer.lock",
+        "phpstan/baseline.neon",
+        "src/Composer/Autoload/AutoloadGenerator.php",
+        "src/Composer/Cache.php",
+        "src/Composer/Command/BaseCommand.php",
+        "src/Composer/Command/BaseDependencyCommand.php",
+        "src/Composer/Command/CheckPlatformReqsCommand.php",
+        "src/Composer/Command/DiagnoseCommand.php",
+        "src/Composer/Command/FundCommand.php",
+        "src/Composer/Command/LicensesCommand.php",
+        "src/Composer/Command/RemoveCommand.php",
+        "src/Composer/Command/RunScriptCommand.php",
+        "src/Composer/Command/ShowCommand.php"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        ".github/workflows/close-stale-support.yml",
+        ".github/workflows/continuous-integration.yml",
+        ".github/workflows/lint.yml",
+        ".github/workflows/phpstan.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "bin/composer",
+        "composer.json",
+        "composer.lock",
+        "doc/03-cli.md",
+        "doc/articles/plugins.md",
+        "phpstan/baseline.neon",
+        "src/Composer/Autoload/AutoloadGenerator.php",
+        "src/Composer/Cache.php",
+        "src/Composer/Command/BaseCommand.php",
+        "src/Composer/Command/BaseDependencyCommand.php",
+        "src/Composer/Command/CheckPlatformReqsCommand.php",
+        "src/Composer/Command/DiagnoseCommand.php",
+        "src/Composer/Command/FundCommand.php",
+        "src/Composer/Command/LicensesCommand.php"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "composer/composer",
+      "pullRequests": [
+        13294,
+        13295
+      ],
+      "heads": [
+        "1f7e1fd6ff7e8a5957ec5c1c83d960151a50a55a",
+        "92ef1bf7df56c6bc34d3697f6c48c4a834ded5d9"
+      ],
+      "sharedChangedFiles": 107,
+      "status": "scored",
+      "base": "2152b20a9483ea72243008ab95ae6e3bd639b759",
+      "truthConflict": true,
+      "conflictedFiles": [
+        ".github/workflows/continuous-integration.yml",
+        ".github/workflows/lint.yml",
+        ".github/workflows/phpstan.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/zizmor.yml",
+        "CHANGELOG.md",
+        "composer.json",
+        "composer.lock",
+        "phpstan/baseline.neon",
+        "src/Composer/Autoload/AutoloadGenerator.php",
+        "src/Composer/Cache.php",
+        "src/Composer/Command/DiagnoseCommand.php",
+        "src/Composer/Command/FundCommand.php",
+        "src/Composer/Command/LicensesCommand.php",
+        "src/Composer/Command/RemoveCommand.php",
+        "src/Composer/Command/ShowCommand.php",
+        "src/Composer/Compiler.php",
+        "src/Composer/Composer.php",
+        "src/Composer/Config.php",
+        "src/Composer/Console/Application.php"
+      ],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        ".github/workflows/close-stale-support.yml",
+        ".github/workflows/continuous-integration.yml",
+        ".github/workflows/lint.yml",
+        ".github/workflows/phpstan.yml",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md",
+        "bin/composer",
+        "composer.json",
+        "composer.lock",
+        "doc/03-cli.md",
+        "doc/articles/plugins.md",
+        "phpstan/baseline.neon",
+        "src/Composer/Autoload/AutoloadGenerator.php",
+        "src/Composer/Cache.php",
+        "src/Composer/Command/BaseCommand.php",
+        "src/Composer/Command/DiagnoseCommand.php",
+        "src/Composer/Command/FundCommand.php",
+        "src/Composer/Command/LicensesCommand.php",
+        "src/Composer/Command/RemoveCommand.php",
+        "src/Composer/Command/SearchCommand.php"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "rustdesk/rustdesk",
+      "pullRequests": [
+        17213,
+        17235
+      ],
+      "heads": [
+        "61a270bd5e25c113cedce0db3c6a125ed3291288",
+        "54d2236a97b6569073d67eaa2b9d63e850a9afcb"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "66fabdf305eff91385e4944c0565fa8ef5a7b730",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "src/platform/linux.rs"
+      ]
+    },
+    {
+      "repo": "microsoft/TypeScript",
+      "pullRequests": [
+        65658,
+        65664
+      ],
+      "heads": [
+        "88d504927f65bf113c09d8550c5924810a3a3470",
+        "34b172405dbe120378fe4ed3d583c5cf57186eca"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "88071f4e84b1517c58429b4e10908275824c225c",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "tsc/internal/checker/checker.go"
+      ]
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "pullRequests": [
+        167909,
+        167912
+      ],
+      "heads": [
+        "44a7055664f74b725039ed743bff99d879a9fce8",
+        "7e9694a97a60d1418ac20d2cd9235f26b698f78e"
+      ],
+      "sharedChangedFiles": 5119,
+      "status": "unavailable",
+      "reason": "Invalid or excessive edits zones."
+    },
+    {
+      "repo": "Homebrew/brew",
+      "pullRequests": [
+        24827,
+        24829
+      ],
+      "heads": [
+        "61254c831957a6e26cb39c80e292b580df3ae613",
+        "19be9e8b1dedda65261fb921f72b7b4b9a1b42f8"
+      ],
+      "sharedChangedFiles": 0,
+      "status": "scored",
+      "base": "61254c831957a6e26cb39c80e292b580df3ae613",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "bagisto/bagisto",
+      "pullRequests": [
+        11588,
+        11595
+      ],
+      "heads": [
+        "e62cb46201d5102b098a9c8192913c03e209aac7",
+        "4335be846cd11e3724a929691d03790ee17b08ef"
+      ],
+      "sharedChangedFiles": 0,
+      "status": "scored",
+      "base": "4335be846cd11e3724a929691d03790ee17b08ef",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "bagisto/bagisto",
+      "pullRequests": [
+        11576,
+        11577
+      ],
+      "heads": [
+        "6b9fed065ed2ca00e5234a8e140e1fb42b063057",
+        "a535bef83b9fbaa6ac38f74356e45f0338c0a08f"
+      ],
+      "sharedChangedFiles": 0,
+      "status": "scored",
+      "base": "a535bef83b9fbaa6ac38f74356e45f0338c0a08f",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "rust-lang/rust",
+      "pullRequests": [
+        166741,
+        166754
+      ],
+      "heads": [
+        "dc08970b421571503378770f359642c819f96ac6",
+        "e768f0b023ca4ba99703971c8f52c798b541ad82"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "6181cc4f077f1a16ce605e297173b01c6ddff553",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "src/tools/miri/tests/pass-dep/libc/fs.rs"
+      ]
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "pullRequests": [
+        22866,
+        22914
+      ],
+      "heads": [
+        "5c6ceba8168ace419cf9f14a62187947fe2f38a2",
+        "6f77ff8457e7bc4af18b174c745405afb98761a1"
+      ],
+      "sharedChangedFiles": 2,
+      "status": "scored",
+      "base": "625a53ad4c4ecb66abe32b4c0745564eaddeec94",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "docs/administrator/upgrade_and_migration/database_change_log.md",
+        "internal/dao/database.go"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "pullRequests": [
+        22915,
+        22916
+      ],
+      "heads": [
+        "5a0faae4946b0da459f7a2b022e6025a906d15cf",
+        "f51b433fb384454bcb2d7c014f99dd824f7063d0"
+      ],
+      "sharedChangedFiles": 2,
+      "status": "scored",
+      "base": "37bbb06ad0d606b1ae56927b6be1b9b669e62825",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "web/src/locales/en.ts",
+        "web/src/locales/zh.ts"
+      ]
+    },
+    {
+      "repo": "TheAlgorithms/Java",
+      "pullRequests": [
+        7749,
+        7750
+      ],
+      "heads": [
+        "d214dc152cc89c8f32c4f415ef89192b9bc92447",
+        "f36eef897edbc7ea1653b19b0c22210ccc0b5f4f"
+      ],
+      "sharedChangedFiles": 3,
+      "status": "scored",
+      "base": "c3ce690a8a8f284d380a4c29a92fe43a9730f3d2",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        ".github/workflows/build.yml",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/infer.yml"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "TheAlgorithms/Java",
+      "pullRequests": [
+        7700,
+        7727
+      ],
+      "heads": [
+        "126c88599bffe8a82a2b0eebcc75b54f45b01031",
+        "2e52c7849bafd97913ef80795c50802bb5b15519"
+      ],
+      "sharedChangedFiles": 1,
+      "status": "scored",
+      "base": "8b49bc5046c6df87441f85aabb1f110fc8c03be6",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "pom.xml"
+      ],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "discourse/discourse",
+      "pullRequests": [
+        46909,
+        46951
+      ],
+      "heads": [
+        "2f0ff3d4b6e249566c717572d6a5a2ece3e967ad",
+        "be5b89dce38e8db9ee9f9d9e0faa8698609dded0"
+      ],
+      "sharedChangedFiles": 2,
+      "status": "scored",
+      "base": "b15120fc82c10eff8b8eb002f8f275c177aef6e0",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": [
+        "config/locales/client.en.yml",
+        "config/locales/server.en.yml"
+      ]
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "pullRequests": [
+        1505,
+        1661
+      ],
+      "heads": [
+        "9f29fc0cd1792a93c239c2d49a4b7f3e8ee96fef",
+        "e2114581aa01c3f0c760346575c29152cadcb4f4"
+      ],
+      "sharedChangedFiles": 0,
+      "status": "scored",
+      "base": "9f29fc0cd1792a93c239c2d49a4b7f3e8ee96fef",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": false,
+      "fixmapConflictFiles": [],
+      "fixmapDisjointFiles": []
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "pullRequests": [
+        10810,
+        10839
+      ],
+      "heads": [
+        "e186874e54825a09d93e052ac772fbdf1790aa42",
+        "18d0f73e99315b572e0a99a153042c58c1ef70dd"
+      ],
+      "sharedChangedFiles": 3,
+      "status": "scored",
+      "base": "952da4224b6dd8eddb5ddbde1770d740fffed275",
+      "truthConflict": false,
+      "conflictedFiles": [],
+      "fixmapConflict": true,
+      "fixmapConflictFiles": [
+        "cmd/syncthing/main.go",
+        "cmd/syncthing/perfstats_unix.go",
+        "cmd/syncthing/perfstats_unsupported.go"
+      ],
+      "fixmapDisjointFiles": []
+    }
+  ]
+}

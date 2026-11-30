@@ -34,7 +34,18 @@ A case is unavailable when a fetch, the merge base, or merge-tree fails.
 
 ## Bars
 
-_To be set from the development cases and committed before the held-out run._
+Set from the second development run (36 scored: all 8 real conflicts found, recall 1.0; precision
+0.444; accuracy 0.722; shared-file baseline precision and accuracy 0.222) and committed before the
+held-out run. The held-out run **passes** when all four hold:
+
+1. At least 80 held-out cases are scored, at most 10% unavailable.
+2. Recall of 0.90 or more: FixMap reports at least 90% of the pairs Git conflicts on.
+3. Precision at least 1.5 times the shared-file baseline's precision on the same cases.
+4. Accuracy of 0.65 or more.
+
+Known limit, from the development false alarms: intents declare zones, not content, so two pull
+requests that make the same edit to the same lines (a shared dependency bump in a workflow or
+manifest) are reported as a conflict although Git merges them cleanly.
 
 ## How it runs
 
@@ -49,3 +60,4 @@ Push `eval/conflicts-development` (repeatable) and `eval/conflicts-held-out` (on
    exceeded FixMap's 1,000 zones per intent (each intent now declares only files both sides change,
    the only files an edit-edit conflict can involve). The workflow also did not upload this
    bench's results file; it does now.
+2. Second run: 36 scored, 1 unavailable; recall 1.0 (8 of 8), precision 0.444, accuracy 0.722. Bars set from it.
