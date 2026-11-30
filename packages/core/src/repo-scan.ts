@@ -48,6 +48,13 @@ const TEST_PATTERNS = [
   /(^|\/|\\)(?:test_[^/\\]+|[^/\\]+_test)\.py$/
 ];
 const MAX_TEXT_SAMPLE_BYTES = 64_000;
+/**
+ * FixMap's own files (.fixmap/policy.json, annotation and capability stores) must be read whole to
+ * be trusted, so they get a larger bound than the source sample; a generated policy can pass 64 kB.
+ */
+const MAX_FIXMAP_FILE_BYTES = 4_000_000;
+const sampleLimitFor = (relativePath: string): number =>
+  relativePath.replace(/\\/g, "/").startsWith(".fixmap/") ? MAX_FIXMAP_FILE_BYTES : MAX_TEXT_SAMPLE_BYTES;
 const MAX_DIFF_TEXT_CHARS = 200_000;
 const MAX_SCANNED_FILES = 25_000;
 // Metadata reads, bounded content samples, and realpath resolution are independent per file.
@@ -1100,7 +1107,7 @@ async function toRepoFile(
   const customSource = languageRegistry?.customForExtension(extension) !== undefined;
   const isSource = customSource || SOURCE_EXTENSIONS.has(extension) || conventionalKind !== undefined;
   const sample = isSource
-    ? await readTextSample(absolutePath, fileStat.size)
+    ? await readTextSample(absolutePath, fileStat.size, sampleLimitFor(relativePath))
     : { text: "", complete: true };
   if (SFC_EXTENSIONS.has(extension) && sample.text) {
     sample.text = extractScriptBlocks(sample.text);
@@ -1642,12 +1649,13 @@ function classifyConventionalTextFile(path: string): "documentation" | "config" 
 
 async function readTextSample(
   path: string,
-  sizeBytes: number
+  sizeBytes: number,
+  limit = MAX_TEXT_SAMPLE_BYTES
 ): Promise<{ text: string; searchText?: string; complete: boolean; skipReason?: RepoFile["textSampleSkipReason"] }> {
   try {
-    const bytes = sizeBytes <= MAX_TEXT_SAMPLE_BYTES
+    const bytes = sizeBytes <= limit
       ? await readFile(path)
-      : await readFileWindow(path, 0, MAX_TEXT_SAMPLE_BYTES);
+      : await readFileWindow(path, 0, limit);
     // A NUL byte does not occur in real source. Treating such a file as text produced a
     // garbled sample that matched nothing, while the path still scored — so a binary blob
     // named like source ranked on its name alone with no way to tell from the report.
@@ -1657,7 +1665,7 @@ async function readTextSample(
       return { text: "", complete: false, skipReason: "not-text" };
     }
     const text = decodeText(bytes);
-    if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES) return { text, complete: true };
+    if (sizeBytes <= limit) return { text, complete: true };
     const searchBytes = await readDistributedWindows(path, sizeBytes);
     if (searchBytes.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
     return { text, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
@@ -1684,7 +1692,7 @@ export function describeFileFromBytes(
   const sample = !isSource
     ? { text: "", complete: true as boolean }
     : bytes
-      ? sampleFromBytes(bytes, sizeBytes)
+      ? sampleFromBytes(bytes, sizeBytes, sampleLimitFor(relativePath))
       : { text: "", complete: false, skipReason: "too-large" as const };
   if (SFC_EXTENSIONS.has(extension) && sample.text) {
     sample.text = extractScriptBlocks(sample.text);
@@ -1708,12 +1716,13 @@ export function describeFileFromBytes(
 /** `readTextSample` over an in-memory buffer: identical head, windows and binary rule. */
 function sampleFromBytes(
   bytes: Buffer,
-  sizeBytes: number
+  sizeBytes: number,
+  limit = MAX_TEXT_SAMPLE_BYTES
 ): { text: string; searchText?: string; complete: boolean; skipReason?: RepoFile["textSampleSkipReason"] } {
-  const head = sizeBytes <= MAX_TEXT_SAMPLE_BYTES ? bytes : bytes.subarray(0, MAX_TEXT_SAMPLE_BYTES);
+  const head = sizeBytes <= limit ? bytes : bytes.subarray(0, limit);
   if (head.includes(0)) return { text: "", complete: false, skipReason: "not-text" };
   const text = decodeText(head);
-  if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES) return { text, complete: true };
+  if (sizeBytes <= limit) return { text, complete: true };
   const windowBytes = Math.floor(MAX_TEXT_SAMPLE_BYTES / 4);
   const maximumStart = Math.max(0, sizeBytes - windowBytes);
   const starts = [...new Set([0, Math.floor(maximumStart / 3), Math.floor((maximumStart * 2) / 3), maximumStart])];

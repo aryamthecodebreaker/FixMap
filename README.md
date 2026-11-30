@@ -379,7 +379,9 @@ Architecture rules live in a reviewed `.fixmap/policy.json` file. Every rule has
 
 Contract rules are checked against the same two states the diff compares (`a...b` from the merge base, `a..b`, base/head, or the working tree), read from Git objects. A reviewed `allowBreaking` entry names an exact contract change id or a path pattern; matching changes are reported as info instead of failing. If the comparison cannot be built, Plan and Verify warn with `contract-baseline-unavailable` rather than passing silently.
 
-Preview: `fixmap policy init` writes a starter policy from the current module layout (one required-test rule per top-level module with tests, plus a contract rule for any contracts found) and never overwrites an existing file. `fixmap policy check` prints each problem with a JSON pointer such as `/boundaries/1` and exits 1 when the file is invalid; `fixmap policy explain <rule-id>` shows what a rule checks and which files it covers now.
+`fixmap policy init` writes a starter policy from the current module layout (one required-test rule per top-level module with tests, plus a contract rule for any contracts found) and never overwrites an existing file. `fixmap policy check` prints each problem with a JSON pointer such as `/boundaries/1` and exits 1 when the file is invalid; `fixmap policy explain <rule-id>` shows what a rule checks and which files it covers now.
+
+A Python project that already states its architecture for [import-linter](https://import-linter.readthedocs.io/) can reuse it: `fixmap policy init --from-import-linter` reads `.importlinter`, a `[importlinter]` section in `setup.cfg`, or `[tool.importlinter]` in `pyproject.toml`, and writes forbidden, layers and independence contracts as boundary rules. Each `ignore_imports` entry becomes a reviewed `allow` entry on its rule (`{ "from": [...], "to": [...], "reason": "..." }`), which you can also write by hand. Generated patterns start with `/`, which anchors a pattern at the repository root (`/tools/**` does not match `core/tools.py`); patterns without it match at any depth. On 120 real repositories no earlier test used, checked against import-linter itself with the reviewed exceptions removed, FixMap reported the same boundary violations with 0.997 precision and 0.954 recall (`benchmarks/feature-bench-7/policy-2/`). FixMap checks direct imports; import-linter's checks of indirect chains, other contract types and rules about external packages are listed as not translated rather than dropped silently.
 
 Preview: agents sharing one checkout can coordinate. `fixmap intent record --agent <id> --task <text> --edit src/users.ts:10-40` leaves an expiring note in `.fixmap/intents/` (one atomic file per intent, default 2 hours); `fixmap conflicts` compares every live intent, and with `--report plan.json` a proposed plan, and exits 1 when two intents edit the same file or one edits another's impact or contract zone. Non-overlapping line ranges in the same file and different base commits are warnings. MCP: `fixmap_intent`, `fixmap_conflicts`. Only `.fixmap/intents/` is written.
 
@@ -488,7 +490,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aryamthecodebreaker/FixMap@v0.9.18
+      - uses: aryamthecodebreaker/FixMap@v0.9.19
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```

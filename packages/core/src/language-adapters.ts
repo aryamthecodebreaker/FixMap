@@ -15,6 +15,8 @@ export type LanguageImport = {
   specifier: string;
   importedNames: string[];
   wildcard: boolean;
+  /** Set when the import exists only for type checking (Python `if TYPE_CHECKING:`). */
+  typeOnly?: true;
 };
 
 export type LanguageDefinition = {
@@ -197,17 +199,20 @@ const pythonAdapter: LanguageAdapter = {
     // before locating its closing delimiter so a ')' inside a comment cannot
     // truncate the list. Import declarations contain identifiers, not strings.
     const importText = maskPythonNonCode(text);
+    const typeChecking = typeCheckingRanges(importText);
+    const typeOnly = (offset: number): { typeOnly?: true } =>
+      typeChecking.some(([start, end]) => offset >= start && offset < end) ? { typeOnly: true } : {};
     for (const match of importText.matchAll(/^[\t ]*from[\t ]+([.A-Za-z_][.A-Za-z0-9_]*)[\t ]+import[\t ]+(\([^)]*\)|[^\r\n]+)/gm)) {
       const specifier = match[1];
       if (!specifier) continue;
       const importedNames = splitImportedNames(match[2] ?? "");
-      imports.push({ adapter: "python", specifier, importedNames, wildcard: importedNames.includes("*") });
+      imports.push({ adapter: "python", specifier, importedNames, wildcard: importedNames.includes("*"), ...typeOnly(match.index) });
     }
     for (const match of importText.matchAll(/^[\t ]*import[\t ]+([^\r\n]+)/gm)) {
       for (const entry of (match[1] ?? "").split(",")) {
         const specifier = entry.trim().split(/\s+as\s+/i)[0]?.trim();
         if (specifier && /^[A-Za-z_][A-Za-z0-9_.]*$/.test(specifier)) {
-          imports.push({ adapter: "python", specifier, importedNames: [], wildcard: false });
+          imports.push({ adapter: "python", specifier, importedNames: [], wildcard: false, ...typeOnly(match.index) });
         }
       }
     }
@@ -481,13 +486,37 @@ function splitImportedNames(raw: string): string[] {
 }
 
 function uniqueImports(imports: LanguageImport[]): LanguageImport[] {
-  const seen = new Set<string>();
-  return imports.filter((entry) => {
+  // The same import written for type checking and at runtime counts as a runtime import.
+  const byKey = new Map<string, LanguageImport>();
+  for (const entry of imports) {
     const key = `${entry.adapter}\0${entry.specifier}\0${entry.importedNames.join(",")}\0${String(entry.wildcard)}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+    const existing = byKey.get(key);
+    if (!existing || (existing.typeOnly && !entry.typeOnly)) byKey.set(key, entry);
+  }
+  return [...byKey.values()];
+}
+
+/**
+ * Offsets covered by `if TYPE_CHECKING:` (or `if typing.TYPE_CHECKING:`) blocks: the lines after the
+ * condition that are indented deeper than it. Text is already masked, so strings cannot fake one.
+ */
+function typeCheckingRanges(text: string): Array<[number, number]> {
+  const ranges: Array<[number, number]> = [];
+  for (const match of text.matchAll(/^([\t ]*)if[\t ]+(?:typing\.)?TYPE_CHECKING[\t ]*:[\t ]*$/gm)) {
+    const indent = match[1]!.length;
+    const start = match.index + match[0].length;
+    let end = text.length;
+    let position = start + 1;
+    while (position < text.length) {
+      const lineEnd = text.indexOf("\n", position);
+      const line = text.slice(position, lineEnd === -1 ? text.length : lineEnd);
+      if (line.trim() && (line.length - line.trimStart().length) <= indent) { end = position; break; }
+      if (lineEnd === -1) break;
+      position = lineEnd + 1;
+    }
+    ranges.push([start, end]);
+  }
+  return ranges;
 }
 
 function uniqueDefinitions(definitions: LanguageDefinition[]): LanguageDefinition[] {

@@ -8,6 +8,66 @@ function codeFile(path: string, textSample: string): RepoFile {
 }
 
 describe("buildImportGraph", () => {
+  it("does not resolve a standard-library import to a repository folder of the same name", () => {
+    const graph = buildImportGraph([
+      codeFile("packages/net_addr/net_addr/ip4_address.py", "import socket\nimport logging\nimport email.message\nfrom net_addr import helpers\n"),
+      codeFile("packages/net_addr/net_addr/__init__.py", ""),
+      codeFile("packages/net_addr/net_addr/helpers.py", "x = 1\n"),
+      codeFile("packages/pytcp/pytcp/socket/__init__.py", ""),
+      codeFile("packages/pytcp/pytcp/runtime/email/message.py", ""),
+      codeFile("logging/__init__.py", "")
+    ]);
+    // logging/__init__.py sits at the repository root, so an exact match still counts.
+    expect([...(graph.imports.get("packages/net_addr/net_addr/ip4_address.py") ?? [])].sort())
+      .toEqual(["logging/__init__.py", "packages/net_addr/net_addr/helpers.py"]);
+  });
+
+  it("does not link a third-party import to a module nested inside a repository package", () => {
+    const graph = buildImportGraph([
+      codeFile("src/cataforge/__init__.py", ""),
+      codeFile("src/cataforge/utils/__init__.py", ""),
+      codeFile("src/cataforge/utils/docker_util.py", "import docker\nimport net_addr\n"),
+      codeFile("src/cataforge/adapter/__init__.py", ""),
+      codeFile("src/cataforge/adapter/penpot/__init__.py", ""),
+      codeFile("src/cataforge/adapter/penpot/docker.py", "x = 1\n"),
+      codeFile("src/cataforge/adapter/penpot/client.py", "from . import docker\n"),
+      codeFile("src/cataforge/cli.py", "from cataforge.adapter.penpot import client\n"),
+      codeFile("packages/net_addr/net_addr/__init__.py", "")
+    ]);
+    // penpot/ is used as a package (relative imports, cataforge.adapter.penpot), so its docker.py is
+    // not the top-level docker: `import docker` is the third-party library. packages/net_addr is an
+    // import root (no __init__.py above it), so `import net_addr` resolves.
+    expect([...(graph.imports.get("src/cataforge/utils/docker_util.py") ?? [])])
+      .toEqual(["packages/net_addr/net_addr/__init__.py"]);
+  });
+
+  it("treats a folder the code never imports through as a source root, even with an __init__.py", () => {
+    // xcash: Django apps live under xcash/ (which has an __init__.py) and are imported as top-level
+    // packages, with xcash/ put on sys.path at runtime.
+    const graph = buildImportGraph([
+      codeFile("xcash/__init__.py", ""),
+      codeFile("xcash/aml/__init__.py", ""),
+      codeFile("xcash/aml/service.py", "from deposits.models import Deposit\nfrom aml.models import Risk\n"),
+      codeFile("xcash/aml/models.py", "class Risk: pass\n"),
+      codeFile("xcash/deposits/__init__.py", ""),
+      codeFile("xcash/deposits/models.py", "class Deposit: pass\n")
+    ]);
+    expect([...(graph.imports.get("xcash/aml/service.py") ?? [])].sort())
+      .toEqual(["xcash/aml/models.py", "xcash/deposits/models.py"]);
+  });
+
+  it("follows Python's precedence: a package beats a same-named module, and stubs only stand in", () => {
+    const graph = buildImportGraph([
+      codeFile("library/fake_data.py", "from snpdb.models import Lab\nfrom snpdb import types\n"),
+      codeFile("snpdb/__init__.py", ""),
+      codeFile("snpdb/models.py", "class Lab: pass\n"),
+      codeFile("snpdb/models/__init__.py", "class Lab: pass\n"),
+      codeFile("snpdb/types.pyi", "x: int\n")
+    ]);
+    expect([...(graph.imports.get("library/fake_data.py") ?? [])].sort())
+      .toEqual(["snpdb/models/__init__.py", "snpdb/types.pyi"]);
+  });
+
   it("resolves a Python absolute import to the package copy beside the importer", () => {
     const graph = buildImportGraph([
       codeFile("skills/docx/scripts/comment.py", "from office.helpers import rezip\n"),

@@ -14,6 +14,10 @@ export type ArchitecturePolicy = {
     reason: string;
     severity: "warning" | "error";
     decisionId?: string;
+    /** Reviewed exceptions: an import from a matching file to a matching file is allowed, with its reason. */
+    allow: Array<{ from: string[]; to: string[]; reason: string }>;
+    /** Skip imports that exist only for type checking (import-linter's exclude_type_checking_imports). */
+    ignoreTypeOnlyImports?: boolean;
   }>;
   requiredTests: Array<{
     id: string;
@@ -137,6 +141,8 @@ export function evaluateArchitecturePolicy(
       if (!matchesAny(from, rule.from)) continue;
       for (const to of targets) {
         if (!matchesAny(to, rule.deny)) continue;
+        if (rule.allow.some((entry) => matchesAny(from, entry.from) && matchesAny(to, entry.to))) continue;
+        if (rule.ignoreTypeOnlyImports && graph.typeOnlyImports?.get(from)?.has(to)) continue;
         findings.push({
           code: "boundary-violation",
           severity: rule.severity,
@@ -290,8 +296,27 @@ function boundaryRule(value: unknown, index: number): ArchitecturePolicy["bounda
     deny: patterns(rule.deny, "boundary deny"),
     reason: reason(rule.reason),
     severity: severity(rule.severity),
-    ...(typeof rule.decisionId === "string" && rule.decisionId.trim() ? { decisionId: rule.decisionId.trim() } : {})
+    ...(typeof rule.decisionId === "string" && rule.decisionId.trim() ? { decisionId: rule.decisionId.trim() } : {}),
+    allow: boundaryAllow(rule.allow, index),
+    ...(rule.ignoreTypeOnlyImports === undefined ? {} : { ignoreTypeOnlyImports: booleanField(rule.ignoreTypeOnlyImports, `boundaries[${index}].ignoreTypeOnlyImports`) })
   };
+}
+
+function booleanField(value: unknown, label: string): boolean {
+  if (typeof value !== "boolean") throw new Error(`${label} must be true or false.`);
+  return value;
+}
+
+function boundaryAllow(value: unknown, index: number): ArchitecturePolicy["boundaries"][number]["allow"] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 200) throw new Error(`boundaries[${index}].allow must be an array of at most 200 entries.`);
+  return value.map((entry, position) => {
+    const where = `boundaries[${index}].allow[${position}]`;
+    if (!isRecord(entry)) throw new Error(`${where} must be an object.`);
+    const unknown = Object.keys(entry).filter((key) => key !== "from" && key !== "to" && key !== "reason");
+    if (unknown.length > 0) throw new Error(`${where} has unknown field ${unknown[0]}.`);
+    return { from: patterns(entry.from, "allow from"), to: patterns(entry.to, "allow to"), reason: reason(entry.reason) };
+  });
 }
 
 function testRule(value: unknown, index: number): ArchitecturePolicy["requiredTests"][number] {
@@ -358,7 +383,9 @@ function patterns(value: unknown, label: string): string[] {
   const values = strings(value, label);
   if (values.length > 100) throw new Error(`${label} exceeds the 100-pattern bound.`);
   for (const pattern of values) {
-    if (pattern.length > 500 || pattern.startsWith("!") || pattern.includes("\0") || /^(?:[\\/]|[A-Za-z]:)/.test(pattern) || pattern.split(/[\\/]/).includes("..")) {
+    // One leading "/" anchors a pattern at the repository root (as in .gitignore); "//", "\" and
+    // drive letters would point outside it.
+    if (pattern.length > 500 || pattern.startsWith("!") || pattern.includes("\0") || /^(?:\/\/|\/$|\\|[A-Za-z]:)/.test(pattern) || pattern.split(/[\\/]/).includes("..")) {
       throw new Error(`Invalid ${label} pattern: ${pattern}`);
     }
   }

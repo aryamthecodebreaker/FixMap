@@ -23,6 +23,8 @@ export type ImportGraph = {
   truncatedFiles: number;
   truncatedEdges: number;
   customDiagnostics?: Array<{ path: string; adapter: string; code: string }>;
+  /** Edges that exist only because of type-checking imports (Python `if TYPE_CHECKING:`). */
+  typeOnlyImports?: Map<string, Set<string>>;
 };
 
 export type ImportProximity = {
@@ -34,6 +36,13 @@ export type ImportProximity = {
 type ResolverIndex = {
   repoPaths: Set<string>;
   suffixPaths: Map<string, string[]>;
+  /**
+   * Python package usage seen in the repository: every prefix of an absolute import's dotted path
+   * as a slash path (`a`, `a/b`, ...), and the folders whose files use relative imports. A folder
+   * the code imports through as a package is not an import root, even with an __init__.py.
+   */
+  pythonPackagePrefixes?: Set<string>;
+  pythonRelativeImportDirs?: Set<string>;
   javaPackagePaths: Map<string, string[]>;
   directoryPaths: Map<string, string[]>;
   goBuildIgnored: Set<string>;
@@ -68,15 +77,18 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
   const goModules = buildGoModules(files);
   const goWorkspaces = buildGoWorkspaces(files, goModules);
   const resolverIndex = buildResolverIndex(files, dotnetProjects, composerProjects, rustProjects, rubyProjects, goModules, goWorkspaces);
+  indexPythonPackageUsage(parseable, resolverIndex);
   const aliases = buildAliases(files);
   const workspacePackages = buildWorkspacePackages(files);
   const imports = new Map<string, Set<string>>();
   const importedBy = new Map<string, Set<string>>();
+  /** Edges that exist only because of type-checking imports (a subset of imports). */
+  const typeOnlyImports = new Map<string, Set<string>>();
   let truncatedEdges = 0;
   const customDiagnostics: NonNullable<ImportGraph["customDiagnostics"]> = [];
   const candidatePaths = files.map((file) => file.path);
 
-  function* targetGroups(file: RepoFile): Generator<string[]> {
+  function* targetGroups(file: RepoFile): Generator<{ targets: string[]; typeOnly: boolean }> {
     if (custom?.supports(file.extension)) {
       const extraction = custom.extract(file);
       if (extraction.status === "failed") {
@@ -86,22 +98,24 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
           const resolved = custom.resolve(file.extension, file.path, imported, candidatePaths);
           if (resolved.status === "failed") {
             if (customDiagnostics.length < MAX_GRAPH_FILES) customDiagnostics.push({ path: file.path, adapter: resolved.adapter, code: resolved.code });
-          } else if (resolved.status === "ok") yield resolved.targets;
+          } else if (resolved.status === "ok") yield { targets: resolved.targets, typeOnly: false };
         }
       }
       return;
     }
     for (const imported of extractLanguageImports(file)) {
-      yield resolveLanguageImport(file.path, imported, resolverIndex, aliases, workspacePackages);
+      yield { targets: resolveLanguageImport(file.path, imported, resolverIndex, aliases, workspacePackages), typeOnly: imported.typeOnly === true };
     }
   }
 
   for (const file of parseable) {
     let edges = 0;
     let edgeTruncated = false;
+    const runtimeTargets = new Set<string>();
     importsLoop:
-    for (const targets of targetGroups(file)) {
+    for (const { targets, typeOnly } of targetGroups(file)) {
       for (const target of targets) {
+        if (!typeOnly) runtimeTargets.add(target);
         if (edges >= MAX_EDGES_PER_FILE) {
           truncatedEdges += 1;
           edgeTruncated = true;
@@ -112,6 +126,9 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
         addEdge(importedBy, target, file.path);
         edges += 1;
       }
+    }
+    for (const target of imports.get(file.path) ?? []) {
+      if (!runtimeTargets.has(target)) addEdge(typeOnlyImports, file.path, target);
     }
     const dotnetProject = resolverIndex.dotnetProjectByFile.get(file.path);
     if (!edgeTruncated && dotnetProject && file.path.toLowerCase().endsWith(".cs")) {
@@ -198,6 +215,7 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
     importedBy,
     truncatedFiles: Math.max(0, allParseable.length - parseable.length),
     truncatedEdges,
+    typeOnlyImports,
     ...(custom ? { customDiagnostics } : {})
   };
 }
@@ -273,6 +291,39 @@ function resolveLanguageImport(
   return target ? [target] : [];
 }
 
+/**
+ * Top-level names of the Python standard library (sys.stdlib_module_names of CPython 3.12, plus
+ * annotationlib and compression from later versions). `import socket` names the standard module,
+ * so it must not fall back to some repository folder that happens to be called socket.
+ */
+const PYTHON_STDLIB = new Set([
+  "abc", "aifc", "annotationlib", "antigravity", "argparse", "array", "ast", "asyncio", "atexit",
+  "audioop", "base64", "bdb", "binascii", "bisect", "builtins", "bz2", "cProfile", "calendar",
+  "cgi", "cgitb", "chunk", "cmath", "cmd", "code", "codecs", "codeop", "collections", "colorsys",
+  "compileall", "compression", "concurrent", "configparser", "contextlib", "contextvars", "copy",
+  "copyreg", "crypt", "csv", "ctypes", "curses", "dataclasses", "datetime", "dbm", "decimal",
+  "difflib", "dis", "doctest", "email", "encodings", "ensurepip", "enum", "errno", "faulthandler",
+  "fcntl", "filecmp", "fileinput", "fnmatch", "fractions", "ftplib", "functools", "gc",
+  "genericpath", "getopt", "getpass", "gettext", "glob", "graphlib", "grp", "gzip", "hashlib",
+  "heapq", "hmac", "html", "http", "idlelib", "imaplib", "imghdr", "importlib", "inspect", "io",
+  "ipaddress", "itertools", "json", "keyword", "lib2to3", "linecache", "locale", "logging", "lzma",
+  "mailbox", "mailcap", "marshal", "math", "mimetypes", "mmap", "modulefinder", "msilib", "msvcrt",
+  "multiprocessing", "netrc", "nis", "nntplib", "nt", "ntpath", "nturl2path", "numbers", "opcode",
+  "operator", "optparse", "os", "ossaudiodev", "pathlib", "pdb", "pickle", "pickletools", "pipes",
+  "pkgutil", "platform", "plistlib", "poplib", "posix", "posixpath", "pprint", "profile", "pstats",
+  "pty", "pwd", "py_compile", "pyclbr", "pydoc", "pydoc_data", "pyexpat", "queue", "quopri",
+  "random", "re", "readline", "reprlib", "resource", "rlcompleter", "runpy", "sched", "secrets",
+  "select", "selectors", "shelve", "shlex", "shutil", "signal", "site", "smtplib", "sndhdr",
+  "socket", "socketserver", "spwd", "sqlite3", "sre_compile", "sre_constants", "sre_parse", "ssl",
+  "stat", "statistics", "string", "stringprep", "struct", "subprocess", "sunau", "symtable", "sys",
+  "sysconfig", "syslog", "tabnanny", "tarfile", "telnetlib", "tempfile", "termios", "textwrap",
+  "this", "threading", "time", "timeit", "tkinter", "token", "tokenize", "tomllib", "trace",
+  "traceback", "tracemalloc", "tty", "turtle", "turtledemo", "types", "typing", "unicodedata",
+  "unittest", "urllib", "uu", "uuid", "venv", "warnings", "wave", "weakref", "webbrowser",
+  "winreg", "winsound", "wsgiref", "xdrlib", "xml", "xmlrpc", "zipapp", "zipfile", "zipimport",
+  "zlib", "zoneinfo"
+]);
+
 function resolvePythonImport(fromPath: string, imported: LanguageImport, resolverIndex: ResolverIndex): string[] {
   const relativeMatch = /^(\.+)(.*)$/.exec(imported.specifier);
   let roots: string[];
@@ -291,18 +342,21 @@ function resolvePythonImport(fromPath: string, imported: LanguageImport, resolve
   // `from pkg import a, b` depends on the submodules pkg/a and pkg/b when they exist. It depends on
   // pkg/__init__.py only when some name is not a submodule (a star import, or a name the package
   // itself defines), which is how import-graph tools such as grimp record it.
+  // A standard-library module resolves only to a file at that exact path (a repository that
+  // shadows it on purpose); the suffix search would match any folder with the same name.
+  const allowSuffix = !relativeMatch && !PYTHON_STDLIB.has(imported.specifier.split(".")[0] ?? "");
   const targets = new Set<string>();
   let needsPackage = imported.importedNames.length === 0;
   for (const name of imported.importedNames) {
     const memberTargets = name === "*"
       ? []
-      : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, !relativeMatch, fromPath));
+      : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, allowSuffix, fromPath));
     if (memberTargets.length === 0) needsPackage = true;
     for (const candidate of memberTargets) targets.add(candidate);
   }
   if (needsPackage) {
     for (const root of roots) {
-      for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch, fromPath)) targets.add(candidate);
+      for (const candidate of pythonCandidates(root, resolverIndex, allowSuffix, fromPath)) targets.add(candidate);
     }
   }
   return [...targets].sort((a, b) => a.localeCompare(b));
@@ -310,10 +364,22 @@ function resolvePythonImport(fromPath: string, imported: LanguageImport, resolve
 
 function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffix: boolean, fromPath: string): string[] {
   if (!root) return [];
-  const suffixes = [`${root}.py`, `${root}.pyi`, `${root}/__init__.py`, `${root}/__init__.pyi`];
-  const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate));
+  // Python's precedence: a package directory wins over a module file of the same name, and a .pyi
+  // stub stands in only when there is no real module.
+  const suffixes = [`${root}/__init__.py`, `${root}.py`, `${root}/__init__.pyi`, `${root}.pyi`];
+  const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate)).slice(0, 1);
   if (exact.length > 0 || !allowSuffix) return exact;
-  const matches = [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))];
+  // A match is importable under this absolute name only from an import root: the folder above it
+  // must not itself be inside a package (no __init__.py there), unless it is the importing script's
+  // own folder, which Python puts first on sys.path. Otherwise `import docker` would link to some
+  // integrations/penpot/docker.py module of the repository.
+  const importerDir = fromPath.split("/").slice(0, -1).join("/");
+  const matches = [...new Set(suffixes.flatMap((suffix) =>
+    (resolverIndex.suffixPaths.get(suffix) ?? []).filter((match) => {
+      const importRoot = match.slice(0, match.length - suffix.length).replace(/\/$/, "");
+      return importRoot === "" || importRoot === importerDir || !resolverIndex.repoPaths.has(`${importRoot}/__init__.py`) ||
+        !usedAsPythonPackage(importRoot, resolverIndex);
+    })))];
   if (matches.length <= 1) return matches;
   // Several copies of the same package (skills/docx/scripts/office and skills/xlsx/scripts/office):
   // Python finds the one beside the importing script first, so keep only the copies that share the
@@ -321,6 +387,40 @@ function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffi
   const closeness = (candidate: string): number => sharedLeadingFolders(candidate, fromPath);
   const best = Math.max(...matches.map(closeness));
   return matches.filter((candidate) => closeness(candidate) === best).sort(shortestPathFirst).slice(0, 8);
+}
+
+/**
+ * A folder with an __init__.py is still an import root when the code never imports through it as
+ * a package (Django apps under xcash/ are imported as aml, deposits, ... with xcash/ on sys.path),
+ * and it is not one when any absolute import spells out its package path or its files use relative
+ * imports (cataforge/adapter/integrations/penpot).
+ */
+function usedAsPythonPackage(folder: string, resolverIndex: ResolverIndex): boolean {
+  if (resolverIndex.pythonRelativeImportDirs?.has(folder)) return true;
+  const segments = folder.split("/");
+  for (let start = 0; start < segments.length; start++) {
+    if (resolverIndex.pythonPackagePrefixes?.has(segments.slice(start).join("/"))) return true;
+  }
+  return false;
+}
+
+function indexPythonPackageUsage(files: RepoFile[], resolverIndex: ResolverIndex): void {
+  const prefixes = new Set<string>();
+  const relativeDirs = new Set<string>();
+  for (const file of files) {
+    if (!/\.pyi?$/.test(file.path)) continue;
+    for (const imported of extractLanguageImports(file)) {
+      if (imported.adapter !== "python") continue;
+      if (imported.specifier.startsWith(".")) {
+        relativeDirs.add(file.path.split("/").slice(0, -1).join("/"));
+        continue;
+      }
+      const parts = imported.specifier.split(".");
+      for (let end = 1; end <= parts.length; end++) prefixes.add(parts.slice(0, end).join("/"));
+    }
+  }
+  resolverIndex.pythonPackagePrefixes = prefixes;
+  resolverIndex.pythonRelativeImportDirs = relativeDirs;
 }
 
 function sharedLeadingFolders(left: string, right: string): number {

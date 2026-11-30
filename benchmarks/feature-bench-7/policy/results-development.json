@@ -1,0 +1,1208 @@
+{
+  "benchmark": "feature-bench-7/policy",
+  "split": "development",
+  "evaluatedAt": "2026-11-30T06:13:16.729Z",
+  "summary": {
+    "drop": {
+      "cases": 33,
+      "scored": 33,
+      "unavailable": 0,
+      "casesWithViolations": 24,
+      "tp": 353,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.994,
+      "recall": 0.997,
+      "exactCases": 31,
+      "exactRate": 0.939
+    },
+    "keep": {
+      "cases": 33,
+      "scored": 33,
+      "unavailable": 0,
+      "casesWithViolations": 2,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "exactCases": 33,
+      "exactRate": 1
+    }
+  },
+  "results": [
+    {
+      "repo": "kedro-org/kedro",
+      "commit": "f03ba7f6ebf058873b9676252b7345b7fd12ff10",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 1,
+        "fixmap": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 11,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 11,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "superdesigndev/treg",
+      "commit": "4b48c1d3955cac28a66edce3ae411c01c6b3f53a",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 16,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 16,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "inventree/InvenTree",
+      "commit": "2560725cd583397e5c7685d3455eaac49ac86525",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 6,
+        "fixmap": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 2,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "No dependency cycles inside an app: type acyclic_siblings not restated"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 2,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "No dependency cycles inside an app: type acyclic_siblings not restated"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "modelscope/evalscope",
+      "commit": "474e095d42ad82b389e3686404962a25d44baab9",
+      "config": ".importlinter",
+      "drop": {
+        "reference": 17,
+        "fixmap": 17,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "nilearn/nilearn",
+      "commit": "010881dceb72e198c603d80aa42f5759548bce8e",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 21,
+        "fixmap": 21,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 23,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "only 'nilearn.glm' imports from 'nilearn.mass_univariate': type protected not restated",
+          "assets only imported by reporting, plotting, glm: type protected not restated"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 23,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "only 'nilearn.glm' imports from 'nilearn.mass_univariate': type protected not restated",
+          "assets only imported by reporting, plotting, glm: type protected not restated"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "NVIDIA-NeMo/Automodel",
+      "commit": "12db88af8555842b2402929a5fd88630690e5329",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 2,
+        "fixmap": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 16,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 16,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "Vigil-SOC/vigil",
+      "commit": "b930b7c0e4b0eff46d5267065aae55c2446fc3a2",
+      "config": ".importlinter",
+      "drop": {
+        "reference": 1,
+        "fixmap": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 4,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package services not found"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 4,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package services not found"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "ccie18643/PyTCP",
+      "commit": "e24ab3ecdd8ed92fff99835cc37c58b127cb52e6",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "kesai-labs/lead",
+      "commit": "3764f79698922896638638df8062f2e064034610",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 7,
+        "fixmap": 7,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 14,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 14,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "phalt/clientele",
+      "commit": "cc7c1354f4c2c02446a285369ed51f38dd384abe",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 24,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "Opt-in modules are only imported by the user: type protected not restated",
+          "No import cycles inside subpackages: type acyclic_siblings not restated"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 24,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "Opt-in modules are only imported by the user: type protected not restated",
+          "No import cycles inside subpackages: type acyclic_siblings not restated"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "strands-labs/robots",
+      "commit": "db1c7deab620c39771ed6f66c2421d84c2e85958",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 4,
+        "fixmap": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 9,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 9,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "nexi-lab/nexus",
+      "commit": "a187e405cac57efb4c670a44aa2f24cc5cfb3b72",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 30,
+        "fixmap": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 31,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 31,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "climate-federation/legoESM",
+      "commit": "34a719acfdc33497585877c9b2161073cfc33aa3",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 0,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package legoesm not found"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 0,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package legoesm not found"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "douglasrizzo/catsim",
+      "commit": "c768a5a552e95aace3e5dd84c779fe6464401355",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 2,
+        "fixmap": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 15,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 15,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "lync-cyber/CataForge",
+      "commit": "8cdf9be0d342824c7aae48ed8156ac077af6dadb",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 15,
+        "fixmap": 15,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 6,
+        "fixmap": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "ZHYX91/docwen",
+      "commit": "ff1695a94c5122a4ace090eae9f24c9010ca6d2c",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 1,
+        "fixmap": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 8,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 8,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "humansys/raise",
+      "commit": "4771f1a9830296db59097f53d4a7f85af20f1040",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 29,
+        "fixmap": 28,
+        "tp": 28,
+        "fp": 0,
+        "fn": 1,
+        "outOfScopeFixmap": 0,
+        "exact": false,
+        "restatedContracts": 51,
+        "missed": [
+          "packages/raise-cli/src/raise_cli/storage/schema.py\tpackages/raise-cli/src/raise_cli/memory/content_hash.py"
+        ],
+        "extra": [],
+        "skipped": [],
+        "unmapped": [],
+        "referenceOutputTail": "\n╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐\n╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │\n ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗\n ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝\n╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║\n╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝\n  └──▶║║                    ▲ \n      ╚╝────────────────────┘\n\n\n---------\nContracts\n---------\n\nAnalyzed 885 files, 2565 dependencies.\n--------------------------------------\n\nc0 KEPT\nc1 KEPT\nc2 KEPT\nc3 KEPT\nc4 KEPT\nc5 KEPT\nc6 KEPT\nc7 BROKEN\nc8 KEPT\nc9 KEPT\nc10 KEPT\nc11 KEPT\nc12 KEPT\nc13 KEPT\nc14 KEPT\nc15 KEPT\nc16 KEPT\nc17 KEPT\nc18 KEPT\nc19 KEPT\nc20 KEPT\nc21 KEPT\nc22 KEPT\nc23 KEPT\nc24 BROKEN\nc25 BROKEN\nc26 KEPT\nc27 KEPT\nc28 KEPT\nc29 KEPT\nc30 KEPT\nc31 BROKEN\nc32 KEPT\nc33 KEPT\nc34 BROKEN\nc35 KEPT\nc36 KEPT\nc37 KEPT\nc38 KEPT\nc39 BROKEN\nc40 KEPT\nc41 KEPT\nc42 KEPT\nc43 KEPT\nc44 KEPT\nc45 KEPT\nc46 KEPT\nc47 KEPT\nc48 KEPT\nc49 KEPT\nc50 KEPT\n\nContracts: 45 kept, 6 broken.\n\n\n----------------\nBroken contracts\n----------------\n\nc7\n--\n\nraise_cli.pipeline is not allowed to import raise_cli.cli:\n\n-   raise_cli.pipeline.mcp_server -> raise_cli.cli.commands.connect (l.70)\n\n-   raise_cli.pipeline.mcp_tools_backlog -> raise_cli.cli.commands._resolve (l.86)\n\n-   raise_cli.pipeline.mcp_tools_docs -> raise_cli.cli.commands._resolve (l.40)\n\n-   raise_cli.pipeline.mcp_tools_story -> raise_cli.cli.commands.session (l.57)\n\n\nc24\n---\n\nraise_cli.gates is not allowed to import raise_cli.cli:\n\n-   raise_cli.gates.governance.skill_cli_refint_gate -> raise_cli.cli.main (l.144)\n\n\nraise_cli.gates is not allowed to import raise_cli.docs:\n\n-   raise_cli.gates.docs_architecture -> raise_cli.docs.architecture.bundle (l.27)\n\n-   raise_cli.gates.docs_architecture -> raise_cli.docs.architecture.fingerprint (l.32)\n\n-   raise_cli.gates.docs_architecture -> raise_cli.docs.architecture.module_id (l.33)\n\n-   raise_cli.gates.docs_architecture -> raise_cli.docs.architecture.regions (l.34)\n\n\nraise_cli.gates is not allowed to import raise_cli.pipeline:\n\n-   raise_cli.gates.execution -> raise_cli.pipeline.loader (l.395, l.464)\n\n-   raise_cli.gates.governance.child_epics_complete_gate -> raise_cli.pipeline.terminal_status (l.33)\n\n\nraise_cli.gates is not allowed to import raise_cli.release_preflight:\n\n-   raise_cli.gates.governance.close_sync_gate -> raise_cli.release_preflight (l.40)\n\n\nraise_cli.gates is not allowed to import raise_cli.release_version:\n\n-   raise_cli.gates.governance.close_sync_gate -> raise_cli.release_version (l.340)\n\n\nc25\n---\n\nraise_cli.session is not allowed to import raise_cli.cli:\n\n-   raise_cli.session.bundle_data -> raise_cli.cli.main (l.655)\n\n\nraise_cli.session is not allowed to import raise_cli.worktree:\n\n-   raise_cli.session.open_service -> raise_cli.worktree.provision (l.798, l.1001)\n\n-   raise_cli.session.open_service -> raise_cli.worktree.prune (l.53)\n\n\nc31\n---\n\nraise_cli.doctor is not allowed to import raise_cli.pipeline:\n\n-   raise_cli.doctor.checks.pipeline_coverage -> raise_cli.pipeline.loader (l.20, l.59)\n\n\nraise_cli.doctor is not allowed to import raise_cli.worktree:\n\n-   raise_cli.doctor.checks.workspace_readiness -> raise_cli.worktree.provision (l.49)\n\n-   raise_cli.doctor.checks.worktrees -> raise_cli.worktree.idle (l.16)\n\n\nc34\n---\n\nraise_cli.storage is not allowed to import raise_cli.adapters:\n\n-   raise_cli.storage.work_items -> raise_cli.adapters.key_gen (l.964)\n\n-   raise_cli.storage.work_items_outbox -> raise_cli.adapters.resolve (l.16)\n\n\nraise_cli.storage is not allowed to import raise_cli.memory:\n\n-   raise_cli.storage.migrate -> raise_cli.memory.patterns_backend (l.557)\n\n-   raise_cli.storage.schema -> raise_cli.memory.content_hash (l.2585)\n\n\nc39\n---\n\nraise_cli.telemetry is not allowed to import raise_cli.work_events:\n\n-   raise_cli.telemetry.emitter -> raise_cli.work_events.retry_queue (l.100)\n\n-   raise_cli.telemetry.emitter -> raise_cli.work_events.schemas (l.34)\n\n-   raise_cli.telemetry.emitter -> raise_cli.work_events.translator (l.129, l.187, l.234)\n\n-   raise_cli.telemetry.phase_report -> raise_cli.work_events.schemas (l.16, l.147)\n\n-   raise_cli.telemetry.session_tokens -> raise_cli.work_events.schemas (l.16, l.60, l.134, l.220)\n\n-   raise_cli.telemetry.tool_cost -> raise_cli.work_events.schemas (l.19)\n\n\n"
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 51,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "kesai-labs/py123d_garage",
+      "commit": "d69e3e0a6e3c93bdf4c66501b83d96ffc0970be0",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 4,
+        "fixmap": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 14,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 14,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "xiaohei-info/oh-my-multica",
+      "commit": "c35be05ba4a5b856ebd409582752ddfb4f0ad6c2",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 1,
+        "fixmap": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 8,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 8,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "Alberto-Codes/turboquant-vllm",
+      "commit": "7b56dc97bb7aefd9bae684b40607b87290159b6b",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 1,
+        "fixmap": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "lbliii/bengal",
+      "commit": "18a41bd17cbea7f651c29fa8801b3d98733fecf1",
+      "config": ".importlinter",
+      "drop": {
+        "reference": 11,
+        "fixmap": 11,
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "Martossien/transcria",
+      "commit": "ef0ca4468bfd92f0c303378c317ee94fcf71474a",
+      "config": ".importlinter",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 17,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 17,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "bigdra50/unity-cli",
+      "commit": "68692892e90247aeeaf42f80e16a63f431ab4dcf",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 17,
+        "fixmap": 17,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 12,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 12,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "commit": "dac217d4252c5e4f5b1688cf5fac04e758411cf7",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 0,
+        "fixmap": 2,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": false,
+        "restatedContracts": 12,
+        "missed": [],
+        "extra": [
+          "src/gnn/utils/logging/__init__.py\tsrc/gnn/utils/logging/logging_utils.py",
+          "src/gnn/utils/logging_utils.py\tsrc/gnn/utils/logging/logging_utils.py"
+        ],
+        "skipped": [],
+        "unmapped": [],
+        "referenceOutputTail": "\n╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐\n╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │\n ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗\n ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝\n╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║\n╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝\n  └──▶║║                    ▲ \n      ╚╝────────────────────┘\n\n\n---------\nContracts\n---------\n\nAnalyzed 800 files, 1983 dependencies.\n--------------------------------------\n\nc0 KEPT\nc1 KEPT\nc2 KEPT\nc3 KEPT\nc4 KEPT\nc5 KEPT\nc6 KEPT\nc7 KEPT\nc8 KEPT\nc9 KEPT\nc10 KEPT\nc11 KEPT\n\nContracts: 12 kept, 0 broken.\n"
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 12,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "Bbar0n234/learnflow-ai",
+      "commit": "983f7541177d49910242264d7c7656d83f7734f6",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 4,
+        "fixmap": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 10,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 10,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "xorcise-ai/xorcise",
+      "commit": "779ed9f55b9ce6619d112061d93d337b4c6ba8eb",
+      "config": ".importlinter",
+      "drop": {
+        "reference": 3,
+        "fixmap": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 32,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 32,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "SACGF/variantgrid",
+      "commit": "976e72fa9a6b82e7a53d5880edd580b98c3f3021",
+      "config": ".importlinter",
+      "drop": {
+        "reference": 92,
+        "fixmap": 92,
+        "tp": 92,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 1,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package email_manager not found"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 6,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package email_manager not found"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "abullard1/Quoth",
+      "commit": "4484cc179f5e649b38da459c7156d3c63e45296c",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 1,
+        "fixmap": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 69,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "No import cycles between modules: type acyclic_siblings not restated",
+          "Only crash_reports touches sentry_sdk: type protected not restated",
+          "Only listener touches evdev: type protected not restated",
+          "ctypes only behind the native seams: type protected not restated",
+          "Host processes only from typer and shortcut_setup: type protected not restated"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 69,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "No import cycles between modules: type acyclic_siblings not restated",
+          "Only crash_reports touches sentry_sdk: type protected not restated",
+          "Only listener touches evdev: type protected not restated",
+          "ctypes only behind the native seams: type protected not restated",
+          "Host processes only from typer and shortcut_setup: type protected not restated"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "PozzettiAndrea/comfy-env",
+      "commit": "ff8650a46d295ccb5de987c74ad24cdb99d89e50",
+      "config": ".importlinter",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 13,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 13,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "pymc-labs/daimon",
+      "commit": "611b88575feca7b969346bcc2a373063bcb997c6",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 3,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package daimon not found"
+        ],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 3,
+        "missed": [],
+        "extra": [],
+        "skipped": [
+          "root package daimon not found"
+        ],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "execveat/flawed",
+      "commit": "2768c14ecdd3d9671b15e5b92d4bc5abc49e51e2",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 5,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 5,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "cmdopai/cmdop-djangocfg",
+      "commit": "f20ae20d14eada0264433bc6148b877c919156a5",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 83,
+        "fixmap": 83,
+        "tp": 83,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 3,
+        "exact": true,
+        "restatedContracts": 29,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 6,
+        "fixmap": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 3,
+        "exact": true,
+        "restatedContracts": 29,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    },
+    {
+      "repo": "infinito-nexus/core",
+      "commit": "dbe93abdbb41d0e2a0fbf92b990b16589f9fe190",
+      "config": "pyproject.toml",
+      "drop": {
+        "reference": 1,
+        "fixmap": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "keep": {
+        "reference": 0,
+        "fixmap": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "outOfScopeFixmap": 0,
+        "exact": true,
+        "restatedContracts": 2,
+        "missed": [],
+        "extra": [],
+        "skipped": [],
+        "unmapped": []
+      },
+      "status": "scored"
+    }
+  ]
+}

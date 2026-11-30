@@ -5,7 +5,9 @@ import { join, resolve } from "node:path";
 import {
   buildPathExcluder,
   evaluateArchitecturePolicy,
+  findImportLinterConfig,
   inventoryWorkingTreeContracts,
+  translateImportLinter,
   parseArchitecturePolicy,
   scanRepo,
   type ArchitecturePolicy,
@@ -13,12 +15,14 @@ import {
 } from "@aryam/fixmap-core";
 import { describeInputReadError, readDecodedTextFile } from "./decode-input.js";
 
-export const POLICY_USAGE = `Usage: fixmap policy init [--repo <path>]
+export const POLICY_USAGE = `Usage: fixmap policy init [--repo <path>] [--from-import-linter]
        fixmap policy check [--repo <path>] [--policy <file>] [--format markdown|json]
        fixmap policy explain <rule-id> [--repo <path>] [--policy <file>] [--format markdown|json]
 
-Preview. Helps write .fixmap/policy.json, the architecture policy Plan and Verify enforce.
+Helps write .fixmap/policy.json, the architecture policy Plan and Verify enforce.
   init     Write a minimal valid starter policy from the repository's current module layout. Never overwrites.
+           --from-import-linter writes boundary rules from the repository's import-linter contracts
+           (.importlinter, setup.cfg or pyproject.toml) instead; ignore_imports become reviewed allow entries.
   check    Validate a policy file and print each problem with a JSON pointer to it. Exit 1 when invalid.
   explain  Describe one rule: what it checks, its patterns, and which current files it covers.
 `;
@@ -27,7 +31,7 @@ const POLICY_PATH = ".fixmap/policy.json";
 const MAX_INIT_MODULES = 8;
 const MATCH_SAMPLE = 10;
 const RULE_KEYS: Record<string, readonly string[]> = {
-  boundaries: ["id", "from", "deny", "reason", "severity", "decisionId"],
+  boundaries: ["id", "from", "deny", "reason", "severity", "decisionId", "allow", "ignoreTypeOnlyImports"],
   requiredTests: ["id", "paths", "tests", "reason", "severity"],
   requiredReviews: ["id", "paths", "reviewers", "reason"],
   contracts: ["id", "paths", "forbidBreaking", "reason", "severity", "allowBreaking"]
@@ -58,6 +62,7 @@ type Parsed = {
   policy?: string;
   ruleId?: string;
   format: "markdown" | "json";
+  fromImportLinter?: boolean;
 };
 
 export async function runPolicyCommand(args: string[], dependencies: PolicyCommandDependencies = {}): Promise<number> {
@@ -116,9 +121,16 @@ function parseArgs(args: string[]): Parsed | string {
   let policy: string | undefined;
   let ruleId: string | undefined;
   let format: "markdown" | "json" = "markdown";
+  let fromImportLinter = false;
   const seen = new Set<string>();
   for (let index = 1; index < args.length; index += 1) {
     const raw = args[index]!;
+    if (raw === "--from-import-linter") {
+      if (action !== "init") return "--from-import-linter applies to policy init only.";
+      if (fromImportLinter) return "Pass --from-import-linter only once.";
+      fromImportLinter = true;
+      continue;
+    }
     if (!raw.startsWith("-")) {
       if (action !== "explain" || ruleId !== undefined) return `Unexpected argument: ${raw}`;
       ruleId = raw.trim();
@@ -141,7 +153,7 @@ function parseArgs(args: string[]): Parsed | string {
     }
   }
   if (action === "explain" && !ruleId) return "policy explain requires a rule id.";
-  return { action, repo, ...(policy ? { policy } : {}), ...(ruleId ? { ruleId } : {}), format };
+  return { action, repo, ...(policy ? { policy } : {}), ...(ruleId ? { ruleId } : {}), format, ...(fromImportLinter ? { fromImportLinter } : {}) };
 }
 
 /** Validates each rule on its own so every problem gets a pointer, then the whole file for cross-rule limits. */
@@ -206,6 +218,7 @@ async function initPolicy(parsed: Parsed, scan: typeof scanRepo, stdout: (text: 
   const repo = await scan({ repoRoot: parsed.repo, includeHistory: false, useCache: true });
   const scanError = repo.diagnostics.find((diagnostic) => diagnostic.severity === "error");
   if (scanError) throw new Error(scanError.message);
+  if (parsed.fromImportLinter) return await initFromImportLinter(parsed, repo, target, stdout, stderr);
   const starter = await starterPolicy(repo);
   const text = `${JSON.stringify(starter, null, 2)}\n`;
   // Generated content must itself pass the same validation Plan and Verify apply.
@@ -221,6 +234,45 @@ async function initPolicy(parsed: Parsed, scan: typeof scanRepo, stdout: (text: 
     "  { \"id\": \"ui-no-db\", \"from\": [\"src/ui/**\"], \"deny\": [\"src/db/**\"], \"reason\": \"UI talks to the API, not the database.\", \"severity\": \"error\" }",
     "",
     "Next: edit the reasons, then run fixmap policy check. Plan and Verify apply the policy automatically.",
+    ""
+  ].join("\n"));
+  return 0;
+}
+
+async function initFromImportLinter(parsed: Parsed, repo: RepoMap, target: string, stdout: (text: string) => void, stderr: (text: string) => void): Promise<number> {
+  // Read the candidate configs from disk: .importlinter has no extension, so a scan may not keep its text.
+  const configs = [".importlinter", "setup.cfg", "pyproject.toml"].flatMap((path) => {
+    try {
+      return [{ path, textSample: readDecodedTextFile(join(parsed.repo, path)) }];
+    } catch {
+      return [];
+    }
+  });
+  const config = findImportLinterConfig(configs);
+  if (!config) {
+    stderr("No import-linter configuration found (.importlinter, a [importlinter] section in setup.cfg, or [tool.importlinter] in pyproject.toml).\n");
+    return 1;
+  }
+  const translation = translateImportLinter(config, repo.files);
+  if (translation.boundaries.length === 0) {
+    stderr([`${config.source} has no contract FixMap can translate.`, ...translation.skipped.map((line) => `- ${line}`), ""].join("\n"));
+    return 1;
+  }
+  const policy = { architecturePolicyVersion: 1, boundaries: translation.boundaries, requiredTests: [], requiredReviews: [], contracts: [] };
+  const text = `${JSON.stringify(policy, null, 2)}\n`;
+  parseArchitecturePolicy({ path: POLICY_PATH, content: text, fingerprint: "policy-init" });
+  await mkdir(join(parsed.repo, ".fixmap"), { recursive: true });
+  await writeNew(target, text);
+  const allowCount = translation.boundaries.reduce((total, rule) => total + (rule.allow?.length ?? 0), 0);
+  stdout([
+    `Wrote ${target} from ${config.source}`,
+    "",
+    `- ${translation.boundaries.length} boundary rule${translation.boundaries.length === 1 ? "" : "s"} from ${config.contracts.length} import-linter contract${config.contracts.length === 1 ? "" : "s"}, severity error`,
+    `- ${allowCount} reviewed allow entr${allowCount === 1 ? "y" : "ies"} from ignore_imports`,
+    ...translation.notes.map((note) => `- ${note}`),
+    ...(translation.skipped.length > 0 ? ["", "Not translated:", ...translation.skipped.map((line) => `- ${line}`)] : []),
+    "",
+    "Next: run fixmap policy check. Plan and Verify apply the policy automatically.",
     ""
   ].join("\n"));
   return 0;
@@ -357,7 +409,13 @@ function explainRule(policy: ArchitecturePolicy, id: string, repo: RepoMap): Pol
       ...base,
       checks: "Files matching from must not import files matching deny. Plan reports it for ranked files; Verify for changed files.",
       severity: entry.rule.severity,
-      patterns: { from: entry.rule.from, deny: entry.rule.deny },
+      patterns: {
+        from: entry.rule.from,
+        deny: entry.rule.deny,
+        ...(entry.rule.allow.length > 0
+          ? { allow: entry.rule.allow.map((allowed) => `${allowed.from.join(" | ")} -> ${allowed.to.join(" | ")} (${allowed.reason})`) }
+          : {})
+      },
       coveredFiles: covered(entry.rule.from),
       currentViolations: violations
     };
