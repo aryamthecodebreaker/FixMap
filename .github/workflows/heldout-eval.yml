@@ -43,6 +43,8 @@ jobs:
             echo "kind=workspace" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^conflicts-(development|held-out|all|[0-9]+)$ ]]; then
             echo "kind=conflicts" >> "$GITHUB_OUTPUT"
+          elif [[ "$suite" == "dossier" ]]; then
+            echo "kind=dossier" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^feature-bench(-[0-9]+)?$ ]] && [[ -f "benchmarks/feature-bench/PREREGISTRATION${suite#feature-bench}.md" ]]; then
             echo "kind=features" >> "$GITHUB_OUTPUT"
           elif [[ ! "$suite" =~ ^[a-z0-9-]+$ ]] || [[ ! -f "benchmarks/$suite/dataset.json" ]]; then
@@ -53,7 +55,7 @@ jobs:
       - run: npm ci
       - run: npm run build:core
       - name: Build the CLI (architecture bench runs fixmap history)
-        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy' || steps.suite.outputs.kind == 'dependency' || steps.suite.outputs.kind == 'workspace'
+        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy' || steps.suite.outputs.kind == 'dependency' || steps.suite.outputs.kind == 'workspace' || steps.suite.outputs.kind == 'dossier'
         run: npm run build:cli
       - name: Install pinned contract checkers (bench only)
         if: steps.suite.outputs.kind == 'contracts'
@@ -105,6 +107,9 @@ jobs:
             else
               node scripts/evaluate-architecture.mjs --split "${suite#architecture-}" 2>&1 | tee evaluation.log
             fi
+          elif [[ "${{ steps.suite.outputs.kind }}" == "dossier" ]]; then
+            ssh -V 2>&1 || true
+            node scripts/evaluate-dossier.mjs --limit 60 2>&1 | tee evaluation.log
           elif [[ "${{ steps.suite.outputs.kind }}" == "conflicts" ]]; then
             git --version
             suite="${GITHUB_REF_NAME#eval/}"
@@ -163,5 +168,6 @@ jobs:
             benchmarks/feature-bench-8/*/results-*.json
             benchmarks/feature-bench-9/*/results-*.json
             benchmarks/feature-bench-10/*/results-*.json
+            benchmarks/feature-bench-11/*/results-*.json
             evaluation.log
           if-no-files-found: warn
