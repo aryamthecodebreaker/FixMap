@@ -109,7 +109,7 @@ for (const entry of cases) {
       });
       if (!record.pass) {
         // Diagnosis only (never scored): where the resolved advisories sit in the imported bundle.
-        const imported = run(process.execPath, [CLI, "supply-chain", "--input", baseReport, "--format", "json"]);
+        const imported = run(process.execPath, [CLI, "supply-chain", "--input", baseReport, "--format", "json"], { cwd: dir });
         if (imported.status === 0) {
           const bundle = JSON.parse(imported.stdout).bundle;
           const components = new Map(bundle.components.map((component) => [component.id, component]));
