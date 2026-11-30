@@ -92,3 +92,8 @@ evaluation step, before the results file was written or uploaded; its steps repo
 so the runner was lost rather than the evaluator failing. No held-out outcome was seen. The
 held-out set is rerun once, unchanged, in 0.9.21, with the evaluator writing results as it goes so
 a lost runner cannot lose them again.
+
+Rerun safeguards (0.9.21, before the rerun): the held-out set runs in 4 shards on separate runners
+(`--shard k/4`, every case exactly once), and on Linux osv-scanner runs under a 10 GB address-space
+cap so a heavy resolution fails one case instead of the runner. Cases, measure and bars are
+unchanged.

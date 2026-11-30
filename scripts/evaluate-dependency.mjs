@@ -29,7 +29,18 @@ const set = option("--set", "dependency-risk-2");
 const limit = Number(option("--limit", "0"));
 const benchDir = resolve(`benchmarks/feature-bench-8/${set}`);
 const frozen = JSON.parse(readFileSync(join(benchDir, "cases.json"), "utf8"));
-const cases = frozen.cases.filter((entry) => split === "all" || entry.split === split).slice(0, limit > 0 ? limit : undefined);
+// --shard k/n keeps every n-th case starting at the k-th, so n jobs together run each case once.
+const shardOption = option("--shard", "");
+const shardMatch = shardOption.match(/^([1-9]\d*)\/([1-9]\d*)$/);
+if (shardOption && (!shardMatch || Number(shardMatch[1]) > Number(shardMatch[2]))) throw new Error("--shard must be k/n with 1 <= k <= n");
+const [shard, shards] = shardMatch ? [Number(shardMatch[1]), Number(shardMatch[2])] : [1, 1];
+const cases = frozen.cases.filter((entry) => split === "all" || entry.split === split)
+  .filter((_, position) => position % shards === shard - 1)
+  .slice(0, limit > 0 ? limit : undefined);
+// Linux only: cap osv-scanner's address space so a heavy resolution fails one case instead of
+// exhausting the runner (a held-out run lost its runner once, 30 Nov 2026).
+const OSV_MEMORY_BYTES = 10 * 1024 ** 3;
+const capMemory = process.platform === "linux" && spawnSync("prlimit", ["--version"]).status === 0;
 const CLI = resolve("packages/cli/dist/cli.js");
 
 const git = (dir, ...gitArgs) => execFileSync("git", ["-C", dir, ...gitArgs], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
@@ -55,7 +66,10 @@ function advisoryGroups(report) {
 
 function scan(dir, out) {
   // osv-scanner exits 1 when it finds vulnerabilities; that is a result, not a failure.
-  const result = run("osv-scanner", ["scan", "source", "-r", "--format", "json", "--output-file", out, dir]);
+  const osvArgs = ["scan", "source", "-r", "--format", "json", "--output-file", out, dir];
+  const result = capMemory
+    ? run("prlimit", [`--as=${OSV_MEMORY_BYTES}`, "osv-scanner", ...osvArgs])
+    : run("osv-scanner", osvArgs);
   // Exit 128 is osv-scanner's "No package sources found": nothing it can scan, so no advisory
   // either side, which makes the case unscorable rather than unavailable.
   if (result.status === 128 && /No package sources found/i.test(result.stderr || "")) return { results: [] };
@@ -151,7 +165,7 @@ const summary = {
   surfacedRate: ratio(scored.filter((row) => row.surfaced).length, scored.length),
   locatedRate: ratio(scored.filter((row) => row.located).length, scored.length)
 };
-const out = join(benchDir, `results-${split}.json`);
+const out = join(benchDir, shards > 1 ? `results-${split}-shard-${shard}-of-${shards}.json` : `results-${split}.json`);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, `${JSON.stringify({ benchmark: `feature-bench-8/${set}`, split, evaluatedAt: new Date().toISOString(), summary, results }, null, 2)}\n`);
 console.log(JSON.stringify(summary, null, 2));
