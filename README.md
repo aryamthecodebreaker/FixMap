@@ -4,7 +4,9 @@
 
 Tell AI coding tools which files to check first.
 
-Describe what is broken. FixMap checks the project and gives tools like Codex, Claude Code, and Cursor a short list of files to open, tests to run, and other code to review. It includes reasons and says when it is unsure—without an account, API key, or model call.
+Describe what is broken. FixMap checks the project and gives tools like Codex, Claude Code, and Cursor a short list of files to open, tests to run, and other code to review. It includes reasons and says when it is unsure, without an account, API key, or model call.
+
+Every feature is checked on real projects it has never seen before it loses its preview label, and the results are published whether they help or not: see [how we test](docs/HOW-WE-TEST.md) and the [evidence page](https://fixmap.aryam.me/evidence).
 
 [![CI](https://github.com/aryamthecodebreaker/FixMap/actions/workflows/ci.yml/badge.svg)](https://github.com/aryamthecodebreaker/FixMap/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/%40aryam%2Ffixmap)](https://www.npmjs.com/package/@aryam/fixmap)
@@ -32,6 +34,8 @@ Requires Node.js 20.11 or newer.
 npm install --global @aryam/fixmap@latest
 fixmap plan --issue https://github.com/chalk/chalk/issues/624
 ```
+
+Without Node.js, download the standalone `fixmap` executable for Linux, macOS, or Windows from the [latest release](https://github.com/aryamthecodebreaker/FixMap/releases/latest) (each has a `.sha256` checksum beside it).
 
 For a one-off trial:
 
@@ -262,7 +266,7 @@ contract, decision, test-association, reviewer, and architecture evidence.
 
 ## Complete feature catalog
 
-> **Preview features.** `change-scope`, `reviewers`, `capability` / `capabilities`, `workspace`, `ask`, `migrate`, `reverse-docs`, `history`, `runtime`, `sandbox`, `editor`, `--semantic-model`, `--evidence`, and their MCP tools are previews: they work and are tested, but their output and options may change before v0.10.0. Language support beyond JavaScript and TypeScript is also preview quality while testing on unseen repositories continues. `fixmap features` lists which features are previews.
+> **Preview features.** These work and are tested, but their output and options may still change: reviewer suggestions (`reviewers`), product areas (`capability`, `capabilities`), multiple repositories (`workspace`), questions about a plan (`ask`), migration plans (`migrate`), plan comparison (`alternatives`), docs drafted from code (`reverse-docs`), runtime evidence (`runtime`), the test sandbox (`sandbox`), outcomes and change dossiers (`outcome`, `dossier`), imported evidence (`--evidence`), sensitive-data flows (`--sensitive-data`), and meaning-based search (`--semantic-model`), with their MCP tools. A feature leaves preview only after passing a test on projects it has never seen; [how we test](docs/HOW-WE-TEST.md) explains the process. `fixmap features` always lists the current previews.
 
 ### Inputs and repository mapping
 
