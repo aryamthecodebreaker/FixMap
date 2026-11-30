@@ -36,9 +36,31 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "0.9.21",
+    version: "0.9.22",
     date: "November 30, 2026",
     label: "Latest release",
+    summary: "Change dossiers leave preview, saved files from every release since 0.9.0 are proven readable, and cross-repository links say whether a manifest declares them.",
+    groups: [
+      {
+        label: "Evidence",
+        items: [
+          "Change dossiers passed on 60 of 60 fresh pull requests: correct files, valid, signed and verified, tampering rejected.",
+          "Saved files from 12 published releases are read by this one, with no field dropped or retyped.",
+          "Multiple repositories stays in preview; its retest on fresh projects comes in the next release."
+        ]
+      },
+      {
+        label: "Added",
+        items: [
+          "Cross-repository links are marked declared or import-only.",
+          "The Evidence page shows the latest feature tests in plainer words."
+        ]
+      }
+    ]
+  },
+  {
+    version: "0.9.21",
+    date: "November 30, 2026",
     summary: "Agent coordination and dependency risk leave preview after passing tests on unseen projects, and FixMap ships as a standalone executable.",
     groups: [
       {
