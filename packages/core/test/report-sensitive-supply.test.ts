@@ -173,6 +173,29 @@ describe("supply-chain evidence in plans", () => {
     expect(buildReportSupplyChain(bundle(), "c".repeat(64), new Set(), "Bump left-pad-extra to 2.0").findings).toEqual([]);
   });
 
+  it("attaches findings in the task's scope for a dependency update that names no package", () => {
+    const sha = "c".repeat(64);
+    const ids = (task: string, focus: string[] = []) =>
+      buildReportSupplyChain(bundle(), sha, new Set(focus), task).findings.map((finding) => [finding.id, finding.manifestPaths]);
+    // Dependabot group update scoped to a directory: only manifests under it.
+    expect(ids("build(deps): bump the npm group in /services/billing with 3 updates")).toEqual([["lic-1", ["services/billing/package.json"]]]);
+    // No directory: the whole repository, still ordered by the bundle (severity, then id).
+    expect(ids("Bump the npm_and_yarn group across 1 directory with 2 updates")).toEqual([
+      ["adv-1", ["package.json"]],
+      ["lic-1", ["services/billing/package.json"]]
+    ]);
+    expect(ids("Fix the npm audit findings")).toHaveLength(2);
+    // An advisory the task cites counts as naming it.
+    expect(ids("Patch GHSA-xxxx-yyyy-zzzz", ["services/billing/package.json"])).toEqual([
+      ["adv-1", ["package.json"]],
+      ["lic-1", ["services/billing/package.json"]]
+    ]);
+    // Not a dependency task, or a task that names its package: no scope tier.
+    expect(ids("Fix the login redirect")).toEqual([]);
+    expect(ids("Update the README group section")).toEqual([]);
+    expect(ids("Bump left-pad and other dependencies")).toEqual([["adv-1", ["package.json"]]]);
+  });
+
   it("rejects malformed bundles before attachment", () => {
     const valid = {
       supplyChainBundleVersion: 1, generatedAt: "2026-11-01T00:00:00Z",

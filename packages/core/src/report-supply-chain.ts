@@ -53,16 +53,28 @@ export function buildReportSupplyChain(
   const components = new Map(bundle.components.map((component) => [component.id, component]));
   const relevant: ReportSupplyChainFinding[] = [];
   const named: ReportSupplyChainFinding[] = [];
+  const scoped: ReportSupplyChainFinding[] = [];
+  // A package the task names ("Bump lodash from 4.17.20 to 4.17.21"), or an advisory it cites,
+  // is what the plan is about, so its findings come with every manifest that declares the package,
+  // even when ranking left the lockfile out of the report.
+  const isNamed = (finding: SupplyChainEvidenceBundle["findings"][number], name: string) =>
+    namesPackage(taskText, name) || (finding.advisoryId !== undefined && namesAdvisory(taskText, finding.advisoryId));
+  // A dependency update or security fix that names no package ("Bump the web group in /web with
+  // 11 updates", "Fix npm audit findings") is about every advisory in its scope: the directory it
+  // names, or the whole repository.
+  const scope = bundle.findings.some((finding) => {
+    const component = components.get(finding.componentId);
+    return component !== undefined && isNamed(finding, component.name);
+  }) ? undefined : dependencyTaskScope(taskText);
   for (const finding of bundle.findings) {
     const component = components.get(finding.componentId);
     if (!component) continue;
-    // A package the task names ("Bump lodash from 4.17.20 to 4.17.21") is what the plan is about,
-    // so its findings come with every manifest that declares it, even when ranking left the
-    // lockfile out of the report.
-    const isNamed = namesPackage(taskText, component.name);
-    const manifestPaths = isNamed ? component.paths : component.paths.filter((path) => focusPaths.has(path));
+    const named_ = isNamed(finding, component.name);
+    const focused = component.paths.filter((path) => focusPaths.has(path));
+    const inScope = scope === undefined ? [] : component.paths.filter((path) => scope === "" || path.startsWith(`${scope}/`));
+    const manifestPaths = named_ ? component.paths : focused.length > 0 ? focused : inScope;
     if (manifestPaths.length === 0) continue;
-    (isNamed ? named : relevant).push({
+    (named_ ? named : focused.length > 0 ? relevant : scoped).push({
       id: finding.id,
       kind: finding.kind,
       severity: finding.severity,
@@ -82,8 +94,8 @@ export function buildReportSupplyChain(
     });
   }
   // The validated bundle is already ordered by severity, then id; findings for packages the task
-  // names come first.
-  const findings = [...named, ...relevant].slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
+  // names come first, then those for manifests in the report, then those in the task's scope.
+  const findings = [...named, ...relevant, ...scoped].slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
   return {
     supplyChainVersion: 1,
     source: {
@@ -159,6 +171,29 @@ function optionalText(value: unknown, max: number): boolean {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const UPDATE_VERB = /\b(?:bump(?:s|ed|ing)?|upgrad(?:e|es|ed|ing)|updat(?:e|es|ed|ing)|refresh(?:es|ed|ing)?)\b/i;
+// "group" counts only in Dependabot's "bump the <name> group" form, and no subject counts as a path
+// segment ("packages/web"), so "Update the README group section" is not a dependency task.
+const DEPENDENCY_SUBJECT = /\b(?:deps|dependenc(?:y|ies)|dev-?dependencies|packages?|librar(?:y|ies)|lock ?files?|modules|crates|gems|requirements)\b(?![/\\])|\bbump(?:s|ed|ing)? the \S+ group\b/i;
+const SECURITY_TASK = /\b(?:vulnerab\w*|security (?:fix(?:es)?|updates?|patch(?:es)?)|advisor(?:y|ies)|(?:npm|yarn|pnpm|cargo|pip|bundle) audit|audit fix)\b|\b(?:CVE-\d{4}-\d{4,}|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}|RUSTSEC-\d{4}-\d{4})\b/i;
+
+/**
+ * For a dependency-update or security task, the repository-relative directory it names
+ * ("in /web" -> "web"), "" for the whole repository, or undefined when the task is not one.
+ */
+function dependencyTaskScope(taskText: string): string | undefined {
+  if (!taskText || !((UPDATE_VERB.test(taskText) && DEPENDENCY_SUBJECT.test(taskText)) || SECURITY_TASK.test(taskText))) return undefined;
+  const directory = taskText.match(/\bin\s+\/([^\s,;:()'"`]*)/)?.[1]?.replace(/\/+$/, "") ?? "";
+  return directory.split("/").some((part) => part === ".." || part === ".") ? "" : directory;
+}
+
+/** Whether the task cites the advisory id (GHSA-..., CVE-..., RUSTSEC-...) exactly. */
+function namesAdvisory(taskText: string, advisoryId: string): boolean {
+  if (!taskText || advisoryId.length < 6) return false;
+  const escaped = advisoryId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![\\w-])${escaped}(?![\\w-])`, "i").test(taskText);
 }
 
 /** Whether the task text names the package as a whole word (lodash, @babel/traverse, org.yaml:snakeyaml). */
