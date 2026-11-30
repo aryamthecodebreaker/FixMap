@@ -1,31 +1,39 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
 import {
   collectEvidence,
   createSupplyChainEvidenceProvider,
+  supplyChainBundleFromReport,
   validateSupplyChainEvidenceBundle,
   type SupplyChainEvidenceBundle
 } from "@aryam/fixmap-core";
 import { decodeInputText, describeInputReadError, readDecodedTextFile } from "./decode-input.js";
 
-export const SUPPLY_CHAIN_USAGE = `Usage: fixmap supply-chain --input <bundle.json> [--format markdown|json] [--output <file>]
+export const SUPPLY_CHAIN_USAGE = `Usage: fixmap supply-chain --input <report.json> [--format markdown|json] [--output <file>]
 
 Validates a version-1 normalized external scanner/SBOM bundle and renders package-aware vulnerability, outdated-version, and license-policy evidence. FixMap does not fetch advisory data, maintain a CVE corpus, or execute a scanner.
 `;
 
 export type SupplyChainReport = Awaited<ReturnType<typeof buildSupplyChainReport>>;
 
-/** Read and validate a bundle for `plan --supply-chain`, with the SHA-256 of its exact bytes. */
-export function readSupplyChainBundleFile(path: string): { bundle: SupplyChainEvidenceBundle; documentSha256: string } {
+/**
+ * Read a supply-chain report (a FixMap bundle, osv-scanner JSON, or a CycloneDX JSON BOM) and
+ * validate it as a bundle, with the SHA-256 of its exact bytes. `pathBase` is the scan root, so
+ * absolute lockfile paths from the scanner become repository-relative.
+ */
+export function readSupplyChainBundleFile(path: string, pathBase?: string): { bundle: SupplyChainEvidenceBundle; documentSha256: string } {
   try {
     const bytes = readFileSync(path);
-    return {
-      bundle: validateSupplyChainEvidenceBundle(JSON.parse(decodeInputText(bytes)) as unknown),
-      documentSha256: createHash("sha256").update(bytes).digest("hex")
-    };
+    const documentSha256 = createHash("sha256").update(bytes).digest("hex");
+    const converted = supplyChainBundleFromReport(JSON.parse(decodeInputText(bytes)) as unknown, {
+      documentFingerprint: `sha256:${documentSha256}`,
+      generatedAt: statSync(path).mtime.toISOString(),
+      pathBase: pathBase ?? process.cwd()
+    });
+    return { bundle: validateSupplyChainEvidenceBundle(converted), documentSha256 };
   } catch (error) {
     throw new Error(`Could not import supply-chain evidence from "${path}": ${describeInputReadError(path, error)}`);
   }
@@ -75,7 +83,7 @@ export async function runSupplyChainCommand(
     return 1;
   }
   try {
-    const report = await buildSupplyChainReport(JSON.parse(readDecodedTextFile(parsed.input)) as unknown);
+    const report = await buildSupplyChainReport(readSupplyChainBundleFile(parsed.input).bundle);
     const rendered = parsed.format === "json" ? `${JSON.stringify(report, null, 2)}\n` : renderSupplyChainMarkdown(report);
     if (parsed.output) await (dependencies.writeOutput ?? ((path, contents) => writeFile(path, contents, "utf8")))(parsed.output, rendered);
     else stdout(rendered);
