@@ -59,3 +59,7 @@ runs `node scripts/evaluate-dependency.mjs --split development|held-out` (defaul
    behavior, so it cannot favor FixMap, but the set may hold fewer cases than the rules allow. The
    case list stays as frozen. The builders now wait for the quota to reset instead
    (`scripts/lib/gh-api.mjs`).
+5. Third run: 20 of 22 scored cases passed (90.9%); 33 unscorable; 1 unavailable (osv-scanner could
+   not resolve a Maven SNAPSHOT parent). The 2 failures still filled the 50-finding limit with
+   advisories in the named ecosystem. Fix: an update can resolve only an advisory that has a fixed
+   version, so within the task's scope those are listed first (severity order kept within each).

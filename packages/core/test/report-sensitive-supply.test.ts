@@ -198,6 +198,18 @@ describe("supply-chain evidence in plans", () => {
     expect(ids("Bump the cargo group with 2 updates")).toEqual([["lic-1", ["services/billing/package.json"]]]);
     expect(ids("Bump the npm_and_yarn group with 2 updates")).toHaveLength(2);
     expect(ids("Bump the security group with 2 updates")).toHaveLength(2);
+
+    // Within the scope, findings with a fixed version come first: an update can resolve only those.
+    const base = bundle();
+    const reordered = validateSupplyChainEvidenceBundle({
+      ...base,
+      findings: [
+        { ...base.findings[0]!, fixedVersion: undefined },
+        { ...base.findings[1]!, kind: "vulnerability", severity: "low", advisoryId: "GHSA-aaaa-bbbb-cccc", fixedVersion: "2.0.1", licenseId: undefined, policy: undefined }
+      ]
+    });
+    expect(buildReportSupplyChain(reordered, sha, new Set(), "Bump the npm_and_yarn group with 2 updates").findings.map((finding) => finding.id))
+      .toEqual(["lic-1", "adv-1"]);
   });
 
   it("rejects malformed bundles before attachment", () => {

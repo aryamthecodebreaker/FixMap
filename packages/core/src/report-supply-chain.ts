@@ -98,8 +98,11 @@ export function buildReportSupplyChain(
     });
   }
   // The validated bundle is already ordered by severity, then id; findings for packages the task
-  // names come first, then those for manifests in the report, then those in the task's scope.
-  const findings = [...named, ...relevant, ...scoped].slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
+  // names come first, then those for manifests in the report, then those in the task's scope. An
+  // update can only resolve an advisory that has a fixed version, so within the scope those come
+  // first (the sort is stable, keeping severity order inside each group).
+  const fixableFirst = [...scoped].sort((a, b) => Number(b.fixedVersion !== undefined) - Number(a.fixedVersion !== undefined));
+  const findings = [...named, ...relevant, ...fixableFirst].slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
   return {
     supplyChainVersion: 1,
     source: {
