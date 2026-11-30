@@ -17,7 +17,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@aryam/fixmap-core": "0.9.20",
+    "@aryam/fixmap-core": "0.9.21",
     "@phosphor-icons/react": "^2.1.10",
     "next": "16.4.6",
     "react": "19.2.7",

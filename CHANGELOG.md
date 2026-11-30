@@ -6,6 +6,30 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.21 - 2026-11-30
+
+Agent coordination and dependency risk leave preview after passing tests on projects they had never seen, FixMap ships as a standalone executable, and the multiple-repositories test is published as a miss.
+
+### Evidence
+
+- Agent coordination: on 120 unseen pairs of pull requests that were open at the same time, FixMap flagged all 33 pairs Git conflicts on; 63.5% of its warnings were real conflicts (bar: 41%, 1.5 times the shared-file rule).
+- Dependency risk: on 70 unseen Dependabot security fixes, FixMap surfaced the advisory the fix resolved and pointed at the changed manifest in 66 (94.3%; bar: 80%). The held-out set ran in four shards after the first attempt lost its runner before recording anything.
+- Multiple repositories: on 81 unseen monorepos, FixMap found 99.2% of the workspace links the lockfile records, but only 86.4% of the links it reported were in the lockfile, short of the 90% bar. It stays in preview; most extra links come from imports the lockfile does not declare.
+
+### Added
+
+- Standalone `fixmap` executables for Linux (x64, arm64), macOS (arm64) and Windows (x64), attached to each GitHub release with SHA-256 checksums. No Node.js install needed.
+- [How we test](docs/HOW-WE-TEST.md): the rules, practice, bars and one-time held-out run behind every preview label.
+
+### Changed
+
+- `fixmap intent`, `fixmap conflicts`, `fixmap supply-chain` and `fixmap plan --supply-chain` are no longer previews.
+
+### Fixed
+
+- `fixmap workspace` no longer crashes when one repository declares a package name in several manifests (test fixtures); it keeps the manifest closest to the root and reports the rest.
+- A workspace repository with no scannable files is a warning instead of a failed run.
+
 ## 0.9.20 - 2026-11-30
 
 All seven open issues fixed, dependency risk that reads real scanner reports, and engineering for most of the remaining preview features. No feature leaves preview in this release: their fresh held-out tests (dependency risk, cross-repository links, agent conflicts) were still running and will be published as measured.

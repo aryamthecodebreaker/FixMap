@@ -36,9 +36,37 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "0.9.20",
+    version: "0.9.21",
     date: "November 30, 2026",
     label: "Latest release",
+    summary: "Agent coordination and dependency risk leave preview after passing tests on unseen projects, and FixMap ships as a standalone executable.",
+    groups: [
+      {
+        label: "Evidence",
+        items: [
+          "Agent coordination flagged all 33 real conflicts among 120 unseen pull-request pairs; 63.5% of its warnings were real.",
+          "Dependency risk found the fixed advisory and its manifest in 66 of 70 unseen security fixes (94.3%).",
+          "Multiple repositories missed its precision bar (86.4% against 90%) and stays in preview."
+        ]
+      },
+      {
+        label: "Added",
+        items: [
+          "Standalone executables for Linux, macOS and Windows on every GitHub release, with checksums.",
+          "A How we test page explaining the process behind every preview label."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "fixmap workspace no longer crashes on repeated package names in one repository, and an empty repository is a warning."
+        ]
+      }
+    ]
+  },
+  {
+    version: "0.9.20",
+    date: "November 30, 2026",
     summary: "All seven open issues fixed, dependency risk that reads real scanner reports, and engineering for most remaining preview features.",
     groups: [
       {

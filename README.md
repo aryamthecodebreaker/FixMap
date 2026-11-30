@@ -498,7 +498,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aryamthecodebreaker/FixMap@v0.9.20
+      - uses: aryamthecodebreaker/FixMap@v0.9.21
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
