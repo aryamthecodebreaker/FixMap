@@ -63,3 +63,6 @@ runs `node scripts/evaluate-dependency.mjs --split development|held-out` (defaul
    not resolve a Maven SNAPSHOT parent). The 2 failures still filled the 50-finding limit with
    advisories in the named ecosystem. Fix: an update can resolve only an advisory that has a fixed
    version, so within the task's scope those are listed first (severity order kept within each).
+6. Fourth run: unchanged, 20 of 22 (90.9%); the same 2 failures. The evaluator now records, for a
+   failed case only, where the resolved advisories sit in the imported bundle. This is diagnosis
+   and changes no score.

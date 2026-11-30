@@ -107,6 +107,24 @@ for (const entry of cases) {
         pass: located.length > 0,
         surfacedManifests: [...new Set(surfaced.flatMap((finding) => finding.manifestPaths))].sort().slice(0, 20)
       });
+      if (!record.pass) {
+        // Diagnosis only (never scored): where the resolved advisories sit in the imported bundle.
+        const imported = run(process.execPath, [CLI, "supply-chain", "--input", baseReport, "--format", "json"]);
+        if (imported.status === 0) {
+          const bundle = JSON.parse(imported.stdout).bundle;
+          const components = new Map(bundle.components.map((component) => [component.id, component]));
+          record.diagnosis = {
+            bundleFindings: bundle.findings.length,
+            resolvedInBundle: bundle.findings.map((finding, rank) => ({ finding, rank })).filter(({ finding }) => matches(finding)).slice(0, 5)
+              .map(({ finding, rank }) => ({
+                rank, advisoryId: finding.advisoryId, severity: finding.severity, fixedVersion: finding.fixedVersion,
+                package: components.get(finding.componentId)?.name, purl: components.get(finding.componentId)?.purl,
+                paths: components.get(finding.componentId)?.paths
+              })),
+            resolvedIds: resolved.slice(0, 5).map((group) => [...group])
+          };
+        }
+      }
     }
   } catch (error) {
     record.status = "unavailable";
