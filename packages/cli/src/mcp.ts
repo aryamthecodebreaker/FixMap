@@ -423,7 +423,7 @@ const INTENT_TOOL = {
   name: "fixmap_intent",
   title: "FixMap agent intents",
   description:
-    "Preview (may change before v0.10.0): Coordinate agents sharing one checkout. record leaves an expiring note in .fixmap/intents/ saying which files (optionally which line ranges) this agent plans to edit; list shows live intents; release removes one. " +
+    "Coordinate agents sharing one checkout. record leaves an expiring note in .fixmap/intents/ saying which files (optionally which line ranges) this agent plans to edit; list shows live intents; release removes one. " +
     "Only .fixmap/intents/ is written; source files are never edited. Call fixmap_conflicts before editing to check for overlap.",
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   inputSchema: {
@@ -453,7 +453,7 @@ const CONFLICTS_TOOL = {
   name: "fixmap_conflicts",
   title: "FixMap conflicts",
   description:
-    "Preview (may change before v0.10.0): Compare every live intent in .fixmap/intents/, plus an optional saved plan as a proposal, and report overlapping files and who holds them. " +
+    "Compare every live intent in .fixmap/intents/, plus an optional saved plan as a proposal, and report overlapping files and who holds them. " +
     "Same-file edits and edits into another intent's impact or contract zone block; disjoint line ranges and different base commits are warnings. Read-only.",
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   inputSchema: {

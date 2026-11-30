@@ -160,8 +160,8 @@ Commands:
   contracts           List API/schema contracts or diff them across Git refs without checkout
   supply-chain        Preview: Import normalized external scanner and SBOM evidence
   policy              Preview: Write, check, and explain the architecture policy (.fixmap/policy.json)
-  intent              Preview: Record, list, or release what an agent plans to edit (.fixmap/intents/)
-  conflicts           Preview: Report files that more than one agent intent claims
+  intent              Record, list, or release what an agent plans to edit (.fixmap/intents/)
+  conflicts           Report files that more than one agent intent claims
   runtime             Preview: Map redaction-reviewed runtime evidence to exact files
   sandbox             Preview: Run one explicitly consented command in an isolated container
   watch               Recheck working-tree drift and impact whenever edits change

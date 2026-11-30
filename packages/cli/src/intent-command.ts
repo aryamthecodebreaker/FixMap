@@ -24,14 +24,14 @@ export const INTENT_USAGE = `Usage: fixmap intent record --agent <id> --task <te
        fixmap intent release <id> [--repo <path>]
        fixmap intent prune [--repo <path>]
 
-Preview. Agents sharing a checkout record what they plan to edit in .fixmap/intents/ (one file per
+Agents sharing a checkout record what they plan to edit in .fixmap/intents/ (one file per
 intent, written atomically) so others can check for overlap with fixmap conflicts. Intents expire
 after --ttl minutes (default 120). Only .fixmap/intents/ is written; source files are never touched.
 `;
 
 export const CONFLICTS_USAGE = `Usage: fixmap conflicts [--repo <path>] [--report <plan.json> --agent <id>] [--format markdown|json]
 
-Preview. Compares every live intent in .fixmap/intents/ (and, with --report, a proposed plan's ranked
+Compares every live intent in .fixmap/intents/ (and, with --report, a proposed plan's ranked
 files and impact) and prints overlapping files and who holds them. Exit 1 when two intents edit the
 same file or one edits another's impact or contract zone; disjoint line ranges and different base
 commits are warnings and exit 0.
