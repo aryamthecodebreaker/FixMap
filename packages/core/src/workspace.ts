@@ -1,4 +1,6 @@
 import { extractLanguageImports } from "./language-adapters.js";
+import { discoverWorkspaceServices } from "./workspace-services.js";
+import type { WorkspaceServices } from "./workspace-services.js";
 import { inventoryDecisionRecords } from "./decisions.js";
 import {
   buildIdentityGraph,
@@ -38,7 +40,7 @@ export type WorkspacePackage = {
 };
 
 export type WorkspaceDependencyEvidence = {
-  kind: "manifest" | "import";
+  kind: "manifest" | "import" | "catalog";
   path: string;
   detail: string;
 };
@@ -83,6 +85,8 @@ export type WorkspaceMap = {
   dependencies: WorkspaceDependency[];
   identityGraph: IdentityGraph;
   diagnostics: WorkspaceDiagnostic[];
+  /** Present when any repository commits a Backstage catalog file: declared APIs and who uses them. */
+  services?: WorkspaceServices;
 };
 
 export type WorkspaceMapOptions = {
@@ -194,6 +198,7 @@ export function buildWorkspaceMap(
     a.package.localeCompare(b.package)
   );
   const identityGraph = buildWorkspaceIdentityGraph(options, ordered, repositories, packages, dependencies, diagnostics);
+  const services = discoverWorkspaceServices(ordered);
   return {
     workspaceVersion: 1,
     workspace: options.workspace,
@@ -201,12 +206,30 @@ export function buildWorkspaceMap(
     packages,
     dependencies,
     identityGraph,
-    diagnostics: deduplicateDiagnostics(diagnostics)
+    diagnostics: deduplicateDiagnostics(diagnostics),
+    ...(services ? { services } : {})
   };
 }
 
-/** Traverses provider-to-consumer edges to show which repositories can be affected. */
+/**
+ * Traverses provider-to-consumer edges to show which repositories can be affected: package
+ * dependencies first, then APIs and entities the repositories' catalog files declare.
+ */
 export function buildWorkspaceImpact(workspace: WorkspaceMap, seedRepositories: readonly string[]): WorkspaceImpact {
+  const edges = [
+    ...workspace.dependencies.map((edge) => ({
+      provider: edge.providerRepository,
+      consumer: edge.consumerRepository,
+      via: `${edge.consumerRepository} depends on ${edge.package} from ${edge.providerRepository}`,
+      evidence: edge.evidence
+    })),
+    ...(workspace.services?.links ?? []).map((link) => ({
+      provider: link.providerRepository,
+      consumer: link.consumerRepository,
+      via: `${link.consumerRepository} ${link.relation === "consumes-api" ? "consumes" : "depends on"} ${link.entity} from ${link.providerRepository} (catalog)`,
+      evidence: link.evidence.map((entry) => ({ kind: "catalog" as const, path: entry.path, detail: entry.detail }))
+    }))
+  ];
   const known = new Set(workspace.repositories.map((repository) => repository.id));
   const seeds = [...new Set(seedRepositories)].filter((seed) => known.has(seed)).sort();
   const queue = seeds.map((repository) => ({ repository, distance: 0 }));
@@ -214,17 +237,12 @@ export function buildWorkspaceImpact(workspace: WorkspaceMap, seedRepositories: 
   const impacted: WorkspaceImpact["repositories"] = [];
   while (queue.length > 0) {
     const current = queue.shift()!;
-    for (const edge of workspace.dependencies.filter((candidate) => candidate.providerRepository === current.repository)) {
-      if (visited.has(edge.consumerRepository)) continue;
-      visited.add(edge.consumerRepository);
+    for (const edge of edges.filter((candidate) => candidate.provider === current.repository)) {
+      if (visited.has(edge.consumer)) continue;
+      visited.add(edge.consumer);
       const distance = current.distance + 1;
-      impacted.push({
-        repository: edge.consumerRepository,
-        distance,
-        via: `${edge.consumerRepository} depends on ${edge.package} from ${edge.providerRepository}`,
-        evidence: edge.evidence
-      });
-      queue.push({ repository: edge.consumerRepository, distance });
+      impacted.push({ repository: edge.consumer, distance, via: edge.via, evidence: edge.evidence });
+      queue.push({ repository: edge.consumer, distance });
     }
   }
   return {
