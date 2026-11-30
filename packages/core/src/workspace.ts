@@ -53,6 +53,13 @@ export type WorkspaceDependency = {
   ecosystem: WorkspacePackage["ecosystem"];
   requestedVersion?: string;
   evidence: WorkspaceDependencyEvidence[];
+  /**
+   * declared: a manifest lists the package (what the package manager installs and links).
+   * import-only: code imports it but no manifest declares it, such as a test or docs folder
+   * reaching into another workspace package. Both are real coupling; only the first is a
+   * dependency the package manager knows about.
+   */
+  basis: "declared" | "import-only";
   /** Present when the link exists only because of a reviewed workspace alias. */
   alias?: { declaredPackage: string; reason: string };
 };
@@ -213,7 +220,8 @@ export function buildWorkspaceMap(
     return {
       ...dependency,
       identity: createGraphEdgeIdentity("depends-on", consumer, provider),
-      evidence: dependency.evidence.sort((a, b) => a.kind.localeCompare(b.kind) || a.path.localeCompare(b.path))
+      evidence: dependency.evidence.sort((a, b) => a.kind.localeCompare(b.kind) || a.path.localeCompare(b.path)),
+      basis: dependency.evidence.some((entry) => entry.kind === "manifest") ? "declared" as const : "import-only" as const
     };
   }).sort((a, b) =>
     a.consumerRepository.localeCompare(b.consumerRepository) ||
@@ -430,7 +438,7 @@ type DependencyDeclaration = {
   evidence: WorkspaceDependencyEvidence;
 };
 
-type WorkspaceDependencyDraft = Omit<WorkspaceDependency, "identity">;
+type WorkspaceDependencyDraft = Omit<WorkspaceDependency, "identity" | "basis">;
 
 function extractRepositoryPackages(input: WorkspaceRepositoryInput, workspace: string): WorkspacePackage[] {
   const packages: WorkspacePackage[] = [];

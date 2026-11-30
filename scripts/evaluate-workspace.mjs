@@ -22,6 +22,11 @@ const option = (name, fallback) => args.includes(name) ? args[args.indexOf(name)
 const split = option("--split", "development");
 const set = option("--set", "workspace");
 const limit = Number(option("--limit", "0"));
+// Set 1 (workspace) scored every link FixMap reports. Later sets score the links FixMap reports as
+// declared dependencies (basis "declared", 0.9.22+) and count import-only links separately, since
+// a lockfile records only declared links.
+const measure = option("--measure", set === "workspace" ? "all" : "declared");
+if (measure !== "all" && measure !== "declared") throw new Error("--measure must be all or declared");
 const benchDir = resolve(`benchmarks/feature-bench-9/${set}`);
 const frozen = JSON.parse(readFileSync(join(benchDir, "cases.json"), "utf8"));
 const cases = frozen.cases.filter((entry) => split === "all" || entry.split === split).slice(0, limit > 0 ? limit : undefined);
@@ -51,7 +56,10 @@ for (const entry of cases) {
     if (result.status !== 0) throw new Error(`fixmap workspace failed: ${(result.stderr || result.stdout).trim().split("\n")[0]?.slice(0, 300)}`);
     const workspace = JSON.parse(result.stdout);
     const folderById = new Map([...idByFolder].map(([folder, id]) => [id, folder]));
+    const edgeOf = (dependency) => `${folderById.get(dependency.consumerRepository)}\t${folderById.get(dependency.providerRepository)}`;
+    const importOnly = new Set(workspace.dependencies.filter((dependency) => dependency.basis === "import-only").map(edgeOf));
     const fixmap = new Set(workspace.dependencies
+      .filter((dependency) => measure === "all" || dependency.basis !== "import-only")
       .map((dependency) => `${folderById.get(dependency.consumerRepository)}\t${folderById.get(dependency.providerRepository)}`)
       .filter((edge) => !edge.includes("undefined") && edge.split("\t")[0] !== edge.split("\t")[1]));
     const truth = new Set(reference.edges);
@@ -61,6 +69,7 @@ for (const entry of cases) {
       tp, fp: fixmap.size - tp, fn: truth.size - tp, exact: tp === truth.size && tp === fixmap.size,
       missed: [...truth].filter((edge) => !fixmap.has(edge)).sort().slice(0, 20),
       extra: [...fixmap].filter((edge) => !truth.has(edge)).sort().slice(0, 20),
+      importOnlyLinks: [...importOnly].filter((edge) => !edge.includes("undefined")).length,
       diagnostics: (workspace.diagnostics ?? []).slice(0, 10).map((diagnostic) => diagnostic.code ?? diagnostic.message)
     });
   } catch (error) {
@@ -81,7 +90,8 @@ const tp = sum("tp"), fp = sum("fp"), fn = sum("fn");
 const summary = {
   cases: results.length, scored: scored.length, unavailable: results.length - scored.length,
   links: tp + fn, tp, fp, fn, precision: ratio(tp, tp + fp), recall: ratio(tp, tp + fn),
-  exactCases: scored.filter((row) => row.exact).length, exactRate: ratio(scored.filter((row) => row.exact).length, scored.length)
+  exactCases: scored.filter((row) => row.exact).length, exactRate: ratio(scored.filter((row) => row.exact).length, scored.length),
+  measure, importOnlyLinks: sum("importOnlyLinks")
 };
 const out = join(benchDir, `results-${split}.json`);
 mkdirSync(dirname(out), { recursive: true });

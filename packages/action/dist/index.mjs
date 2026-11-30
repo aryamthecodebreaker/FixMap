@@ -11559,7 +11559,8 @@ function buildWorkspaceMap(inputs, options) {
     return {
       ...dependency,
       identity: createGraphEdgeIdentity("depends-on", consumer, provider),
-      evidence: dependency.evidence.sort((a, b) => a.kind.localeCompare(b.kind) || a.path.localeCompare(b.path))
+      evidence: dependency.evidence.sort((a, b) => a.kind.localeCompare(b.kind) || a.path.localeCompare(b.path)),
+      basis: dependency.evidence.some((entry2) => entry2.kind === "manifest") ? "declared" : "import-only"
     };
   }).sort((a, b) => a.consumerRepository.localeCompare(b.consumerRepository) || a.providerRepository.localeCompare(b.providerRepository) || a.package.localeCompare(b.package));
   const identityGraph = buildWorkspaceIdentityGraph(options, ordered, repositories, packages, dependencies, diagnostics);
