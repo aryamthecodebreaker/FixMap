@@ -80,3 +80,15 @@ describe("Action imported evidence (preview)", { timeout: 60_000 }, () => {
     await expect(run(root, { INPUT_MODE: "verify", INPUT_SUPPLY_CHAIN: "../osv.json" })).rejects.toThrow(/supply-chain/);
   });
 });
+
+describe("Action ask (preview)", { timeout: 60_000 }, () => {
+  it("answers a question from the plan's own evidence and adds an Answer section", async () => {
+    const root = await repoWith({ ...files, "test/cart.test.js": "import { cart } from '../src/cart.js';\ntest('cart', () => cart({}, {}));\n" });
+    const result = await run(root, { INPUT_ASK: "Which tests cover the cart change?" });
+    expect(result.summary).toContain("## Answer (preview)");
+    expect(result.summary).toContain("Question: Which tests cover the cart change?");
+    expect(result.summary).toContain("### Evidence");
+    expect(result.summary).toContain("Claims verified: no.");
+    await expect(run(root, { INPUT_MODE: "verify", INPUT_ASK: "anything" })).rejects.toThrow(/ask/);
+  });
+});

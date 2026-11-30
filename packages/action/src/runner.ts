@@ -5,7 +5,9 @@ import { runAnnotationAction } from "./annotations.js";
 import { appendFileSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  answerFixMapQuestion,
   buildFixMapReport,
+  renderFixMapAnswerMarkdown,
   renderJsonReport,
   renderMarkdownReport,
   renderVerifyMarkdown,
@@ -73,7 +75,7 @@ export type ActionDependencies = {
   now?: () => string;
 };
 
-const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "dossier", "workspace", "supply-chain", "evidence"] as const;
+const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "dossier", "workspace", "supply-chain", "evidence", "ask"] as const;
 
 /**
  * Boolean preview inputs default to "false" (and reviewers-history-authors to "true") in
@@ -271,10 +273,15 @@ export async function runAction(
       })
     : undefined;
   for (const warning of [...scopeSections?.warnings ?? [], ...reviewSections?.warnings ?? []]) stdout(`::warning::${warning}\n`);
+  const question = readInput("ask", env)?.trim();
+  // Answered from this plan's own evidence only, as fixmap ask does; no model is ever called.
+  const answerMarkdown = question
+    ? renderFixMapAnswerMarkdown(await answerFixMapQuestion(JSON.parse(renderJsonReport(report)) as unknown, question), { headingLevel: 2 })
+    : undefined;
   const planMarkdown = renderMarkdownReport(report);
   // The preview sections join the readable report only; the JSON report keeps the FixMapReport
   // contract that verify mode and downstream tools validate.
-  const extraMarkdown = [scopeSections?.markdown, workspaceSection, reviewSections?.markdown].filter(Boolean).join("\n");
+  const extraMarkdown = [answerMarkdown, scopeSections?.markdown, workspaceSection, reviewSections?.markdown].filter(Boolean).join("\n");
   const markdown = extraMarkdown ? `${planMarkdown.trimEnd()}\n\n${extraMarkdown}` : planMarkdown;
   const output = format === "json" ? renderJsonReport(report) : markdown;
 

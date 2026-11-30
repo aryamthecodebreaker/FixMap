@@ -96,7 +96,7 @@ export { createEditorSession } from "./editor-session.js";
 export { loadEditorSnapshot } from "./editor-loader.js";
 export type { EditorSnapshotInput } from "./editor-session.js";
 export type { EditorProtocolMethod, EditorProtocolRequest, EditorProtocolResponse, EditorProtocolSnapshot } from "./editor-protocol.js";
-export { answerFixMapQuestion, buildAskEvidence, defuseMarkup, scanUntrustedEvidence } from "./ask.js";
+export { answerFixMapQuestion, buildAskEvidence, defuseMarkup, renderFixMapAnswerMarkdown, scanUntrustedEvidence } from "./ask.js";
 export type { AskEvidence, AskModelProvider, FixMapAnswer, UntrustedEvidenceFlag } from "./ask.js";
 export { draftReverseDocumentation, renderReverseDocumentationMarkdown } from "./reverse-docs.js";
 export type { ReverseDocumentationDraft, ReverseDocumentationTarget } from "./reverse-docs.js";

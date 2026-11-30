@@ -104,6 +104,12 @@ inputs:
       fixmap dossier list). Adds a "Change dossier" section rendered exactly as fixmap dossier
       show renders it; a missing or invalid dossier degrades to a warning. Read-only.
     required: false
+  ask:
+    description: >-
+      Preview. Plan mode only. A question about this plan, such as "which tests cover the auth
+      change?". FixMap answers from the plan's own evidence with citations, as fixmap ask does, and
+      adds an "Answer" section. No model or API is called.
+    required: false
   supply-chain:
     description: >-
       Preview. Plan mode only. Path inside the job workspace to a scanner report written by an
