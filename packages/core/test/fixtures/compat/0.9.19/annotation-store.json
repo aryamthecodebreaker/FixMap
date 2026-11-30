@@ -1,0 +1,15 @@
+{
+  "annotationStoreVersion": 1,
+  "annotations": [
+    {
+      "id": "annotation:694b73d443836cd1",
+      "scope": {
+        "kind": "file",
+        "path": "src/auth/reset.ts"
+      },
+      "note": "Keep the email check; support relies on it.",
+      "owner": "auth-team",
+      "createdAt": "2026-11-30T17:04:14.021Z"
+    }
+  ]
+}

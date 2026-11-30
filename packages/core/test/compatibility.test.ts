@@ -11,7 +11,7 @@ const fixtures = readdirSync(root).sort().flatMap((version) =>
 
 describe("saved artifact compatibility", () => {
   it("covers several releases and artifact kinds", () => {
-    expect(new Set(fixtures.map((fixture) => fixture.version))).toEqual(new Set(["0.9.0", "0.9.5", "0.9.7"]));
+    expect(new Set(fixtures.map((fixture) => fixture.version))).toEqual(new Set(["0.9.0", "0.9.5", "0.9.7", "0.9.8", "0.9.10", "0.9.12", "0.9.14", "0.9.16", "0.9.18", "0.9.19", "0.9.20", "0.9.21"]));
     expect(fixtures.length).toBeGreaterThanOrEqual(15);
   });
 
@@ -82,7 +82,7 @@ describe("field changes between released artifact versions", () => {
 
   it("compares every artifact kind written by more than one release", () => {
     expect(compared.map(([kind]) => kind).sort()).toEqual(
-      ["annotation-store", "capability-store", "change-dossier", "outcome-record", "report", "workspace-map"]);
+      ["agent-intent", "annotation-store", "architecture-policy", "capability-store", "change-dossier", "outcome-record", "report", "workspace-map"]);
   });
 
   for (const [kind, versions] of compared) {
