@@ -3,6 +3,7 @@ import { realpath } from "node:fs/promises";
 import { basename, isAbsolute, relative, resolve } from "node:path";
 import {
   buildChangeDossier,
+  renderChangeDossierMarkdown,
   createGraphIdentity,
   createOutcomeRecord,
   deleteStoredDossier,
@@ -400,13 +401,5 @@ function renderDossierList(records: ChangeDossier[]): string {
 }
 
 function renderDossier(dossier: ChangeDossier): string {
-  const release = Object.entries(dossier.releaseIdentifiers).map(([key, value]) => `- ${key}: ${value}`);
-  return [`# Change dossier ${dossier.id}`, "", `Fingerprint: ${dossier.fingerprint}`, `Created: ${dossier.createdAt}`,
-    `Request: ${dossier.request.summary}`, `Plan report: ${dossier.plan.reportFingerprint}${dossier.plan.artifactPath ? ` (${dossier.plan.artifactPath})` : ""}`,
-    `Graph: ${dossier.plan.graphFingerprint}`, "",
-    "## Decisions", dossier.decisions.length ? dossier.decisions.map((entry) => `- ${entry.id}: ${entry.path}`).join("\n") : "- none", "",
-    "## Diff", dossier.diff ? `${dossier.diff.changedFiles.length} changed path(s)${dossier.diff.base ? ` against ${dossier.diff.base}` : ""}\n` +
-      dossier.diff.changedFiles.map((path) => `- ${path}`).join("\n") : "- not recorded", "",
-    "## Commands", dossier.tests.length ? dossier.tests.map((test) => `- ${test.status}: ${test.command}`).join("\n") : "- none", "",
-    "## Release identifiers", release.length ? release.join("\n") : "- none", ""].join("\n");
+  return renderChangeDossierMarkdown(dossier);
 }

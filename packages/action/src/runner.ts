@@ -30,6 +30,7 @@ import {
   buildScopeSections,
   hasScopeSections,
   parseCapabilityInput,
+  parseDossierInput,
   splitPathListInput,
   type ScopeSectionRequest
 } from "./scope-sections.js";
@@ -71,7 +72,7 @@ export type ActionDependencies = {
   now?: () => string;
 };
 
-const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "workspace"] as const;
+const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "dossier", "workspace"] as const;
 
 /**
  * Boolean preview inputs default to "false" (and reviewers-history-authors to "true") in
@@ -196,7 +197,8 @@ export async function runAction(
   const scopeRequest: ScopeSectionRequest = {
     touch: splitPathListInput(readInput("change-scope-touch", env)),
     add: splitPathListInput(readInput("change-scope-add", env)),
-    capability: parseCapabilityInput(readInput("capability", env))
+    capability: parseCapabilityInput(readInput("capability", env)),
+    dossier: parseDossierInput(readInput("dossier", env))
   };
 
   if (!issue && !diffSpec && !baseRef && !workingTree) {

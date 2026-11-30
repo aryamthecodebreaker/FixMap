@@ -98,6 +98,12 @@ inputs:
       A missing or invalid store degrades to a warning. Read-only: the Action never writes the
       store.
     required: false
+  dossier:
+    description: >-
+      Preview. Plan mode only. One change dossier id saved under .fixmap/dossiers/ (see
+      fixmap dossier list). Adds a "Change dossier" section rendered exactly as fixmap dossier
+      show renders it; a missing or invalid dossier degrades to a warning. Read-only.
+    required: false
   workspace:
     description: >-
       Preview. Plan mode only. Path to a fixmap workspace config inside the job workspace that

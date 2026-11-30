@@ -4,6 +4,9 @@ import {
   buildChangeScope,
   capabilityStoreFromRepo,
   compareCapabilityRefs,
+  isStoredRecordId,
+  readStoredDossier,
+  renderChangeDossierMarkdown,
   scanRepo,
   type CapabilityHistoryDiff,
   type CapabilityMap,
@@ -20,6 +23,7 @@ export type ScopeSectionRequest = {
   touch: string[];
   add: string[];
   capability?: string | undefined;
+  dossier?: string | undefined;
 };
 
 export type ScopeSectionContext = {
@@ -56,8 +60,15 @@ export function parseCapabilityInput(raw: string | undefined): string | undefine
   return id;
 }
 
+export function parseDossierInput(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const id = raw.trim();
+  if (!isStoredRecordId(id)) throw new Error("dossier must be one saved change dossier id, as fixmap dossier list prints it.");
+  return id;
+}
+
 export function hasScopeSections(request: ScopeSectionRequest): boolean {
-  return request.touch.length > 0 || request.add.length > 0 || request.capability !== undefined;
+  return request.touch.length > 0 || request.add.length > 0 || request.capability !== undefined || request.dossier !== undefined;
 }
 
 /**
@@ -97,6 +108,16 @@ export async function buildScopeSections(request: ScopeSectionRequest, context: 
     const result = await buildCapabilitySection(repo, request.capability, context);
     sections.push(result.markdown);
     warnings.push(...result.warnings);
+  }
+
+  if (request.dossier) {
+    try {
+      // The same validated read and the same renderer as `fixmap dossier show` and fixmap_dossier.
+      const dossier = await readStoredDossier(context.repoRoot, request.dossier);
+      sections.push(renderChangeDossierMarkdown(dossier, { headingLevel: 2 }));
+    } catch (error) {
+      warnings.push(`FixMap change dossier ${request.dossier}: ${message(error)}`);
+    }
   }
 
   return {

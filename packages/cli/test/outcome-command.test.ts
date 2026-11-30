@@ -223,7 +223,7 @@ describe("fixmap dossier", () => {
     });
     const shown = io();
     expect(await runDossierCommand(["show", dossier.id, `--repo=${root}`], shown.io)).toBe(0);
-    expect(shown.out()).toContain("- pullRequest: https://github.com/o/r/pull/9");
+    expect(shown.out()).toContain("- pullRequest: `https://github.com/o/r/pull/9`");
     expect(await runDossierCommand(["remove", dossier.id, `--repo=${root}`], io().io)).toBe(0);
     expect(await readdir(join(root, ".fixmap", "dossiers"))).toEqual([]);
   });
