@@ -167,7 +167,7 @@ Commands:
   sandbox             Preview: Run one explicitly consented command in an isolated container
   watch               Recheck working-tree drift and impact whenever edits change
   outcome             Preview: Save predicted-versus-edited outcomes locally and calibrate them
-  dossier             Preview: Save a fingerprinted change dossier for a finished change
+  dossier             Save, sign, and verify a fingerprinted change dossier for a finished change
   annotate            Attach reviewable tribal knowledge to files, symbols, services, or contracts
   features            List every FixMap capability and its command
   setup               Preview workflows, or explicitly install /fixmap for coding agents

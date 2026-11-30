@@ -200,7 +200,7 @@ describe("CLI argument handling", () => {
     const features = (JSON.parse(catalog.stdout.join("")) as { features: Array<{ name: string; preview?: true }> }).features;
     expect(features.filter((feature) => feature.preview).map((feature) => feature.name)).toEqual([
       "Reviewer suggestions", "Product capabilities", "Cross-repository workspace", "Repository Q&A", "Migration planning",
-      "Plan alternatives", "Reverse documentation", "Runtime evidence", "Evidence import", "Sensitive-data flows", "Outcome feedback loop", "Change dossier", "Execution sandbox",
+      "Plan alternatives", "Reverse documentation", "Runtime evidence", "Evidence import", "Sensitive-data flows", "Outcome feedback loop", "Execution sandbox",
       "Local hybrid retrieval"
     ]);
     expect(features.find((feature) => feature.name === "Plan")?.preview).toBeUndefined();
@@ -211,7 +211,7 @@ describe("CLI argument handling", () => {
     for (const command of ["reviewers", "editor", "capability", "capabilities", "workspace", "ask", "migrate", "alternatives", "reverse-docs", "history", "runtime", "sandbox"]) {
       expect(commands).toMatch(new RegExp(`\\n  ${command} +Preview: `));
     }
-    for (const command of ["plan", "verify", "context", "graph", "annotate", "watch", "change-scope", "contracts", "intent", "conflicts", "supply-chain"]) {
+    for (const command of ["plan", "verify", "context", "graph", "annotate", "watch", "change-scope", "contracts", "intent", "conflicts", "supply-chain", "dossier"]) {
       expect(commands).not.toMatch(new RegExp(`\\n  ${command} +Preview: `));
     }
   });
