@@ -4,8 +4,9 @@
 // against what osv-scanner itself says the pull request fixed.
 //
 // Mechanical rules, committed before any case is evaluated:
-//   1. GitHub issue search per ecosystem: `is:pr is:merged author:app/dependabot "Bumps"
-//      language:<L>` for JavaScript, TypeScript, Python, Go, Java, Ruby, PHP and Rust, sorted by
+//   1. GitHub issue search per ecosystem: `is:pr is:merged author:app/dependabot "Bumps" "GHSA-"
+//      language:<L>` (Dependabot security updates cite their advisory; the first set, without
+//      "GHSA-", was nearly all plain version bumps and left 36 of 40 development cases unscorable) for JavaScript, TypeScript, Python, Go, Java, Ruby, PHP and Rust, sorted by
 //      most recently updated, up to 10 pages of 100.
 //   2. Keep the newest such pull request per repository; drop forks, archived repositories,
 //      repositories under 50 stars, and every repository in any earlier benchmark file under
@@ -74,8 +75,8 @@ const cases = [];
 for (const language of LANGUAGES) {
   let kept = 0;
   for (let page = 1; page <= 10 && kept < PER_LANGUAGE && cases.length < MAX_CASES; page++) {
-    const result = gh("search/issues", { q: `is:pr is:merged author:app/dependabot "Bumps" language:${language}`, sort: "updated", order: "desc", per_page: 100, page });
-    sleep(2_500);
+    const result = gh("search/issues", { q: `is:pr is:merged author:app/dependabot "Bumps" "GHSA-" language:${language}`, sort: "updated", order: "desc", per_page: 100, page });
+    sleep(7_000); // search allows about 10 requests a minute
     for (const item of result?.items ?? []) {
       if (kept >= PER_LANGUAGE || cases.length >= MAX_CASES) break;
       const repo = item.repository_url.split("/repos/")[1];

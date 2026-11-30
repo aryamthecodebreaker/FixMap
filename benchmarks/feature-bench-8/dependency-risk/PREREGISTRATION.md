@@ -39,3 +39,13 @@ _To be set from the development cases and committed before the held-out run._
 
 Push `eval/dependency-development` (repeatable) and `eval/dependency-held-out` (once). The workflow
 runs `node scripts/evaluate-dependency.mjs --split development|held-out`.
+
+## Set abandoned before any held-out run (2026-11-30)
+
+The first development run (`results-development.json`) left 36 of 40 development cases unscorable:
+osv-scanner found no advisory resolved by the pull request, because almost all Dependabot pull
+requests are plain version bumps, not security fixes. One case scored and three were unavailable
+(osv-scanner v2.7.1 renamed `--output` to `--output-file`). A set this sparse cannot judge the
+feature, so it is abandoned. **None of its held-out cases was run.** The case rules now require the
+pull request to cite a GitHub advisory (`"GHSA-"`, as Dependabot security updates do), and a new set
+of repositories this set did not use decides: `../dependency-risk-2/`.

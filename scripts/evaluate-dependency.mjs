@@ -15,7 +15,7 @@
 //      (the advisory appears at all) and located (it points at a changed file) are also reported.
 // A case is unavailable when a checkout, osv-scanner or FixMap fails.
 //
-// Usage: node scripts/evaluate-dependency.mjs --split development|held-out|all [--set dependency-risk] [--limit N]
+// Usage: node scripts/evaluate-dependency.mjs --split development|held-out|all [--set dependency-risk-2] [--limit N]
 // Needs: osv-scanner on PATH. Bench tooling only (the Linux workflow); it adds nothing to FixMap.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -25,7 +25,7 @@ import { dirname, join, resolve } from "node:path";
 const args = process.argv.slice(2);
 const option = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
 const split = option("--split", "development");
-const set = option("--set", "dependency-risk");
+const set = option("--set", "dependency-risk-2");
 const limit = Number(option("--limit", "0"));
 const benchDir = resolve(`benchmarks/feature-bench-8/${set}`);
 const frozen = JSON.parse(readFileSync(join(benchDir, "cases.json"), "utf8"));
@@ -55,7 +55,7 @@ function advisoryGroups(report) {
 
 function scan(dir, out) {
   // osv-scanner exits 1 when it finds vulnerabilities; that is a result, not a failure.
-  const result = run("osv-scanner", ["scan", "source", "-r", "--format", "json", "--output", out, dir]);
+  const result = run("osv-scanner", ["scan", "source", "-r", "--format", "json", "--output-file", out, dir]);
   if (result.status !== 0 && result.status !== 1) throw new Error(`osv-scanner failed: ${firstLine(result)}`);
   return JSON.parse(readFileSync(out, "utf8"));
 }
