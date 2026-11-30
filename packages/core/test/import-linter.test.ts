@@ -68,13 +68,13 @@ describe("import-linter translation", () => {
     const translation = translateImportLinter(config, [file("src/myapp/__init__.py"), file("src/myapp/domain/__init__.py")]);
     expect(translation.boundaries).toEqual([{
       id: "il-domain-boundary",
-      from: ["src/myapp/domain.py", "src/myapp/domain/**"],
-      deny: ["src/myapp/web.py", "src/myapp/web/**"],
+      from: ["/src/myapp/domain.py", "/src/myapp/domain/**"],
+      deny: ["/src/myapp/web.py", "/src/myapp/web/**"],
       reason: "import-linter contract \"Domain depends on nothing else\"",
       severity: "error",
       allow: [{
-        from: ["src/myapp/domain/legacy.py", "src/myapp/domain/legacy/__init__.py"],
-        to: ["src/myapp/web/forms.py", "src/myapp/web/forms/__init__.py"],
+        from: ["/src/myapp/domain/legacy.py", "/src/myapp/domain/legacy/__init__.py"],
+        to: ["/src/myapp/web/forms.py", "/src/myapp/web/forms/__init__.py"],
         reason: "import-linter ignore_imports in \"Domain depends on nothing else\": myapp.domain.legacy -> myapp.web.forms"
       }]
     }]);
@@ -88,21 +88,23 @@ describe("import-linter translation", () => {
     expect(config.rootPackages).toEqual(["kedro"]);
     const translation = translateImportLinter(config, [file("kedro/__init__.py")]);
     const rules = Object.fromEntries(translation.boundaries.map((rule) => [rule.from[0], rule.deny]));
-    expect(rules["kedro/runner.py"]).toEqual(["kedro/framework.py", "kedro/framework/**", "kedro/io.py", "kedro/io/**"]);
-    expect(rules["kedro/config.py"]).toEqual(["kedro/framework.py", "kedro/framework/**", "kedro/runner.py", "kedro/runner/**", "kedro/io.py", "kedro/io/**"]);
-    expect(rules["kedro/framework.py"]).toBeUndefined();
-    expect(rules["kedro/pipeline.py"]).toEqual(["kedro/io.py", "kedro/io/**"]);
+    expect(rules["/kedro/runner.py"]).toEqual(["/kedro/framework.py", "/kedro/framework/**", "/kedro/io.py", "/kedro/io/**"]);
+    expect(rules["/kedro/config.py"]).toEqual(["/kedro/framework.py", "/kedro/framework/**", "/kedro/runner.py", "/kedro/runner/**", "/kedro/io.py", "/kedro/io/**"]);
+    expect(rules["/kedro/framework.py"]).toBeUndefined();
+    expect(rules["/kedro/pipeline.py"]).toEqual(["/kedro/io.py", "/kedro/io/**"]);
     expect(translation.boundaries.every((rule) => /^il-[a-z0-9._-]+$/.test(rule.id))).toBe(true);
   });
 
-  it("translates wildcard ignore_imports and allows imports among source modules a forbidden module contains", () => {
+  it("translates wildcard ignore_imports and skips a forbidden module that contains the source", () => {
     const config = parseImportLinterConfig(".importlinter", [
       "[importlinter]", "root_packages =", "    library", "    snpdb", "    plugin", "",
       "[importlinter:contract:base]", "name = library is a base layer", "type = forbidden",
       "source_modules =", "    library", "forbidden_modules =", "    snpdb",
       "ignore_imports =", "    library.**.tests.** -> **", "    library.vg.** -> **", "",
       "[importlinter:contract:plugins]", "name = Plugins use the public API", "type = forbidden",
-      "source_modules =", "    plugin.builtin", "forbidden_modules =", "    plugin", ""
+      // As in InvenTree: forbidding the package plugin leaves plugin.mixins allowed for
+      // plugin.builtin; listed submodules such as plugin.registry stay forbidden.
+      "source_modules =", "    plugin.builtin", "forbidden_modules =", "    plugin", "    plugin.registry", ""
     ].join("\n"))!;
     const files = [
       file("library/__init__.py"), file("snpdb/__init__.py"), file("plugin/__init__.py"),
@@ -111,9 +113,10 @@ describe("import-linter translation", () => {
       file("library/core.py", "from snpdb.models import Model\n"),
       file("snpdb/models.py", "class Model: pass\n"),
       file("plugin/builtin/__init__.py"),
-      file("plugin/builtin/a.py", "from plugin.builtin import b\nfrom plugin.registry import r\n"),
+      file("plugin/builtin/a.py", "from plugin.builtin import b\nfrom plugin.registry import r\nfrom plugin.mixins import M\nimport plugin\n"),
       file("plugin/builtin/b.py", "x = 1\n"),
-      file("plugin/registry.py", "r = 1\n")
+      file("plugin/registry.py", "r = 1\n"),
+      file("plugin/mixins.py", "class M: pass\n")
     ];
     const translation = translateImportLinter(config, files);
     const policy = parseArchitecturePolicy({
@@ -155,6 +158,29 @@ describe("import-linter translation", () => {
     const violations = evaluateArchitecturePolicy(policy, { repo }).findings
       .filter((finding) => finding.code === "boundary-violation").map((finding) => finding.paths[0]);
     expect(violations).toEqual(["app/models/both.py", "app/models/runtime.py"]);
+  });
+
+  it("anchors patterns at the root so a root package named tools does not match core/detections/tools.py", () => {
+    const config = parseImportLinterConfig(".importlinter", [
+      "[importlinter]", "root_packages =", "    core", "    tools", "",
+      "[importlinter:contract:lib]", "name = core does not import tools", "type = forbidden",
+      "source_modules =", "    core", "forbidden_modules =", "    tools", ""
+    ].join("\n"))!;
+    const files = [
+      file("core/__init__.py"), file("core/detections/__init__.py"), file("tools/__init__.py"),
+      file("core/agents.py", "from core.detections.tools import run\nfrom tools.cli import main\n"),
+      file("core/detections/tools.py", "def run(): pass\n"),
+      file("tools/cli.py", "def main(): pass\n")
+    ];
+    const translation = translateImportLinter(config, files);
+    const policy = parseArchitecturePolicy({
+      path: ".fixmap/policy.json",
+      content: JSON.stringify({ architecturePolicyVersion: 1, boundaries: translation.boundaries }),
+      fingerprint: "test"
+    });
+    const violations = evaluateArchitecturePolicy(policy, { repo: { files, changedFiles: [] } as unknown as RepoMap }).findings
+      .filter((finding) => finding.code === "boundary-violation").map((finding) => finding.paths);
+    expect(violations).toEqual([["core/agents.py", "tools/cli.py"]]);
   });
 
   it("finds the first configuration in import-linter's lookup order", () => {

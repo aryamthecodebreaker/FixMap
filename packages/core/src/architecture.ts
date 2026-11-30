@@ -383,7 +383,9 @@ function patterns(value: unknown, label: string): string[] {
   const values = strings(value, label);
   if (values.length > 100) throw new Error(`${label} exceeds the 100-pattern bound.`);
   for (const pattern of values) {
-    if (pattern.length > 500 || pattern.startsWith("!") || pattern.includes("\0") || /^(?:[\\/]|[A-Za-z]:)/.test(pattern) || pattern.split(/[\\/]/).includes("..")) {
+    // One leading "/" anchors a pattern at the repository root (as in .gitignore); "//", "\" and
+    // drive letters would point outside it.
+    if (pattern.length > 500 || pattern.startsWith("!") || pattern.includes("\0") || /^(?:\/\/|\/$|\\|[A-Za-z]:)/.test(pattern) || pattern.split(/[\\/]/).includes("..")) {
       throw new Error(`Invalid ${label} pattern: ${pattern}`);
     }
   }

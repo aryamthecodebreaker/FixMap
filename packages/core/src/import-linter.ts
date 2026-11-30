@@ -234,7 +234,8 @@ function moduleGlobs(module: string, bases: Map<string, string>, asPackage = tru
   if (parts.length === 1 && parts[0] === "**") return ["**"];
   const base = bases.get(parts[0]!);
   if (base === undefined) return undefined;
-  const path = [base, ...parts].filter(Boolean).join("/");
+  // Anchored at the repository root: an unanchored tools.py would also match core/detections/tools.py.
+  const path = `/${[base, ...parts].filter(Boolean).join("/")}`;
   if (parts[parts.length - 1] === "**") return [path];
   return asPackage ? [`${path}.py`, `${path}/**`] : [`${path}.py`, `${path}/__init__.py`];
 }
@@ -305,13 +306,15 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
     if (contract.type === "forbidden") {
       const sources = list("source_modules");
       const forbidden = list("forbidden_modules");
-      const sourceGlobs = resolve(sources, "source module");
-      // import-linter does not count imports among the source modules themselves, even when a
-      // forbidden module contains them (source plugin.builtin, forbidden plugin).
-      if (sources.some((source) => forbidden.some((module) => isWithin(source, module))) && sourceGlobs.length > 0) {
-        allow.push({ from: sourceGlobs.slice(0, MAX_PATTERNS), to: sourceGlobs.slice(0, MAX_PATTERNS), reason: `imports among the source modules of "${contract.name}"` });
+      // import-linter skips a forbidden module that contains the source module (source plugin.builtin,
+      // forbidden plugin: plugin.mixins stays allowed), so such pairs are left out per source.
+      if (sources.some((source) => forbidden.some((module) => isWithin(source, module)))) {
+        for (const source of sources) {
+          add(resolve([source], "source module"), resolve(forbidden.filter((module) => !isWithin(source, module)), "forbidden module"));
+        }
+      } else {
+        add(resolve(sources, "source module"), resolve(forbidden, "forbidden module"));
       }
-      add(sourceGlobs, resolve(forbidden, "forbidden module"));
     } else if (contract.type === "independence") {
       const modules = list("modules");
       for (const module of modules) add(resolve([module], "module"), resolve(modules.filter((other) => other !== module), "module"));
