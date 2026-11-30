@@ -39,6 +39,8 @@ jobs:
             echo "kind=policy" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^dependency-(development|held-out|all|[0-9]+)$ ]]; then
             echo "kind=dependency" >> "$GITHUB_OUTPUT"
+          elif [[ "$suite" =~ ^workspace-(development|held-out|all|[0-9]+)$ ]]; then
+            echo "kind=workspace" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^feature-bench(-[0-9]+)?$ ]] && [[ -f "benchmarks/feature-bench/PREREGISTRATION${suite#feature-bench}.md" ]]; then
             echo "kind=features" >> "$GITHUB_OUTPUT"
           elif [[ ! "$suite" =~ ^[a-z0-9-]+$ ]] || [[ ! -f "benchmarks/$suite/dataset.json" ]]; then
@@ -49,7 +51,7 @@ jobs:
       - run: npm ci
       - run: npm run build:core
       - name: Build the CLI (architecture bench runs fixmap history)
-        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy' || steps.suite.outputs.kind == 'dependency'
+        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy' || steps.suite.outputs.kind == 'dependency' || steps.suite.outputs.kind == 'workspace'
         run: npm run build:cli
       - name: Install pinned contract checkers (bench only)
         if: steps.suite.outputs.kind == 'contracts'
@@ -101,6 +103,13 @@ jobs:
             else
               node scripts/evaluate-architecture.mjs --split "${suite#architecture-}" 2>&1 | tee evaluation.log
             fi
+          elif [[ "${{ steps.suite.outputs.kind }}" == "workspace" ]]; then
+            suite="${GITHUB_REF_NAME#eval/}"
+            if [[ "$suite" =~ ^workspace-[0-9]+$ ]]; then
+              node scripts/evaluate-workspace.mjs --set "$suite" --split all 2>&1 | tee evaluation.log
+            else
+              node scripts/evaluate-workspace.mjs --split "${suite#workspace-}" 2>&1 | tee evaluation.log
+            fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "dependency" ]]; then
             osv-scanner --version
             suite="${GITHUB_REF_NAME#eval/}"
@@ -135,5 +144,6 @@ jobs:
             benchmarks/feature-bench-6/*/results-*.json
             benchmarks/feature-bench-7/*/results-*.json
             benchmarks/feature-bench-8/*/results-*.json
+            benchmarks/feature-bench-9/*/results-*.json
             evaluation.log
           if-no-files-found: warn
