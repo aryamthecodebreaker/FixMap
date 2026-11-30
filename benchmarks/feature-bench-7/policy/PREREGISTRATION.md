@@ -46,7 +46,41 @@ listed and do not count.
 
 ## Bars
 
-_To be set from the development cases and committed before the held-out run._
+Set after the development runs below and committed before the held-out run. Judged on all
+held-out scored cases together:
+
+1. Drop mode: violation precision at least 0.95.
+2. Drop mode: violation recall at least 0.95.
+3. Drop mode: at least 85% of cases exact.
+4. Keep mode: at least 90% of cases exact (FixMap honours the same exceptions import-linter does).
+5. At most 15% of cases unavailable.
+
+All five met: architecture rules leave preview. Otherwise they keep the preview label, and the
+missed cases become development cases for a new fresh set.
+
+## Development runs (informed the fixes and the bars; they cannot count)
+
+Seven development runs on the 33 development cases found these FixMap gaps, each fixed with a test
+before the bars were set:
+
+- Python standard-library imports (`import socket`) and third-party imports (`import docker`)
+  were linked to same-named repository modules nested inside packages.
+- A package and a same-named module (`snpdb/models/` and `snpdb/models.py`): both were linked;
+  Python imports the package.
+- import-linter wildcards (`*`, `**`) in contracts and `ignore_imports` were read literally.
+- A forbidden module that contains the source module (forbid `plugin` for `plugin.builtin`) is
+  skipped by import-linter; FixMap flagged it.
+- `exclude_type_checking_imports`: imports under `if TYPE_CHECKING:` are now marked type-only,
+  and boundary rules can skip them.
+- Generated patterns matched at any depth (`tools.py` matched `core/detections/tools.py`); policy
+  patterns can now be anchored with a leading `/`, and generated ones are.
+- A generated `.fixmap/policy.json` over 64 kB was refused; FixMap's own files are now read whole.
+
+They also fixed the bench: the reference carries `exclude_type_checking_imports`, reads
+lint-imports output on a wide terminal and fails on any unreadable line, finds root packages inside
+folders named `build`, and scores only files grimp analyses (the scope rule above).
+`results-development.json` is the last development run: 33 of 33 scored; drop mode precision 0.994
+and recall 0.997 (354 violations), 31 of 33 exact; keep mode 33 of 33 exact.
 
 ## How it runs
 
