@@ -115,3 +115,26 @@ describe("service discovery from catalog files", () => {
     })]);
   });
 });
+
+describe("service links in the cross-repository verify narrative", () => {
+  it("names consumers of an API whose component folder the diff changes, as an inference", async () => {
+    const { buildWorkspaceVerifyNarrative } = await import("../src/workspace.js");
+    const nested = `apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments
+spec:
+  providesApis: [payments-api]
+`;
+    const map = buildWorkspaceMap([
+      { id: "platform", repo: repo("/p", [file("services/payments/catalog-info.yaml", nested), file("services/payments/src/charge.ts", "export {}"), file("services/search/src/index.ts", "export {}")]) },
+      { id: "checkout", repo: repo("/c", [file("catalog-info.yaml", checkout)]) }
+    ], { workspace: "shop" });
+    const inside = buildWorkspaceVerifyNarrative(map, "platform", ["services/payments/src/charge.ts"]);
+    expect(inside).toEqual([expect.objectContaining({
+      classification: "inference",
+      text: "checkout consumes api:default/payments-api, declared by services/payments/catalog-info.yaml in platform, and this diff changes 1 file under it: services/payments/src/charge.ts."
+    })]);
+    expect(buildWorkspaceVerifyNarrative(map, "platform", ["services/search/src/index.ts"])).toEqual([]);
+  });
+});

@@ -357,6 +357,28 @@ export function buildWorkspaceVerifyNarrative(
       });
     }
   }
+  // A catalog file sits at the root of the component it describes, so a change under that folder
+  // touches the component whose APIs other repositories consume. Whether the API itself changed is
+  // not known, so these statements are inferences.
+  for (const link of workspace.services?.links ?? []) {
+    if (link.providerRepository !== repository || direct.has(link.consumerRepository)) continue;
+    const declaration = link.evidence.find((entry) => entry.detail === `${repository} declares ${link.entity}.`);
+    if (!declaration) continue;
+    const folder = manifestDirectory(declaration.path);
+    const changed = changedPaths.filter((path) => containsPath(folder, path));
+    if (changed.length === 0) continue;
+    direct.add(link.consumerRepository);
+    const shown = changed.slice(0, 4);
+    const consumer = link.evidence.find((entry) => entry !== declaration)!;
+    statements.push({
+      classification: "inference",
+      text: `${link.consumerRepository} ${link.relation === "consumes-api" ? "consumes" : "depends on"} ${link.entity}, declared by ${declaration.path} in ${repository}, and this diff changes ${changed.length} file${changed.length === 1 ? "" : "s"} under it: ${shown.join(", ")}${changed.length > shown.length ? ", ..." : ""}.`,
+      evidence: [
+        ...shown.map((path) => ({ kind: "changed-file" as const, path, detail: `Under ${declaration.path} in ${repository}.` })),
+        { kind: "cross-repository" as const, path: consumer.path, detail: `${link.consumerRepository}: ${consumer.detail}` }
+      ]
+    });
+  }
   if (direct.size > 0) {
     const transitive = buildWorkspaceImpact(workspace, [...direct]).repositories
       .filter((entry) => entry.repository !== repository && !direct.has(entry.repository));
