@@ -133,6 +133,8 @@ fixmap migrate --input migration.json
 
 The checked-in [`examples/migration-plan/migration.json`](examples/migration-plan/migration.json) shows the versioned input contract. Migration planning is review-only: FixMap validates and renders the phases but does not execute commands, edit source, or authorize rollout.
 
+Draft that input from the files you plan to change with `fixmap change-scope --touch <path> ... --format migration-draft --output migration.json`: one step per package, ordered providers first along observed imports and declared dependencies, with impacts, contracts, and related tests attached. Compatibility, exit criteria, and rollback are left blank for you to decide; `fixmap migrate` refuses the draft until they are filled. A step may also declare `runtimeGates` (no observations, or no error spans, on given files over a minimum window), which `fixmap migrate --runtime <mapped.json>` checks against runtime evidence from `fixmap runtime --format json`.
+
 Draft documentation from exact, caller-reviewed structural evidence without writing into the repository:
 
 ```bash
@@ -208,6 +210,8 @@ Run the checked-in two-service example with `fixmap workspace --config examples/
 Repeat `--seed` to trace downstream provider-to-consumer impact from multiple repositories. Duplicate IDs, duplicate real checkout paths, unknown seeds, remote URLs, invalid submodule parents, and ambiguous package providers are rejected or diagnosed instead of silently merged.
 
 Preview: when a consumer declares a package under a different name than the provider publishes, add a reviewed `aliases` entry such as `{ "consumer": "payments", "ecosystem": "node", "package": "acme-auth", "provider": "auth", "providerPackage": "@acme/auth-sdk", "reason": "internal registry name" }`. Only these entries link differently named packages; matching names never create aliases. `fixmap verify --workspace .fixmap/workspace.json` (MCP `fixmap_verify` `workspace`, Action `workspace` input) then adds statements naming the other checkouts that consume a package the diff changes, each citing the changed file and the consumer manifest or import.
+
+Repositories that commit Backstage `catalog-info.yaml` files are also linked through the APIs and entities those files declare: an API one repository provides (`providesApis`) or defines and another consumes (`consumesApis`), or an entity named in `dependsOn`. `fixmap workspace` lists these links in a Services section, they feed impact, and Verify names consumers of an API whose component folder the diff changes. A reference two repositories both declare links nothing and is reported.
 
 Plan a product change from code surfaces you choose explicitly:
 
@@ -495,7 +499,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-The Action writes a bounded report to the job summary and maintains one pull-request comment. If GitHub's limits require truncation, the notice points to a local `--output` plus artifact upload for the complete report. Set `no-cache: true` when a workflow must bypass the exact-state scan cache, or `fail-on: warning` when advisory Verify findings must fail the job. Its checked-in bundle and metadata are release-gated.
+The Action writes a bounded report to the job summary and maintains one pull-request comment. If GitHub's limits require truncation, the notice points to a local `--output` plus artifact upload for the complete report. Set `no-cache: true` when a workflow must bypass the exact-state scan cache, or `fail-on: warning` when advisory Verify findings must fail the job. Its checked-in bundle and metadata are release-gated. Preview inputs add sections to the same comment: `ask` answers a question from the plan's evidence, `supply-chain` attaches an osv-scanner or CycloneDX report an earlier step wrote, `evidence` attaches FixMap evidence bundles, `dossier` shows a saved change dossier, and `change-scope-touch`, `capability`, and `workspace` add scope, product-area, and cross-repository sections. See [action.yml](action.yml) for every input.
 
 ## JSON compatibility
 
