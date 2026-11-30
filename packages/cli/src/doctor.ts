@@ -6,6 +6,7 @@
 // The README documents the workaround now, but documentation only helps someone who
 // already suspects the install. This command is for the person who does not.
 
+import { standaloneVersion } from "./standalone.js";
 import { exec as execWithShell, execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join, parse, resolve } from "node:path";
@@ -218,6 +219,7 @@ async function readGlobalVersion(): Promise<string | undefined> {
 }
 
 function defaultReadVersion(): string {
+  if (standaloneVersion) return standaloneVersion;
   const packageJson = JSON.parse(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "package.json"), "utf8")
   ) as { version: string };

@@ -200,7 +200,7 @@ describe("CLI argument handling", () => {
     const features = (JSON.parse(catalog.stdout.join("")) as { features: Array<{ name: string; preview?: true }> }).features;
     expect(features.filter((feature) => feature.preview).map((feature) => feature.name)).toEqual([
       "Reviewer suggestions", "Product capabilities", "Cross-repository workspace", "Repository Q&A", "Migration planning",
-      "Plan alternatives", "Reverse documentation", "Agent coordination", "Supply-chain evidence", "Runtime evidence", "Evidence import", "Sensitive-data flows", "Supply-chain in plans", "Outcome feedback loop", "Change dossier", "Execution sandbox",
+      "Plan alternatives", "Reverse documentation", "Runtime evidence", "Evidence import", "Sensitive-data flows", "Outcome feedback loop", "Change dossier", "Execution sandbox",
       "Local hybrid retrieval"
     ]);
     expect(features.find((feature) => feature.name === "Plan")?.preview).toBeUndefined();
@@ -208,10 +208,10 @@ describe("CLI argument handling", () => {
     const help = capture();
     expect(await runCli(["help", "--all"], help.dependencies)).toBe(0);
     const commands = help.stdout.join("").split("Commands:")[1]?.split("Options:")[0] ?? "";
-    for (const command of ["reviewers", "editor", "capability", "capabilities", "workspace", "ask", "migrate", "alternatives", "reverse-docs", "history", "supply-chain", "runtime", "sandbox"]) {
+    for (const command of ["reviewers", "editor", "capability", "capabilities", "workspace", "ask", "migrate", "alternatives", "reverse-docs", "history", "runtime", "sandbox"]) {
       expect(commands).toMatch(new RegExp(`\\n  ${command} +Preview: `));
     }
-    for (const command of ["plan", "verify", "context", "graph", "annotate", "watch", "change-scope", "contracts"]) {
+    for (const command of ["plan", "verify", "context", "graph", "annotate", "watch", "change-scope", "contracts", "intent", "conflicts", "supply-chain"]) {
       expect(commands).not.toMatch(new RegExp(`\\n  ${command} +Preview: `));
     }
   });

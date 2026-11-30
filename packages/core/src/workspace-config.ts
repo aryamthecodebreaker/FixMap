@@ -170,7 +170,7 @@ export async function loadWorkspaceConfig(configPath: string, options: LoadWorks
 export function assertWorkspaceScan(repository: string, repo: RepoMap): void {
   const error = repo.diagnostics.find((diagnostic) => diagnostic.severity === "error");
   if (error) throw new Error(`Workspace repository ${repository} could not be scanned: ${error.message}`);
-  if (repo.files.length === 0) throw new Error(`Workspace repository ${repository} contains no scannable files.`);
+  // An empty repository is reported as a warning in the workspace map, not an error.
 }
 
 /** Finds the workspace repository whose checkout is exactly `repoRoot`; undefined when it is not part of the workspace. */

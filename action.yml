@@ -112,7 +112,7 @@ inputs:
     required: false
   supply-chain:
     description: >-
-      Preview. Plan mode only. Path inside the job workspace to a scanner report written by an
+      Plan mode only. Path inside the job workspace to a scanner report written by an
       earlier step: osv-scanner JSON, a CycloneDX BOM with vulnerabilities, or a FixMap
       supply-chain bundle. Findings for packages declared in the plan's manifests (and packages the
       task names) are added to the comment, as fixmap plan --supply-chain does. The Action runs no

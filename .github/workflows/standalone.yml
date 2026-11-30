@@ -1,0 +1,72 @@
+# Builds standalone FixMap executables (Node single executable applications) on Linux, macOS and
+# Windows and smoke-tests each one. Run for a release tag, each job attaches its executable and a
+# SHA-256 checksum to that GitHub release. Pull requests that change the build only run the smoke
+# test.
+name: Standalone executables
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and attach to (for example v0.9.21)
+        required: true
+  pull_request:
+    paths:
+      - scripts/build-standalone.mjs
+      - packages/cli/src/main.ts
+      - packages/cli/src/standalone.ts
+      - .github/workflows/standalone.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: fixmap-linux-x64
+          - os: ubuntu-24.04-arm
+            asset: fixmap-linux-arm64
+          - os: macos-latest
+            asset: fixmap-macos-arm64
+          - os: windows-latest
+            asset: fixmap-windows-x64.exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build:core
+      - run: node scripts/build-standalone.mjs
+      - name: Smoke test
+        shell: bash
+        run: |
+          exe=dist-standalone/fixmap
+          if [[ "$RUNNER_OS" == "Windows" ]]; then exe=dist-standalone/fixmap.exe; fi
+          expected=$(node -p "require('./packages/cli/package.json').version")
+          actual=$("$exe" --version)
+          echo "$actual"
+          [[ "$actual" == *"$expected"* ]]
+          "$exe" plan --issue "dossier signing with ssh-keygen" --repo . --format json > plan.json
+          node -e "const p=require('./plan.json'); if (!p.contextFiles.length) process.exit(1); console.log(p.contextFiles[0].path)"
+          mv "$exe" "dist-standalone/${{ matrix.asset }}"
+      - name: Attach to the release
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist-standalone
+          if command -v sha256sum >/dev/null; then sha256sum "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256"; else shasum -a 256 "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256"; fi
+          gh release upload "${{ inputs.tag }}" "${{ matrix.asset }}" "${{ matrix.asset }}.sha256" --clobber --repo "${{ github.repository }}"

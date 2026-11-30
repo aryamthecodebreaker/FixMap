@@ -92,3 +92,17 @@ evaluation step, before the results file was written or uploaded; its steps repo
 so the runner was lost rather than the evaluator failing. No held-out outcome was seen. The
 held-out set is rerun once, unchanged, in 0.9.21, with the evaluator writing results as it goes so
 a lost runner cannot lose them again.
+
+Rerun safeguards (0.9.21, before the rerun): the held-out set runs in 4 shards on separate runners
+(`--shard k/4`, every case exactly once), and on Linux osv-scanner runs under a 10 GB address-space
+cap so a heavy resolution fails one case instead of the runner. Cases, measure and bars are
+unchanged.
+
+## Held-out result (rerun once, 4 shards, 30 Nov 2026): passed
+
+162 cases: 70 scored, 88 unscorable (no advisory the pull request resolved), 4 unavailable (2.5%;
+three Maven resolutions osv-scanner could not complete, one Go module error). 66 of 70 scored cases
+passed (94.3%; bar 80%); surfaced 95.7%, located 94.3%. Every bar is met.
+`results-held-out.json` combines the four shard files. Of the 4 failures, 3 surfaced nothing for
+the advisory (ranked 10th, 16th and 24th in bundles of 60 to 235 findings, for packages the plan
+did not reach) and 1 is the known group-update limit (ranked 71st of 85).

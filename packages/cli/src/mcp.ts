@@ -1,3 +1,4 @@
+import { standaloneVersion } from "./standalone.js";
 import { readFileSync } from "node:fs";
 import { loadVerifyWorkspace } from "./workspace-command.js";
 import { ANNOTATION_TOOL, runAnnotationTool } from "./annotation-tool.js";
@@ -423,7 +424,7 @@ const INTENT_TOOL = {
   name: "fixmap_intent",
   title: "FixMap agent intents",
   description:
-    "Preview (may change before v0.10.0): Coordinate agents sharing one checkout. record leaves an expiring note in .fixmap/intents/ saying which files (optionally which line ranges) this agent plans to edit; list shows live intents; release removes one. " +
+    "Coordinate agents sharing one checkout. record leaves an expiring note in .fixmap/intents/ saying which files (optionally which line ranges) this agent plans to edit; list shows live intents; release removes one. " +
     "Only .fixmap/intents/ is written; source files are never edited. Call fixmap_conflicts before editing to check for overlap.",
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   inputSchema: {
@@ -453,7 +454,7 @@ const CONFLICTS_TOOL = {
   name: "fixmap_conflicts",
   title: "FixMap conflicts",
   description:
-    "Preview (may change before v0.10.0): Compare every live intent in .fixmap/intents/, plus an optional saved plan as a proposal, and report overlapping files and who holds them. " +
+    "Compare every live intent in .fixmap/intents/, plus an optional saved plan as a proposal, and report overlapping files and who holds them. " +
     "Same-file edits and edits into another intent's impact or contract zone block; disjoint line ranges and different base commits are warnings. Read-only.",
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   inputSchema: {
@@ -583,7 +584,7 @@ const SUPPLY_CHAIN_TOOL = {
   name: "fixmap_supply_chain",
   title: "FixMap supply chain",
   description:
-    "Preview (may change before v0.10.0): Validate and render a version-1 normalized external scanner or SBOM bundle with package-aware vulnerability, outdated-version, and license-policy evidence. " +
+    "Validate and render an osv-scanner report, CycloneDX BOM, or version-1 normalized external scanner or SBOM bundle with package-aware vulnerability, outdated-version, and license-policy evidence. " +
     "FixMap never fetches advisory data, maintains no vulnerability corpus, executes no scanner, and authorizes no remediation.",
   inputSchema: {
     type: "object" as const,
@@ -1834,6 +1835,7 @@ function toError(candidate: unknown): Error {
 }
 
 function readVersion(): string {
+  if (standaloneVersion) return standaloneVersion;
   const packageJson = JSON.parse(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "package.json"), "utf8")
   ) as { version: string };

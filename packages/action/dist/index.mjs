@@ -11491,8 +11491,30 @@ function buildWorkspaceMap(inputs, options) {
         repositories: [repository.id]
       });
     }
+    if (repository.fileCount === 0) {
+      diagnostics.push({
+        code: "empty-repository",
+        severity: "warning",
+        message: `Repository ${repository.id} has no scannable files, so it provides and consumes nothing here.`,
+        repositories: [repository.id]
+      });
+    }
   }
-  const packages = ordered.flatMap((input) => extractRepositoryPackages(input, options.workspace)).sort((a, b) => a.id.localeCompare(b.id));
+  const byIdentity = /* @__PURE__ */ new Map();
+  for (const pkg of ordered.flatMap((input) => extractRepositoryPackages(input, options.workspace))) {
+    byIdentity.set(pkg.identity, [...byIdentity.get(pkg.identity) ?? [], pkg]);
+  }
+  const packages = [...byIdentity.values()].map((group) => {
+    const [kept, ...others] = [...group].sort((a, b) => a.manifestPath.split("/").length - b.manifestPath.split("/").length || a.manifestPath.localeCompare(b.manifestPath));
+    if (others.length > 0)
+      diagnostics.push({
+        code: "duplicate-package",
+        severity: "warning",
+        message: `Repository ${kept.repository} declares ${kept.ecosystem} package ${kept.name} in ${group.length} manifests; FixMap uses ${kept.manifestPath} and ignores ${others.map((pkg) => pkg.manifestPath).join(", ")}.`,
+        repositories: [kept.repository]
+      });
+    return kept;
+  }).sort((a, b) => a.id.localeCompare(b.id));
   const packageIndex = /* @__PURE__ */ new Map();
   for (const pkg of packages) {
     for (const namespace of packageLookupKeys(pkg)) {
@@ -14050,8 +14072,6 @@ function assertWorkspaceScan(repository, repo) {
   const error = repo.diagnostics.find((diagnostic) => diagnostic.severity === "error");
   if (error)
     throw new Error(`Workspace repository ${repository} could not be scanned: ${error.message}`);
-  if (repo.files.length === 0)
-    throw new Error(`Workspace repository ${repository} contains no scannable files.`);
 }
 async function findWorkspaceRepository(loaded, repoRoot) {
   let canonical;

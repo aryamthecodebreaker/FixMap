@@ -37,7 +37,7 @@ jobs:
             echo "kind=architecture" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^policy-(development|held-out|all|[0-9]+)$ ]]; then
             echo "kind=policy" >> "$GITHUB_OUTPUT"
-          elif [[ "$suite" =~ ^dependency-(development|held-out|all|[0-9]+)$ ]]; then
+          elif [[ "$suite" =~ ^dependency-(development|held-out|all|[0-9]+)(-shard-[1-9]-of-[1-9])?$ ]]; then
             echo "kind=dependency" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^workspace-(development|held-out|all|[0-9]+)$ ]]; then
             echo "kind=workspace" >> "$GITHUB_OUTPUT"
@@ -123,10 +123,15 @@ jobs:
           elif [[ "${{ steps.suite.outputs.kind }}" == "dependency" ]]; then
             osv-scanner --version
             suite="${GITHUB_REF_NAME#eval/}"
+            shard=""
+            if [[ "$suite" =~ -shard-([1-9])-of-([1-9])$ ]]; then
+              shard="--shard ${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
+              suite="${suite%-shard-*}"
+            fi
             if [[ "$suite" =~ ^dependency-[0-9]+$ ]]; then
-              node scripts/evaluate-dependency.mjs --set "dependency-risk-${suite#dependency-}" --split all 2>&1 | tee evaluation.log
+              node scripts/evaluate-dependency.mjs --set "dependency-risk-${suite#dependency-}" --split all $shard 2>&1 | tee evaluation.log
             else
-              node scripts/evaluate-dependency.mjs --split "${suite#dependency-}" 2>&1 | tee evaluation.log
+              node scripts/evaluate-dependency.mjs --split "${suite#dependency-}" $shard 2>&1 | tee evaluation.log
             fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "policy" ]]; then
             suite="${GITHUB_REF_NAME#eval/}"

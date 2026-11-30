@@ -4,7 +4,9 @@
 
 Tell AI coding tools which files to check first.
 
-Describe what is broken. FixMap checks the project and gives tools like Codex, Claude Code, and Cursor a short list of files to open, tests to run, and other code to review. It includes reasons and says when it is unsure—without an account, API key, or model call.
+Describe what is broken. FixMap checks the project and gives tools like Codex, Claude Code, and Cursor a short list of files to open, tests to run, and other code to review. It includes reasons and says when it is unsure, without an account, API key, or model call.
+
+Every feature is checked on real projects it has never seen before it loses its preview label, and the results are published whether they help or not: see [how we test](docs/HOW-WE-TEST.md) and the [evidence page](https://fixmap.aryam.me/evidence).
 
 [![CI](https://github.com/aryamthecodebreaker/FixMap/actions/workflows/ci.yml/badge.svg)](https://github.com/aryamthecodebreaker/FixMap/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/%40aryam%2Ffixmap)](https://www.npmjs.com/package/@aryam/fixmap)
@@ -32,6 +34,8 @@ Requires Node.js 20.11 or newer.
 npm install --global @aryam/fixmap@latest
 fixmap plan --issue https://github.com/chalk/chalk/issues/624
 ```
+
+Without Node.js, download the standalone `fixmap` executable for Linux, macOS, or Windows from the [latest release](https://github.com/aryamthecodebreaker/FixMap/releases/latest) (each has a `.sha256` checksum beside it).
 
 For a one-off trial:
 
@@ -262,7 +266,7 @@ contract, decision, test-association, reviewer, and architecture evidence.
 
 ## Complete feature catalog
 
-> **Preview features.** `change-scope`, `reviewers`, `capability` / `capabilities`, `workspace`, `ask`, `migrate`, `reverse-docs`, `history`, `supply-chain`, `runtime`, `sandbox`, `editor`, `--semantic-model`, `--evidence`, and their MCP tools are previews: they work and are tested, but their output and options may change before v0.10.0. Language support beyond JavaScript and TypeScript is also preview quality while testing on unseen repositories continues. `fixmap features` lists which features are previews.
+> **Preview features.** These work and are tested, but their output and options may still change: reviewer suggestions (`reviewers`), product areas (`capability`, `capabilities`), multiple repositories (`workspace`), questions about a plan (`ask`), migration plans (`migrate`), plan comparison (`alternatives`), docs drafted from code (`reverse-docs`), runtime evidence (`runtime`), the test sandbox (`sandbox`), outcomes and change dossiers (`outcome`, `dossier`), imported evidence (`--evidence`), sensitive-data flows (`--sensitive-data`), and meaning-based search (`--semantic-model`), with their MCP tools. A feature leaves preview only after passing a test on projects it has never seen; [how we test](docs/HOW-WE-TEST.md) explains the process. `fixmap features` always lists the current previews.
 
 ### Inputs and repository mapping
 
@@ -387,7 +391,7 @@ Contract rules are checked against the same two states the diff compares (`a...b
 
 A Python project that already states its architecture for [import-linter](https://import-linter.readthedocs.io/) can reuse it: `fixmap policy init --from-import-linter` reads `.importlinter`, a `[importlinter]` section in `setup.cfg`, or `[tool.importlinter]` in `pyproject.toml`, and writes forbidden, layers and independence contracts as boundary rules. Each `ignore_imports` entry becomes a reviewed `allow` entry on its rule (`{ "from": [...], "to": [...], "reason": "..." }`), which you can also write by hand. Generated patterns start with `/`, which anchors a pattern at the repository root (`/tools/**` does not match `core/tools.py`); patterns without it match at any depth. On 120 real repositories no earlier test used, checked against import-linter itself with the reviewed exceptions removed, FixMap reported the same boundary violations with 0.997 precision and 0.954 recall (`benchmarks/feature-bench-7/policy-2/`). FixMap checks direct imports; import-linter's checks of indirect chains, other contract types and rules about external packages are listed as not translated rather than dropped silently.
 
-Preview: agents sharing one checkout can coordinate. `fixmap intent record --agent <id> --task <text> --edit src/users.ts:10-40` leaves an expiring note in `.fixmap/intents/` (one atomic file per intent, default 2 hours); `fixmap conflicts` compares every live intent, and with `--report plan.json` a proposed plan, and exits 1 when two intents edit the same file or one edits another's impact or contract zone. Non-overlapping line ranges in the same file and different base commits are warnings. MCP: `fixmap_intent`, `fixmap_conflicts`. Only `.fixmap/intents/` is written.
+Agents sharing one checkout can coordinate. `fixmap intent record --agent <id> --task <text> --edit src/users.ts:10-40` leaves an expiring note in `.fixmap/intents/` (one atomic file per intent, default 2 hours); `fixmap conflicts` compares every live intent, and with `--report plan.json` a proposed plan, and exits 1 when two intents edit the same file or one edits another's impact or contract zone. Line ranges with an untouched line between them, and different base commits, are warnings; edits on neighbouring lines conflict, as they do in Git's merge. On 120 real pairs of pull requests that were open at the same time, this found every pair Git conflicted on (33 of 33), and 63.5% of the pairs it flagged really conflicted; two agents making the identical edit are still flagged although Git merges them. MCP: `fixmap_intent`, `fixmap_conflicts`. Only `.fixmap/intents/` is written.
 
 - Produces Markdown for people, versioned JSON for tools, or `--format agent` for compact `EDIT CANDIDATE`/`INSPECT`/`TEST`/`RISK`/`AVOID`/`UNCERTAINTY` sections; writes any format with `--output`.
 
@@ -494,12 +498,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aryamthecodebreaker/FixMap@v0.9.20
+      - uses: aryamthecodebreaker/FixMap@v0.9.21
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-The Action writes a bounded report to the job summary and maintains one pull-request comment. If GitHub's limits require truncation, the notice points to a local `--output` plus artifact upload for the complete report. Set `no-cache: true` when a workflow must bypass the exact-state scan cache, or `fail-on: warning` when advisory Verify findings must fail the job. Its checked-in bundle and metadata are release-gated. Preview inputs add sections to the same comment: `ask` answers a question from the plan's evidence, `supply-chain` attaches an osv-scanner or CycloneDX report an earlier step wrote, `evidence` attaches FixMap evidence bundles, `dossier` shows a saved change dossier, and `change-scope-touch`, `capability`, and `workspace` add scope, product-area, and cross-repository sections. See [action.yml](action.yml) for every input.
+The Action writes a bounded report to the job summary and maintains one pull-request comment. If GitHub's limits require truncation, the notice points to a local `--output` plus artifact upload for the complete report. Set `no-cache: true` when a workflow must bypass the exact-state scan cache, or `fail-on: warning` when advisory Verify findings must fail the job. Its checked-in bundle and metadata are release-gated. Further inputs add sections to the same comment: `ask` (preview) answers a question from the plan's evidence, `supply-chain` attaches an osv-scanner or CycloneDX report an earlier step wrote, `evidence` attaches FixMap evidence bundles, `dossier` shows a saved change dossier, and `change-scope-touch`, `capability`, and `workspace` add scope, product-area, and cross-repository sections. See [action.yml](action.yml) for every input.
 
 ## JSON compatibility
 
