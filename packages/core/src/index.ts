@@ -61,6 +61,8 @@ export {
 } from "./intent-store.js";
 export type { AgentIntent, AgentIntentEdit, AgentIntentListing, RecordAgentIntentInput } from "./intent-store.js";
 export { buildMigrationPlan } from "./migration.js";
+export { deriveMigrationDraft } from "./migration-draft.js";
+export type { MigrationDraft, MigrationDraftStep } from "./migration-draft.js";
 export type { MigrationCompatibility, MigrationPhase, MigrationPlan, MigrationStep } from "./migration.js";
 export { comparePlanAlternatives } from "./plan-alternatives.js";
 export type { AlternativePlanComparison, PlanAlternative, PlanAlternativeAssessment } from "./plan-alternatives.js";

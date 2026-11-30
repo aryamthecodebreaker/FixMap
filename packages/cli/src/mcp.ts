@@ -328,7 +328,10 @@ const CHANGE_SCOPE_TOOL = {
       workspace: { type: "string", description: "Stable workspace identity (default local)" },
       repository: { type: "string", description: "Stable repository identity (default checkout name)" },
       repo: { type: "string", description: "Local checkout path (defaults to the MCP server repository)" },
-      format: { type: "string", description: "Output format: markdown (default) or json" },
+      format: {
+        type: "string",
+        description: "Output format: markdown (default), json, or migration-draft (a fixmap_migrate input with derived steps; compatibility and rollback are left blank for a person to decide)"
+      },
       noCache: { type: "boolean", description: "Bypass repository scan caches" }
     },
     additionalProperties: false
@@ -746,8 +749,10 @@ export function createFixMapMcpServer(
       if (record?.depth !== undefined && (!Number.isSafeInteger(record.depth) || Number(record.depth) < 0 || Number(record.depth) > 8)) return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "depth" must be an integer from 0 to 8.' }] };
       if (record?.maxNodes !== undefined && (!Number.isSafeInteger(record.maxNodes) || Number(record.maxNodes) < 1 || Number(record.maxNodes) > 2_000)) return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "maxNodes" must be an integer from 1 to 2000.' }] };
       if (record?.noCache !== undefined && typeof record.noCache !== "boolean") return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "noCache" must be a boolean.' }] };
-      const format = normalizeFormat(record?.format);
-      if (!format.success) return { isError: true, content: [{ type: "text", text: `Invalid arguments: ${format.message}` }] };
+      const format = typeof record?.format === "string" && record.format.trim().toLowerCase() === "migration-draft"
+        ? { success: true as const, value: "migration-draft" }
+        : normalizeFormat(record?.format);
+      if (!format.success) return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "format" must be "markdown", "json", or "migration-draft".' }] };
       const stdout: string[] = [];
       const stderr: string[] = [];
       const commandArgs: string[] = [];

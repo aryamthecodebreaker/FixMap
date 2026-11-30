@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { basename, isAbsolute, relative, resolve, sep } from "node:path";
 import {
   buildChangeScope,
+  deriveMigrationDraft,
   isFixMapArtifact,
   renderChangeScopeMarkdown,
   scanRepo,
@@ -24,7 +25,8 @@ Options:
   --repository <id>    Stable repository identity (default sanitized checkout name)
   --repo <path>        Local checkout to scan (default current directory)
   --no-cache           Bypass repository scan caches
-  --format <value>     markdown (default) or json
+  --format <value>     markdown (default), json, or migration-draft (a fixmap migrate input
+                       with derived steps; compatibility and rollback left for you to fill)
   --output <file>      Write output to a file instead of stdout
   --help, -h           Show this help
 `;
@@ -81,7 +83,9 @@ export async function runChangeScopeCommand(
     });
     const rendered = parsed.format === "json"
       ? `${JSON.stringify(result, null, 2)}\n`
-      : renderChangeScopeMarkdown(result);
+      : parsed.format === "migration-draft"
+        ? `${JSON.stringify(deriveMigrationDraft(repo, result), null, 2)}\n`
+        : renderChangeScopeMarkdown(result);
     if (parsed.output) {
       await (io.writeOutput ?? ((path, contents) => writeFile(path, contents, "utf8")))(parsed.output, rendered);
     } else {
@@ -103,7 +107,7 @@ type ParsedChangeScope = {
   repository?: string;
   repo?: string;
   noCache: boolean;
-  format: "markdown" | "json";
+  format: "markdown" | "json" | "migration-draft";
   output?: string;
 };
 
@@ -143,7 +147,9 @@ function parseChangeScopeArgs(args: string[]): ParsedChangeScope {
   const depth = boundedInteger(singles.get("--depth"), "--depth", 0, 8);
   const maxNodes = boundedInteger(singles.get("--max-nodes"), "--max-nodes", 1, 2_000);
   const format = singles.get("--format") ?? "markdown";
-  if (format !== "markdown" && format !== "json") throw new Error("--format must be markdown or json.");
+  if (format !== "markdown" && format !== "json" && format !== "migration-draft") {
+    throw new Error("--format must be markdown, json, or migration-draft.");
+  }
   const workspace = singles.get("--workspace");
   const repository = singles.get("--repository");
   const repo = singles.get("--repo");

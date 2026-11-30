@@ -324,6 +324,15 @@ describe("fixmap mcp server", () => {
       changeScopeVersion: 1,
       selected: [{ path: "src/auth/reset-password.ts" }]
     });
+    const draft = await client.callTool({
+      name: "fixmap_change_scope",
+      arguments: { touch: ["src/auth/reset-password.ts"], repo: root, format: "migration-draft", noCache: true }
+    });
+    expect(JSON.parse((draft.content as Array<{ text: string }>)[0]!.text)).toMatchObject({
+      migrationInputVersion: 1,
+      draft: { source: "change-scope", incomplete: [{ fields: expect.arrayContaining(["compatibility", "rollback"]) }] },
+      graph: { identityGraphVersion: 1 }
+    });
 
     const capability = await client.callTool({
       name: "fixmap_capability",
