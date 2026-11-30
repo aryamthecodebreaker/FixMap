@@ -4,18 +4,22 @@
 // which, so FixMap's cross-repository workspace graph can be checked against the package
 // manager's own resolution.
 //
-// Mechanical rules, committed before any case is evaluated:
-//   1. GitHub code search, split by file size (SIZE_SLICES), up to 10 pages of 100 each, for
-//      root-level pnpm-lock.yaml files containing "importers:" and root-level package-lock.json
-//      files containing "lockfileVersion": 3 and "link": true.
-//   2. Drop forks, archived repositories, repositories under 100 stars, and every repository in
-//      any earlier benchmark file under benchmarks/ (a "repo" or "repository" field).
-//   3. Pin the default branch's head commit. Keep the repository when, at that commit, the lockfile
-//      parses and lists between 3 and 32 workspace packages (excluding the root) with at least one
-//      link between two of them.
-//   4. Visit repositories by stars (descending), then name; stop at 120 cases. A repository is a
-//      development repository when the first byte of sha256(owner/name) mod 4 == 0; its cases may
-//      inform the bars and the fixes. All other cases are held out and run once.
+// Mechanical rules, committed before any case is evaluated (second version; see the note below):
+//   1. GitHub repository search for `language:TypeScript` and `language:JavaScript`, each with
+//      `stars:>500 pushed:>2026-09-01 archived:false`, sorted by stars, up to 10 pages of 100.
+//   2. Drop forks and every repository in any earlier benchmark file under benchmarks/ (a "repo" or
+//      "repository" field).
+//   3. Visit repositories by stars (descending), then name. Read the default branch's root
+//      pnpm-lock.yaml, or, when there is none, its root package-lock.json. Keep the repository when
+//      that lockfile parses and lists between 3 and 32 workspace packages (excluding the root) with
+//      at least one link between two of them, and pin the default branch's head commit.
+//   4. Stop at 120 cases. A repository is a development repository when the first byte of
+//      sha256(owner/name) mod 4 == 0; its cases may inform the bars and the fixes. All other cases
+//      are held out and run once.
+//
+// Note: the first version found repositories by GitHub code search for lockfile contents. Code
+// search returns mostly small repositories, so after the 100-star filter it yielded 5 cases (twice,
+// 30 Nov). Those cases were never evaluated or committed; this version replaced the rules first.
 //
 // Usage: node scripts/build-workspace-cases.mjs [--out <path>]
 // This uses public GitHub data during development only; it adds nothing to the FixMap product.
@@ -27,11 +31,7 @@ import { workspaceLinks } from "./lib/lockfile-links.mjs";
 
 const args = process.argv.slice(2);
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : "benchmarks/feature-bench-9/workspace/cases.json";
-const QUERIES = [
-  { lockfile: "pnpm-lock.yaml", query: "importers filename:pnpm-lock.yaml" },
-  { lockfile: "package-lock.json", query: "\"lockfileVersion\": 3 \"link\": true filename:package-lock.json" }
-];
-const SIZE_SLICES = ["size:<100000", "size:100000..300000", "size:300000..600000", "size:>600000"];
+const LANGUAGES = ["TypeScript", "JavaScript"];
 const MAX_CASES = 120;
 
 const isDevelopment = (repo) => createHash("sha256").update(repo).digest()[0] % 4 === 0;
@@ -58,51 +58,52 @@ function usedRepositories() {
 }
 
 const used = usedRepositories();
-const lockfileByRepo = new Map();
-for (const { lockfile, query } of QUERIES) {
-  for (const slice of SIZE_SLICES) {
-    for (let page = 1; page <= 10; page++) {
-      const result = gh("search/code", { q: `${query} ${slice}`, per_page: 100, page });
-      sleep(7_000);
-      // A page that failed after every retry is not the end of the results: stop loudly rather
-      // than freeze a set silently cut short by rate limits.
-      if (!result) throw new Error(`Code search failed for "${query} ${slice}" page ${page}; rerun later.`);
-      console.error(`search ${lockfile} ${slice} page ${page}: ${result.items.length} items, ${lockfileByRepo.size} repositories so far`);
-      for (const item of result?.items ?? []) {
-        if (item.path !== lockfile) continue;
-        if (!lockfileByRepo.has(item.repository.full_name)) lockfileByRepo.set(item.repository.full_name, lockfile);
-      }
-      if ((result?.items ?? []).length < 100) break;
-    }
-  }
-}
-
+const seen = new Set();
 const candidates = [];
-for (const repo of [...lockfileByRepo.keys()].sort()) {
-  if (used.has(repo.toLowerCase())) continue;
-  const meta = gh(`repos/${repo}`);
-  if (!meta || meta.fork || meta.archived || meta.stargazers_count < 100) continue;
-  if (candidates.length % 50 === 0) console.error(`${candidates.length} candidates with 100+ stars`);
-  candidates.push({ repo, stars: meta.stargazers_count, branch: meta.default_branch, lockfile: lockfileByRepo.get(repo) });
+for (const language of LANGUAGES) {
+  for (let page = 1; page <= 10; page++) {
+    const result = gh("search/repositories", { q: `language:${language} stars:>500 pushed:>2026-09-01 archived:false`, sort: "stars", order: "desc", per_page: 100, page });
+    sleep(7_000);
+    if (!result) throw new Error(`Repository search failed for ${language} page ${page}; rerun later.`);
+    for (const item of result.items) {
+      if (item.fork || seen.has(item.full_name) || used.has(item.full_name.toLowerCase())) continue;
+      seen.add(item.full_name);
+      candidates.push({ repo: item.full_name, stars: item.stargazers_count, branch: item.default_branch });
+    }
+    console.error(`search ${language} page ${page}: ${result.items.length} items, ${candidates.length} candidates so far`);
+    if (result.items.length < 100) break;
+  }
 }
 candidates.sort((a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo));
 
 const cases = [];
+let visited = 0;
 for (const candidate of candidates) {
   if (cases.length >= MAX_CASES) break;
+  visited++;
+  let lockfile = "pnpm-lock.yaml";
+  let text = rawFile(candidate.repo, lockfile, candidate.branch);
+  if (text === undefined) {
+    lockfile = "package-lock.json";
+    text = rawFile(candidate.repo, lockfile, candidate.branch);
+  }
+  if (text === undefined) continue;
+  let links;
+  try { links = workspaceLinks(lockfile, text); } catch { continue; }
+  if (links.workspaces.length < 3 || links.workspaces.length > 32 || links.edges.length === 0) continue;
   const commit = gh(`repos/${candidate.repo}/commits/${candidate.branch}`)?.sha;
   if (!commit) continue;
-  const text = rawFile(candidate.repo, candidate.lockfile, commit);
-  if (!text) continue;
-  let links;
-  try { links = workspaceLinks(candidate.lockfile, text); } catch { continue; }
+  // The lockfile was read at the branch; re-read it at the pinned commit so the case is exact.
+  const pinned = rawFile(candidate.repo, lockfile, commit);
+  if (pinned === undefined) continue;
+  try { links = workspaceLinks(lockfile, pinned); } catch { continue; }
   if (links.workspaces.length < 3 || links.workspaces.length > 32 || links.edges.length === 0) continue;
   cases.push({
-    repo: candidate.repo, stars: candidate.stars, commit, lockfile: candidate.lockfile,
+    repo: candidate.repo, stars: candidate.stars, commit, lockfile,
     workspaces: links.workspaces.length, links: links.edges.length,
     split: isDevelopment(candidate.repo) ? "development" : "held-out"
   });
-  console.error(`${candidate.repo}: ${candidate.lockfile}, ${links.workspaces.length} packages, ${links.edges.length} links, ${cases.length} total`);
+  console.error(`${candidate.repo}: ${lockfile}, ${links.workspaces.length} packages, ${links.edges.length} links, ${cases.length} total (${visited} visited)`);
 }
 
 mkdirSync(dirname(out), { recursive: true });
