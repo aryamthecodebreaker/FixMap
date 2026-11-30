@@ -262,7 +262,7 @@ contract, decision, test-association, reviewer, and architecture evidence.
 
 ## Complete feature catalog
 
-> **Preview features.** `change-scope`, `reviewers`, `capability` / `capabilities`, `workspace`, `ask`, `migrate`, `reverse-docs`, `history`, `supply-chain`, `runtime`, `sandbox`, `editor`, `--semantic-model`, `--evidence`, and their MCP tools are previews: they work and are tested, but their output and options may change before v0.10.0. Language support beyond JavaScript and TypeScript is also preview quality while testing on unseen repositories continues. `fixmap features` lists which features are previews.
+> **Preview features.** `change-scope`, `reviewers`, `capability` / `capabilities`, `workspace`, `ask`, `migrate`, `reverse-docs`, `history`, `runtime`, `sandbox`, `editor`, `--semantic-model`, `--evidence`, and their MCP tools are previews: they work and are tested, but their output and options may change before v0.10.0. Language support beyond JavaScript and TypeScript is also preview quality while testing on unseen repositories continues. `fixmap features` lists which features are previews.
 
 ### Inputs and repository mapping
 
@@ -499,7 +499,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-The Action writes a bounded report to the job summary and maintains one pull-request comment. If GitHub's limits require truncation, the notice points to a local `--output` plus artifact upload for the complete report. Set `no-cache: true` when a workflow must bypass the exact-state scan cache, or `fail-on: warning` when advisory Verify findings must fail the job. Its checked-in bundle and metadata are release-gated. Preview inputs add sections to the same comment: `ask` answers a question from the plan's evidence, `supply-chain` attaches an osv-scanner or CycloneDX report an earlier step wrote, `evidence` attaches FixMap evidence bundles, `dossier` shows a saved change dossier, and `change-scope-touch`, `capability`, and `workspace` add scope, product-area, and cross-repository sections. See [action.yml](action.yml) for every input.
+The Action writes a bounded report to the job summary and maintains one pull-request comment. If GitHub's limits require truncation, the notice points to a local `--output` plus artifact upload for the complete report. Set `no-cache: true` when a workflow must bypass the exact-state scan cache, or `fail-on: warning` when advisory Verify findings must fail the job. Its checked-in bundle and metadata are release-gated. Further inputs add sections to the same comment: `ask` (preview) answers a question from the plan's evidence, `supply-chain` attaches an osv-scanner or CycloneDX report an earlier step wrote, `evidence` attaches FixMap evidence bundles, `dossier` shows a saved change dossier, and `change-scope-touch`, `capability`, and `workspace` add scope, product-area, and cross-repository sections. See [action.yml](action.yml) for every input.
 
 ## JSON compatibility
 

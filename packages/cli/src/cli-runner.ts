@@ -158,7 +158,7 @@ Commands:
   reverse-docs        Preview: Draft review-only documentation from exact structural evidence
   history             Preview: Compare architecture at two committed Git refs without checkout
   contracts           List API/schema contracts or diff them across Git refs without checkout
-  supply-chain        Preview: Import normalized external scanner and SBOM evidence
+  supply-chain        Import osv-scanner, CycloneDX, or normalized scanner and SBOM evidence
   policy              Preview: Write, check, and explain the architecture policy (.fixmap/policy.json)
   intent              Record, list, or release what an agent plans to edit (.fixmap/intents/)
   conflicts           Report files that more than one agent intent claims
@@ -186,7 +186,7 @@ Options:
   --evidence <file>   Attach a version-1 evidence bundle from another tool (repeatable; data only, never executed)
   --sensitive-data    Preview: Attach possible sensitive-data source-to-sink flows (locations and kinds only); with verify, flag flows the diff adds
   --workspace <file>  Preview: With verify, name other checkouts in a workspace config that consume packages this diff changes
-  --supply-chain <file> Preview: Attach findings from a normalized scanner/SBOM bundle for packages in manifests among the report's files
+  --supply-chain <file> Attach findings from an osv-scanner or CycloneDX report (or a normalized bundle) for the packages this plan concerns
   --repo <source>     Local path or public GitHub HTTPS URL (defaults to current directory)
   --ref <branch|tag>  Branch or tag to scan when --repo is a remote GitHub URL
   --at <git-ref>      Rank against a local committed ref, read from Git objects without checkout

@@ -583,7 +583,7 @@ const SUPPLY_CHAIN_TOOL = {
   name: "fixmap_supply_chain",
   title: "FixMap supply chain",
   description:
-    "Preview (may change before v0.10.0): Validate and render a version-1 normalized external scanner or SBOM bundle with package-aware vulnerability, outdated-version, and license-policy evidence. " +
+    "Validate and render an osv-scanner report, CycloneDX BOM, or version-1 normalized external scanner or SBOM bundle with package-aware vulnerability, outdated-version, and license-policy evidence. " +
     "FixMap never fetches advisory data, maintains no vulnerability corpus, executes no scanner, and authorizes no remediation.",
   inputSchema: {
     type: "object" as const,
