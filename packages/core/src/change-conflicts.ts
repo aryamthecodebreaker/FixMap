@@ -134,10 +134,15 @@ function validateRanges(ranges: unknown, label: string): Array<{ startLine: numb
   }).sort((a, b) => a.startLine - b.startLine || a.endLine - b.endLine);
 }
 
-/** Only provably separate edits are disjoint: both sides must name ranges, and no pair may overlap. */
+/**
+ * Only provably separate edits are disjoint: both sides must name ranges, and every pair must have
+ * at least one untouched line between them. Git's three-way merge conflicts on edits to adjacent
+ * lines (2 and 3) and merges edits with a line between them (2 and 4) cleanly, so adjacent ranges
+ * are a conflict here too.
+ */
 function rangesDisjoint(left: ChangeZone, right: ChangeZone): boolean {
   if (!left.ranges || !right.ranges) return false;
-  return left.ranges.every((a) => right.ranges!.every((b) => a.endLine < b.startLine || b.endLine < a.startLine));
+  return left.ranges.every((a) => right.ranges!.every((b) => a.endLine + 1 < b.startLine || b.endLine + 1 < a.startLine));
 }
 
 function equivalenceResolver(graph?: IdentityGraph): (identity: string) => string {
