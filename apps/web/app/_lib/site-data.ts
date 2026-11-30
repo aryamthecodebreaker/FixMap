@@ -13,6 +13,9 @@ import contractRetest from "../../../../benchmarks/feature-bench-3/contracts-3/r
 import sensitiveHeldOut from "../../../../benchmarks/feature-bench-3/sensitive-data/results-held-out.json";
 import architectureDrift from "../../../../benchmarks/feature-bench-6/architecture-2/results-all.json";
 import architectureRules from "../../../../benchmarks/feature-bench-7/policy-2/results-all.json";
+import dependencyRisk from "../../../../benchmarks/feature-bench-8/dependency-risk-2/results-held-out.json";
+import workspaceLinks from "../../../../benchmarks/feature-bench-9/workspace/results-held-out.json";
+import agentConflicts from "../../../../benchmarks/feature-bench-10/conflicts/results-held-out.json";
 import cli from "../../../../packages/cli/package.json";
 
 type EvaluationCase = {
@@ -129,6 +132,23 @@ export const siteStats = {
     const meetsBar = (drop.precision ?? 0) >= 0.95 && (drop.recall ?? 0) >= 0.95 && (drop.exactRate ?? 0) >= 0.85 &&
       (keep.exactRate ?? 0) >= 0.9 && drop.unavailable / drop.cases <= 0.15;
     return { precision: drop.precision ?? 0, recall: drop.recall ?? 0, scored: drop.scored, meetsBar };
+  })(),
+  // Bars from each test's PREREGISTRATION.md, committed before its held-out run.
+  dependencyRisk: (() => {
+    const { scored, passed, passRate, unavailable, cases } = dependencyRisk.summary;
+    return { scored, passed, passRate, meetsBar: scored >= 30 && passRate >= 0.8 && unavailable / cases <= 0.1 };
+  })(),
+  workspaceLinks: (() => {
+    const { scored, precision, recall } = workspaceLinks.summary;
+    return { scored, precision: precision ?? 0, recall: recall ?? 0, meetsBar: scored >= 70 && (recall ?? 0) >= 0.97 && (precision ?? 0) >= 0.9 };
+  })(),
+  agentConflicts: (() => {
+    const { scored, realConflicts, fixmap, sharedFileBaseline } = agentConflicts.summary;
+    const precision = fixmap.precision ?? 0;
+    return {
+      scored, realConflicts, recall: fixmap.recall ?? 0, precision, baselinePrecision: sharedFileBaseline.precision ?? 0,
+      meetsBar: scored >= 80 && (fixmap.recall ?? 0) >= 0.9 && precision >= 1.5 * (sharedFileBaseline.precision ?? 0) && (fixmap.accuracy ?? 0) >= 0.65
+    };
   })(),
   version: cli.version,
   medianSeconds: (savings.performance.medianScanAndRankMs / 1000).toFixed(2),
