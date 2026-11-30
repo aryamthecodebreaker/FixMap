@@ -194,6 +194,10 @@ describe("supply-chain evidence in plans", () => {
     expect(ids("Fix the login redirect")).toEqual([]);
     expect(ids("Update the README group section")).toEqual([]);
     expect(ids("Bump left-pad and other dependencies")).toEqual([["adv-1", ["package.json"]]]);
+    // A group named after an ecosystem limits the scope to it; a package without a purl is kept.
+    expect(ids("Bump the cargo group with 2 updates")).toEqual([["lic-1", ["services/billing/package.json"]]]);
+    expect(ids("Bump the npm_and_yarn group with 2 updates")).toHaveLength(2);
+    expect(ids("Bump the security group with 2 updates")).toHaveLength(2);
   });
 
   it("rejects malformed bundles before attachment", () => {

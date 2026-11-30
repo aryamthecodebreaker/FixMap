@@ -38,3 +38,16 @@ _To be set from the development cases and committed before the held-out run._
 Push `eval/dependency-development` (repeatable) and `eval/dependency-held-out` (once). The workflow
 runs `node scripts/evaluate-dependency.mjs --split development|held-out` (default set
 `dependency-risk-2`).
+
+## Development runs (before any held-out run)
+
+1. First run: 21 scored, 17 passed (81%); 31 unscorable; 4 unavailable. The 4 failures were all
+   Dependabot group updates ("bump the cargo group with 7 updates"), which name no package, so no
+   finding attached. Fix: a dependency-update or security task that names no package attaches the
+   findings in the directory it names, or anywhere.
+2. Second run: 19 of 21 passed (90.5%). The 2 failures hit the 50-finding cap because other
+   ecosystems' advisories came first. Fix: a group named after an ecosystem ("the composer group",
+   "the cargo group", as Dependabot names groups by default) limits the scope to that ecosystem.
+3. Evaluator change, made before the held-out run: osv-scanner exit 128 ("No package sources
+   found") means there is nothing to scan, so such a case is unscorable, not unavailable. Three
+   development cases moved from unavailable to unscorable; no pass or failure changed.

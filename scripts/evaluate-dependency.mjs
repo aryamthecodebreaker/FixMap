@@ -56,6 +56,9 @@ function advisoryGroups(report) {
 function scan(dir, out) {
   // osv-scanner exits 1 when it finds vulnerabilities; that is a result, not a failure.
   const result = run("osv-scanner", ["scan", "source", "-r", "--format", "json", "--output-file", out, dir]);
+  // Exit 128 is osv-scanner's "No package sources found": nothing it can scan, so no advisory
+  // either side, which makes the case unscorable rather than unavailable.
+  if (result.status === 128 && /No package sources found/i.test(result.stderr || "")) return { results: [] };
   if (result.status !== 0 && result.status !== 1) {
     // Its first stderr lines are progress ("Scanning dir ..."); the reason is the last one.
     const last = (result.stderr || "").split("\n").map((line) => line.trim()).filter(Boolean).pop()?.slice(0, 300) ?? "";

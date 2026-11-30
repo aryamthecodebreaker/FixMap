@@ -66,12 +66,16 @@ export function buildReportSupplyChain(
     const component = components.get(finding.componentId);
     return component !== undefined && isNamed(finding, component.name);
   }) ? undefined : dependencyTaskScope(taskText);
+  // "Bump the cargo group ..." also names the ecosystem: Dependabot names groups after it by default.
+  const ecosystems = scope === undefined ? undefined : taskEcosystems(taskText);
   for (const finding of bundle.findings) {
     const component = components.get(finding.componentId);
     if (!component) continue;
     const named_ = isNamed(finding, component.name);
     const focused = component.paths.filter((path) => focusPaths.has(path));
-    const inScope = scope === undefined ? [] : component.paths.filter((path) => scope === "" || path.startsWith(`${scope}/`));
+    const inScope = scope === undefined || !inEcosystems(component.purl, ecosystems)
+      ? []
+      : component.paths.filter((path) => scope === "" || path.startsWith(`${scope}/`));
     const manifestPaths = named_ ? component.paths : focused.length > 0 ? focused : inScope;
     if (manifestPaths.length === 0) continue;
     (named_ ? named : focused.length > 0 ? relevant : scoped).push({
@@ -187,6 +191,35 @@ function dependencyTaskScope(taskText: string): string | undefined {
   if (!taskText || !((UPDATE_VERB.test(taskText) && DEPENDENCY_SUBJECT.test(taskText)) || SECURITY_TASK.test(taskText))) return undefined;
   const directory = taskText.match(/\bin\s+\/([^\s,;:()'"`]*)/)?.[1]?.replace(/\/+$/, "") ?? "";
   return directory.split("/").some((part) => part === ".." || part === ".") ? "" : directory;
+}
+
+/** Dependabot ecosystem names (and audit commands) -> package-URL types. */
+const ECOSYSTEM_PURL_TYPES: Record<string, string> = {
+  npm_and_yarn: "npm", npm: "npm", yarn: "npm", pnpm: "npm", bun: "npm",
+  cargo: "cargo", composer: "composer",
+  pip: "pypi", uv: "pypi", poetry: "pypi", pipenv: "pypi",
+  bundler: "gem", bundle: "gem", gomod: "golang", go_modules: "golang",
+  maven: "maven", gradle: "maven", nuget: "nuget", pub: "pub", mix: "hex", hex: "hex", swift: "swift"
+};
+
+/**
+ * The package-URL types a dependency task is limited to: the ecosystem a Dependabot group is named
+ * after ("bump the composer group"), or an ecosystem audit ("cargo audit"). Undefined means any:
+ * a custom group name ("the security group") or no ecosystem word limits nothing.
+ */
+function taskEcosystems(taskText: string): Set<string> | undefined {
+  const named = [
+    taskText.match(/\bbump(?:s|ed|ing)? the ([\w-]+) group\b/i)?.[1],
+    taskText.match(/\b(npm|yarn|pnpm|cargo|pip|bundle) audit\b/i)?.[1]
+  ].map((word) => word && ECOSYSTEM_PURL_TYPES[word.toLowerCase()]).filter((type): type is string => Boolean(type));
+  return named.length > 0 ? new Set(named) : undefined;
+}
+
+/** A component with no package URL cannot be placed in an ecosystem, so it is kept. */
+function inEcosystems(purl: string | undefined, ecosystems: ReadonlySet<string> | undefined): boolean {
+  if (!ecosystems || !purl) return true;
+  const type = purl.match(/^pkg:([a-z0-9.+-]+)\//i)?.[1]?.toLowerCase();
+  return type === undefined || ecosystems.has(type);
 }
 
 /** Whether the task cites the advisory id (GHSA-..., CVE-..., RUSTSEC-...) exactly. */
