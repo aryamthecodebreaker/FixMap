@@ -299,10 +299,11 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
       // can be left out for that source only.
       const sources = expandModules(list("source_modules"), modules);
       const forbidden = expandModules(list("forbidden_modules"), modules);
-      if (sources.some((source) => forbidden.some((module) => isWithin(source, module)))) {
+      const overlaps = (source: string, module: string): boolean => isWithin(source, module) || isWithin(module, source);
+      if (sources.some((source) => forbidden.some((module) => overlaps(source, module)))) {
         const bySet = new Map<string, string[]>();
         for (const source of sources) {
-          const deny = forbidden.filter((module) => !isWithin(source, module));
+          const deny = forbidden.filter((module) => !overlaps(source, module));
           const key = deny.join("\0");
           bySet.set(key, [...(bySet.get(key) ?? []), source]);
         }
