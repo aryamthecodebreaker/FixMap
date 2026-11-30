@@ -6,6 +6,29 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.19 - 2026-11-30
+
+### Evidence
+
+- **Architecture rules (`.fixmap/policy.json` boundaries, enforced in Plan and Verify) leave preview.** Feature bench 7 (`benchmarks/feature-bench-7/`) takes real repositories whose import-linter configuration lists reviewed exceptions (`ignore_imports`), removes the exceptions so the imports they excuse become real violations, and compares FixMap with import-linter 2.16 checking direct imports. On the second fresh set, 120 repositories no earlier FixMap test used, run once: precision 0.997, recall 0.954, 89.1% of repositories exact; with the exceptions kept, both tools agreed exactly on 97.5% (bars: 0.95, 0.95, 85%, 90%). Recall cleared its bar narrowly, and 65 of its 108 misses come from one repository.
+- The first held-out set (87 repositories) missed at 0.365 precision: 6,096 of its 6,743 extra violations came from one contract whose wildcard source (`evo_agents.hub.*`) also covered the forbidden module, which import-linter skips. Published as measured.
+
+### Added
+
+- `fixmap policy init --from-import-linter` writes boundary rules from a Python project's import-linter contracts (forbidden, layers with independent sibling groups, independence) in `.importlinter`, `setup.cfg` or `pyproject.toml`. Wildcards are expanded as import-linter does, a forbidden module that overlaps a source module is skipped for that source, and contract types, external packages and indirect-import checks it cannot translate are listed, never dropped silently.
+- Boundary rules accept reviewed `allow` entries (`{ "from": [...], "to": [...], "reason": "..." }`); `ignore_imports` become allow entries, and `fixmap policy explain` lists them.
+- Boundary rules accept `ignoreTypeOnlyImports`; Python imports under `if TYPE_CHECKING:` are recorded as type-only, matching import-linter's `exclude_type_checking_imports`.
+- Policy patterns may start with `/` to anchor at the repository root, as in `.gitignore`.
+
+### Fixed
+
+Found by feature bench 7's development cases:
+
+- Python standard-library imports (`import socket`) and third-party imports (`import docker`, `import boto3`) no longer resolve to same-named repository modules. An absolute import resolves only from an import root: the repository root, the importing script's folder, a folder without `__init__.py`, or a folder the code never imports through as a package (Django apps on `sys.path`).
+- A Python package beats a same-named module (`snpdb/models/` over `snpdb/models.py`), and `.pyi` stubs stand in only without a real module.
+- FixMap's own files under `.fixmap/` are read whole (up to 4 MB), so a large policy is no longer refused as incomplete.
+- The publish workflow checks the exact MCP Registry version; the registry's search listing stops at 30 versions, which made v0.9.18's publish report a failure after it had succeeded.
+
 ## 0.9.18 - 2026-11-30
 
 ### Evidence
