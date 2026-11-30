@@ -109,7 +109,7 @@ jobs:
             fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "dossier" ]]; then
             ssh -V 2>&1 || true
-            node scripts/evaluate-dossier.mjs --limit 60 2>&1 | tee evaluation.log
+            node scripts/evaluate-dossier.mjs --run 2 --limit 60 2>&1 | tee evaluation.log
           elif [[ "${{ steps.suite.outputs.kind }}" == "conflicts" ]]; then
             git --version
             suite="${GITHUB_REF_NAME#eval/}"

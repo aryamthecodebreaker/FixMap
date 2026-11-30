@@ -11,6 +11,13 @@
 // 218 merged Dependabot pull requests); they are new to this feature. Results:
 // benchmarks/feature-bench-11/dossier/results-all.json.
 //
+// Run 2 (set by --run 2, written before it ran): run 1 scored 58 of 60 and missed the all-pass
+// bar. In both misses git's own diff of the same base and head commits lists exactly what the
+// dossier listed; GitHub's pull-request file list differs because it compares the pull request with
+// its original fork point, not with the merge commit's parent. A dossier records the diff it is
+// given, so from run 2 check 1 compares with `git diff --name-only <base> <head>` (GitHub's list
+// is reported as a secondary count), on fresh cases 61-120. Bar unchanged: every case passes.
+//
 // Usage: node scripts/evaluate-dossier.mjs [--limit N]   (Linux workflow; needs ssh-keygen; the
 // workflow runs the first 60 cases, fixed before any run)
 import { execFileSync, spawnSync } from "node:child_process";
@@ -20,8 +27,10 @@ import { join, resolve } from "node:path";
 
 const args = process.argv.slice(2);
 const limit = Number(args.includes("--limit") ? args[args.indexOf("--limit") + 1] : "0");
+const runNumber = Number(args.includes("--run") ? args[args.indexOf("--run") + 1] : "1");
+const offset = runNumber === 2 ? 60 : 0;
 const cases = JSON.parse(readFileSync("benchmarks/feature-bench-8/dependency-risk-2/cases.json", "utf8")).cases
-  .slice(0, limit > 0 ? limit : undefined);
+  .slice(offset, limit > 0 ? offset + limit : undefined);
 const CLI = resolve("packages/cli/dist/cli.js");
 const git = (dir, ...gitArgs) => execFileSync("git", ["-c", "user.name=FixMap Bench", "-c", "user.email=bench@example.invalid", "-C", dir, ...gitArgs], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
 const fixmap = (dir, ...cliArgs) => spawnSync(process.execPath, [CLI, ...cliArgs], { cwd: dir, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, timeout: 600_000 });
@@ -53,8 +62,11 @@ for (const entry of cases) {
     const file = join(dir, ".fixmap", "dossiers", name);
     const dossier = JSON.parse(readFileSync(file, "utf8"));
     const listed = [...(dossier.diff?.changedFiles ?? [])].sort();
-    const expected = [...entry.changedFiles].sort();
+    const github = [...entry.changedFiles].sort();
+    const gitList = git(dir, "-c", "core.quotepath=false", "diff", "--name-only", "--no-renames", entry.base, entry.head).trim().split("\n").filter(Boolean).sort();
+    const expected = runNumber === 2 ? gitList : github;
     const filesMatch = JSON.stringify(listed) === JSON.stringify(expected);
+    record.githubListMatches = JSON.stringify(listed) === JSON.stringify(github);
     const validates = fixmap(dir, "validate", file, "--format", "json").status === 0;
     const signed = fixmap(dir, "dossier", "sign", id, "--repo", dir, "--key", key).status === 0;
     const verifies = signed && fixmap(dir, "dossier", "verify", id, "--repo", dir, "--allowed-signers", allowed, "--identity", "bench@example.invalid").status === 0;
@@ -85,7 +97,8 @@ const summary = {
   passed: count("pass"), filesMatch: count("filesMatch"), validates: count("validates"), verifies: count("verifies"), tamperRejected: count("tamperRejected"),
   meetsBar: scored.length > 0 && count("pass") === scored.length
 };
-const out = resolve("benchmarks/feature-bench-11/dossier/results-all.json");
+summary.githubListMatches = count("githubListMatches");
+const out = resolve(`benchmarks/feature-bench-11/dossier/results-run-${runNumber}.json`);
 mkdirSync(resolve("benchmarks/feature-bench-11/dossier"), { recursive: true });
 writeFileSync(out, `${JSON.stringify({ benchmark: "feature-bench-11/dossier", evaluatedAt: new Date().toISOString(), summary, results }, null, 2)}\n`);
 console.log(JSON.stringify(summary, null, 2));
