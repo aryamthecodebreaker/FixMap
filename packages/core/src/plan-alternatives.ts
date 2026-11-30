@@ -9,6 +9,12 @@ export type PlanAlternative = {
   tests: Array<{ command: string; covers: string[]; reason: string }>;
   reversibility: { mode: "full" | "partial" | "none"; reason: string; rollbackSteps: string[] };
   uncertainties: Array<{ id: string; severity: "low" | "medium" | "high"; detail: string }>;
+  /**
+   * Measured wall-clock durations of this plan's own test commands (exact command match), such as
+   * FixMap sandbox results or CI timings. FixMap never estimates time: without a measurement for
+   * every planned test, time is reported as unmeasured and left out of the comparison.
+   */
+  measuredTests?: Array<{ command: string; durationMs: number; evidence: string }>;
 };
 
 export type PlanAlternativeAssessment = {
@@ -28,6 +34,9 @@ export type PlanAlternativeAssessment = {
     reversibility: "full" | "partial" | "none";
     highUncertainties: number;
     mediumUncertainties: number;
+    /** Sum of measured planned-test durations, or null unless every planned test was measured. */
+    measuredTestDurationMs: number | null;
+    unmeasuredTests: number;
   };
   evidence: Array<{ axis: string; detail: string; identities?: string[] }>;
 };
@@ -49,6 +58,7 @@ const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const FINGERPRINT = /^[A-Za-z0-9][A-Za-z0-9._:-]{5,255}$/;
 const MAX_ALTERNATIVES = 20;
 const MAX_ENTRIES = 2_000;
+const MAX_DURATION_MS = 7 * 24 * 3_600_000;
 
 /** Compare tradeoffs on an identical graph state without collapsing them into an arbitrary score. */
 export function comparePlanAlternatives(candidates: readonly PlanAlternative[]): AlternativePlanComparison {
@@ -116,6 +126,7 @@ function validateAlternative(value: PlanAlternative): PlanAlternative {
     return { command: entry.command.trim(), covers, reason: entry.reason.trim() };
   }).sort((a, b) => a.command.localeCompare(b.command));
   const reversibility = validateReversibility(value.reversibility, value.id);
+  const measuredTests = validateMeasuredTests(value.measuredTests, new Set(tests.map((test) => test.command)), value.id);
   const uncertainties = value.uncertainties.map((entry) => {
     if (!entry || !ID.test(entry.id) || !["low", "medium", "high"].includes(entry.severity) || !bounded(entry.detail, 1_000)) {
       throw new Error(`Invalid uncertainty evidence in ${value.id}.`);
@@ -132,8 +143,26 @@ function validateAlternative(value: PlanAlternative): PlanAlternative {
     policyFindings,
     tests,
     reversibility,
-    uncertainties
+    uncertainties,
+    ...(measuredTests.length > 0 ? { measuredTests } : {})
   };
+}
+
+function validateMeasuredTests(value: PlanAlternative["measuredTests"], commands: ReadonlySet<string>, id: string): NonNullable<PlanAlternative["measuredTests"]> {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > MAX_ENTRIES) throw new Error(`Plan alternative ${id} has invalid measured test evidence.`);
+  const seen = new Set<string>();
+  return value.map((entry) => {
+    if (!entry || !bounded(entry.command, 1_000) || !bounded(entry.evidence, 1_000) || !Number.isFinite(entry.durationMs) ||
+      entry.durationMs < 0 || entry.durationMs > MAX_DURATION_MS) {
+      throw new Error(`Plan alternative ${id} has invalid measured test evidence.`);
+    }
+    const command = entry.command.trim();
+    if (!commands.has(command)) throw new Error(`Plan alternative ${id} has a timing for ${command}, which is not one of its planned tests.`);
+    if (seen.has(command)) throw new Error(`Plan alternative ${id} has more than one timing for ${command}.`);
+    seen.add(command);
+    return { command, durationMs: Math.round(entry.durationMs), evidence: entry.evidence.trim() };
+  }).sort((a, b) => a.command.localeCompare(b.command));
 }
 
 function validateReversibility(value: PlanAlternative["reversibility"], id: string): PlanAlternative["reversibility"] {
@@ -154,6 +183,11 @@ function assess(alternative: PlanAlternative): PlanAlternativeAssessment {
   const warnings = alternative.policyFindings.filter((entry) => entry.severity === "warning");
   const high = alternative.uncertainties.filter((entry) => entry.severity === "high");
   const medium = alternative.uncertainties.filter((entry) => entry.severity === "medium");
+  const measured = alternative.measuredTests ?? [];
+  const unmeasuredTests = alternative.tests.length - measured.length;
+  const measuredTestDurationMs = alternative.tests.length > 0 && unmeasuredTests === 0
+    ? measured.reduce((total, entry) => total + entry.durationMs, 0)
+    : null;
   return {
     id: alternative.id,
     metrics: {
@@ -174,7 +208,9 @@ function assess(alternative: PlanAlternative): PlanAlternativeAssessment {
       uncoveredEditIdentities,
       reversibility: alternative.reversibility.mode,
       highUncertainties: high.length,
-      mediumUncertainties: medium.length
+      mediumUncertainties: medium.length,
+      measuredTestDurationMs,
+      unmeasuredTests
     },
     evidence: [
       { axis: "edits", detail: `${alternative.edits.length} intended edit identities.`, identities: alternative.edits },
@@ -183,7 +219,13 @@ function assess(alternative: PlanAlternative): PlanAlternativeAssessment {
       { axis: "policy", detail: `${errors.length} policy errors and ${warnings.length} warnings.` },
       { axis: "tests", detail: `${covered.size} of ${alternative.edits.length} edit identities have declared test coverage.`, identities: uncoveredEditIdentities },
       { axis: "reversibility", detail: `${alternative.reversibility.mode}: ${alternative.reversibility.reason}` },
-      { axis: "uncertainty", detail: `${high.length} high and ${medium.length} medium uncertainties.` }
+      { axis: "uncertainty", detail: `${high.length} high and ${medium.length} medium uncertainties.` },
+      {
+        axis: "time",
+        detail: measuredTestDurationMs === null
+          ? `${measured.length} of ${alternative.tests.length} planned tests have a measured duration; time is not compared.`
+          : `Planned tests took ${measuredTestDurationMs.toLocaleString()} ms in total when measured (${measured.map((entry) => `${entry.command}: ${entry.durationMs} ms, ${entry.evidence}`).join("; ")}).`
+      }
     ]
   };
 }
@@ -203,14 +245,17 @@ function compareMetrics(left: PlanAlternativeAssessment, right: PlanAlternativeA
     ["uncovered-edits", left.metrics.uncoveredEditIdentities.length, right.metrics.uncoveredEditIdentities.length],
     ["reversibility", left.metrics.reversibility, right.metrics.reversibility],
     ["high-uncertainties", left.metrics.highUncertainties, right.metrics.highUncertainties],
-    ["medium-uncertainties", left.metrics.mediumUncertainties, right.metrics.mediumUncertainties]
+    ["medium-uncertainties", left.metrics.mediumUncertainties, right.metrics.mediumUncertainties],
+    ["measured-test-duration-ms", left.metrics.measuredTestDurationMs ?? "unmeasured", right.metrics.measuredTestDurationMs ?? "unmeasured"]
   ];
   return axes.flatMap(([axis, leftValue, rightValue]) => leftValue === rightValue ? [] : [{ axis, left: leftValue, right: rightValue }]);
 }
 
 function dominates(left: PlanAlternativeAssessment, right: PlanAlternativeAssessment): boolean {
-  const a = dominanceVector(left);
-  const b = dominanceVector(right);
+  // Time joins the comparison only when both plans have a measurement for every planned test.
+  const timed = left.metrics.measuredTestDurationMs !== null && right.metrics.measuredTestDurationMs !== null;
+  const a = [...dominanceVector(left), ...(timed ? [left.metrics.measuredTestDurationMs!] : [])];
+  const b = [...dominanceVector(right), ...(timed ? [right.metrics.measuredTestDurationMs!] : [])];
   return a.every((value, index) => value <= b[index]!) && a.some((value, index) => value < b[index]!);
 }
 

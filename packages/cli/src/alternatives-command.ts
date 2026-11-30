@@ -25,6 +25,10 @@ Options:
   --report <file>              Saved FixMap JSON plan to compare (repeatable; may be mixed with --input)
   --graph-fingerprint <value>  Graph state every --report was planned against, such as the commit SHA.
                                A saved plan does not record it, so you state it.
+  --timings <file>             Measured durations of planned test commands: a FixMap sandbox result,
+                               {command, durationMs, evidence?}, or an array of either. Matched by
+                               exact command; a plan's time is compared only when every one of its
+                               planned tests has a timing. FixMap never estimates time.
   --format <value>             markdown (default) or json
   --output <file>              Write the comparison to a file instead of stdout
 `;
@@ -35,6 +39,8 @@ export type AlternativesSource = {
   /** Saved FixMap JSON plan report paths. */
   reports?: string[];
   graphFingerprint?: string;
+  /** Measured test timings (object, array, or path to a JSON file holding either). */
+  timings?: unknown;
 };
 
 type Dependencies = {
@@ -54,7 +60,7 @@ export async function runAlternativesCommand(args: string[], dependencies: Depen
     stderr(`${message(error)}\n\n${ALTERNATIVES_USAGE}`);
     return 1;
   }
-  const inputs = [parsed.input, ...parsed.reports].filter((path): path is string => Boolean(path));
+  const inputs = [parsed.input, parsed.timings, ...parsed.reports].filter((path): path is string => Boolean(path));
   if (parsed.output && inputs.some((path) => samePath(resolve(path), resolve(parsed.output!)))) {
     stderr("alternatives --output must not overwrite an input file.\n");
     return 1;
@@ -91,7 +97,39 @@ export function compareAlternativesFromSources(source: AlternativesSource): Alte
     used.add(alternative.id);
     alternatives.push(alternative);
   }
+  if (source.timings !== undefined) {
+    const raw = typeof source.timings === "string" ? readJson(source.timings, "timings") : source.timings;
+    const timings = parseTimings(raw);
+    for (const alternative of alternatives) {
+      if (alternative.measuredTests !== undefined || !Array.isArray(alternative.tests)) continue;
+      const measuredTests = alternative.tests.flatMap((test) => {
+        const timing = typeof test?.command === "string" ? timings.get(test.command.trim()) : undefined;
+        return timing ? [{ command: test.command.trim(), ...timing }] : [];
+      });
+      if (measuredTests.length > 0) alternative.measuredTests = measuredTests;
+    }
+  }
   return comparePlanAlternatives(alternatives);
+}
+
+/** Exact command -> one measured duration. A sandbox result that never ran (unavailable) is not a measurement. */
+export function parseTimings(value: unknown): Map<string, { durationMs: number; evidence: string }> {
+  const entries = Array.isArray(value) ? value : [value];
+  const timings = new Map<string, { durationMs: number; evidence: string }>();
+  for (const entry of entries) {
+    if (!isRecord(entry) || typeof entry.command !== "string" || !entry.command.trim() ||
+      typeof entry.durationMs !== "number" || !Number.isFinite(entry.durationMs) || entry.durationMs < 0) {
+      throw new Error("Each timing needs a command and a non-negative durationMs (a FixMap sandbox result or {command, durationMs, evidence?}).");
+    }
+    if (entry.sandboxResultVersion === 1 && entry.status === "unavailable") continue;
+    const command = entry.command.trim();
+    if (timings.has(command)) throw new Error(`More than one timing for ${command}; pass one measurement per command.`);
+    const evidence = entry.sandboxResultVersion === 1
+      ? `sandbox ${String(entry.executionId)} ${String(entry.status)}`
+      : typeof entry.evidence === "string" && entry.evidence.trim() ? entry.evidence.trim().slice(0, 1_000) : "supplied timing";
+    timings.set(command, { durationMs: entry.durationMs, evidence });
+  }
+  return timings;
 }
 
 export function parseAlternativesInput(value: unknown): PlanAlternative[] {
@@ -170,7 +208,8 @@ const AXES: Array<{ axis: string; label: string; direction: Direction; value: (e
   { axis: "uncovered-edits", label: "Edits without test coverage", direction: "lower", value: (entry) => entry.metrics.uncoveredEditIdentities.length },
   { axis: "reversibility", label: "Reversibility", direction: "higher", value: (entry) => entry.metrics.reversibility },
   { axis: "high-uncertainties", label: "High uncertainties", direction: "lower", value: (entry) => entry.metrics.highUncertainties },
-  { axis: "medium-uncertainties", label: "Medium uncertainties", direction: "lower", value: (entry) => entry.metrics.mediumUncertainties }
+  { axis: "medium-uncertainties", label: "Medium uncertainties", direction: "lower", value: (entry) => entry.metrics.mediumUncertainties },
+  { axis: "measured-test-duration-ms", label: "Measured test time, ms", direction: "lower", value: (entry) => entry.metrics.measuredTestDurationMs ?? "unmeasured" }
 ];
 
 export function renderAlternativesMarkdown(comparison: AlternativePlanComparison): string {
@@ -197,7 +236,8 @@ export function renderAlternativesMarkdown(comparison: AlternativePlanComparison
     const rightBetter: string[] = [];
     for (const difference of pair.differences) {
       const axis = AXES.find((entry) => entry.axis === difference.axis);
-      if (!axis) continue;
+      // An unmeasured side is not worse or better, only unknown.
+      if (!axis || difference.left === "unmeasured" || difference.right === "unmeasured") continue;
       // Each line reads from the better plan's side: "<its value> vs <the other's value>".
       if (better(axis.direction, difference.left, difference.right)) leftBetter.push(`${axis.label.toLowerCase()} (${difference.left} vs ${difference.right})`);
       else rightBetter.push(`${axis.label.toLowerCase()} (${difference.right} vs ${difference.left})`);
@@ -247,7 +287,7 @@ function parseArgs(args: string[]) {
     const raw = args[index]!;
     const equals = raw.match(/^(--[a-z-]+)=(.*)$/);
     const flag = equals?.[1] ?? raw;
-    if (!["--input", "--report", "--graph-fingerprint", "--format", "--output"].includes(flag)) throw new Error(`Unknown alternatives option: ${raw}`);
+    if (!["--input", "--report", "--graph-fingerprint", "--timings", "--format", "--output"].includes(flag)) throw new Error(`Unknown alternatives option: ${raw}`);
     const value = equals?.[2] ?? args[++index];
     if (typeof value !== "string" || !value.trim() || (!equals && value.startsWith("--"))) throw new Error(`${flag} requires a value.`);
     if (flag === "--report") reports.push(value.trim());
@@ -260,9 +300,11 @@ function parseArgs(args: string[]) {
   if (!input && reports.length === 0) throw new Error("alternatives requires --input <alternatives.json> or --report <plan.json> (repeatable).");
   const graphFingerprint = singles.get("--graph-fingerprint");
   const output = singles.get("--output");
+  const timings = singles.get("--timings");
   return {
     format: format as "markdown" | "json",
     reports,
+    ...(timings ? { timings } : {}),
     ...(input ? { input } : {}),
     ...(graphFingerprint ? { graphFingerprint } : {}),
     ...(output ? { output } : {})
