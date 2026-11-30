@@ -215,6 +215,30 @@ describe("import-linter translation", () => {
     ]);
   });
 
+  it("honours exceptions that start with a wildcard (**.tests -> **)", () => {
+    const config = parseImportLinterConfig("pyproject.toml", [
+      "[tool.importlinter]", "root_packages = [\"aml\", \"deposits\"]", "",
+      "[[tool.importlinter.contracts]]", "name = \"apps are independent\"", "type = \"independence\"",
+      "modules = [\"aml\", \"deposits\"]", "ignore_imports = [\"**.tests -> **\", \"**.tests.** -> **\"]", ""
+    ].join("\n"))!;
+    const files = [
+      file("xcash/__init__.py"), file("xcash/aml/__init__.py"), file("xcash/deposits/__init__.py"),
+      file("xcash/aml/tests.py", "from deposits.models import Deposit\n"),
+      file("xcash/aml/tests/test_api.py", "from deposits.models import Deposit\n"),
+      file("xcash/aml/service.py", "from deposits.models import Deposit\n"),
+      file("xcash/deposits/models.py", "class Deposit: pass\n")
+    ];
+    const translation = translateImportLinter(config, files);
+    const policy = parseArchitecturePolicy({
+      path: ".fixmap/policy.json",
+      content: JSON.stringify({ architecturePolicyVersion: 1, boundaries: translation.boundaries }),
+      fingerprint: "test"
+    });
+    const violations = evaluateArchitecturePolicy(policy, { repo: { files, changedFiles: [] } as unknown as RepoMap }).findings
+      .filter((finding) => finding.code === "boundary-violation").map((finding) => finding.paths);
+    expect(violations).toEqual([["xcash/aml/service.py", "xcash/deposits/models.py"]]);
+  });
+
   it("finds the first configuration in import-linter's lookup order", () => {
     expect(findImportLinterConfig([file("pyproject.toml", TOML), file(".importlinter", INI)])?.source).toBe(".importlinter");
     expect(findImportLinterConfig([file("setup.cfg", "[metadata]\nname = x\n"), file("pyproject.toml", TOML)])?.source).toBe("pyproject.toml");

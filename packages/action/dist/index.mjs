@@ -261,18 +261,20 @@ var pythonAdapter = {
   extractImports(text2) {
     const imports = [];
     const importText = maskPythonNonCode(text2);
+    const typeChecking = typeCheckingRanges(importText);
+    const typeOnly = (offset) => typeChecking.some(([start, end]) => offset >= start && offset < end) ? { typeOnly: true } : {};
     for (const match of importText.matchAll(/^[\t ]*from[\t ]+([.A-Za-z_][.A-Za-z0-9_]*)[\t ]+import[\t ]+(\([^)]*\)|[^\r\n]+)/gm)) {
       const specifier = match[1];
       if (!specifier)
         continue;
       const importedNames = splitImportedNames(match[2] ?? "");
-      imports.push({ adapter: "python", specifier, importedNames, wildcard: importedNames.includes("*") });
+      imports.push({ adapter: "python", specifier, importedNames, wildcard: importedNames.includes("*"), ...typeOnly(match.index) });
     }
     for (const match of importText.matchAll(/^[\t ]*import[\t ]+([^\r\n]+)/gm)) {
       for (const entry2 of (match[1] ?? "").split(",")) {
         const specifier = entry2.trim().split(/\s+as\s+/i)[0]?.trim();
         if (specifier && /^[A-Za-z_][A-Za-z0-9_.]*$/.test(specifier)) {
-          imports.push({ adapter: "python", specifier, importedNames: [], wildcard: false });
+          imports.push({ adapter: "python", specifier, importedNames: [], wildcard: false, ...typeOnly(match.index) });
         }
       }
     }
@@ -543,14 +545,36 @@ function splitImportedNames(raw) {
   });
 }
 function uniqueImports(imports) {
-  const seen = /* @__PURE__ */ new Set();
-  return imports.filter((entry2) => {
+  const byKey = /* @__PURE__ */ new Map();
+  for (const entry2 of imports) {
     const key2 = `${entry2.adapter}\0${entry2.specifier}\0${entry2.importedNames.join(",")}\0${String(entry2.wildcard)}`;
-    if (seen.has(key2))
-      return false;
-    seen.add(key2);
-    return true;
-  });
+    const existing = byKey.get(key2);
+    if (!existing || existing.typeOnly && !entry2.typeOnly)
+      byKey.set(key2, entry2);
+  }
+  return [...byKey.values()];
+}
+function typeCheckingRanges(text2) {
+  const ranges = [];
+  for (const match of text2.matchAll(/^([\t ]*)if[\t ]+(?:typing\.)?TYPE_CHECKING[\t ]*:[\t ]*$/gm)) {
+    const indent = match[1].length;
+    const start = match.index + match[0].length;
+    let end = text2.length;
+    let position = start + 1;
+    while (position < text2.length) {
+      const lineEnd = text2.indexOf("\n", position);
+      const line = text2.slice(position, lineEnd === -1 ? text2.length : lineEnd);
+      if (line.trim() && line.length - line.trimStart().length <= indent) {
+        end = position;
+        break;
+      }
+      if (lineEnd === -1)
+        break;
+      position = lineEnd + 1;
+    }
+    ranges.push([start, end]);
+  }
+  return ranges;
 }
 function uniqueDefinitions(definitions) {
   const seen = /* @__PURE__ */ new Set();
@@ -2832,10 +2856,12 @@ function buildImportGraph(files, custom) {
   const goModules = buildGoModules(files);
   const goWorkspaces = buildGoWorkspaces(files, goModules);
   const resolverIndex = buildResolverIndex(files, dotnetProjects, composerProjects, rustProjects, rubyProjects, goModules, goWorkspaces);
+  indexPythonPackageUsage(parseable, resolverIndex);
   const aliases = buildAliases(files);
   const workspacePackages = buildWorkspacePackages(files);
   const imports = /* @__PURE__ */ new Map();
   const importedBy = /* @__PURE__ */ new Map();
+  const typeOnlyImports = /* @__PURE__ */ new Map();
   let truncatedEdges = 0;
   const customDiagnostics = [];
   const candidatePaths = files.map((file) => file.path);
@@ -2852,20 +2878,23 @@ function buildImportGraph(files, custom) {
             if (customDiagnostics.length < MAX_GRAPH_FILES)
               customDiagnostics.push({ path: file.path, adapter: resolved.adapter, code: resolved.code });
           } else if (resolved.status === "ok")
-            yield resolved.targets;
+            yield { targets: resolved.targets, typeOnly: false };
         }
       }
       return;
     }
     for (const imported of extractLanguageImports(file)) {
-      yield resolveLanguageImport(file.path, imported, resolverIndex, aliases, workspacePackages);
+      yield { targets: resolveLanguageImport(file.path, imported, resolverIndex, aliases, workspacePackages), typeOnly: imported.typeOnly === true };
     }
   }
   for (const file of parseable) {
     let edges = 0;
     let edgeTruncated = false;
-    importsLoop: for (const targets of targetGroups(file)) {
+    const runtimeTargets = /* @__PURE__ */ new Set();
+    importsLoop: for (const { targets, typeOnly } of targetGroups(file)) {
       for (const target of targets) {
+        if (!typeOnly)
+          runtimeTargets.add(target);
         if (edges >= MAX_EDGES_PER_FILE) {
           truncatedEdges += 1;
           edgeTruncated = true;
@@ -2877,6 +2906,10 @@ function buildImportGraph(files, custom) {
         addEdge(importedBy, target, file.path);
         edges += 1;
       }
+    }
+    for (const target of imports.get(file.path) ?? []) {
+      if (!runtimeTargets.has(target))
+        addEdge(typeOnlyImports, file.path, target);
     }
     const dotnetProject = resolverIndex.dotnetProjectByFile.get(file.path);
     if (!edgeTruncated && dotnetProject && file.path.toLowerCase().endsWith(".cs")) {
@@ -2961,6 +2994,7 @@ function buildImportGraph(files, custom) {
     importedBy,
     truncatedFiles: Math.max(0, allParseable.length - parseable.length),
     truncatedEdges,
+    typeOnlyImports,
     ...custom ? { customDiagnostics } : {}
   };
 }
@@ -3021,6 +3055,222 @@ function resolveLanguageImport(fromPath, imported, resolverIndex, aliases, works
   const target = resolveSpecifier(fromPath, imported.specifier, resolverIndex.repoPaths, aliases, workspacePackages);
   return target ? [target] : [];
 }
+var PYTHON_STDLIB = /* @__PURE__ */ new Set([
+  "abc",
+  "aifc",
+  "annotationlib",
+  "antigravity",
+  "argparse",
+  "array",
+  "ast",
+  "asyncio",
+  "atexit",
+  "audioop",
+  "base64",
+  "bdb",
+  "binascii",
+  "bisect",
+  "builtins",
+  "bz2",
+  "cProfile",
+  "calendar",
+  "cgi",
+  "cgitb",
+  "chunk",
+  "cmath",
+  "cmd",
+  "code",
+  "codecs",
+  "codeop",
+  "collections",
+  "colorsys",
+  "compileall",
+  "compression",
+  "concurrent",
+  "configparser",
+  "contextlib",
+  "contextvars",
+  "copy",
+  "copyreg",
+  "crypt",
+  "csv",
+  "ctypes",
+  "curses",
+  "dataclasses",
+  "datetime",
+  "dbm",
+  "decimal",
+  "difflib",
+  "dis",
+  "doctest",
+  "email",
+  "encodings",
+  "ensurepip",
+  "enum",
+  "errno",
+  "faulthandler",
+  "fcntl",
+  "filecmp",
+  "fileinput",
+  "fnmatch",
+  "fractions",
+  "ftplib",
+  "functools",
+  "gc",
+  "genericpath",
+  "getopt",
+  "getpass",
+  "gettext",
+  "glob",
+  "graphlib",
+  "grp",
+  "gzip",
+  "hashlib",
+  "heapq",
+  "hmac",
+  "html",
+  "http",
+  "idlelib",
+  "imaplib",
+  "imghdr",
+  "importlib",
+  "inspect",
+  "io",
+  "ipaddress",
+  "itertools",
+  "json",
+  "keyword",
+  "lib2to3",
+  "linecache",
+  "locale",
+  "logging",
+  "lzma",
+  "mailbox",
+  "mailcap",
+  "marshal",
+  "math",
+  "mimetypes",
+  "mmap",
+  "modulefinder",
+  "msilib",
+  "msvcrt",
+  "multiprocessing",
+  "netrc",
+  "nis",
+  "nntplib",
+  "nt",
+  "ntpath",
+  "nturl2path",
+  "numbers",
+  "opcode",
+  "operator",
+  "optparse",
+  "os",
+  "ossaudiodev",
+  "pathlib",
+  "pdb",
+  "pickle",
+  "pickletools",
+  "pipes",
+  "pkgutil",
+  "platform",
+  "plistlib",
+  "poplib",
+  "posix",
+  "posixpath",
+  "pprint",
+  "profile",
+  "pstats",
+  "pty",
+  "pwd",
+  "py_compile",
+  "pyclbr",
+  "pydoc",
+  "pydoc_data",
+  "pyexpat",
+  "queue",
+  "quopri",
+  "random",
+  "re",
+  "readline",
+  "reprlib",
+  "resource",
+  "rlcompleter",
+  "runpy",
+  "sched",
+  "secrets",
+  "select",
+  "selectors",
+  "shelve",
+  "shlex",
+  "shutil",
+  "signal",
+  "site",
+  "smtplib",
+  "sndhdr",
+  "socket",
+  "socketserver",
+  "spwd",
+  "sqlite3",
+  "sre_compile",
+  "sre_constants",
+  "sre_parse",
+  "ssl",
+  "stat",
+  "statistics",
+  "string",
+  "stringprep",
+  "struct",
+  "subprocess",
+  "sunau",
+  "symtable",
+  "sys",
+  "sysconfig",
+  "syslog",
+  "tabnanny",
+  "tarfile",
+  "telnetlib",
+  "tempfile",
+  "termios",
+  "textwrap",
+  "this",
+  "threading",
+  "time",
+  "timeit",
+  "tkinter",
+  "token",
+  "tokenize",
+  "tomllib",
+  "trace",
+  "traceback",
+  "tracemalloc",
+  "tty",
+  "turtle",
+  "turtledemo",
+  "types",
+  "typing",
+  "unicodedata",
+  "unittest",
+  "urllib",
+  "uu",
+  "uuid",
+  "venv",
+  "warnings",
+  "wave",
+  "weakref",
+  "webbrowser",
+  "winreg",
+  "winsound",
+  "wsgiref",
+  "xdrlib",
+  "xml",
+  "xmlrpc",
+  "zipapp",
+  "zipfile",
+  "zipimport",
+  "zlib",
+  "zoneinfo"
+]);
 function resolvePythonImport(fromPath, imported, resolverIndex) {
   const relativeMatch = /^(\.+)(.*)$/.exec(imported.specifier);
   let roots;
@@ -3036,10 +3286,11 @@ function resolvePythonImport(fromPath, imported, resolverIndex) {
     const modulePath = imported.specifier.replace(/\./g, "/");
     roots = [modulePath, `src/${modulePath}`];
   }
+  const allowSuffix = !relativeMatch && !PYTHON_STDLIB.has(imported.specifier.split(".")[0] ?? "");
   const targets = /* @__PURE__ */ new Set();
   let needsPackage = imported.importedNames.length === 0;
   for (const name of imported.importedNames) {
-    const memberTargets = name === "*" ? [] : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, !relativeMatch, fromPath));
+    const memberTargets = name === "*" ? [] : roots.flatMap((root) => pythonCandidates(root ? `${root}/${name}` : name, resolverIndex, allowSuffix, fromPath));
     if (memberTargets.length === 0)
       needsPackage = true;
     for (const candidate of memberTargets)
@@ -3047,7 +3298,7 @@ function resolvePythonImport(fromPath, imported, resolverIndex) {
   }
   if (needsPackage) {
     for (const root of roots) {
-      for (const candidate of pythonCandidates(root, resolverIndex, !relativeMatch, fromPath))
+      for (const candidate of pythonCandidates(root, resolverIndex, allowSuffix, fromPath))
         targets.add(candidate);
     }
   }
@@ -3056,16 +3307,51 @@ function resolvePythonImport(fromPath, imported, resolverIndex) {
 function pythonCandidates(root, resolverIndex, allowSuffix, fromPath) {
   if (!root)
     return [];
-  const suffixes = [`${root}.py`, `${root}.pyi`, `${root}/__init__.py`, `${root}/__init__.pyi`];
-  const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate));
+  const suffixes = [`${root}/__init__.py`, `${root}.py`, `${root}/__init__.pyi`, `${root}.pyi`];
+  const exact = suffixes.filter((candidate) => resolverIndex.repoPaths.has(candidate)).slice(0, 1);
   if (exact.length > 0 || !allowSuffix)
     return exact;
-  const matches = [...new Set(suffixes.flatMap((suffix) => resolverIndex.suffixPaths.get(suffix) ?? []))];
+  const importerDir = fromPath.split("/").slice(0, -1).join("/");
+  const matches = [...new Set(suffixes.flatMap((suffix) => (resolverIndex.suffixPaths.get(suffix) ?? []).filter((match) => {
+    const importRoot = match.slice(0, match.length - suffix.length).replace(/\/$/, "");
+    return importRoot === "" || importRoot === importerDir || !resolverIndex.repoPaths.has(`${importRoot}/__init__.py`) || !usedAsPythonPackage(importRoot, resolverIndex);
+  })))];
   if (matches.length <= 1)
     return matches;
   const closeness = (candidate) => sharedLeadingFolders(candidate, fromPath);
   const best = Math.max(...matches.map(closeness));
   return matches.filter((candidate) => closeness(candidate) === best).sort(shortestPathFirst).slice(0, 8);
+}
+function usedAsPythonPackage(folder, resolverIndex) {
+  if (resolverIndex.pythonRelativeImportDirs?.has(folder))
+    return true;
+  const segments = folder.split("/");
+  for (let start = 0; start < segments.length; start++) {
+    if (resolverIndex.pythonPackagePrefixes?.has(segments.slice(start).join("/")))
+      return true;
+  }
+  return false;
+}
+function indexPythonPackageUsage(files, resolverIndex) {
+  const prefixes = /* @__PURE__ */ new Set();
+  const relativeDirs = /* @__PURE__ */ new Set();
+  for (const file of files) {
+    if (!/\.pyi?$/.test(file.path))
+      continue;
+    for (const imported of extractLanguageImports(file)) {
+      if (imported.adapter !== "python")
+        continue;
+      if (imported.specifier.startsWith(".")) {
+        relativeDirs.add(file.path.split("/").slice(0, -1).join("/"));
+        continue;
+      }
+      const parts = imported.specifier.split(".");
+      for (let end = 1; end <= parts.length; end++)
+        prefixes.add(parts.slice(0, end).join("/"));
+    }
+  }
+  resolverIndex.pythonPackagePrefixes = prefixes;
+  resolverIndex.pythonRelativeImportDirs = relativeDirs;
 }
 function sharedLeadingFolders(left, right) {
   const a = left.split("/").slice(0, -1);
@@ -6319,6 +6605,10 @@ function evaluateArchitecturePolicy(policy, input) {
       for (const to of targets) {
         if (!matchesAny(to, rule.deny))
           continue;
+        if (rule.allow.some((entry2) => matchesAny(from, entry2.from) && matchesAny(to, entry2.to)))
+          continue;
+        if (rule.ignoreTypeOnlyImports && graph.typeOnlyImports?.get(from)?.has(to))
+          continue;
         findings.push({
           code: "boundary-violation",
           severity: rule.severity,
@@ -6456,8 +6746,30 @@ function boundaryRule(value, index) {
     deny: patterns(rule.deny, "boundary deny"),
     reason: reason(rule.reason),
     severity: severity(rule.severity),
-    ...typeof rule.decisionId === "string" && rule.decisionId.trim() ? { decisionId: rule.decisionId.trim() } : {}
+    ...typeof rule.decisionId === "string" && rule.decisionId.trim() ? { decisionId: rule.decisionId.trim() } : {},
+    allow: boundaryAllow(rule.allow, index),
+    ...rule.ignoreTypeOnlyImports === void 0 ? {} : { ignoreTypeOnlyImports: booleanField(rule.ignoreTypeOnlyImports, `boundaries[${index}].ignoreTypeOnlyImports`) }
   };
+}
+function booleanField(value, label) {
+  if (typeof value !== "boolean")
+    throw new Error(`${label} must be true or false.`);
+  return value;
+}
+function boundaryAllow(value, index) {
+  if (value === void 0)
+    return [];
+  if (!Array.isArray(value) || value.length > 200)
+    throw new Error(`boundaries[${index}].allow must be an array of at most 200 entries.`);
+  return value.map((entry2, position) => {
+    const where = `boundaries[${index}].allow[${position}]`;
+    if (!isRecord6(entry2))
+      throw new Error(`${where} must be an object.`);
+    const unknown = Object.keys(entry2).filter((key2) => key2 !== "from" && key2 !== "to" && key2 !== "reason");
+    if (unknown.length > 0)
+      throw new Error(`${where} has unknown field ${unknown[0]}.`);
+    return { from: patterns(entry2.from, "allow from"), to: patterns(entry2.to, "allow to"), reason: reason(entry2.reason) };
+  });
 }
 function testRule(value, index) {
   const rule = ruleRecord(value, "requiredTests", index);
@@ -6533,7 +6845,7 @@ function patterns(value, label) {
   if (values.length > 100)
     throw new Error(`${label} exceeds the 100-pattern bound.`);
   for (const pattern of values) {
-    if (pattern.length > 500 || pattern.startsWith("!") || pattern.includes("\0") || /^(?:[\\/]|[A-Za-z]:)/.test(pattern) || pattern.split(/[\\/]/).includes("..")) {
+    if (pattern.length > 500 || pattern.startsWith("!") || pattern.includes("\0") || /^(?:\/\/|\/$|\\|[A-Za-z]:)/.test(pattern) || pattern.split(/[\\/]/).includes("..")) {
       throw new Error(`Invalid ${label} pattern: ${pattern}`);
     }
   }
@@ -7424,6 +7736,8 @@ var TEST_PATTERNS = [
   /(^|\/|\\)(?:test_[^/\\]+|[^/\\]+_test)\.py$/
 ];
 var MAX_TEXT_SAMPLE_BYTES = 64e3;
+var MAX_FIXMAP_FILE_BYTES = 4e6;
+var sampleLimitFor = (relativePath) => relativePath.replace(/\\/g, "/").startsWith(".fixmap/") ? MAX_FIXMAP_FILE_BYTES : MAX_TEXT_SAMPLE_BYTES;
 var MAX_DIFF_TEXT_CHARS = 2e5;
 var MAX_SCANNED_FILES = 25e3;
 var TRACKED_SCAN_IO_CONCURRENCY = 32;
@@ -8116,7 +8430,7 @@ async function toRepoFile(absolutePath, relativePath, contentFingerprint, reusab
   const conventionalKind = classifyConventionalTextFile(relativePath);
   const customSource = languageRegistry?.customForExtension(extension) !== void 0;
   const isSource = customSource || SOURCE_EXTENSIONS.has(extension) || conventionalKind !== void 0;
-  const sample = isSource ? await readTextSample(absolutePath, fileStat.size) : { text: "", complete: true };
+  const sample = isSource ? await readTextSample(absolutePath, fileStat.size, sampleLimitFor(relativePath)) : { text: "", complete: true };
   if (SFC_EXTENSIONS.has(extension) && sample.text) {
     sample.text = extractScriptBlocks(sample.text);
     if (sample.searchText)
@@ -8514,14 +8828,14 @@ function classifyConventionalTextFile(path) {
     return "config";
   return void 0;
 }
-async function readTextSample(path, sizeBytes) {
+async function readTextSample(path, sizeBytes, limit = MAX_TEXT_SAMPLE_BYTES) {
   try {
-    const bytes = sizeBytes <= MAX_TEXT_SAMPLE_BYTES ? await readFile(path) : await readFileWindow(path, 0, MAX_TEXT_SAMPLE_BYTES);
+    const bytes = sizeBytes <= limit ? await readFile(path) : await readFileWindow(path, 0, limit);
     if (bytes.includes(0)) {
       return { text: "", complete: false, skipReason: "not-text" };
     }
     const text2 = decodeText(bytes);
-    if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES)
+    if (sizeBytes <= limit)
       return { text: text2, complete: true };
     const searchBytes = await readDistributedWindows(path, sizeBytes);
     if (searchBytes.includes(0))
@@ -8535,7 +8849,7 @@ function describeFileFromBytes(relativePath, sizeBytes, bytes, contentFingerprin
   const extension = extname(relativePath).toLowerCase();
   const conventionalKind = classifyConventionalTextFile(relativePath);
   const isSource = SOURCE_EXTENSIONS.has(extension) || conventionalKind !== void 0;
-  const sample = !isSource ? { text: "", complete: true } : bytes ? sampleFromBytes(bytes, sizeBytes) : { text: "", complete: false, skipReason: "too-large" };
+  const sample = !isSource ? { text: "", complete: true } : bytes ? sampleFromBytes(bytes, sizeBytes, sampleLimitFor(relativePath)) : { text: "", complete: false, skipReason: "too-large" };
   if (SFC_EXTENSIONS.has(extension) && sample.text) {
     sample.text = extractScriptBlocks(sample.text);
     if ("searchText" in sample && sample.searchText)
@@ -8555,12 +8869,12 @@ function describeFileFromBytes(relativePath, sizeBytes, bytes, contentFingerprin
     ..."skipReason" in sample && sample.skipReason ? { textSampleSkipReason: sample.skipReason } : {}
   };
 }
-function sampleFromBytes(bytes, sizeBytes) {
-  const head = sizeBytes <= MAX_TEXT_SAMPLE_BYTES ? bytes : bytes.subarray(0, MAX_TEXT_SAMPLE_BYTES);
+function sampleFromBytes(bytes, sizeBytes, limit = MAX_TEXT_SAMPLE_BYTES) {
+  const head = sizeBytes <= limit ? bytes : bytes.subarray(0, limit);
   if (head.includes(0))
     return { text: "", complete: false, skipReason: "not-text" };
   const text2 = decodeText(head);
-  if (sizeBytes <= MAX_TEXT_SAMPLE_BYTES)
+  if (sizeBytes <= limit)
     return { text: text2, complete: true };
   const windowBytes = Math.floor(MAX_TEXT_SAMPLE_BYTES / 4);
   const maximumStart = Math.max(0, sizeBytes - windowBytes);

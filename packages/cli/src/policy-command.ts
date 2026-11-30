@@ -19,7 +19,7 @@ export const POLICY_USAGE = `Usage: fixmap policy init [--repo <path>] [--from-i
        fixmap policy check [--repo <path>] [--policy <file>] [--format markdown|json]
        fixmap policy explain <rule-id> [--repo <path>] [--policy <file>] [--format markdown|json]
 
-Preview. Helps write .fixmap/policy.json, the architecture policy Plan and Verify enforce.
+Helps write .fixmap/policy.json, the architecture policy Plan and Verify enforce.
   init     Write a minimal valid starter policy from the repository's current module layout. Never overwrites.
            --from-import-linter writes boundary rules from the repository's import-linter contracts
            (.importlinter, setup.cfg or pyproject.toml) instead; ignore_imports become reviewed allow entries.

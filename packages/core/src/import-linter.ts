@@ -232,12 +232,17 @@ function packageBases(rootPackages: string[], paths: string[]): Map<string, stri
 function moduleGlobs(module: string, bases: Map<string, string>, asPackage = true): string[] | undefined {
   const parts = module.trim().split(".");
   if (parts.length === 1 && parts[0] === "**") return ["**"];
-  const base = bases.get(parts[0]!);
-  if (base === undefined) return undefined;
-  // Anchored at the repository root: an unanchored tools.py would also match core/detections/tools.py.
-  const path = `/${[base, ...parts].filter(Boolean).join("/")}`;
-  if (parts[parts.length - 1] === "**") return [path];
-  return asPackage ? [`${path}.py`, `${path}/**`] : [`${path}.py`, `${path}/__init__.py`];
+  // A pattern that starts with a wildcard (`**.tests`, `*.models`) may name a module in any root
+  // package, so it is placed under every root package's folder.
+  const leadingWildcard = parts[0] === "*" || parts[0] === "**";
+  const roots = leadingWildcard ? [...new Set(bases.values())] : [bases.get(parts[0]!)];
+  if (roots.some((base) => base === undefined) || roots.length === 0) return undefined;
+  return [...new Set(roots.flatMap((base) => {
+    // Anchored at the repository root: an unanchored tools.py would also match core/detections/tools.py.
+    const path = `/${[base, ...parts].filter(Boolean).join("/")}`;
+    if (parts[parts.length - 1] === "**") return [path];
+    return asPackage ? [`${path}.py`, `${path}/**`] : [`${path}.py`, `${path}/__init__.py`];
+  }))];
 }
 
 /** Whether `inner` is `outer` or one of its descendants (plain module names only). */
@@ -299,10 +304,11 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
       // can be left out for that source only.
       const sources = expandModules(list("source_modules"), modules);
       const forbidden = expandModules(list("forbidden_modules"), modules);
-      if (sources.some((source) => forbidden.some((module) => isWithin(source, module)))) {
+      const overlaps = (source: string, module: string): boolean => isWithin(source, module) || isWithin(module, source);
+      if (sources.some((source) => forbidden.some((module) => overlaps(source, module)))) {
         const bySet = new Map<string, string[]>();
         for (const source of sources) {
-          const deny = forbidden.filter((module) => !isWithin(source, module));
+          const deny = forbidden.filter((module) => !overlaps(source, module));
           const key = deny.join("\0");
           bySet.set(key, [...(bySet.get(key) ?? []), source]);
         }

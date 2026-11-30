@@ -30,12 +30,30 @@ describe("buildImportGraph", () => {
       codeFile("src/cataforge/adapter/__init__.py", ""),
       codeFile("src/cataforge/adapter/penpot/__init__.py", ""),
       codeFile("src/cataforge/adapter/penpot/docker.py", "x = 1\n"),
+      codeFile("src/cataforge/adapter/penpot/client.py", "from . import docker\n"),
+      codeFile("src/cataforge/cli.py", "from cataforge.adapter.penpot import client\n"),
       codeFile("packages/net_addr/net_addr/__init__.py", "")
     ]);
-    // docker.py sits inside the cataforge package, so `import docker` is the third-party library;
-    // packages/net_addr is an import root (no __init__.py above it), so `import net_addr` resolves.
+    // penpot/ is used as a package (relative imports, cataforge.adapter.penpot), so its docker.py is
+    // not the top-level docker: `import docker` is the third-party library. packages/net_addr is an
+    // import root (no __init__.py above it), so `import net_addr` resolves.
     expect([...(graph.imports.get("src/cataforge/utils/docker_util.py") ?? [])])
       .toEqual(["packages/net_addr/net_addr/__init__.py"]);
+  });
+
+  it("treats a folder the code never imports through as a source root, even with an __init__.py", () => {
+    // xcash: Django apps live under xcash/ (which has an __init__.py) and are imported as top-level
+    // packages, with xcash/ put on sys.path at runtime.
+    const graph = buildImportGraph([
+      codeFile("xcash/__init__.py", ""),
+      codeFile("xcash/aml/__init__.py", ""),
+      codeFile("xcash/aml/service.py", "from deposits.models import Deposit\nfrom aml.models import Risk\n"),
+      codeFile("xcash/aml/models.py", "class Risk: pass\n"),
+      codeFile("xcash/deposits/__init__.py", ""),
+      codeFile("xcash/deposits/models.py", "class Deposit: pass\n")
+    ]);
+    expect([...(graph.imports.get("xcash/aml/service.py") ?? [])].sort())
+      .toEqual(["xcash/aml/models.py", "xcash/deposits/models.py"]);
   });
 
   it("follows Python's precedence: a package beats a same-named module, and stubs only stand in", () => {

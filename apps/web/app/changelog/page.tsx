@@ -36,9 +36,38 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "0.9.18",
+    version: "0.9.19",
     date: "November 30, 2026",
     label: "Latest release",
+    summary: "Architecture rules passed a fresh test and leave preview, and Python projects can reuse their import-linter contracts directly.",
+    groups: [
+      {
+        label: "Evidence",
+        items: [
+          "On 120 real repositories, with their reviewed exceptions removed, FixMap reported the same boundary violations as import-linter: 99.7% precision, 95.4% recall.",
+          "The first fresh set missed, almost entirely because of one wildcard rule FixMap read too broadly. That is fixed, and both sets are published."
+        ]
+      },
+      {
+        label: "Added",
+        items: [
+          "fixmap policy init --from-import-linter turns import-linter contracts into FixMap boundary rules, keeping their exceptions.",
+          "Boundary rules take reviewed exceptions, can skip type-checking-only imports, and can be anchored at the repository root."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "Python standard-library and third-party imports no longer link to repository files that share their name.",
+          "A Python package wins over a same-named module, as in Python.",
+          "Large policy files are read whole instead of being refused."
+        ]
+      }
+    ]
+  },
+  {
+    version: "0.9.18",
+    date: "November 30, 2026",
     summary: "Architecture drift passed a fresh test and leaves preview. Building that test found seven bugs in how FixMap reads imports, all fixed.",
     groups: [
       {

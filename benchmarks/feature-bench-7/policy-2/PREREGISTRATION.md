@@ -32,3 +32,17 @@ All five met: architecture rules leave preview. Otherwise they keep the preview 
 
 Push `eval/policy-2` once. The workflow runs
 `node scripts/evaluate-policy.mjs --set policy-2 --split all`.
+
+## Result (2026-11-30, run once on Linux, recorded as measured)
+
+`results-all.json`: 120 cases, 119 scored, 1 unavailable (import-linter refused a root package that
+is a module, not a package). **All five bars met; architecture rules leave preview.**
+
+| Mode | Violations (reference) | Precision | Recall | Exact cases |
+| --- | --- | --- | --- | --- |
+| Drop | 2,363 | 0.997 | 0.954 | 106 of 119 (89.1%) |
+| Keep | 145 | 0.951 | 0.945 | 116 of 119 (97.5%) |
+
+Recall cleared its bar narrowly. 65 of the 108 missed violations come from one repository
+(OmniNode-ai/omnibase_core), and 17 more from one other (JeppeKlitgaard/ezhpcy); they become
+development cases for later work.

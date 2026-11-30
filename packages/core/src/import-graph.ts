@@ -36,6 +36,13 @@ export type ImportProximity = {
 type ResolverIndex = {
   repoPaths: Set<string>;
   suffixPaths: Map<string, string[]>;
+  /**
+   * Python package usage seen in the repository: every prefix of an absolute import's dotted path
+   * as a slash path (`a`, `a/b`, ...), and the folders whose files use relative imports. A folder
+   * the code imports through as a package is not an import root, even with an __init__.py.
+   */
+  pythonPackagePrefixes?: Set<string>;
+  pythonRelativeImportDirs?: Set<string>;
   javaPackagePaths: Map<string, string[]>;
   directoryPaths: Map<string, string[]>;
   goBuildIgnored: Set<string>;
@@ -70,6 +77,7 @@ export function buildImportGraph(files: RepoFile[], custom?: ReturnType<typeof c
   const goModules = buildGoModules(files);
   const goWorkspaces = buildGoWorkspaces(files, goModules);
   const resolverIndex = buildResolverIndex(files, dotnetProjects, composerProjects, rustProjects, rubyProjects, goModules, goWorkspaces);
+  indexPythonPackageUsage(parseable, resolverIndex);
   const aliases = buildAliases(files);
   const workspacePackages = buildWorkspacePackages(files);
   const imports = new Map<string, Set<string>>();
@@ -369,7 +377,8 @@ function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffi
   const matches = [...new Set(suffixes.flatMap((suffix) =>
     (resolverIndex.suffixPaths.get(suffix) ?? []).filter((match) => {
       const importRoot = match.slice(0, match.length - suffix.length).replace(/\/$/, "");
-      return importRoot === "" || importRoot === importerDir || !resolverIndex.repoPaths.has(`${importRoot}/__init__.py`);
+      return importRoot === "" || importRoot === importerDir || !resolverIndex.repoPaths.has(`${importRoot}/__init__.py`) ||
+        !usedAsPythonPackage(importRoot, resolverIndex);
     })))];
   if (matches.length <= 1) return matches;
   // Several copies of the same package (skills/docx/scripts/office and skills/xlsx/scripts/office):
@@ -378,6 +387,40 @@ function pythonCandidates(root: string, resolverIndex: ResolverIndex, allowSuffi
   const closeness = (candidate: string): number => sharedLeadingFolders(candidate, fromPath);
   const best = Math.max(...matches.map(closeness));
   return matches.filter((candidate) => closeness(candidate) === best).sort(shortestPathFirst).slice(0, 8);
+}
+
+/**
+ * A folder with an __init__.py is still an import root when the code never imports through it as
+ * a package (Django apps under xcash/ are imported as aml, deposits, ... with xcash/ on sys.path),
+ * and it is not one when any absolute import spells out its package path or its files use relative
+ * imports (cataforge/adapter/integrations/penpot).
+ */
+function usedAsPythonPackage(folder: string, resolverIndex: ResolverIndex): boolean {
+  if (resolverIndex.pythonRelativeImportDirs?.has(folder)) return true;
+  const segments = folder.split("/");
+  for (let start = 0; start < segments.length; start++) {
+    if (resolverIndex.pythonPackagePrefixes?.has(segments.slice(start).join("/"))) return true;
+  }
+  return false;
+}
+
+function indexPythonPackageUsage(files: RepoFile[], resolverIndex: ResolverIndex): void {
+  const prefixes = new Set<string>();
+  const relativeDirs = new Set<string>();
+  for (const file of files) {
+    if (!/\.pyi?$/.test(file.path)) continue;
+    for (const imported of extractLanguageImports(file)) {
+      if (imported.adapter !== "python") continue;
+      if (imported.specifier.startsWith(".")) {
+        relativeDirs.add(file.path.split("/").slice(0, -1).join("/"));
+        continue;
+      }
+      const parts = imported.specifier.split(".");
+      for (let end = 1; end <= parts.length; end++) prefixes.add(parts.slice(0, end).join("/"));
+    }
+  }
+  resolverIndex.pythonPackagePrefixes = prefixes;
+  resolverIndex.pythonRelativeImportDirs = relativeDirs;
 }
 
 function sharedLeadingFolders(left: string, right: string): number {

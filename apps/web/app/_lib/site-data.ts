@@ -12,6 +12,7 @@ import featureBench from "../../../../benchmarks/feature-bench/results-5.json";
 import contractRetest from "../../../../benchmarks/feature-bench-3/contracts-3/results-all.json";
 import sensitiveHeldOut from "../../../../benchmarks/feature-bench-3/sensitive-data/results-held-out.json";
 import architectureDrift from "../../../../benchmarks/feature-bench-6/architecture-2/results-all.json";
+import architectureRules from "../../../../benchmarks/feature-bench-7/policy-2/results-all.json";
 import cli from "../../../../packages/cli/package.json";
 
 type EvaluationCase = {
@@ -121,6 +122,13 @@ export const siteStats = {
       (summary.all.exactRate ?? 0) >= 0.9 && summary.all.unavailable / summary.all.cases <= 0.15 &&
       judged.every((kind) => (kind.drift.precision ?? 0) >= 0.85 && (kind.drift.recall ?? 0) >= 0.85);
     return { precision: summary.all.drift.precision ?? 0, recall: summary.all.drift.recall ?? 0, scored: summary.all.scored, meetsBar };
+  })(),
+  /** Feature bench 7, second fresh set: boundary violations against import-linter, with its pre-registered bars. */
+  architectureRules: (() => {
+    const { drop, keep } = architectureRules.summary;
+    const meetsBar = (drop.precision ?? 0) >= 0.95 && (drop.recall ?? 0) >= 0.95 && (drop.exactRate ?? 0) >= 0.85 &&
+      (keep.exactRate ?? 0) >= 0.9 && drop.unavailable / drop.cases <= 0.15;
+    return { precision: drop.precision ?? 0, recall: drop.recall ?? 0, scored: drop.scored, meetsBar };
   })(),
   version: cli.version,
   medianSeconds: (savings.performance.medianScanAndRankMs / 1000).toFixed(2),
