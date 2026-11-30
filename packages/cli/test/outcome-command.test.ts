@@ -1,11 +1,11 @@
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { afterEach, describe, expect, it } from "vitest";
-import type { FixMapReport, OutcomeRecord } from "@aryam/fixmap-core";
+import { buildChangeDossier, type FixMapReport, type OutcomeRecord } from "@aryam/fixmap-core";
 import { runCli } from "../src/cli-runner.js";
 import { runDossierCommand, runOutcomeCommand, type RecordCommandIo } from "../src/outcome-command.js";
 import { runDossierTool, runOutcomesTool } from "../src/record-tools.js";
@@ -226,6 +226,43 @@ describe("fixmap dossier", () => {
     expect(shown.out()).toContain("- pullRequest: `https://github.com/o/r/pull/9`");
     expect(await runDossierCommand(["remove", dossier.id, `--repo=${root}`], io().io)).toBe(0);
     expect(await readdir(join(root, ".fixmap", "dossiers"))).toEqual([]);
+  });
+
+  it("signs and verifies a dossier with ssh-keygen and rejects tampering or the wrong signer", async () => {
+    const { root, reportPath } = await setup();
+    expect(await runDossierCommand(["create", `--repo=${root}`, `--report=${reportPath}`, "--task", "Fix login redirect", "--diff=main...HEAD"], io(["src/a.ts"]).io)).toBe(0);
+    const id = (await readdir(join(root, ".fixmap", "dossiers")))[0]!.replace(/.json$/, "");
+    const keyDir = await mkdtemp(join(tmpdir(), "fixmap-dossier-key-"));
+    roots.push(keyDir);
+    const key = join(keyDir, "id_ed25519");
+    execFileSync("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-C", "reviewer", "-f", key]);
+    const allowed = join(keyDir, "allowed_signers");
+    await writeFile(allowed, `reviewer@example.test ${(await readFile(`${key}.pub`, "utf8")).trim()}
+`);
+
+    const signed = io();
+    expect(await runDossierCommand(["sign", id, `--repo=${root}`, `--key=${key}`], signed.io)).toBe(0);
+    expect(signed.out()).toContain(`.fixmap/dossier-signatures/${id}.sig`);
+    const verified = io();
+    expect(await runDossierCommand(["verify", id, `--repo=${root}`, `--allowed-signers=${allowed}`, "--identity=reviewer@example.test"], verified.io)).toBe(0);
+    expect(verified.out()).toContain("Verified change dossier");
+    // The signature directory does not disturb the dossier store listing.
+    const listed = io();
+    expect(await runDossierCommand(["list", `--repo=${root}`, "--format=json"], listed.io)).toBe(0);
+    expect(JSON.parse(listed.out()).problems).toEqual([]);
+
+    const wrongSigner = io();
+    expect(await runDossierCommand(["verify", id, `--repo=${root}`, `--allowed-signers=${allowed}`, "--identity=someone-else@example.test"], wrongSigner.io)).toBe(1);
+    expect(wrongSigner.err()).toContain("Signature did not verify");
+
+    // Tampering: rebuild the dossier with a different request; it stays valid but no longer matches the signature.
+    const file = join(root, ".fixmap", "dossiers", `${id}.json`);
+    const stored = JSON.parse(await readFile(file, "utf8"));
+    const { changeDossierVersion: _version, fingerprint: _fingerprint, ...input } = stored;
+    await writeFile(file, JSON.stringify(buildChangeDossier({ ...input, request: { ...input.request, summary: "Something else" } }), null, 2));
+    const tampered = io();
+    expect(await runDossierCommand(["verify", id, `--repo=${root}`, `--allowed-signers=${allowed}`, "--identity=reviewer@example.test"], tampered.io)).toBe(1);
+    expect(tampered.err()).toContain("Signature did not verify");
   });
 
   it("keeps the plan artifact path when the repository or report is reached through a link", async () => {

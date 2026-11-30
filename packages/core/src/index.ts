@@ -68,7 +68,7 @@ export { comparePlanAlternatives } from "./plan-alternatives.js";
 export type { AlternativePlanComparison, PlanAlternative, PlanAlternativeAssessment } from "./plan-alternatives.js";
 export { addOutcomeRecord, createOutcomeRecord, emptyOutcomeStore, removeOutcomeRecord, summarizeOutcomeCalibration, validateOutcomeStore } from "./outcomes.js";
 export type { OutcomeCalibration, OutcomeRecord, OutcomeStore, TestOutcomeStatus } from "./outcomes.js";
-export { buildChangeDossier, renderChangeDossierMarkdown, validateChangeDossier } from "./dossier.js";
+export { buildChangeDossier, changeDossierSigningPayload, renderChangeDossierMarkdown, validateChangeDossier } from "./dossier.js";
 export type { ChangeDossier, ChangeDossierInput, DossierAssumption } from "./dossier.js";
 export { renderReviewRoutingMarkdown, reviewRoutingWithoutMentions, routeReviewers, withoutMentions } from "./ownership.js";
 export type { ReviewEvidence, ReviewRoutingInput, ReviewRoutingResult, ReviewSuggestion } from "./ownership.js";

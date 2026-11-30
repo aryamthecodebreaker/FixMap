@@ -203,6 +203,16 @@ function boundedArray(value: unknown): value is unknown[] { return Array.isArray
 function bounded(value: unknown, max: number): value is string { return typeof value === "string" && value.trim().length > 0 && value.length <= max; }
 function validDate(value: unknown): value is string { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
 function fingerprint(value: unknown): value is string { return typeof value === "string" && FINGERPRINT.test(value); }
+/**
+ * The exact bytes an external signature covers: the validated dossier as key-sorted JSON plus a
+ * newline. Reformatting the stored file does not change it; changing any field does. (The
+ * `fingerprint` field is a short content hash for references, not a cryptographic digest, so
+ * signatures cover the full content instead.)
+ */
+export function changeDossierSigningPayload(dossier: ChangeDossier): string {
+  return `${canonicalize(validateChangeDossier(dossier))}\n`;
+}
+
 function dossierFingerprint(value: ChangeDossierInput): string { return `dossier:${stableHash(canonicalize(value))}`; }
 function canonicalize(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalize).join(",")}]`;
