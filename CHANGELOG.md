@@ -6,6 +6,33 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.20 - 2026-11-30
+
+All seven open issues fixed, dependency risk that reads real scanner reports, and engineering for most of the remaining preview features. No feature leaves preview in this release: their fresh held-out tests (dependency risk, cross-repository links, agent conflicts) were still running and will be published as measured.
+
+### Fixed
+
+- The GitHub Action no longer fails when a pull request title starts with a github.com URL (#722).
+- `fixmap verify --report` reports a clear error for a plan file holding JSON that is not a report, instead of a stack trace (#723).
+- The CLI no longer hangs on an open, silent stdin pipe; `--help` and `--version` never wait on it (#724).
+- Non-ASCII changed paths are read correctly in `--diff` and `--working-tree` modes (#725).
+- The scan cache no longer serves stale shallow history after `git fetch --unshallow` (#726).
+- The Action's annotation-input guard rejects every spelling of true, not only lowercase (#727).
+- Building the site no longer rewrites the tracked `next-env.d.ts` (#728).
+
+### Added
+
+- Dependency risk: `fixmap plan --supply-chain` and `fixmap supply-chain` read osv-scanner JSON and CycloneDX directly. Findings attach for packages the task names, advisories it cites, and dependency updates that name no package (such as Dependabot group updates) in the folder and ecosystem they name, fixable advisories first. Action input `supply-chain`.
+- Cross-repository: `fixmap workspace` links repositories through the APIs and entities their Backstage `catalog-info.yaml` files declare; the links feed impact and Verify.
+- Product areas survive renames: capability maps follow anchors Git renamed since the definition was committed, and capability diffs report renames and stale anchors.
+- Migration planner: `fixmap change-scope --format migration-draft` drafts the steps; runtime gates are checked against supplied runtime evidence (`fixmap migrate --runtime`).
+- Change dossiers: `fixmap dossier sign` and `verify` use `ssh-keygen -Y`; one dossier view in the CLI, MCP and the Action's `dossier` input.
+- `fixmap alternatives --timings` compares measured test time; sandbox results record `durationMs`.
+- `fixmap outcome calibrate --by week|month`.
+- Action inputs `ask`, `evidence`, `supply-chain` and `dossier`.
+- Agent conflicts: edits on adjacent lines now conflict, as in Git's merge.
+- A test compares every field of each saved artifact between releases.
+
 ## 0.9.19 - 2026-11-30
 
 ### Evidence

@@ -357,6 +357,27 @@ describe("scanRepo", () => {
     expect(diagnostic?.paths).toEqual(["src/login.ts"]);
   });
 
+  it("keeps non-ASCII changed paths intact in working-tree and diff modes (#725)", { timeout: 30_000 }, async () => {
+    const root = await mkdtemp(join(tmpdir(), "fixmap-unicode-"));
+    await mkdir(join(root, "src"), { recursive: true });
+    await writeFile(join(root, "src", "日-greet.js"), "export const greet = 1;\n");
+    await writeFile(join(root, "src", "ascii.js"), "export const a = 1;\n");
+    await exec("git", ["init", "-b", "main"], { cwd: root });
+    await exec("git", ["config", "user.email", "test@example.com"], { cwd: root });
+    await exec("git", ["config", "user.name", "Test User"], { cwd: root });
+    await exec("git", ["config", "core.quotepath", "true"], { cwd: root });
+    await exec("git", ["add", "."], { cwd: root });
+    await exec("git", ["commit", "-m", "initial"], { cwd: root });
+    await writeFile(join(root, "src", "日-greet.js"), "export const greet = 2;\n");
+    await writeFile(join(root, "src", "ascii.js"), "export const a = 2;\n");
+
+    const working = await scanRepo({ repoRoot: root, workingTree: true });
+    expect(working.changedFiles).toEqual(["src/ascii.js", "src/日-greet.js"]);
+    await exec("git", ["commit", "-am", "edit"], { cwd: root });
+    const diff = await scanRepo({ repoRoot: root, diffSpec: "HEAD~1..HEAD" });
+    expect(diff.changedFiles).toEqual(["src/ascii.js", "src/日-greet.js"]);
+  });
+
   it("adds untracked files to working-tree mode only when asked", { timeout: 30_000 }, async () => {
     const root = await mkdtemp(join(tmpdir(), "fixmap-worktree-untracked-"));
     await mkdir(join(root, "src"), { recursive: true });
@@ -774,6 +795,39 @@ describe("scanRepo", () => {
     } finally {
       if (previousPath === undefined) delete process.env.PATH;
       else process.env.PATH = previousPath;
+    }
+  });
+
+  it("does not reuse a shallow-history scan after git fetch --unshallow (#726)", { timeout: 60_000 }, async () => {
+    const origin = await mkdtemp(join(tmpdir(), "fixmap-shallow-origin-"));
+    const clone = await mkdtemp(join(tmpdir(), "fixmap-shallow-clone-"));
+    const cacheRoot = await mkdtemp(join(tmpdir(), "fixmap-shallow-cache-"));
+    const previousCache = process.env.FIXMAP_CACHE_DIR;
+    process.env.FIXMAP_CACHE_DIR = cacheRoot;
+    try {
+      await exec("git", ["init", "-b", "main"], { cwd: origin });
+      await exec("git", ["config", "user.email", "test@example.com"], { cwd: origin });
+      await exec("git", ["config", "user.name", "Test User"], { cwd: origin });
+      for (const value of ["one", "two", "three"]) {
+        await writeFile(join(origin, "login.ts"), `export const value = '${value}';\n`);
+        await exec("git", ["add", "."], { cwd: origin });
+        await exec("git", ["commit", "-m", value], { cwd: origin });
+      }
+      await exec("git", ["clone", "--quiet", "--depth", "1", `file://${origin.replaceAll("\\", "/")}`, clone]);
+
+      const shallow = await scanRepo({ repoRoot: clone, useCache: true, includeHistory: true });
+      expect(shallow.history?.shallow).toBe(true);
+      await exec("git", ["fetch", "--quiet", "--unshallow", "origin"], { cwd: clone });
+
+      const full = await scanRepo({ repoRoot: clone, useCache: true, includeHistory: true });
+      expect(full.diagnostics.map((entry) => entry.code)).not.toContain("cache-hit");
+      expect(full.history?.shallow).toBe(false);
+      expect((await scanRepo({ repoRoot: clone, useCache: true, includeHistory: true })).diagnostics.map((entry) => entry.code))
+        .toContain("cache-hit");
+    } finally {
+      if (previousCache === undefined) delete process.env.FIXMAP_CACHE_DIR;
+      else process.env.FIXMAP_CACHE_DIR = previousCache;
+      await rm(cacheRoot, { recursive: true, force: true });
     }
   });
 

@@ -61,12 +61,14 @@ export {
 } from "./intent-store.js";
 export type { AgentIntent, AgentIntentEdit, AgentIntentListing, RecordAgentIntentInput } from "./intent-store.js";
 export { buildMigrationPlan } from "./migration.js";
-export type { MigrationCompatibility, MigrationPhase, MigrationPlan, MigrationStep } from "./migration.js";
+export { deriveMigrationDraft } from "./migration-draft.js";
+export type { MigrationDraft, MigrationDraftStep } from "./migration-draft.js";
+export type { MigrationCompatibility, MigrationGateResult, MigrationPhase, MigrationPlan, MigrationRuntimeGate, MigrationStep } from "./migration.js";
 export { comparePlanAlternatives } from "./plan-alternatives.js";
 export type { AlternativePlanComparison, PlanAlternative, PlanAlternativeAssessment } from "./plan-alternatives.js";
-export { addOutcomeRecord, createOutcomeRecord, emptyOutcomeStore, removeOutcomeRecord, summarizeOutcomeCalibration, validateOutcomeStore } from "./outcomes.js";
-export type { OutcomeCalibration, OutcomeRecord, OutcomeStore, TestOutcomeStatus } from "./outcomes.js";
-export { buildChangeDossier, validateChangeDossier } from "./dossier.js";
+export { addOutcomeRecord, createOutcomeRecord, emptyOutcomeStore, removeOutcomeRecord, summarizeOutcomeCalibration, summarizeOutcomeCohorts, validateOutcomeStore } from "./outcomes.js";
+export type { OutcomeCalibration, OutcomeCohorts, OutcomeRecord, OutcomeStore, TestOutcomeStatus } from "./outcomes.js";
+export { buildChangeDossier, changeDossierSigningPayload, renderChangeDossierMarkdown, validateChangeDossier } from "./dossier.js";
 export type { ChangeDossier, ChangeDossierInput, DossierAssumption } from "./dossier.js";
 export { renderReviewRoutingMarkdown, reviewRoutingWithoutMentions, routeReviewers, withoutMentions } from "./ownership.js";
 export type { ReviewEvidence, ReviewRoutingInput, ReviewRoutingResult, ReviewSuggestion } from "./ownership.js";
@@ -94,7 +96,7 @@ export { createEditorSession } from "./editor-session.js";
 export { loadEditorSnapshot } from "./editor-loader.js";
 export type { EditorSnapshotInput } from "./editor-session.js";
 export type { EditorProtocolMethod, EditorProtocolRequest, EditorProtocolResponse, EditorProtocolSnapshot } from "./editor-protocol.js";
-export { answerFixMapQuestion, buildAskEvidence, defuseMarkup, scanUntrustedEvidence } from "./ask.js";
+export { answerFixMapQuestion, buildAskEvidence, defuseMarkup, renderFixMapAnswerMarkdown, scanUntrustedEvidence } from "./ask.js";
 export type { AskEvidence, AskModelProvider, FixMapAnswer, UntrustedEvidenceFlag } from "./ask.js";
 export { draftReverseDocumentation, renderReverseDocumentationMarkdown } from "./reverse-docs.js";
 export type { ReverseDocumentationDraft, ReverseDocumentationTarget } from "./reverse-docs.js";
@@ -146,8 +148,8 @@ export type {
 } from "./change-scope.js";
 export { buildCapabilityMap, capabilityStoreFromRepo, renderCapabilityMapMarkdown, validateCapabilityStore } from "./capabilities.js";
 export type { CapabilityDefinition, CapabilityMap, CapabilityStore, CapabilityStoreSource } from "./capabilities.js";
-export { compareCapabilityRefs, renderCapabilityHistoryMarkdown } from "./capability-history.js";
-export type { CapabilityEntityDiff, CapabilityHistoryDiff, CapabilityPathDiff, CapabilityRefSnapshot } from "./capability-history.js";
+export { capabilityRenamesSinceDefinition, compareCapabilityRefs, renderCapabilityHistoryMarkdown } from "./capability-history.js";
+export type { CapabilityAnchorRename, CapabilityEntityDiff, CapabilityHistoryDiff, CapabilityPathDiff, CapabilityPathRename, CapabilityRefSnapshot } from "./capability-history.js";
 export { isBackupPath, isGeneratedPath, moduleStem } from "./paths.js";
 export { rankContextFiles, rankContextFilesEvidenceDetailed } from "./rank.js";
 export type {
@@ -336,3 +338,6 @@ export type {
   VerifyResult
 } from "./types.js";
 export * from "./import-linter.js";
+export * from "./supply-chain-formats.js";
+export { discoverWorkspaceServices } from "./workspace-services.js";
+export type { WorkspaceServiceEntity, WorkspaceServiceLink, WorkspaceServices } from "./workspace-services.js";

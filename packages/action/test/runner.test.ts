@@ -83,6 +83,31 @@ describe("GitHub Action runner", () => {
     expect(stdout).toHaveBeenCalledOnce();
   });
 
+  it("treats a pull request title that starts with a GitHub URL as prose, never fetching it (#722)", async () => {
+    for (const title of ["https://github.com/owner/repo/issues/710 breaks password reset", "https://github.com/owner/repo/issues/710"]) {
+      const buildReport = vi.fn(async () => report);
+      const fetchIssue = vi.fn();
+      await runAction({ GITHUB_EVENT_PATH: "event.json", INPUT_FORMAT: "json" }, {
+        appendFile: () => undefined,
+        buildReport,
+        fetchIssue,
+        cwd: () => "C:/repo",
+        readFile: () => JSON.stringify({ pull_request: { number: 1, title, body: "The reset flow fails when the token expired." } }),
+        stdout: vi.fn()
+      });
+      expect(fetchIssue).not.toHaveBeenCalled();
+      expect(buildReport).toHaveBeenCalledWith(expect.objectContaining({ issueText: expect.stringContaining(title) }));
+    }
+  });
+
+  it.each(["true", "True", "TRUE", "yes", "1", "maybe"])(
+    "rejects allow-annotation-write=%s outside annotate mode with the specific message (#727)",
+    async (value) => {
+      await expect(runAction({ INPUT_ALLOW_ANNOTATION_WRITE: value }, { stdout: vi.fn() }))
+        .rejects.toThrow("Annotation inputs require mode: annotate.");
+    }
+  );
+
   it("fits its appended summary into the bytes earlier steps left available", async () => {
     const writes: Array<{ path: string; contents: string }> = [];
     const large = structuredClone(report);

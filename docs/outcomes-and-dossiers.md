@@ -8,7 +8,7 @@ repository, one JSON file per record, and nothing leaves the machine.
 | Record | Directory | Command | MCP (read-only) |
 | --- | --- | --- | --- |
 | Outcome | `.fixmap/outcomes/` | `fixmap outcome record\|list\|show\|remove\|calibrate\|prune` | `fixmap_outcomes` (list, show, calibrate) |
-| Change dossier | `.fixmap/dossiers/` | `fixmap dossier create\|list\|show\|remove` | `fixmap_dossier` (list, show) |
+| Change dossier | `.fixmap/dossiers/` | `fixmap dossier create\|list\|show\|remove\|sign\|verify` | `fixmap_dossier` (list, show) |
 
 ## Outcomes
 
@@ -35,6 +35,10 @@ paths that were predicted), misses, false positives, and command and assessment 
 stored record. It is a report. Ranking weights never change automatically, and the output always
 says `automaticWeightChanges: false`.
 
+`fixmap outcome calibrate --by week` (or `--by month`) reports the same numbers per UTC ISO week or
+calendar month, oldest first, so you can see accuracy over time. Periods with fewer than 5 records
+are marked small, and FixMap draws no trend. MCP `fixmap_outcomes` takes the same `by`.
+
 ## Change dossiers
 
 ```sh
@@ -45,6 +49,22 @@ fixmap dossier create --report plan.json --task "Fix login redirect" \
 A dossier links the request text and its SHA-256, the report and Impact Graph fingerprints, the
 report's ADR references, the diff's changed paths, command results, and commit/PR identifiers.
 The record carries a content fingerprint; a hand-edited file fails validation and is reported.
+
+`fixmap dossier show <id>`, MCP `fixmap_dossier`, and the GitHub Action's `dossier` input render a
+dossier the same way.
+
+### Signing
+
+```sh
+fixmap dossier sign <id> --key ~/.ssh/id_ed25519
+fixmap dossier verify <id> --allowed-signers .github/allowed_signers --identity reviewer@example.com
+```
+
+Both run OpenSSH's `ssh-keygen -Y` (namespace `fixmap-dossier`, OpenSSH 8.1 or later) over the
+dossier's content as key-sorted JSON, so reformatting the file keeps the signature valid while
+changing any field breaks it. The signature is written to `.fixmap/dossier-signatures/<id>.sig`
+(or `--signature <file>`). `--allowed-signers` uses the same format as Git's SSH commit signing.
+FixMap never reads or stores the key; a passphrase prompt or ssh-agent works as usual.
 
 ## Privacy: `--redact`
 

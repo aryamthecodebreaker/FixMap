@@ -1,10 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { buildWorkspaceSection, resolveWorkspaceInput } from "./workspace-section.js";
+import { readEvidenceInputs, readSupplyChainInput, resolveJobFile } from "./evidence-inputs.js";
 import { runAnnotationAction } from "./annotations.js";
 import { appendFileSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  answerFixMapQuestion,
   buildFixMapReport,
+  renderFixMapAnswerMarkdown,
   renderJsonReport,
   renderMarkdownReport,
   renderVerifyMarkdown,
@@ -30,6 +33,7 @@ import {
   buildScopeSections,
   hasScopeSections,
   parseCapabilityInput,
+  parseDossierInput,
   splitPathListInput,
   type ScopeSectionRequest
 } from "./scope-sections.js";
@@ -71,7 +75,7 @@ export type ActionDependencies = {
   now?: () => string;
 };
 
-const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "workspace"] as const;
+const SCOPE_INPUTS = ["change-scope-touch", "change-scope-add", "capability", "dossier", "workspace", "supply-chain", "evidence", "ask"] as const;
 
 /**
  * Boolean preview inputs default to "false" (and reviewers-history-authors to "true") in
@@ -122,9 +126,17 @@ export async function runAction(
     }
     return;
   }
-  if (readInput("annotation-request", env) || readInput("allow-annotation-write", env) === "true") throw new Error("Annotation inputs require mode: annotate.");
+  // Every spelling parseBooleanInput accepts as true (True, YES, 1, ...) and any unparseable value
+  // gets the specific message; only an explicit false is harmless outside annotate mode (#727).
+  const annotationWrite = readInput("allow-annotation-write", env);
+  if (readInput("annotation-request", env) || (annotationWrite && !/^(?:false|0|no)$/i.test(annotationWrite))) {
+    throw new Error("Annotation inputs require mode: annotate.");
+  }
   const event = readEvent(env.GITHUB_EVENT_PATH, readFile);
-  const rawIssue = readInput("issue", env) || buildPullRequestIssueText(event);
+  // Only an explicit issue input may name a URL to fetch; text taken from the pull request
+  // title and body is always prose, whatever it starts with (#722).
+  const issueInput = readInput("issue", env);
+  const rawIssue = issueInput || buildPullRequestIssueText(event);
   const diffSpec = readInput("diff", env);
   const workingTree = parseBooleanInput("working-tree", readInput("working-tree", env));
   const includeUntracked = parseBooleanInput("include-untracked", readInput("include-untracked", env));
@@ -169,7 +181,7 @@ export async function runAction(
   }
   if (failOn === "warning") throw new Error("fail-on: warning is a verify-mode input; remove it or set mode: verify.");
 
-  const issueSource = rawIssue ? parseActionIssueSource(rawIssue) : undefined;
+  const issueSource = issueInput ? parseActionIssueSource(issueInput) : undefined;
   if (issueSource && env.GITHUB_REPOSITORY &&
     env.GITHUB_REPOSITORY.toLowerCase() !== `${issueSource.owner}/${issueSource.repository}`.toLowerCase()) {
     throw new Error(
@@ -188,7 +200,8 @@ export async function runAction(
   const scopeRequest: ScopeSectionRequest = {
     touch: splitPathListInput(readInput("change-scope-touch", env)),
     add: splitPathListInput(readInput("change-scope-add", env)),
-    capability: parseCapabilityInput(readInput("capability", env))
+    capability: parseCapabilityInput(readInput("capability", env)),
+    dossier: parseDossierInput(readInput("dossier", env))
   };
 
   if (!issue && !diffSpec && !baseRef && !workingTree) {
@@ -196,6 +209,15 @@ export async function runAction(
   }
 
   const repoRoot = (dependencies.cwd ?? process.cwd)();
+  // Imported findings, read before the scan so a bad or misplaced file fails as a workflow error.
+  const jobRoot = env.GITHUB_WORKSPACE || repoRoot;
+  const supplyChainInput = readInput("supply-chain", env);
+  const supplyChain = supplyChainInput
+    ? readSupplyChainInput(resolveJobFile("supply-chain", supplyChainInput, repoRoot, jobRoot), repoRoot)
+    : undefined;
+  const evidenceSources = await readEvidenceInputs(
+    splitPathListInput(readInput("evidence", env)).map((path) => resolveJobFile("evidence", path, repoRoot, jobRoot))
+  );
   const report = await (dependencies.buildReport ?? buildFixMapReport)({
     repoRoot,
     issueText: issue,
@@ -206,7 +228,9 @@ export async function runAction(
     includeUntracked,
     useCache: !noCache,
     limit,
-    exclude
+    exclude,
+    ...(evidenceSources.length > 0 ? { evidenceSources } : {}),
+    ...(supplyChain ? { supplyChain } : {})
   });
   if (issueSource) {
     report.diagnostics.unshift({
@@ -249,10 +273,15 @@ export async function runAction(
       })
     : undefined;
   for (const warning of [...scopeSections?.warnings ?? [], ...reviewSections?.warnings ?? []]) stdout(`::warning::${warning}\n`);
+  const question = readInput("ask", env)?.trim();
+  // Answered from this plan's own evidence only, as fixmap ask does; no model is ever called.
+  const answerMarkdown = question
+    ? renderFixMapAnswerMarkdown(await answerFixMapQuestion(JSON.parse(renderJsonReport(report)) as unknown, question), { headingLevel: 2 })
+    : undefined;
   const planMarkdown = renderMarkdownReport(report);
   // The preview sections join the readable report only; the JSON report keeps the FixMapReport
   // contract that verify mode and downstream tools validate.
-  const extraMarkdown = [scopeSections?.markdown, workspaceSection, reviewSections?.markdown].filter(Boolean).join("\n");
+  const extraMarkdown = [answerMarkdown, scopeSections?.markdown, workspaceSection, reviewSections?.markdown].filter(Boolean).join("\n");
   const markdown = extraMarkdown ? `${planMarkdown.trimEnd()}\n\n${extraMarkdown}` : planMarkdown;
   const output = format === "json" ? renderJsonReport(report) : markdown;
 

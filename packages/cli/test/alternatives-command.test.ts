@@ -112,6 +112,41 @@ describe("fixmap alternatives", () => {
     expect(missing.stderr.join("")).toContain("requires a graph fingerprint");
   });
 
+  it("attaches measured timings by exact command and compares time only when fully measured", async () => {
+    const tests = [
+      { command: "npm test", covers: [file("src/a.ts")], reason: "unit" },
+      { command: "npm run e2e", covers: [file("src/a.ts")], reason: "e2e" }
+    ];
+    const input = await writeJson("alternatives.json", {
+      alternativesInputVersion: 1,
+      alternatives: [alternative("quick", { tests: [tests[0]!] }), alternative("thorough", { tests })]
+    });
+    const timings = await writeJson("timings.json", [
+      { sandboxResultVersion: 1, executionId: "run-1", command: "npm test", status: "passed", durationMs: 4_000 },
+      { command: "npm run e2e", durationMs: 60_000, evidence: "CI job 12" },
+      { sandboxResultVersion: 1, executionId: "run-2", command: "npm run lint", status: "unavailable", durationMs: 0 }
+    ]);
+    const json = capture();
+    expect(await runAlternativesCommand(["--input", input, "--timings", timings, "--format", "json"], json.io)).toBe(0);
+    const comparison = JSON.parse(json.stdout.join(""));
+    expect(comparison.alternatives.map((entry: { id: string; metrics: { measuredTestDurationMs: number } }) => [entry.id, entry.metrics.measuredTestDurationMs]))
+      .toEqual([["quick", 4_000], ["thorough", 64_000]]);
+    const markdown = capture();
+    expect(await runAlternativesCommand(["--input", input, "--timings", timings], markdown.io)).toBe(0);
+    expect(markdown.stdout.join("")).toContain("| Measured test time, ms (lower is better) | 4000 | 64000 |");
+    expect(markdown.stdout.join("")).toContain("measured test time, ms (4000 vs 64000)");
+    expect(markdown.stdout.join("")).toContain("sandbox run-1 passed");
+
+    const untimed = capture();
+    expect(await runAlternativesCommand(["--input", input], untimed.io)).toBe(0);
+    expect(untimed.stdout.join("")).toContain("| Measured test time, ms (lower is better) | unmeasured | unmeasured |");
+
+    const duplicate = await writeJson("dup.json", [{ command: "npm test", durationMs: 1 }, { command: "npm test", durationMs: 2 }]);
+    const failed = capture();
+    expect(await runAlternativesCommand(["--input", input, "--timings", duplicate], failed.io)).toBe(1);
+    expect(failed.stderr.join("")).toContain("More than one timing for npm test");
+  });
+
   it("rejects alternatives planned against different graph fingerprints", async () => {
     const input = await writeJson("mismatch.json", {
       alternativesInputVersion: 1,

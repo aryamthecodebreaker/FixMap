@@ -36,9 +36,38 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "0.9.19",
+    version: "0.9.20",
     date: "November 30, 2026",
     label: "Latest release",
+    summary: "All seven open issues fixed, dependency risk that reads real scanner reports, and engineering for most remaining preview features.",
+    groups: [
+      {
+        label: "Fixed",
+        items: [
+          "The Action no longer fails on a pull request title that starts with a github.com URL, and its annotation guard accepts any spelling of true.",
+          "The CLI no longer hangs on an open, silent stdin; verify explains a non-report plan file; non-ASCII paths and shallow-history caching are fixed."
+        ]
+      },
+      {
+        label: "Added",
+        items: [
+          "Dependency risk reads osv-scanner and CycloneDX reports directly, including Dependabot group updates, and works in the Action.",
+          "Repositories link through the APIs their Backstage catalog files declare; product areas survive renames.",
+          "Migration drafts and runtime gates, signed change dossiers, measured test time for plan alternatives, and accuracy by week or month.",
+          "Action inputs for ask, evidence, scanner reports and dossiers."
+        ]
+      },
+      {
+        label: "Evidence",
+        items: [
+          "Fresh held-out tests for dependency risk, cross-repository links and agent conflicts were still running at release and will be published as measured; those features stay preview until they pass."
+        ]
+      }
+    ]
+  },
+  {
+    version: "0.9.19",
+    date: "November 30, 2026",
     summary: "Architecture rules passed a fresh test and leave preview, and Python projects can reuse their import-linter contracts directly.",
     groups: [
       {

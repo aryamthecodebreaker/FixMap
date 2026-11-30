@@ -35,6 +35,11 @@ export type CapabilityMap = {
   capability: CapabilityDefinition;
   source: CapabilityStoreSource;
   scope: ChangeScopeResult;
+  /**
+   * Anchors whose path is gone but which Git shows renamed since the definition was last committed:
+   * the map expanded the new path instead, and the definition should be updated to name it.
+   */
+  followedRenames?: Array<{ operation: "touch" | "add"; from: string; to: string }>;
 };
 
 const CAPABILITY_PATH = ".fixmap/capabilities.json" as const;
@@ -89,16 +94,21 @@ export function capabilityStoreFromRepo(
   };
 }
 
-export function buildCapabilityMap(repo: RepoMap, input: { id: string; asOf: string }): CapabilityMap {
+export function buildCapabilityMap(
+  repo: RepoMap,
+  input: { id: string; asOf: string; renames?: ReadonlyMap<string, string> }
+): CapabilityMap {
   const loaded = capabilityStoreFromRepo(repo);
   if (!loaded) throw new Error(`${CAPABILITY_PATH} was not found in the repository snapshot.`);
   const id = input.id.trim().toLowerCase();
   const capability = loaded.store.capabilities.find((entry) => entry.id === id);
   if (!capability) throw new Error(`Capability ${JSON.stringify(input.id)} was not found in ${CAPABILITY_PATH}.`);
+  const followedRenames = followRenames(repo, capability.anchors, input.renames);
+  const followed = new Map(followedRenames.map((entry) => [entry.from, entry.to]));
   const scope = buildChangeScope(repo, {
     workspace: loaded.store.workspace,
     repository: loaded.store.repository,
-    anchors: capability.anchors,
+    anchors: capability.anchors.map((anchor) => followed.has(anchor.path) ? { ...anchor, path: followed.get(anchor.path)! } : anchor),
     asOf: input.asOf,
     ...(capability.traversal?.direction ? { direction: capability.traversal.direction } : {}),
     ...(capability.traversal?.maxDepth !== undefined ? { maxDepth: capability.traversal.maxDepth } : {}),
@@ -108,8 +118,39 @@ export function buildCapabilityMap(repo: RepoMap, input: { id: string; asOf: str
     capabilityMapVersion: 1,
     capability: copyDefinition(capability),
     source: loaded.source,
-    scope
+    scope,
+    ...(followedRenames.length > 0 ? { followedRenames } : {})
   };
+}
+
+/**
+ * For each anchor whose path no longer exists (as a file or a directory), the path Git renamed it
+ * to: a file rename, or a directory whose every renamed file kept its relative path under one new
+ * directory. The new path must exist in this snapshot.
+ */
+function followRenames(
+  repo: RepoMap,
+  anchors: readonly ChangeScopeAnchor[],
+  renames: ReadonlyMap<string, string> | undefined
+): Array<{ operation: "touch" | "add"; from: string; to: string }> {
+  if (!renames || renames.size === 0) return [];
+  const paths = new Set(repo.files.map((file) => file.path));
+  const exists = (path: string) => paths.has(path) || repo.files.some((file) => file.path.startsWith(`${path}/`));
+  const result: Array<{ operation: "touch" | "add"; from: string; to: string }> = [];
+  for (const anchor of anchors) {
+    if (exists(anchor.path)) continue;
+    let target = renames.get(anchor.path);
+    if (target === undefined) {
+      const moved = [...renames].filter(([from]) => from.startsWith(`${anchor.path}/`));
+      const roots = new Set(moved.map(([from, to]) => {
+        const suffix = from.slice(anchor.path.length);
+        return to.endsWith(suffix) ? to.slice(0, to.length - suffix.length) : "\0";
+      }));
+      if (moved.length > 0 && roots.size === 1 && !roots.has("\0")) target = [...roots][0];
+    }
+    if (target && target !== anchor.path && exists(target)) result.push({ operation: anchor.operation, from: anchor.path, to: target });
+  }
+  return result;
 }
 
 export function renderCapabilityMapMarkdown(result: CapabilityMap): string {
@@ -117,6 +158,9 @@ export function renderCapabilityMapMarkdown(result: CapabilityMap): string {
   return [
     scope.trimEnd(),
     "",
+    ...(result.followedRenames ?? []).map((entry) =>
+      `Anchor \`${entry.from}\` was renamed to \`${entry.to}\` since the definition was last committed; this map follows the new path. Update the definition with \`fixmap capability update\`.`),
+    ...(result.followedRenames?.length ? [""] : []),
     `Capability id: \`${result.capability.id}\`.`,
     `Definition source: \`${result.source.path}\` (${result.source.fingerprint}).`,
     ""

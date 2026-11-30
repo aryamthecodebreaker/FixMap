@@ -1,6 +1,6 @@
 {
   "name": "@aryam/fixmap",
-  "version": "0.9.19",
+  "version": "0.9.20",
   "mcpName": "io.github.aryamthecodebreaker/fixmap",
   "description": "Local-first CLI and MCP server mapping tasks and diffs to ranked context, likely impact, tests, and risks.",
   "license": "MIT",
@@ -42,11 +42,12 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "lint": "eslint src test --max-warnings=0",
+    "pretest": "npm run build",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@aryam/fixmap-core": "0.9.19",
+    "@aryam/fixmap-core": "0.9.20",
     "@modelcontextprotocol/sdk": "1.32.0"
   },
   "engines": {

@@ -53,6 +53,8 @@ export type SandboxResult = {
   command: string;
   status: "passed" | "failed" | "timeout" | "crashed" | "unavailable";
   exitCode: number | null;
+  /** Wall-clock time of the container run, measured by FixMap around the process. */
+  durationMs: number;
   stdout: string;
   stderr: string;
   outputTruncated: boolean;
@@ -139,11 +141,13 @@ export async function runSandbox(
 ): Promise<SandboxResult> {
   const invocation = buildSandboxInvocation(request);
   let raw: SandboxRawResult;
+  const started = performance.now();
   try {
     raw = await adapter(invocation);
   } catch (error) {
     raw = { reason: "unavailable", exitCode: null, stdout: "", stderr: error instanceof Error ? error.message : String(error) };
   }
+  const durationMs = Math.round(performance.now() - started);
   const stdout = truncateUtf8(raw.stdout, invocation.limits.outputBytes);
   const stderrBudget = Math.max(0, invocation.limits.outputBytes - Buffer.byteLength(stdout.value));
   const stderr = truncateUtf8(raw.stderr, stderrBudget);
@@ -159,6 +163,7 @@ export async function runSandbox(
     command: request.command,
     status,
     exitCode: raw.exitCode,
+    durationMs,
     stdout: stdout.value,
     stderr: stderr.value,
     outputTruncated: raw.reason === "output-limit" || stdout.truncated || stderr.truncated,

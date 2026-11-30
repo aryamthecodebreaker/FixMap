@@ -37,7 +37,8 @@ import {
   validateFixMapReport,
   verifyPlan,
   contractBaselineOrError,
-  type FixMapReport
+  type FixMapReport,
+  type MappedRuntimeEvidence
 } from "@aryam/fixmap-core";
 import { renderDoctorReport, runDoctorChecks } from "./doctor.js";
 import { describeInputReadError, readDecodedTextFile } from "./decode-input.js";
@@ -328,7 +329,10 @@ const CHANGE_SCOPE_TOOL = {
       workspace: { type: "string", description: "Stable workspace identity (default local)" },
       repository: { type: "string", description: "Stable repository identity (default checkout name)" },
       repo: { type: "string", description: "Local checkout path (defaults to the MCP server repository)" },
-      format: { type: "string", description: "Output format: markdown (default) or json" },
+      format: {
+        type: "string",
+        description: "Output format: markdown (default), json, or migration-draft (a fixmap_migrate input with derived steps; compatibility and rollback are left blank for a person to decide)"
+      },
       noCache: { type: "boolean", description: "Bypass repository scan caches" }
     },
     additionalProperties: false
@@ -405,6 +409,10 @@ const ALTERNATIVES_TOOL = {
       },
       reports: { type: "array", items: { type: "string" }, description: "Paths to saved FixMap JSON plans, one alternative each" },
       graphFingerprint: { type: "string", description: "Graph state every report was planned against, such as the commit SHA; required with reports" },
+      timings: {
+        description: "Measured durations of planned test commands (sandbox results or {command, durationMs, evidence?}), as an object, array, or local JSON path; time is compared only when every planned test is measured",
+        anyOf: [{ type: "object" }, { type: "array" }, { type: "string" }]
+      },
       format: { type: "string", description: "Output format: markdown (default) or json, case-insensitive" }
     },
     additionalProperties: false
@@ -493,6 +501,10 @@ const MIGRATION_TOOL = {
     properties: {
       input: {
         description: "Version-1 migration input object or path to a local JSON input file",
+        anyOf: [{ type: "object" }, { type: "string" }]
+      },
+      runtime: {
+        description: "Mapped runtime evidence (fixmap_runtime json output) object or local path; step runtimeGates are evaluated only against it",
         anyOf: [{ type: "object" }, { type: "string" }]
       },
       format: { type: "string", description: "Output format: markdown (default) or json, case-insensitive" }
@@ -746,8 +758,10 @@ export function createFixMapMcpServer(
       if (record?.depth !== undefined && (!Number.isSafeInteger(record.depth) || Number(record.depth) < 0 || Number(record.depth) > 8)) return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "depth" must be an integer from 0 to 8.' }] };
       if (record?.maxNodes !== undefined && (!Number.isSafeInteger(record.maxNodes) || Number(record.maxNodes) < 1 || Number(record.maxNodes) > 2_000)) return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "maxNodes" must be an integer from 1 to 2000.' }] };
       if (record?.noCache !== undefined && typeof record.noCache !== "boolean") return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "noCache" must be a boolean.' }] };
-      const format = normalizeFormat(record?.format);
-      if (!format.success) return { isError: true, content: [{ type: "text", text: `Invalid arguments: ${format.message}` }] };
+      const format = typeof record?.format === "string" && record.format.trim().toLowerCase() === "migration-draft"
+        ? { success: true as const, value: "migration-draft" }
+        : normalizeFormat(record?.format);
+      if (!format.success) return { isError: true, content: [{ type: "text", text: 'Invalid arguments: "format" must be "markdown", "json", or "migration-draft".' }] };
       const stdout: string[] = [];
       const stderr: string[] = [];
       const commandArgs: string[] = [];
@@ -806,7 +820,7 @@ export function createFixMapMcpServer(
     if (request.params.name === ALTERNATIVES_TOOL.name) {
       const record = request.params.arguments as Record<string, unknown> | undefined;
       const invalid = (text: string) => ({ isError: true, content: [{ type: "text", text: `Invalid arguments: ${text}` }] });
-      const unknown = Object.keys(record ?? {}).filter((key) => !["input", "reports", "graphFingerprint", "format"].includes(key));
+      const unknown = Object.keys(record ?? {}).filter((key) => !["input", "reports", "graphFingerprint", "timings", "format"].includes(key));
       if (unknown.length > 0) return invalid(`unknown argument${unknown.length === 1 ? "" : "s"}: ${unknown.join(", ")}.`);
       const input = record?.input;
       if (input !== undefined && !(typeof input === "string" && input.trim()) && (typeof input !== "object" || input === null || Array.isArray(input))) {
@@ -823,7 +837,8 @@ export function createFixMapMcpServer(
         const comparison = compareAlternativesFromSources({
           ...(input !== undefined ? { input: typeof input === "string" ? input.trim() : input } : {}),
           reports: reports.values,
-          ...(typeof graphFingerprint === "string" ? { graphFingerprint: graphFingerprint.trim() } : {})
+          ...(typeof graphFingerprint === "string" ? { graphFingerprint: graphFingerprint.trim() } : {}),
+          ...(record?.timings !== undefined ? { timings: typeof record.timings === "string" ? record.timings.trim() : record.timings } : {})
         });
         return { content: [{ type: "text", text: format.value === "json" ? `${JSON.stringify(comparison, null, 2)}\n` : renderAlternativesMarkdown(comparison) }] };
       } catch (error) {
@@ -926,7 +941,7 @@ export function createFixMapMcpServer(
     }
     if (request.params.name === MIGRATION_TOOL.name) {
       const record = request.params.arguments as Record<string, unknown> | undefined;
-      const unknown = Object.keys(record ?? {}).filter((key) => !["input", "format"].includes(key));
+      const unknown = Object.keys(record ?? {}).filter((key) => !["input", "runtime", "format"].includes(key));
       if (unknown.length > 0) {
         return {
           isError: true,
@@ -943,7 +958,10 @@ export function createFixMapMcpServer(
           ? JSON.parse(readDecodedTextFile(record.input))
           : record.input;
         const input = parseMigrationInput(raw);
-        const plan = buildMigrationPlan(input.graph, input.steps);
+        const runtime = record.runtime === undefined
+          ? input.runtimeEvidence
+          : (typeof record.runtime === "string" ? JSON.parse(readDecodedTextFile(record.runtime)) : record.runtime) as MappedRuntimeEvidence;
+        const plan = buildMigrationPlan(input.graph, input.steps, runtime ? { runtime } : {});
         return {
           content: [{
             type: "text",

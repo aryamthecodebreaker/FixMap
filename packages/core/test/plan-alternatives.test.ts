@@ -47,7 +47,7 @@ describe("alternative plan comparison", () => {
       highUncertainties: 1
     });
     expect(riskyAssessment.evidence.map((entry) => entry.axis)).toEqual([
-      "edits", "impact", "contracts", "policy", "tests", "reversibility", "uncertainty"
+      "edits", "impact", "contracts", "policy", "tests", "reversibility", "uncertainty", "time"
     ]);
     expect(comparison.pairwise[0]?.differences.map((entry) => entry.axis)).toEqual(expect.arrayContaining([
       "impact-identities", "blast-radius-identities", "breaking-contracts", "policy-errors", "planned-tests", "uncovered-edits", "reversibility", "high-uncertainties"
@@ -55,6 +55,42 @@ describe("alternative plan comparison", () => {
     expect(comparison.nonDominatedAlternatives).toEqual(["safe"]);
     expect(comparison).not.toHaveProperty("winner");
     expect(comparison).not.toHaveProperty("score");
+  });
+
+  it("compares measured test time only when every planned test was measured", () => {
+    const tests = [
+      { command: "npm test -- auth", covers: [auth], reason: "Unit tests." },
+      { command: "npm run e2e", covers: [auth], reason: "End-to-end login." }
+    ];
+    const fast = alternative("fast", {
+      tests,
+      measuredTests: [
+        { command: "npm test -- auth", durationMs: 1_200, evidence: "sandbox run a1" },
+        { command: "npm run e2e", durationMs: 30_000, evidence: "sandbox run a2" }
+      ]
+    });
+    const slow = alternative("slow", {
+      tests,
+      measuredTests: [
+        { command: "npm test -- auth", durationMs: 1_200, evidence: "sandbox run b1" },
+        { command: "npm run e2e", durationMs: 90_000, evidence: "CI job 77" }
+      ]
+    });
+    const timed = comparePlanAlternatives([fast, slow]);
+    expect(timed.alternatives.map((entry) => [entry.id, entry.metrics.measuredTestDurationMs, entry.metrics.unmeasuredTests]))
+      .toEqual([["fast", 31_200, 0], ["slow", 91_200, 0]]);
+    expect(timed.pairwise[0]!.differences).toContainEqual({ axis: "measured-test-duration-ms", left: 31_200, right: 91_200 });
+    expect(timed.nonDominatedAlternatives).toEqual(["fast"]);
+
+    const partly = alternative("partly", { tests, measuredTests: [{ command: "npm run e2e", durationMs: 5, evidence: "CI job 78" }] });
+    const mixed = comparePlanAlternatives([partly, slow]);
+    expect(mixed.alternatives.find((entry) => entry.id === "partly")!.metrics).toMatchObject({ measuredTestDurationMs: null, unmeasuredTests: 1 });
+    expect(mixed.alternatives.find((entry) => entry.id === "partly")!.evidence.at(-1)!.detail).toContain("time is not compared");
+    // Without a full measurement, time cannot make a plan dominate: the two plans are otherwise equal.
+    expect(mixed.nonDominatedAlternatives).toEqual(["partly", "slow"]);
+
+    expect(() => comparePlanAlternatives([alternative("x", { measuredTests: [{ command: "npm run other", durationMs: 1, evidence: "run" }] }), slow]))
+      .toThrow(/not one of its planned tests/);
   });
 
   it("keeps real tradeoffs on the non-dominated frontier", () => {

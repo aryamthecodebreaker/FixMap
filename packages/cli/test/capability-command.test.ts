@@ -78,6 +78,41 @@ describe("fixmap capability", () => {
     expect(JSON.parse(await readFile(join(root, ".fixmap", "capabilities.json"), "utf8")).capabilities).toEqual([]);
   });
 
+  it("follows anchors Git renamed since the definition was committed and says the definition is stale", { timeout: 60_000 }, async () => {
+    const root = await fixture();
+    await mkdir(join(root, "src", "billing"), { recursive: true });
+    await writeFile(join(root, "src", "billing", "invoice.js"), "import { checkout } from '../checkout.js';\nexport const invoice = checkout;\n");
+    await writeFile(join(root, "src", "billing", "tax.js"), "export const tax = (cents) => Math.round(cents * 0.2);\n");
+    const git = (...args: string[]) => exec("git", ["-c", "user.name=FixMap Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false", ...args], { cwd: root });
+    await git("init", "-q");
+    for (const [id, anchor] of [["checkout", "src/checkout.js"], ["billing", "src/billing"]]) {
+      expect(await runCapabilityCommand(["create", id, "--name", id, "--touch", anchor, "--repo", root], capture().io)).toBe(0);
+    }
+    await git("add", "-A");
+    await git("commit", "-q", "-m", "define capabilities");
+    // checkout.js -> payment.js -> pay.js across two commits; src/billing -> src/invoicing.
+    await git("mv", "src/checkout.js", "src/payment.js");
+    await writeFile(join(root, "src", "cart.js"), "import { checkout } from './payment.js'; export { checkout };\n");
+    await git("commit", "-qam", "rename once");
+    await git("mv", "src/payment.js", "src/pay.js");
+    await git("mv", "src/billing", "src/invoicing");
+    await writeFile(join(root, "src", "cart.js"), "import { checkout } from './pay.js'; export { checkout };\n");
+    await writeFile(join(root, "src", "invoicing", "invoice.js"), "import { checkout } from '../pay.js';\nexport const invoice = checkout;\n");
+    await git("add", "-A");
+
+    const checkout = capture();
+    expect(await runCapabilityCommand(["checkout", "--repo", root, "--format", "json", "--no-cache"], checkout.io), checkout.stderr.join("")).toBe(0);
+    const map = JSON.parse(checkout.stdout.join(""));
+    expect(map.followedRenames).toEqual([{ operation: "touch", from: "src/checkout.js", to: "src/pay.js" }]);
+    expect(map.scope.selected.map((entry: { path: string }) => entry.path)).toEqual(["src/pay.js"]);
+    expect(map.capability.anchors).toEqual([{ operation: "touch", path: "src/checkout.js" }]);
+
+    const billing = capture();
+    expect(await runCapabilityCommand(["billing", "--repo", root, "--no-cache"], billing.io)).toBe(0);
+    expect(billing.stdout.join("")).toContain("Anchor `src/billing` was renamed to `src/invoicing`");
+    expect(billing.stdout.join("")).toContain("fixmap capability update");
+  });
+
   it("refuses duplicates, unknown updates, active locks, and unsafe stores", async () => {
     const root = await fixture();
     const first = capture();

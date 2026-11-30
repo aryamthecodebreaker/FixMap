@@ -1303,6 +1303,18 @@ describe("CLI argument handling", () => {
     expect(io.stderr.join("")).toContain("no contextFiles array");
   });
 
+  it("rejects a verify report that is JSON null or another non-object with a one-line error (#723)", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "fixmap-verify-null-"));
+    for (const [text, label] of [["null", "null"], ["5", "a number"], ["[]", "an array"]] as const) {
+      const io = capture();
+      const path = join(directory, "plan.json");
+      await writeFile(path, text, "utf8");
+      const exitCode = await runCli(["verify", "--report", path, "--working-tree"], io.dependencies);
+      expect(exitCode).toBe(1);
+      expect(io.stderr.join("")).toContain(`it holds ${label}, not an object`);
+    }
+  });
+
   it("does not compare when the requested diff failed to resolve", async () => {
     const io = capture();
     const directory = await mkdtemp(join(tmpdir(), "fixmap-compare-diff-failure-"));

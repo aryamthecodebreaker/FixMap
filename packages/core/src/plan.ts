@@ -118,7 +118,7 @@ export async function buildFixMapAnalysis(
     report.sensitiveData = buildReportSensitiveData(analyzedRepo, reportPaths(report));
   }
   if (input.supplyChain) {
-    report.supplyChain = buildReportSupplyChain(input.supplyChain.bundle, input.supplyChain.documentSha256, reportPaths(report));
+    report.supplyChain = buildReportSupplyChain(input.supplyChain.bundle, input.supplyChain.documentSha256, reportPaths(report), input.issueText ?? "");
   }
 
   if (input.languageRegistry && languageContext) {

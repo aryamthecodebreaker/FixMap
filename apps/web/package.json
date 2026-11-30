@@ -14,10 +14,10 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@aryam/fixmap-core": "0.9.19",
+    "@aryam/fixmap-core": "0.9.20",
     "@phosphor-icons/react": "^2.1.10",
     "next": "16.4.6",
     "react": "19.2.7",

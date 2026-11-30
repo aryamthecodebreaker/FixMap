@@ -1,0 +1,511 @@
+{
+  "benchmark": "feature-bench-8/dependency-risk",
+  "split": "development",
+  "evaluatedAt": "2026-11-30T08:48:59.960Z",
+  "summary": {
+    "cases": 40,
+    "scored": 1,
+    "unscorable": 36,
+    "unavailable": 3,
+    "passed": 0,
+    "passRate": 0,
+    "surfacedRate": 0,
+    "locatedRate": 0
+  },
+  "results": [
+    {
+      "repo": "langchain-ai/design-agent",
+      "pullRequest": 81,
+      "base": "d9eb35afd691b1f1595f6f9edd37383e0af63494",
+      "head": "3c73a85d980b3ba4207b6f978cbdff4aa42a1734",
+      "changedFiles": [
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "olsh/Feedly-Notifier",
+      "pullRequest": 438,
+      "base": "fb14bc90f7ce43c6176c913c21e00e2ace707e68",
+      "head": "68b069e50642e10df7aaad2f3aebf65b5a4ced44",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "webfashionist/RichText",
+      "pullRequest": 290,
+      "base": "59e4a64fcaccfa85a28588dcee074e586e6f353a",
+      "head": "9212ed3d19c2cdaaeebc130eeae0270177ce474e",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "owncloud/richdocuments",
+      "pullRequest": 680,
+      "base": "374d87704959905a8980c49cced4a4aff8c23d33",
+      "head": "42954d5e6b87274f6d47e4e63fb5aa1888056185",
+      "changedFiles": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "status": "unavailable",
+      "reason": "osv-scanner failed: Warning: --output has been deprecated in favor of --output-file"
+    },
+    {
+      "repo": "fineanmol/hacktoberfest",
+      "pullRequest": 3613,
+      "base": "d21aad67b45d7c64554c9a49de8b1911d2f83e5c",
+      "head": "17455a3446987c8b5aaa7a439562adaba86e674e",
+      "changedFiles": [
+        "hacktoberfest-react/package-lock.json",
+        "hacktoberfest-react/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "verlok/vanilla-lazyload",
+      "pullRequest": 650,
+      "base": "c877c4688e0afc65c59a7fd2e6eb9b95e3a18fd3",
+      "head": "9988109dc7770713992c0f079eccce894adbb038",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-3jxr-9vmj-r5cp"
+        ],
+        [
+          "GHSA-6j4f-fj2g-mc7p"
+        ],
+        [
+          "GHSA-f886-m6hf-6m8v"
+        ],
+        [
+          "GHSA-mh99-v99m-4gvg"
+        ],
+        [
+          "GHSA-q2hr-2g5m-vwhr"
+        ],
+        [
+          "GHSA-qhr7-859c-m2p7"
+        ],
+        [
+          "GHSA-rgw5-rvv9-x895"
+        ],
+        [
+          "GHSA-v6h2-p8h4-qcjw"
+        ]
+      ],
+      "status": "scored",
+      "findings": 0,
+      "surfaced": false,
+      "located": false,
+      "pass": false,
+      "surfacedManifests": []
+    },
+    {
+      "repo": "christianliebel/paint",
+      "pullRequest": 1887,
+      "base": "d29c53177c1ca577f9af279f1e93bc1cb6b8341f",
+      "head": "2af5a88f1765fe1c2630bc16f336ac0e9dfa459c",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "db-ux-design-system/core-web",
+      "pullRequest": 8911,
+      "base": "a57950c4f31e8a2f1beb37708bd85cff94f24592",
+      "head": "6c73287f19b819e2f3ab97504a446ce8878b7b5a",
+      "changedFiles": [
+        "pnpm-lock.yaml",
+        "showcases/nuxt-showcase/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "langchain-ai/social-media-agent",
+      "pullRequest": 484,
+      "base": "b255b60dbd8a9d520d597a04dd396e0b85f59627",
+      "head": "5e80ce06da617ce3c95421a10d6f49678ddd6c8b",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "Yeraze/meshmonitor",
+      "pullRequest": 6617,
+      "base": "c103a8c8bf364cf25062284ff75216f6db7e914c",
+      "head": "a0eb7617e4853f1e6adc60553fab99cf74dca36b",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "Vette1123/social-media-downloader",
+      "pullRequest": 104,
+      "base": "dfb88318cf824a9f0ce5960b43896119a0ac16a8",
+      "head": "df162e33e6a3e98c43d5d0097b067de6b511f3d6",
+      "changedFiles": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "WordPress/gutenberg",
+      "pullRequest": 87307,
+      "base": "a53a92db153fc11fba5f49dd4c5a58cdfb5e81f6",
+      "head": "0193debbce7d40c80281ba723eeac7d6b9bbb7dd",
+      "changedFiles": [
+        "test/ai-development/package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "IEvangelist/resource-translator",
+      "pullRequest": 243,
+      "base": "51bea42d24d0b5b14b8018f4dc873b85cb6f9c61",
+      "head": "01894b65a2a7d9cc1232f30c6b5e5a1634afabb6",
+      "changedFiles": [
+        "docs/package-lock.json",
+        "docs/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "aws/aws-advanced-python-wrapper",
+      "pullRequest": 1400,
+      "base": "de52b529d66f80437f214fc07ec670f5d16a1255",
+      "head": "f4cb4cf888b9fc57a68f92cd402e800b644c8529",
+      "changedFiles": [
+        "poetry.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "langchain-ai/langchain-redis",
+      "pullRequest": 252,
+      "base": "728e6f9b4329a2b2cc75af1b3acc75d577c4dbbe",
+      "head": "7751d9447f606a1252fca70d5b1d6dda29ea38eb",
+      "changedFiles": [
+        "libs/redis/poetry.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "evilmartians/lefthook",
+      "pullRequest": 1678,
+      "base": "20a5e74fb4c30cfdad4d663e533332ccff9bb92d",
+      "head": "ed57e87fd3b120ed29dc5291907aaf4ea2b15322",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "vladopajic/go-test-coverage",
+      "pullRequest": 393,
+      "base": "f9efc7bbee1058f91c065f25b044a59641d4c3f1",
+      "head": "e2e85b15f357403276fe5d3908c1a78d6b163690",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "kudobuilder/kuttl",
+      "pullRequest": 753,
+      "base": "e0066dd7c530591786fe49351e61db7b29ec16e7",
+      "head": "66ea7a302d985a6cf53326dafbfd3e98acd95c4e",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "go-gremlins/gremlins",
+      "pullRequest": 340,
+      "base": "d82ae4ba7b7553c1258e56011bf8f6166e0c56f3",
+      "head": "e262a3d641d4a32543e3c7c87a059effcb6216a9",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "dunglas/mercure",
+      "pullRequest": 1492,
+      "base": "2253ac9e4f01f6980ddd1158cc1c57068de2a3de",
+      "head": "93d5f05fca7bbfb22fe20a1b38ee6a3ed9e3aaf8",
+      "changedFiles": [
+        "gatling/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "GrapheneOS/AttestationServer",
+      "pullRequest": 800,
+      "base": "d5b3909217e0278634eb4d008513f135607fcb44",
+      "head": "4f6f48fe91783536af287add7aa8cf6b1996279c",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "quarkiverse/quarkus-http-problem",
+      "pullRequest": 713,
+      "base": "ed207834468e9fa7159c454f7336512a273bf0e5",
+      "head": "1db6c3d388442925b30a84d914c90869ec6e111f",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "status": "unavailable",
+      "reason": "osv-scanner failed: Warning: --output has been deprecated in favor of --output-file"
+    },
+    {
+      "repo": "epam/dm.ai",
+      "pullRequest": 899,
+      "base": "8d094a6c3faef7b15cfd9441c54c42683b581983",
+      "head": "30e0bc11072db6ab65dabb364b50f73346b33469",
+      "changedFiles": [
+        "dmtools-core/build.gradle"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "TimefoldAI/timefold-solver",
+      "pullRequest": 2857,
+      "base": "2ab6a2cb3567b4d14668a5c74bebb5bbecadc0a1",
+      "head": "02afe2a60bff9b0ea126789fe6cf0e17f4d6dc2b",
+      "changedFiles": [
+        "build/build-parent/pom.xml",
+        "pom.xml",
+        "service/facade/service-parent/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "bonigarcia/webdrivermanager",
+      "pullRequest": 1661,
+      "base": "f89b040a988bc8a0c058fe39d247bc2ac4554ca7",
+      "head": "8737a9ca761b1362d10a748adb14d9a6231302fe",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "bonigarcia/selenium-jupiter",
+      "pullRequest": 728,
+      "base": "5875de9e72ccf4aa34e862e45e4a7587f495a7cd",
+      "head": "02086d55288f07e265cf4d6679740098523d06ad",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "floci-io/floci-az",
+      "pullRequest": 844,
+      "base": "bc9789a105af4a3ffa1e07691255a568daf766f9",
+      "head": "63b6223798467874e96a1ba7935c5d2549eb19a7",
+      "changedFiles": [
+        "compatibility-tests/sdk-test-python/requirements.txt"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "henri-tremblay/java91011beyond",
+      "pullRequest": 114,
+      "base": "2a55c00d9730d2d956493c69c07721ab30f17150",
+      "head": "f54cc04fde8aba2d490bf3f976d93506e2311345",
+      "changedFiles": [
+        "examples/pom.xml"
+      ],
+      "status": "unavailable",
+      "reason": "osv-scanner failed: Warning: --output has been deprecated in favor of --output-file"
+    },
+    {
+      "repo": "aim2bpg/rubree",
+      "pullRequest": 907,
+      "base": "25efffcdd84dc7d5eba9df436bd4d8435ee7d744",
+      "head": "d65e9e5f4cabd55583aac5fecc49f7eaf1b873d1",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "sinaptia/ruby_llm-monitoring",
+      "pullRequest": 121,
+      "base": "a53bbb0e970ce93398c8778b29a6cd1cfafae5b4",
+      "head": "1846392436e51f737179ca5b4cf9461db5b885fd",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "rhannequin/astronoby",
+      "pullRequest": 322,
+      "base": "ee0ca50bf80f7b8d14a64d79b0581763ef0c031e",
+      "head": "2bb8438840cc1ec5f747115b8fb5aa5d1b4bfaa5",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "e621ng/e621ng",
+      "pullRequest": 2840,
+      "base": "f3ae9f65c768af67e5be720207b5d8a1e79c50c0",
+      "head": "6920ba5b750eb80ce9bae4e5404948b0c74d1b5e",
+      "changedFiles": [
+        "Gemfile",
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "connorshea/vglist",
+      "pullRequest": 5120,
+      "base": "a1530cf97441fe7d13383202274a6ebfab0620cd",
+      "head": "8a11373084c8bad3668852d98e82123c87935e9e",
+      "changedFiles": [
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "Catrobat/Catroweb",
+      "pullRequest": 7978,
+      "base": "853b9e1406ae1096571dbc06ae29c566601899f3",
+      "head": "20f626907dab760a38694492250a159091079bb8",
+      "changedFiles": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "luizfonseca/proksi",
+      "pullRequest": 638,
+      "base": "3c0739b9a6798fd4be7e161d969fe6f763dbb9bc",
+      "head": "7e008933560749d4799e44266071178a32a0e64f",
+      "changedFiles": [
+        "Cargo.lock",
+        "crates/proksi/Cargo.toml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "vacs-project/vacs",
+      "pullRequest": 1436,
+      "base": "d0dd0fdb6e8d749fdd6179bcea0dfbc29b43dd75",
+      "head": "327d03ec084d8c202ebbd7551404f35cc8d3c5fa",
+      "changedFiles": [
+        "vacs-client/frontend/package.json",
+        "vacs-client/package-lock.json",
+        "vacs-client/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "reekta92/clin-rs",
+      "pullRequest": 300,
+      "base": "b48160d0312f6b92c3fb9adc2aa748d1a4618027",
+      "head": "1fe504243bde1dc557f3be0930c6af3adda1d69a",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "lindera/lindera",
+      "pullRequest": 1516,
+      "base": "37a84591185b17c2208a4df25531499fbb7f0e15",
+      "head": "e136d684d1a5f30f1382e952d3db5f2d31ed7c98",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "intel/MigTD",
+      "pullRequest": 1150,
+      "base": "eaf3507d0cde7c031bde3883feaf5eef136be96b",
+      "head": "dc2b97ca199e965617c96b24ba5cbd9615503f52",
+      "changedFiles": [
+        "deps/td-shim-AzCVMEmu/azcvm-extract-report/Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "MrDesjardins/audiorouter",
+      "pullRequest": 214,
+      "base": "4b8424c0e6b59762261ffb1c54a7140f3ebff94e",
+      "head": "ffd7e2f3200e5f6e976e4a3c972e6f1709dd26ca",
+      "changedFiles": [
+        "tools/streamdeck/package-lock.json",
+        "ui/package-lock.json",
+        "ui/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    }
+  ]
+}

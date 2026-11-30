@@ -5,6 +5,7 @@ import {
   emptyOutcomeStore,
   removeOutcomeRecord,
   summarizeOutcomeCalibration,
+  summarizeOutcomeCohorts,
   validateOutcomeStore
 } from "../src/outcomes.js";
 
@@ -87,5 +88,35 @@ describe("outcome feedback", () => {
     const empty = summarizeOutcomeCalibration(emptyOutcomeStore());
     expect(empty.precision).toBeNull();
     expect(empty.recall).toBeNull();
+  });
+});
+
+describe("outcome cohorts", () => {
+  function at(id: string, recordedAt: string, editedPaths: string[]) {
+    return { ...record(id), recordedAt, editedPaths };
+  }
+  const store = {
+    outcomeStoreVersion: 1 as const,
+    records: [
+      at("a", "2026-12-28T10:00:00Z", ["src/auth.ts"]),
+      at("b", "2027-01-03T23:59:59Z", ["src/new.ts"]),
+      at("c", "2027-01-04T00:00:00Z", ["src/auth.ts", "src/session.ts"]),
+      at("d", "2026-11-30T00:00:00Z", ["src/auth.ts"])
+    ]
+  };
+
+  it("groups by ISO week across a year boundary, oldest first, without drawing a trend", () => {
+    const weeks = summarizeOutcomeCohorts(store, { by: "week" });
+    expect(weeks.cohorts.map((cohort) => [cohort.period, cohort.records])).toEqual([["2026-W49", 1], ["2026-W53", 2], ["2027-W01", 1]]);
+    const yearEnd = weeks.cohorts[1]!;
+    expect(yearEnd).toMatchObject({ from: "2026-12-28T00:00:00.000Z", to: "2027-01-04T00:00:00.000Z", small: true, predictedPaths: 4, editedPaths: 2, correctlyPredictedEdits: 1, precision: 0.25, recall: 0.5 });
+    expect(weeks.automaticWeightChanges).toBe(false);
+    expect(weeks).not.toHaveProperty("trend");
+  });
+
+  it("groups by UTC month and rejects other periods", () => {
+    const months = summarizeOutcomeCohorts(store, { by: "month" });
+    expect(months.cohorts.map((cohort) => [cohort.period, cohort.records])).toEqual([["2026-11", 1], ["2026-12", 1], ["2027-01", 2]]);
+    expect(() => summarizeOutcomeCohorts(store, { by: "day" as never })).toThrow(/week or month/);
   });
 });

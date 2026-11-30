@@ -1,0 +1,2273 @@
+{
+  "benchmark": "feature-bench-8/dependency-risk",
+  "frozenAt": "2026-11-30T08:27:50.300Z",
+  "rules": "scripts/build-dependency-cases.mjs header",
+  "excludedRepositoryCount": 605,
+  "counts": {
+    "development": 40,
+    "heldOut": 125
+  },
+  "cases": [
+    {
+      "repo": "tldr-pages/tldr-node-client",
+      "language": "JavaScript",
+      "stars": 463,
+      "pullRequest": 644,
+      "title": "build(deps): bump marked from 18.2.1 to 18.3.0",
+      "base": "a4757d9b8e9d61a0dbe1c393469f10825243f1dc",
+      "head": "7f9eadd812593ab2728d69491b6ffd719b14bc86",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "langchain-ai/design-agent",
+      "language": "JavaScript",
+      "stars": 781,
+      "pullRequest": 81,
+      "title": "Build(deps): Bump langsmith from 0.14.17 to 0.16.2",
+      "base": "d9eb35afd691b1f1595f6f9edd37383e0af63494",
+      "head": "3c73a85d980b3ba4207b6f978cbdff4aa42a1734",
+      "changedFiles": [
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "auth0/auth0.js",
+      "language": "JavaScript",
+      "stars": 1063,
+      "pullRequest": 1767,
+      "title": "chore(deps-dev): bump rollup from 4.68.3 to 4.68.8",
+      "base": "a8098a71ca6b94ce1fd38119ff209805f0ddf480",
+      "head": "657e986be54d1641164b859ab378d4d996abc0d4",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "DataDog/dd-trace-js",
+      "language": "JavaScript",
+      "stars": 841,
+      "pullRequest": 11532,
+      "title": "chore(deps): bump the test-versions group across 2 directories with 3 updates",
+      "base": "3b763b3e1adca3cb72bb2f4e5a32505b929c9855",
+      "head": "a3335d7cd4c63981f0e57f59dc71a614ee4fa015",
+      "changedFiles": [
+        "integration-tests/esbuild/package.json",
+        "integration-tests/webpack/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "eslint/eslint-github-bot",
+      "language": "JavaScript",
+      "stars": 72,
+      "pullRequest": 379,
+      "title": "chore: Bump yaml from 2.8.2 to 2.9.1",
+      "base": "6533897753309544cc84a21ce54203aa602c9d12",
+      "head": "d490cbc4a24cb8f70023683c4d5df6c14e42d8df",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "strapi-community/plugin-io",
+      "language": "JavaScript",
+      "stars": 56,
+      "pullRequest": 130,
+      "title": "docs(deps): bump vue from 3.5.45 to 3.5.46 in /docs in the docs-minor-and-patch group",
+      "base": "12aa5870f80b74c2401235f8908a8bff9c0c8bb2",
+      "head": "c193c9ba14d80099d6ab6888919aad0ac8463ffa",
+      "changedFiles": [
+        "docs/package-lock.json",
+        "docs/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "SAP-samples/ui5-cap-event-app",
+      "language": "JavaScript",
+      "stars": 103,
+      "pullRequest": 64,
+      "title": "Bump the non-major group with 2 updates",
+      "base": "1e099d1293e213735989ee92a4332a337c672b95",
+      "head": "348963c567bc63af7c7f1975ce7d4d8a6783709d",
+      "changedFiles": [
+        "package-lock.json",
+        "packages/server/package.json",
+        "packages/ui-admin/package.json",
+        "packages/ui-form/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "msys2/setup-msys2",
+      "language": "JavaScript",
+      "stars": 393,
+      "pullRequest": 680,
+      "title": "Bump the all-dependencies group with 3 updates",
+      "base": "ddc09253e53ae07d897c40a0f5a0f128c6383285",
+      "head": "8c6ee775b9f68e990fd88a6be4453a5c82761d31",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Treast/puffin.js",
+      "language": "JavaScript",
+      "stars": 57,
+      "pullRequest": 32,
+      "title": "chore(deps): bump the all-dependencies group with 2 updates",
+      "base": "96cfc6d6d0cdd944debd9fce7e7b529a85d2c71c",
+      "head": "4ee8399ba5a5b19bc42e8f17187ac99962586bfe",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "olsh/Feedly-Notifier",
+      "language": "JavaScript",
+      "stars": 314,
+      "pullRequest": 438,
+      "title": "Bump the dev-tooling group with 4 updates",
+      "base": "fb14bc90f7ce43c6176c913c21e00e2ace707e68",
+      "head": "68b069e50642e10df7aaad2f3aebf65b5a4ced44",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "NextCommunity/NextCommunity.github.io",
+      "language": "JavaScript",
+      "stars": 69,
+      "pullRequest": 697,
+      "title": "build(deps-dev): bump prek from 0.5.10 to 0.5.11 in the uv-dependencies group",
+      "base": "ba6dcd7194bcc09e60249b2d6492897ab989d7de",
+      "head": "0bc770aca6cc39714f678081c3646544d29921f0",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "webfashionist/RichText",
+      "language": "JavaScript",
+      "stars": 120,
+      "pullRequest": 290,
+      "title": "build(deps-dev): bump cypress from 16.3.0 to 16.4.0",
+      "base": "59e4a64fcaccfa85a28588dcee074e586e6f353a",
+      "head": "9212ed3d19c2cdaaeebc130eeae0270177ce474e",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "owncloud/richdocuments",
+      "language": "JavaScript",
+      "stars": 120,
+      "pullRequest": 680,
+      "title": "chore(deps-dev): bump vue from 3.5.45 to 3.5.46 in the minor-and-patch group",
+      "base": "374d87704959905a8980c49cced4a4aff8c23d33",
+      "head": "42954d5e6b87274f6d47e4e63fb5aa1888056185",
+      "changedFiles": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "didi/dimina",
+      "language": "JavaScript",
+      "stars": 976,
+      "pullRequest": 407,
+      "title": "chore(deps): bump @oxc-parser/binding-wasm32-wasip1 from 0.159.0 to 0.160.0 in /fe",
+      "base": "9c90629f66891dd08afa652d8ddd75f0dd906223",
+      "head": "cf05fde2a3b8682cc8d3293872f83d4215d181f1",
+      "changedFiles": [
+        "fe/packages/compiler/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rdfjs/N3.js",
+      "language": "JavaScript",
+      "stars": 800,
+      "pullRequest": 880,
+      "title": "chore(deps-dev): Bump the minor group with 2 updates",
+      "base": "6b42d44a5e35df9d5068a23372fb19293ca5aa11",
+      "head": "50e869d7e67047c2ddbf303e9a1025049368cb22",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "microsoft/z3guide",
+      "language": "JavaScript",
+      "stars": 133,
+      "pullRequest": 296,
+      "title": "Bump path-to-regexp from 1.8.0 to 1.9.0 in /website",
+      "base": "62b6e369a92553949260d4dfe4b5c5386df38e04",
+      "head": "1b9f2e97bf736e3f487738841a5f7ee6822ebb49",
+      "changedFiles": [
+        "website/yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "DavidAnson/markdownlint",
+      "language": "JavaScript",
+      "stars": 6457,
+      "pullRequest": 2372,
+      "title": "Bump eslint-plugin-jsdoc from 65.4.9 to 65.5.0",
+      "base": "5dcf269f58dd1320777d079d8c255a016f21f1a9",
+      "head": "2bd9e65f6f8a7e649498bdda6694a8e39d517112",
+      "changedFiles": [
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "fineanmol/hacktoberfest",
+      "language": "JavaScript",
+      "stars": 918,
+      "pullRequest": 3613,
+      "title": "chore(deps): bump the minor-and-patch group in /hacktoberfest-react with 4 updates",
+      "base": "d21aad67b45d7c64554c9a49de8b1911d2f83e5c",
+      "head": "17455a3446987c8b5aaa7a439562adaba86e674e",
+      "changedFiles": [
+        "hacktoberfest-react/package-lock.json",
+        "hacktoberfest-react/package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "buttons/github-buttons",
+      "language": "JavaScript",
+      "stars": 1151,
+      "pullRequest": 1057,
+      "title": "Bump @primer/octicons from 19.42.0 to 19.43.0",
+      "base": "675853783a2890d691341ca4b5d8717b67c210bd",
+      "head": "d12c7011845cbfd76acc30e0f50c22efa46d56aa",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "verlok/vanilla-lazyload",
+      "language": "JavaScript",
+      "stars": 7849,
+      "pullRequest": 650,
+      "title": "Bump brace-expansion from 1.1.11 to 1.1.22",
+      "base": "c877c4688e0afc65c59a7fd2e6eb9b95e3a18fd3",
+      "head": "9988109dc7770713992c0f079eccce894adbb038",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "podman-desktop/podman-desktop",
+      "language": "TypeScript",
+      "stars": 8227,
+      "pullRequest": 20392,
+      "title": "chore(deps-dev): bump the vitest group across 1 directory with 2 updates",
+      "base": "e6cd7b24cae53f99fa34882067a9982b155fe9e7",
+      "head": "51fd022c0cc22073800b977a3ffa83217c8ccf99",
+      "changedFiles": [
+        "extensions/compose/package.json",
+        "extensions/docker/packages/extension/package.json",
+        "extensions/kind/package.json",
+        "extensions/kube-context/package.json",
+        "extensions/kubectl-cli/package.json",
+        "extensions/podman-docker-context/package.json",
+        "extensions/podman/packages/extension/package.json",
+        "extensions/registries/package.json",
+        "package.json",
+        "packages/api/package.json",
+        "packages/main/package.json",
+        "packages/preload-docker-extension/package.json",
+        "packages/preload-webview/package.json",
+        "packages/preload/package.json",
+        "packages/renderer/package.json",
+        "packages/ui/package.json",
+        "pnpm-lock.yaml",
+        "storybook/package.json",
+        "tests/playwright/package.json",
+        "website/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "christianliebel/paint",
+      "language": "TypeScript",
+      "stars": 273,
+      "pullRequest": 1887,
+      "title": "build(deps): bump browser-fs-access from 0.38.0 to 0.39.0",
+      "base": "d29c53177c1ca577f9af279f1e93bc1cb6b8341f",
+      "head": "2af5a88f1765fe1c2630bc16f336ac0e9dfa459c",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "MiguelMedeiros/ghostly",
+      "language": "TypeScript",
+      "stars": 70,
+      "pullRequest": 9421,
+      "title": "chore(deps): bump the e2e-atproto group in /e2e/infra/atproto with 5 updates",
+      "base": "ced8d476b2fc451543fcd9a68e22f6a63d48dc6b",
+      "head": "5153fe2e6db5fbf5734a96a5de509a353a430e48",
+      "changedFiles": [
+        "e2e/infra/atproto/package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Dotneteer/kliveide",
+      "language": "TypeScript",
+      "stars": 145,
+      "pullRequest": 1702,
+      "title": "build(deps-dev): bump @types/react from 19.3.0 to 19.3.3 in /docs",
+      "base": "58ed0b65a71c5b715f07aa45eaf9bff0a4c2ba1f",
+      "head": "3bd9a7dc9c14c029d194ea786a448f0b897fb7f8",
+      "changedFiles": [
+        "docs/package-lock.json",
+        "docs/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "googlemaps/js-api-loader",
+      "language": "TypeScript",
+      "stars": 451,
+      "pullRequest": 1369,
+      "title": "build(deps-dev): bump @babel/runtime-corejs3 from 8.1.2 to 8.1.3",
+      "base": "fc04594dd1c4fa7f71d14da2f091ad395c8c2004",
+      "head": "8b1024d4ff1d30ac1cc04a361df776face206203",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "db-ux-design-system/core-web",
+      "language": "TypeScript",
+      "stars": 137,
+      "pullRequest": 8911,
+      "title": "fix(deps): bump nuxt from 4.6.4 to 4.7.0",
+      "base": "a57950c4f31e8a2f1beb37708bd85cff94f24592",
+      "head": "6c73287f19b819e2f3ab97504a446ce8878b7b5a",
+      "changedFiles": [
+        "pnpm-lock.yaml",
+        "showcases/nuxt-showcase/package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "language": "TypeScript",
+      "stars": 1677,
+      "pullRequest": 814,
+      "title": "chore(deps): bump the npm-minor-and-patch group with 9 updates",
+      "base": "e3e7237407ad6884703e56ca3dc288510e9fc00d",
+      "head": "1ac6039480ab62caaf8d5a244d713d1edf012c19",
+      "changedFiles": [
+        "docs/package.json",
+        "enterprise/package.json",
+        "packages/cli/package.json",
+        "packages/engine/package.json",
+        "packages/web/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "randifajar/developer-portfolio",
+      "language": "TypeScript",
+      "stars": 452,
+      "pullRequest": 155,
+      "title": "chore(deps-dev): bump prettier from 3.9.6 to 3.10.1",
+      "base": "99ebb5e3ee3f1d40d992b0ddbaaf5c9d2a3fad08",
+      "head": "3bdd5050afa6fe8a6cd868e9424faf0b81c8a220",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "langchain-ai/social-media-agent",
+      "language": "TypeScript",
+      "stars": 3067,
+      "pullRequest": 484,
+      "title": "chore(deps): bump the minor-and-patch group across 1 directory with 7 updates",
+      "base": "b255b60dbd8a9d520d597a04dd396e0b85f59627",
+      "head": "5e80ce06da617ce3c95421a10d6f49678ddd6c8b",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "auth0/react-native-auth0",
+      "language": "TypeScript",
+      "stars": 552,
+      "pullRequest": 1757,
+      "title": "chore(deps): bump body-parser from 1.20.6 to 1.20.9",
+      "base": "3a079cc33a6d47ba92f4d97a00014d1e0263f570",
+      "head": "1f468cdc086631b3681d9a834cca75f615f094ad",
+      "changedFiles": [
+        "yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Yeraze/meshmonitor",
+      "language": "TypeScript",
+      "stars": 744,
+      "pullRequest": 6617,
+      "title": "build(deps-dev): bump @typescript-eslint/parser from 8.72.2 to 8.74.0",
+      "base": "c103a8c8bf364cf25062284ff75216f6db7e914c",
+      "head": "a0eb7617e4853f1e6adc60553fab99cf74dca36b",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "kubesphere/kube-design",
+      "language": "TypeScript",
+      "stars": 129,
+      "pullRequest": 471,
+      "title": "chore(deps): bump path-to-regexp from 1.8.0 to 1.9.0",
+      "base": "59026728a1b096d0c97b42aeab85cd9153940585",
+      "head": "fa4fc7dbd9a80bcb9779069e876ea192f81585a6",
+      "changedFiles": [
+        "yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Vette1123/social-media-downloader",
+      "language": "TypeScript",
+      "stars": 90,
+      "pullRequest": 104,
+      "title": "chore(deps-dev): bump @cloudflare/workers-types from 5.20261121.1 to 5.20261123.1 in the minor-and-patch group",
+      "base": "dfb88318cf824a9f0ce5960b43896119a0ac16a8",
+      "head": "df162e33e6a3e98c43d5d0097b067de6b511f3d6",
+      "changedFiles": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "WordPress/gutenberg",
+      "language": "TypeScript",
+      "stars": 11800,
+      "pullRequest": 87307,
+      "title": "Bump qs from 6.16.0 to 6.17.1 in /test/ai-development",
+      "base": "a53a92db153fc11fba5f49dd4c5a58cdfb5e81f6",
+      "head": "0193debbce7d40c80281ba723eeac7d6b9bbb7dd",
+      "changedFiles": [
+        "test/ai-development/package-lock.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Vette1123/movies-streaming-platform",
+      "language": "TypeScript",
+      "stars": 178,
+      "pullRequest": 267,
+      "title": "chore(deps): bump @tanstack/react-query from 5.108.2 to 5.108.3 in the minor-and-patch group",
+      "base": "03f637af91bfc5f4e02056490f3926c252f6e412",
+      "head": "d92cd1721157475f3dffd3cea6819378866a1883",
+      "changedFiles": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "gridatek/jnxplus",
+      "language": "TypeScript",
+      "stars": 82,
+      "pullRequest": 2468,
+      "title": "build(deps-dev): bump @types/node from 26.6.6 to 26.6.11",
+      "base": "a2f6e1e65a1e1a01ecf263ab62aa6228881bc6a7",
+      "head": "cfde4c69285adec0944978c28d0f30e15e8332b1",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "IEvangelist/resource-translator",
+      "language": "TypeScript",
+      "stars": 70,
+      "pullRequest": 243,
+      "title": "chore(deps): bump the docs-deps group in /docs with 2 updates",
+      "base": "51bea42d24d0b5b14b8018f4dc873b85cb6f9c61",
+      "head": "01894b65a2a7d9cc1232f30c6b5e5a1634afabb6",
+      "changedFiles": [
+        "docs/package-lock.json",
+        "docs/package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "bashu/django-easy-maps",
+      "language": "Python",
+      "stars": 143,
+      "pullRequest": 136,
+      "title": "Bump djlint from 1.54.0 to 1.54.2 in the python group",
+      "base": "71b847fabe76d5bdba5f092e7a3978684272d6d1",
+      "head": "45feb661a3be5ee0163d7b9a5983a2bfec21e0cc",
+      "changedFiles": [
+        "pyproject.toml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "fossasia/eventyay",
+      "language": "Python",
+      "stars": 1748,
+      "pullRequest": 7806,
+      "title": "chore(deps): bump regex from 2026.11.19 to 2026.11.25 in /app",
+      "base": "96e608e62fff499482bc2e680f2d998e044186ad",
+      "head": "00a66abd19a0f59f805592046dd3c8f2ebc61fed",
+      "changedFiles": [
+        "app/uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "appeler/ethnicolr",
+      "language": "Python",
+      "stars": 258,
+      "pullRequest": 194,
+      "title": "Bump the python-minor-and-patch group with 18 updates",
+      "base": "cccb628220287c47633e6cf34171d21de2af61b4",
+      "head": "d6861e8313d0346bc0cc2e6e51ed94637f389f9b",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "aws/aws-advanced-python-wrapper",
+      "language": "Python",
+      "stars": 101,
+      "pullRequest": 1400,
+      "title": "chore(deps): Bump boto3 from 1.44.10 to 1.44.12",
+      "base": "de52b529d66f80437f214fc07ec670f5d16a1255",
+      "head": "f4cb4cf888b9fc57a68f92cd402e800b644c8529",
+      "changedFiles": [
+        "poetry.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "MarketSquare/robotframework-browser",
+      "language": "Python",
+      "stars": 665,
+      "pullRequest": 5683,
+      "title": "build(deps-dev): bump @types/react from 19.3.0 to 19.3.3",
+      "base": "746f1257408e2b6c5198509073c66a082efe9018",
+      "head": "766b0a01dcb7ae51ef6503582bff7c408953d061",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "slack-samples/bolt-python-ai-chatbot",
+      "language": "Python",
+      "stars": 117,
+      "pullRequest": 216,
+      "title": "build(deps): bump anthropic from 2.11.0 to 2.12.0",
+      "base": "397698e7a0690a7dc35c459dd8626a8dda0bf50c",
+      "head": "de81ca86ad9082d145638c4fc4b93f579cfe5a35",
+      "changedFiles": [
+        "pyproject.toml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "langchain-ai/langgraph-cua-py",
+      "language": "Python",
+      "stars": 219,
+      "pullRequest": 45,
+      "title": "build(deps): bump langgraph from 1.2.4 to 1.2.14 in the uv group across 1 directory",
+      "base": "e91b5e786912ce874088d5f8f9d377f504ac8b89",
+      "head": "230ec9b9801ea5590ef2d65fbce2272f2e4610df",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "langchain-ai/langchain-redis",
+      "language": "Python",
+      "stars": 67,
+      "pullRequest": 252,
+      "title": "chore(deps): bump the minor-and-patch group across 1 directory with 3 updates",
+      "base": "728e6f9b4329a2b2cc75af1b3acc75d577c4dbbe",
+      "head": "7751d9447f606a1252fca70d5b1d6dda29ea38eb",
+      "changedFiles": [
+        "libs/redis/poetry.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "mholzi/beatify",
+      "language": "Python",
+      "stars": 240,
+      "pullRequest": 3666,
+      "title": "chore(deps): bump the vitest group with 2 updates",
+      "base": "fbf9c15dec56dcbf892106b860c690da80013645",
+      "head": "3bf18c63f219fac3323fa3f1329647f4e0b86e4f",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "inclusionAI/AReno",
+      "language": "Python",
+      "stars": 427,
+      "pullRequest": 696,
+      "title": "chore(deps): bump vite from 6.4.3 to 6.4.5 in /dashboard",
+      "base": "d5351504942dcbcbd7bd98c3da77ea67182e7d44",
+      "head": "adac15e082511218ea709f9b316084de1c578ad3",
+      "changedFiles": [
+        "dashboard/package.json",
+        "dashboard/pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "openai/openai-python",
+      "language": "Python",
+      "stars": 32284,
+      "pullRequest": 4314,
+      "title": "chore(deps-dev): bump pydantic from 1.10.26 to 2.14.3",
+      "base": "194a6c8a12b79ec70029076d48c985bd02a144cd",
+      "head": "1da66c47d184394c6d280a9f0c47eed7d2edeaef",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "bonigarcia/context-engineering",
+      "language": "Python",
+      "stars": 197,
+      "pullRequest": 1668,
+      "title": "build(deps): bump ai from 7.0.181 to 7.0.183 in /ch10/ai_sdk/tool_use",
+      "base": "442e4849a04b55fdcfd409773b5be9a309bd86eb",
+      "head": "6ea31381559166cdacb5d38cf5ebe28168309f7c",
+      "changedFiles": [
+        "ch10/ai_sdk/tool_use/package-lock.json",
+        "ch10/ai_sdk/tool_use/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "numbagg/numbagg",
+      "language": "Python",
+      "stars": 246,
+      "pullRequest": 929,
+      "title": "chore: bump ty from 0.0.107 to 0.0.112",
+      "base": "0b6d7e01c7ed06d412bf957400c48d0feccc66f0",
+      "head": "f0f84f60b2dddc6ae72c280ba9a15affe2a72908",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "cvat-ai/cvat",
+      "language": "Python",
+      "stars": 17226,
+      "pullRequest": 11522,
+      "title": "Bump brace-expansion from 1.1.18 to 1.1.22 in /tests",
+      "base": "0b052396b47852c776ef13bb70a18c73c7e61def",
+      "head": "b91e17254a3d1378dcecae7456201e28e729724f",
+      "changedFiles": [
+        "tests/yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "amd/gaia",
+      "language": "Python",
+      "stars": 1649,
+      "pullRequest": 9361,
+      "title": "chore(deps): bump github.com/charmbracelet/x/ansi from 0.11.10 to 0.12.0 in /tui in the go-dependencies group",
+      "base": "d60366395591249ad05222345430fc971c689d77",
+      "head": "54cba3dbd37ed5206fc95f34caba8f1698045d03",
+      "changedFiles": [
+        "tui/go.mod",
+        "tui/go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "greenbone/autohooks",
+      "language": "Python",
+      "stars": 204,
+      "pullRequest": 839,
+      "title": "Deps: Bump the dependencies group with 10 updates",
+      "base": "dbad476d7991cdabd9b77abbdfa2dc40f20be871",
+      "head": "4715b554845181d27a2cc0cd2832cfb20838c377",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "iamahsanmehmood/openskp",
+      "language": "Python",
+      "stars": 213,
+      "pullRequest": 743,
+      "title": "chore(deps-dev): bump web-ifc from 0.0.79 to 0.0.81 in /packages/typescript",
+      "base": "b3e76fa523310741eb1fe0234184b3bc03d42d8b",
+      "head": "8a0d48e10c4330fed58f722a98d3aa2426d98426",
+      "changedFiles": [
+        "packages/typescript/package-lock.json",
+        "packages/typescript/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "hillaliy/LanGuard",
+      "language": "Python",
+      "stars": 138,
+      "pullRequest": 331,
+      "title": "Bump granian from 2.8.8 to 2.8.9 in the backend-python group",
+      "base": "64c6c90cf589f00f5315c8a0348296e7faa36a9c",
+      "head": "c091cf25b28bbcb4e5588be867c0077dbb125445",
+      "changedFiles": [
+        "requirements.txt"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Pirate-Weather/pirate-weather-code",
+      "language": "Python",
+      "stars": 82,
+      "pullRequest": 302,
+      "title": "Bump the non-major-versions group with 4 updates",
+      "base": "d11512d517708eed245906c0cfb347b3ae5983d0",
+      "head": "83f48c25bff4a29c4cebd33fa36ec318c04dd27a",
+      "changedFiles": [
+        "Docker/requirements-api.txt",
+        "Docker/requirements-ingest.txt",
+        "requirements-lint.txt"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "confidential-containers/cloud-api-adaptor",
+      "language": "Go",
+      "stars": 91,
+      "pullRequest": 3429,
+      "title": "build(deps): bump github.com/alibabacloud-go/tea from 1.3.8 to 1.5.3 in /src/cloud-providers",
+      "base": "112e42a07758334354c87346379141367d546998",
+      "head": "45075862fc704758a6422dc7952a146a4c747574",
+      "changedFiles": [
+        "src/cloud-providers/go.mod",
+        "src/cloud-providers/go.sum",
+        "src/peerpod-ctrl/go.mod",
+        "src/peerpod-ctrl/go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "percona/mongodb_exporter",
+      "language": "Go",
+      "stars": 1364,
+      "pullRequest": 1435,
+      "title": "chore(deps): bump github.com/prometheus/exporter-toolkit from 0.20.0 to 0.21.0",
+      "base": "2ba48e1303f8d6e6413cb3f43e0b4313cd6fd730",
+      "head": "f0aa193217cfdab3c4707b9562f39fa6e22c9d1c",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "evilmartians/lefthook",
+      "language": "Go",
+      "stars": 9070,
+      "pullRequest": 1678,
+      "title": "deps: bump charm.land/lipgloss/v2 from 2.1.0 to 2.1.1",
+      "base": "20a5e74fb4c30cfdad4d663e533332ccff9bb92d",
+      "head": "ed57e87fd3b120ed29dc5291907aaf4ea2b15322",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "vladopajic/go-test-coverage",
+      "language": "Go",
+      "stars": 244,
+      "pullRequest": 393,
+      "title": "chore(deps): bump github.com/johannesboyne/gofakes3 from 1.2.0 to 1.3.0",
+      "base": "f9efc7bbee1058f91c065f25b044a59641d4c3f1",
+      "head": "e2e85b15f357403276fe5d3908c1a78d6b163690",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "GoogleCloudPlatform/scion",
+      "language": "Go",
+      "stars": 2148,
+      "pullRequest": 5795,
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/log from 0.21.0 to 1.47.0 in /extras/scion-slack",
+      "base": "c9f5dc8181f43ee6d018c0eafef6eaaae681b101",
+      "head": "41d197342dfcde0405dfe2658e1f936bc2346bff",
+      "changedFiles": [
+        "extras/scion-slack/go.mod",
+        "extras/scion-slack/go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "zitadel/zitadel",
+      "language": "Go",
+      "stars": 15679,
+      "pullRequest": 13179,
+      "title": "chore(deps): bump the docs group in /apps/docs with 22 updates",
+      "base": "60c476c7e87f8ef605fbc393400afb21ac1d1f91",
+      "head": "4aa8f3291762347a99b1a4422107c1a2b9c7987b",
+      "changedFiles": [
+        "apps/docs/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "MikkoParkkola/trvl",
+      "language": "Go",
+      "stars": 96,
+      "pullRequest": 866,
+      "title": "build(deps): Bump github.com/chromedp/cdproto from 0.160.6 to 0.160.11",
+      "base": "e3163aa036db18482dd56964291046e2536f860f",
+      "head": "1964dd1c7cada029a69ebdb91df5bddd4c0018ea",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "elastic/package-registry",
+      "language": "Go",
+      "stars": 52,
+      "pullRequest": 2334,
+      "title": "chore(deps): bump github.com/elastic/go-ucfg from 0.9.2 to 0.9.3",
+      "base": "6cad64411a4b390cf0581df70b7147b8ae8e3c97",
+      "head": "5ff679b866a9490bc5d40d38abedf1573112edd6",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "projectdiscovery/cloudlist",
+      "language": "Go",
+      "stars": 1060,
+      "pullRequest": 827,
+      "title": "chore(deps): bump the modules group with 8 updates",
+      "base": "f3fcaece8771296ffe71010b6650c31051af149d",
+      "head": "4af006b09b5e399d698e9f39253a750d9277587b",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "kudobuilder/kuttl",
+      "language": "Go",
+      "stars": 829,
+      "pullRequest": 753,
+      "title": "chore(deps): bump the kubernetes group with 5 updates",
+      "base": "e0066dd7c530591786fe49351e61db7b29ec16e7",
+      "head": "66ea7a302d985a6cf53326dafbfd3e98acd95c4e",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "hashicorp/consul",
+      "language": "Go",
+      "stars": 30131,
+      "pullRequest": 24086,
+      "title": "chore(deps): bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6",
+      "base": "febfe8f7b7ea1bcee0f8947ac581f2b8e1ecda52",
+      "head": "5013316066eb48d9dda7fad40830ed7446ebb28c",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "syncyomi/syncyomi",
+      "language": "Go",
+      "stars": 760,
+      "pullRequest": 358,
+      "title": "deps: bump the npm-minor-patch group in /web with 8 updates",
+      "base": "f75f155ddbc1e0f22adec028a57d573b9f74ca4d",
+      "head": "62736290d1de20b66255aa77fb21f99efa245197",
+      "changedFiles": [
+        "web/package.json",
+        "web/pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "std-uritemplate/std-uritemplate",
+      "language": "Go",
+      "stars": 53,
+      "pullRequest": 607,
+      "title": "build(deps-dev): bump puppeteer from 25.18.1 to 25.19.0 in /typescript",
+      "base": "d5d4b182a1fa09d663c7d18a7f54c8b203b710bb",
+      "head": "5f7cb2cfc0c17d0b734faf28fc8edbb22d114f16",
+      "changedFiles": [
+        "typescript/package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "cometbft/cometbft",
+      "language": "Go",
+      "stars": 941,
+      "pullRequest": 6172,
+      "title": "build(deps): Bump github.com/mr-tron/base58 from 1.3.0 to 1.3.1",
+      "base": "89b71375104fb609f5013eb4e86b7e9a6369a4f2",
+      "head": "05dbaef8511712aabd088fcf91cc2ca1151452b3",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "sunerpy/pt-tools",
+      "language": "Go",
+      "stars": 217,
+      "pullRequest": 947,
+      "title": "deps(go): bump github.com/tidwall/gjson from 1.20.1 to 1.20.7 in the go-minor-patch group",
+      "base": "a9051956003c4d2939663195b60d84de046e30e7",
+      "head": "8d10d6fa3a8083de402d0fa2d50d748f241c1a6f",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Rain-kl/OpenFlare",
+      "language": "Go",
+      "stars": 305,
+      "pullRequest": 68,
+      "title": "chore(deps): bump go.opentelemetry.io/otel/trace from 1.45.0 to 1.47.0",
+      "base": "af097ef5d8cfc4b4c1497863aa2b4d1699648817",
+      "head": "c0912387a9c82cef8dc22b79f9ae8dabf3bf3e54",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "AlexGustafsson/cupdate",
+      "language": "Go",
+      "stars": 313,
+      "pullRequest": 748,
+      "title": "Bump modernc.org/sqlite from 1.62.0 to 1.63.0 in the backend group",
+      "base": "69f003a54b91feb6e5627af63142b420fb2f672d",
+      "head": "6201d3b3a7319119f406d72190ffb27d43c7a9de",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "terraform-linters/tflint-ruleset-aws",
+      "language": "Go",
+      "stars": 433,
+      "pullRequest": 1231,
+      "title": "build(deps): bump github.com/aws/smithy-go from 1.28.9 to 1.28.10",
+      "base": "ddba3091890832e0162a1f446dece33d7b7b9cf8",
+      "head": "300cd4c300682f8b4f017fe53fc77a64336cc8d2",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "go-gremlins/gremlins",
+      "language": "Go",
+      "stars": 484,
+      "pullRequest": 340,
+      "title": "chore(deps): bump github.com/spf13/pflag from 1.0.10 to 1.1.0",
+      "base": "d82ae4ba7b7553c1258e56011bf8f6166e0c56f3",
+      "head": "e262a3d641d4a32543e3c7c87a059effcb6216a9",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "pmady/keda-gpu-scaler",
+      "language": "Go",
+      "stars": 137,
+      "pullRequest": 257,
+      "title": "chore(deps): bump mkdocs-material from 9.8.0 to 9.8.2 in /docs",
+      "base": "3942eec1b9630893203ff8ab67951ba49438bf9f",
+      "head": "1f546082c4252178cf1618329f274e163ca67eb4",
+      "changedFiles": [
+        "docs/requirements.txt"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "projectdiscovery/urlfinder",
+      "language": "Go",
+      "stars": 925,
+      "pullRequest": 184,
+      "title": "chore(deps): bump the modules group with 6 updates",
+      "base": "97e2b930f8933c0c9036bd6736f013f8b1f30de9",
+      "head": "5e6fc850f14753b49f0dd135edfffc620db2d61c",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "dunglas/mercure",
+      "language": "Go",
+      "stars": 5369,
+      "pullRequest": 1492,
+      "title": "ci: bump io.gatling:gatling-maven-plugin from 4.21.12 to 4.22.3 in /gatling",
+      "base": "2253ac9e4f01f6980ddd1158cc1c57068de2a3de",
+      "head": "93d5f05fca7bbfb22fe20a1b38ee6a3ed9e3aaf8",
+      "changedFiles": [
+        "gatling/pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "keepchen/go-sail",
+      "language": "Go",
+      "stars": 181,
+      "pullRequest": 286,
+      "title": "chore(deps): bump github.com/jedib0t/go-pretty/v6 from 6.9.2 to 6.9.3",
+      "base": "63499a57e98b34111388edc185f894359a429d74",
+      "head": "4ec8f86350512a499916af2a1c18cb372ca5829a",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "glincker/levelrail",
+      "language": "Go",
+      "stars": 245,
+      "pullRequest": 1412,
+      "title": "chore: bump the npm-deps group in /web with 12 updates",
+      "base": "e3e4bcf361435da035b0839adcf26b3f899f1b4d",
+      "head": "0db9f442a8a20277a25db3a4d1808b01e0620c9b",
+      "changedFiles": [
+        "web/package-lock.json",
+        "web/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "projectdiscovery/dnsx",
+      "language": "Go",
+      "stars": 2933,
+      "pullRequest": 1111,
+      "title": "chore(deps): bump the modules group with 11 updates",
+      "base": "2521030614eb316e5bddea5be3c40eae84ec1459",
+      "head": "15d706fe03a986bba8aebd8e1cdb320b7ddbe5bb",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "tkaczmarzyk/specification-arg-resolver",
+      "language": "Java",
+      "stars": 695,
+      "pullRequest": 319,
+      "title": "Bump org.apache.maven.plugins:maven-release-plugin from 3.2.0 to 3.3.1",
+      "base": "e0c8d8900182c75bd3e36296d1834aa2e723bf35",
+      "head": "fcccf76c6fd875043fc7d5316e11bce61c5f2c06",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "petitparser/java-petitparser",
+      "language": "Java",
+      "stars": 183,
+      "pullRequest": 105,
+      "title": "Bump com.diffplug.spotless:spotless-maven-plugin from 3.11.0 to 3.12.0",
+      "base": "e88fd19772a9229a2d625f1e5e57bfb71e7779ea",
+      "head": "262e420214aaa15a8c93f655dd257baf0e2844d8",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Together-Java/TJ-Bot",
+      "language": "Java",
+      "stars": 123,
+      "pullRequest": 1611,
+      "title": "build(deps): bump com.openai:openai-java from 4.109.0 to 4.114.0",
+      "base": "03c0095894010238f65a12a21fd4a16404c71f9b",
+      "head": "07d8a23b1733a987c5e5feacf18ba62a9831b4e7",
+      "changedFiles": [
+        "build.gradle"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "axkr/symja_android_library",
+      "language": "Java",
+      "stars": 469,
+      "pullRequest": 1665,
+      "title": "Bump io.pebbletemplates:pebble from 4.1.3 to 4.2.0 in /symja_android_library",
+      "base": "2e6096d9e171540cfcc0170a35b8cc11b099a4ad",
+      "head": "2cdc9eb5f27200da895a8da617d434cbac895e22",
+      "changedFiles": [
+        "symja_android_library/pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "dromara/mica-mqtt",
+      "language": "Java",
+      "stars": 497,
+      "pullRequest": 234,
+      "title": ":arrow_up: Bump org.graalvm.sdk:graal-sdk from 25.5.5.0.3 to 25.6.5.1",
+      "base": "3028a54ad79a6e9b090c54b17469a7b3f58f8772",
+      "head": "3cef92e9438fcd34f3e349e5e4fdd0c145923bba",
+      "changedFiles": [
+        "example/mica-mqtt-example/pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Graylog2/graylog2-server",
+      "language": "Java",
+      "stars": 8188,
+      "pullRequest": 28383,
+      "title": "Bump the storybook group in /graylog2-web-interface/docs/graylog-luma with 5 updates",
+      "base": "19b8c7e40b2334ebadbf604c599db74acccd3984",
+      "head": "e66cb037e96d3a1a366c7c5730e7b21bda6477ed",
+      "changedFiles": [
+        "graylog2-web-interface/docs/graylog-luma/package.json",
+        "graylog2-web-interface/docs/graylog-luma/yarn.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "GrapheneOS/AttestationServer",
+      "language": "Java",
+      "stars": 176,
+      "pullRequest": 800,
+      "title": "Bump vnu-jar from 26.11.20 to 26.11.26",
+      "base": "d5b3909217e0278634eb4d008513f135607fcb44",
+      "head": "4f6f48fe91783536af287add7aa8cf6b1996279c",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "quarkiverse/quarkus-http-problem",
+      "language": "Java",
+      "stars": 86,
+      "pullRequest": 713,
+      "title": "Bump quarkus.version from 4.0.0 to 4.0.1",
+      "base": "ed207834468e9fa7159c454f7336512a273bf0e5",
+      "head": "1db6c3d388442925b30a84d914c90869ec6e111f",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "mock-server/mockserver-monorepo",
+      "language": "Java",
+      "stars": 5016,
+      "pullRequest": 3060,
+      "title": "build(deps): bump the npm-minor-and-patch group in /mockserver-ui with 5 updates",
+      "base": "8bbe3ccbfca2fb8eac5e01f588d761a7526e7ae1",
+      "head": "89f0480ff3a2250f3acf39255a2c672d452de381",
+      "changedFiles": [
+        "mockserver-ui/package-lock.json",
+        "mockserver-ui/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "epam/dm.ai",
+      "language": "Java",
+      "stars": 177,
+      "pullRequest": 899,
+      "title": "chore(deps)(deps): bump software.amazon.awssdk:regions from 2.59.5 to 2.59.10",
+      "base": "8d094a6c3faef7b15cfd9441c54c42683b581983",
+      "head": "30e0bc11072db6ab65dabb364b50f73346b33469",
+      "changedFiles": [
+        "dmtools-core/build.gradle"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "apache/rocketmq-dashboard",
+      "language": "Java",
+      "stars": 1412,
+      "pullRequest": 7404,
+      "title": "build(deps-dev): bump brace-expansion from 5.0.9 to 5.1.1 in /web",
+      "base": "8d10e2fb2834f99cc0abcba598a1088bdc4483da",
+      "head": "0ec798d44498d498bb8dad240277a7dc1d11842c",
+      "changedFiles": [
+        "web/package-lock.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "TimefoldAI/timefold-quickstarts",
+      "language": "Java",
+      "stars": 609,
+      "pullRequest": 1269,
+      "title": "deps: bump org.springdoc:springdoc-openapi-starter-webmvc-ui from 3.2.0 to 3.2.1 in the spring-patch group",
+      "base": "6da0af9784b9576313f7bda7602d2f0582c33ed4",
+      "head": "78a19d4cb53b37f30798f5b6535e25722bb97163",
+      "changedFiles": [
+        "getting-started/spring-boot-integration/build.gradle"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "bonigarcia/selenium-webdriver-java",
+      "language": "Java",
+      "stars": 213,
+      "pullRequest": 1741,
+      "title": "build(deps): bump com.deque.html.axe-core:selenium from 4.14.0 to 4.14.1",
+      "base": "03db50f8dc04dd14a6b4d067839b594adc40c24f",
+      "head": "8298f7ef99db1155e8f0bbb999279eed107593e8",
+      "changedFiles": [
+        "selenium-webdriver-junit4/build.gradle",
+        "selenium-webdriver-junit5-seljup/build.gradle",
+        "selenium-webdriver-junit5/build.gradle",
+        "selenium-webdriver-testng/build.gradle"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "TimefoldAI/timefold-solver",
+      "language": "Java",
+      "stars": 1887,
+      "pullRequest": 2857,
+      "title": "deps: bump the minor group with 4 updates",
+      "base": "2ab6a2cb3567b4d14668a5c74bebb5bbecadc0a1",
+      "head": "02afe2a60bff9b0ea126789fe6cf0e17f4d6dc2b",
+      "changedFiles": [
+        "build/build-parent/pom.xml",
+        "pom.xml",
+        "service/facade/service-parent/pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "apache/tika",
+      "language": "Java",
+      "stars": 4170,
+      "pullRequest": 3684,
+      "title": "Bump microsoft-kiota.version from 1.10.5 to 1.11.0",
+      "base": "bbf604206684778c2a62e5cfd72874581d447b3c",
+      "head": "5d91781d36e41d8d7a77876dda730c8774d5faac",
+      "changedFiles": [
+        "tika-pipes/tika-pipes-plugins/tika-pipes-microsoft-graph/pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "bonigarcia/mastering-junit5",
+      "language": "Java",
+      "stars": 429,
+      "pullRequest": 2218,
+      "title": "build(deps): bump org.mockito:mockito-junit-jupiter from 5.24.0 to 5.25.0",
+      "base": "b261e62e38c0ec3289a2e2f721bb7fc4108ecccf",
+      "head": "13775bdcbf99ab36e9d98155139de70a4b3d2e69",
+      "changedFiles": [
+        "junit5-mockito/build.gradle"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "bonigarcia/webdrivermanager",
+      "language": "Java",
+      "stars": 2688,
+      "pullRequest": 1661,
+      "title": "Bump org.mockito:mockito-junit-jupiter from 5.24.0 to 5.25.0",
+      "base": "f89b040a988bc8a0c058fe39d247bc2ac4554ca7",
+      "head": "8737a9ca761b1362d10a748adb14d9a6231302fe",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "bonigarcia/selenium-jupiter",
+      "language": "Java",
+      "stars": 237,
+      "pullRequest": 728,
+      "title": "Bump com.codeborne:selenide from 7.19.2 to 7.19.3",
+      "base": "5875de9e72ccf4aa34e862e45e4a7587f495a7cd",
+      "head": "02086d55288f07e265cf4d6679740098523d06ad",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "OpenFeign/feign",
+      "language": "Java",
+      "stars": 9795,
+      "pullRequest": 3730,
+      "title": "build(deps): Bump mockito.version from 5.24.0 to 5.25.0",
+      "base": "98047bd6eced49fa8622f25c4f051b419aa20531",
+      "head": "ddfe101ebce58a5a49b02e3add49a5a57b1f948c",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "airlift/airbase",
+      "language": "Java",
+      "stars": 54,
+      "pullRequest": 1475,
+      "title": "Bump org.codehaus.mojo:build-helper-maven-plugin from 3.8.0 to 3.9.0",
+      "base": "b91a1f1bc756b85871679e3fb62aed9a73c4c13f",
+      "head": "a6fc0701706efa6ad67fbb3add81a7f692c260e7",
+      "changedFiles": [
+        "airbase/pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "hiero-ledger/hiero-mirror-node",
+      "language": "Java",
+      "stars": 187,
+      "pullRequest": 14786,
+      "title": "Bump the rosetta group across 1 directory with 2 updates",
+      "base": "3c1afa488285b6a7ed5e04b5752a6dc16dbbdd04",
+      "head": "3211d8751db6182f9d2665ed1e1d9eceb6c5e019",
+      "changedFiles": [
+        "rosetta/go.mod",
+        "rosetta/go.sum"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "equinor/neqsim",
+      "language": "Java",
+      "stars": 177,
+      "pullRequest": 5367,
+      "title": "chore(deps-dev): bump org.codehaus.mojo:versions-maven-plugin from 2.25.2 to 2.25.3",
+      "base": "4c1b6d284c96ec0c16b5f2c5fb16a6ff1325fd7b",
+      "head": "02650e64dd07ca6f621910a8a66afae2f455e1cb",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "jaxen-xpath/jaxen",
+      "language": "Java",
+      "stars": 92,
+      "pullRequest": 589,
+      "title": "Bump org.codehaus.mojo:animal-sniffer-maven-plugin from 1.28 to 1.29.2",
+      "base": "c3cebd38d3d35b7b4bf97e2802a7946fa82f9c50",
+      "head": "f96f8cc2934aac1150dda4cea355347339e4688a",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "floci-io/floci-az",
+      "language": "Java",
+      "stars": 966,
+      "pullRequest": 844,
+      "title": "build(deps): bump the compat-python group in /compatibility-tests/sdk-test-python with 4 updates",
+      "base": "bc9789a105af4a3ffa1e07691255a568daf766f9",
+      "head": "63b6223798467874e96a1ba7935c5d2549eb19a7",
+      "changedFiles": [
+        "compatibility-tests/sdk-test-python/requirements.txt"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "DreamVoid/MiraiMC",
+      "language": "Java",
+      "stars": 184,
+      "pullRequest": 660,
+      "title": "Bump org.codehaus.mojo:versions-maven-plugin from 2.25.2 to 2.25.3",
+      "base": "ae53c6a846e409e7d7f08d3c85ecc1bee2937cf6",
+      "head": "6f9304bd40d43265d701534e470124ce51fb2ce8",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "henri-tremblay/java91011beyond",
+      "language": "Java",
+      "stars": 86,
+      "pullRequest": 114,
+      "title": "Bump org.graalvm.polyglot:polyglot from 25.5.5.0.3 to 25.6.5.1",
+      "base": "2a55c00d9730d2d956493c69c07721ab30f17150",
+      "head": "f54cc04fde8aba2d490bf3f976d93506e2311345",
+      "changedFiles": [
+        "examples/pom.xml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "apache/openmeetings",
+      "language": "Java",
+      "stars": 691,
+      "pullRequest": 355,
+      "title": "Bump com.microsoft.sqlserver:mssql-jdbc from 13.6.2.jre11 to 13.6.3.jre11",
+      "base": "fd14e214ff237b748488c8d6eb006f57fe53b27f",
+      "head": "eeb5ee044e11b35aaefc1cfb1cbbde966f81f6d8",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "dependency-check/DependencyCheck",
+      "language": "Java",
+      "stars": 7797,
+      "pullRequest": 8828,
+      "title": "build(deps): bump com.google.guava:guava from 33.7.1-jre to 33.7.2-jre",
+      "base": "b801bff4f8d35f98f2edf3daf0e8693acf173711",
+      "head": "d37494c5f98a56b99f9e0c1aae0841083ad20f7b",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "technicalpanda/plissken",
+      "language": "Ruby",
+      "stars": 51,
+      "pullRequest": 292,
+      "title": "chore(deps-dev): bump rubocop from 1.92.3 to 1.93.0 in the ruby-dependencies group",
+      "base": "0ae3a531a419a332872fccd7a1e1f9983b85fe01",
+      "head": "cc351a84a7309ebebd369a0f10bd6538b60ca9fd",
+      "changedFiles": [
+        "Gemfile",
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "EBWiki/EBWiki",
+      "language": "Ruby",
+      "stars": 84,
+      "pullRequest": 4617,
+      "title": "Bump railway from 3.17.0 to 3.19.0 in the npm-runtime group",
+      "base": "ba5dbbd9f8df2a7274decc4a5c9ff8b7194a8e27",
+      "head": "c67262b5af6a957614336097a418988cb5662533",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ledermann/pingcrm",
+      "language": "Ruby",
+      "stars": 370,
+      "pullRequest": 4562,
+      "title": "chore(deps-dev): Bump @types/node from 26.6.6 to 26.6.11",
+      "base": "d11cd0772fb4fd230de686f23a94dc4b41cde549",
+      "head": "1df47dd5869cd04fc0fa01780495cba17dc02cb1",
+      "changedFiles": [
+        "bun.lock",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "aim2bpg/rubree",
+      "language": "Ruby",
+      "stars": 50,
+      "pullRequest": 907,
+      "title": "Chore(deps): Bump websocket-driver from 0.9.0 to 0.9.1",
+      "base": "25efffcdd84dc7d5eba9df436bd4d8435ee7d744",
+      "head": "d65e9e5f4cabd55583aac5fecc49f7eaf1b873d1",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "solectrus/solectrus",
+      "language": "Ruby",
+      "stars": 166,
+      "pullRequest": 6249,
+      "title": "chore(deps-dev): Bump mime-types from 3.7.0 to 3.7.1",
+      "base": "ce1d183a3915e013eb7bbc45a1b51cad6c57eb17",
+      "head": "e84f747d700efe88882d239417d894bc026b7439",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "templatus/templatus-vue",
+      "language": "Ruby",
+      "stars": 87,
+      "pullRequest": 5444,
+      "title": "build(deps): Bump vue-router from 5.5.1 to 5.5.3",
+      "base": "038a2b48e6c4ce765b949f36a5230715dc717dfc",
+      "head": "b193ef29affcdc5b2c9d0fc7d736b573a094415a",
+      "changedFiles": [
+        "bun.lock",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "templatus/templatus-hotwire",
+      "language": "Ruby",
+      "stars": 248,
+      "pullRequest": 4124,
+      "title": "build(deps-dev): Bump @iconify-json/lucide from 1.2.158 to 1.2.160",
+      "base": "c4332fe8f7cf3bca74c6dc536d6b5446f41ec511",
+      "head": "7ddb07693641958ebf0d4944bce9ab231a299cca",
+      "changedFiles": [
+        "bun.lock",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "templatus/templatus-inertia",
+      "language": "Ruby",
+      "stars": 73,
+      "pullRequest": 4997,
+      "title": "build(deps): Bump public_suffix from 7.0.5 to 7.1.0",
+      "base": "4f029ee65f17f8a4f57d44757bccf9034d3805eb",
+      "head": "dd086783eefa8e9e496f014ada00a70fd6106cd1",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ubicloud/ubicloud",
+      "language": "Ruby",
+      "stars": 12434,
+      "pullRequest": 7105,
+      "title": "Bump the js-dependencies group with 6 updates",
+      "base": "50a7f2ad065396e2a8a3490376e19d476597b466",
+      "head": "6bc0923995c35e505d7e2817bd9229f81036e106",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "akitaonrails/frank_fbi",
+      "language": "Ruby",
+      "stars": 122,
+      "pullRequest": 80,
+      "title": "Bump the bundler-minor-and-patch group with 6 updates",
+      "base": "832aec1084a52a8b0259b846ec0dc4cb275878ae",
+      "head": "6511937564f8d7b7ad97a835e912967033f77414",
+      "changedFiles": [
+        "Gemfile",
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ruby-ui/ruby_ui",
+      "language": "Ruby",
+      "stars": 1036,
+      "pullRequest": 680,
+      "title": "build(deps): bump autoprefixer from 10.6.2 to 10.7.0 in /docs",
+      "base": "5b236281b2102b45abce77ce24e0c4dcc027b3da",
+      "head": "4ea233e63a10afc6298d575b8429be2f3c49a465",
+      "changedFiles": [
+        "docs/package.json",
+        "docs/pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "sinaptia/ruby_llm-monitoring",
+      "language": "Ruby",
+      "stars": 100,
+      "pullRequest": 121,
+      "title": "Bump webmock from 3.36.0 to 3.40.0",
+      "base": "a53bbb0e970ce93398c8778b29a6cd1cfafae5b4",
+      "head": "1846392436e51f737179ca5b4cf9461db5b885fd",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "rhannequin/astronoby",
+      "language": "Ruby",
+      "stars": 145,
+      "pullRequest": 322,
+      "title": "Bump irb from 1.17.0 to 1.19.0",
+      "base": "ee0ca50bf80f7b8d14a64d79b0581763ef0c031e",
+      "head": "2bb8438840cc1ec5f747115b8fb5aa5d1b4bfaa5",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "o19s/quepid",
+      "language": "Ruby",
+      "stars": 349,
+      "pullRequest": 1198,
+      "title": "Bump solid_queue from 1.1.2 to 1.1.3",
+      "base": "5aac9c42fc92f090cd58d92a96d970926c8bf6f0",
+      "head": "bb747d071d85f080b1255d4c9c3a6dbb2a4a88a6",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "e621ng/e621ng",
+      "language": "Ruby",
+      "stars": 602,
+      "pullRequest": 2840,
+      "title": "[Gems] Bump the gems group with 6 updates",
+      "base": "f3ae9f65c768af67e5be720207b5d8a1e79c50c0",
+      "head": "6920ba5b750eb80ce9bae4e5404948b0c74d1b5e",
+      "changedFiles": [
+        "Gemfile",
+        "Gemfile.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "connorshea/vglist",
+      "language": "Ruby",
+      "stars": 161,
+      "pullRequest": 5120,
+      "title": "Bump the frontend-minor-patch group in /frontend with 9 updates",
+      "base": "a1530cf97441fe7d13383202274a6ebfab0620cd",
+      "head": "8a11373084c8bad3668852d98e82123c87935e9e",
+      "changedFiles": [
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "hexlet-boilerplates/php-package",
+      "language": "PHP",
+      "stars": 90,
+      "pullRequest": 45,
+      "title": "fix(deps): bump the composer-minor-patch group with 2 updates",
+      "base": "8b6602fb4f0623011587f233a34aa1b339f5d00b",
+      "head": "565530ca1c8014e660aed203fbc2d3baf638b42f",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Catrobat/Catroweb",
+      "language": "PHP",
+      "stars": 82,
+      "pullRequest": 7978,
+      "title": "build(deps-dev): bump @biomejs/biome from 2.6.8 to 2.6.9",
+      "base": "853b9e1406ae1096571dbc06ae29c566601899f3",
+      "head": "20f626907dab760a38694492250a159091079bb8",
+      "changedFiles": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "shopware/shopware",
+      "language": "PHP",
+      "stars": 3480,
+      "pullRequest": 18775,
+      "title": "ci(deps): bump @shopware-ag/acceptance-test-suite from 12.13.4 to 12.14.1 in /tests/acceptance",
+      "base": "eb70fb9705e2275282a8f2f85cbfee6dc03dcf16",
+      "head": "2a81a4d124c032e97f269d0b5aab576fe3cccaa5",
+      "changedFiles": [
+        "tests/acceptance/package-lock.json",
+        "tests/acceptance/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "vektor-inc/lightning",
+      "language": "PHP",
+      "stars": 123,
+      "pullRequest": 1539,
+      "title": "build(deps-dev): bump through2 from 5.0.12 to 5.0.13 in the npm-development group",
+      "base": "8d8f7849a0872bf7da44da8eaad4d3a9503287cb",
+      "head": "1bf79134f240cbe7f50609e7abbd82c1695e5bfa",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ms609/citation-bot",
+      "language": "PHP",
+      "stars": 67,
+      "pullRequest": 6553,
+      "title": "Bump @axe-core/playwright from 4.14.0 to 4.14.1",
+      "base": "52476a506f82f17e20f54e906b865da8bc2f7bab",
+      "head": "4e200987e762130fe67911beadae2ea8835b31c9",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "samber/invoice-as-a-service",
+      "language": "PHP",
+      "stars": 217,
+      "pullRequest": 84,
+      "title": "build(deps): bump laravel/tinker from 3.0.2 to 3.2.0",
+      "base": "63221a01bfa8dae31350a37dcd64265b5b882eb8",
+      "head": "828bf5214f475b1e4bcaa8b77b821e8702324c8d",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "codeigniter4/CodeIgniter4",
+      "language": "PHP",
+      "stars": 6022,
+      "pullRequest": 10831,
+      "title": "chore(deps): bump mkdocs-material from 9.8.1 to 9.8.2 in /docs in the user-guide-dependencies group",
+      "base": "418fe84687ddc4a13bfd6c236ba63ab01a4ccf47",
+      "head": "874cc4738d037fa4d5e1d5d5058c2e8be0f4d162",
+      "changedFiles": [
+        "docs/requirements.txt"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "DenverCoder1/readme-typing-svg",
+      "language": "PHP",
+      "stars": 9559,
+      "pullRequest": 507,
+      "title": "chore(deps): Bump vlucas/phpdotenv from 5.8.0 to 5.8.1",
+      "base": "07350164385713385a5a7aa0afa499a1d69b034a",
+      "head": "6cc43203b8456f953bc2da1855720652b0bbf23e",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "overtrue/laravel-query-logger",
+      "language": "PHP",
+      "stars": 408,
+      "pullRequest": 77,
+      "title": "Bump laravel/pint from 1.32.1 to 1.32.3",
+      "base": "5da500a1368908cca597465437eca6fbe4e7fb55",
+      "head": "cb6f4f20c48a3bc720ffe1b444dd70013d0aa768",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "FriendsOfShopware/FroshTools",
+      "language": "PHP",
+      "stars": 93,
+      "pullRequest": 545,
+      "title": "Bump the \"dependencies\" group with 1 update across multiple ecosystems",
+      "base": "138b46f38c6e98aa66a3ec05804354644992b1dd",
+      "head": "76c28299d81feed3dfe7f09c6a3b3f9345aa95e8",
+      "changedFiles": [
+        "src/Resources/app/administration/package-lock.json",
+        "src/Resources/app/administration/package.json",
+        "workers/app-url-reachability/package-lock.json",
+        "workers/app-url-reachability/package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "luizfonseca/proksi",
+      "language": "Rust",
+      "stars": 232,
+      "pullRequest": 638,
+      "title": "chore(deps): bump nix from 0.31.3 to 0.32.0",
+      "base": "3c0739b9a6798fd4be7e161d969fe6f763dbb9bc",
+      "head": "7e008933560749d4799e44266071178a32a0e64f",
+      "changedFiles": [
+        "Cargo.lock",
+        "crates/proksi/Cargo.toml"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "apache/iggy",
+      "language": "Rust",
+      "stars": 5377,
+      "pullRequest": 5090,
+      "title": "chore(deps): Bump the python group across 3 directories with 2 updates",
+      "base": "774a0277d52567b6b4fb413b5a5a0f3f0c5db20e",
+      "head": "6b69acf7536991750933eb105c13e3f34673e6e2",
+      "changedFiles": [
+        "bdd/python/uv.lock",
+        "examples/python/pyproject.toml",
+        "examples/python/uv.lock",
+        "foreign/python/uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "dlunch/wie",
+      "language": "Rust",
+      "stars": 211,
+      "pullRequest": 1687,
+      "title": "build(deps): bump lucide from 1.79.0 to 1.82.0",
+      "base": "89551d51c45b4faea72588a7a18270879d7e63da",
+      "head": "643cefe0700c6723542f9ede6b7add4cfe68ae05",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Cosmian/kms",
+      "language": "Rust",
+      "stars": 380,
+      "pullRequest": 1569,
+      "title": "build(deps-dev): bump knip from 6.46.1 to 6.48.0 in /ui in the npm-minor-patch group",
+      "base": "466ce2446ad459a23dd747c63b68955989557b3e",
+      "head": "9eaca7e9e61982b9b963130943714f874f09d2d1",
+      "changedFiles": [
+        "ui/package.json",
+        "ui/pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "UpdateHub/updatehub",
+      "language": "Rust",
+      "stars": 132,
+      "pullRequest": 481,
+      "title": "chore(deps): bump toml from 1.2.2+spec-1.1.0 to 1.2.3+spec-1.1.0",
+      "base": "683dc353ec11b4c2cc5c7d5b7b99cd21bc0128dc",
+      "head": "d4a1b9877a9139e6588e5f032c0f5a2b1dc85a19",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "vacs-project/vacs",
+      "language": "Rust",
+      "stars": 72,
+      "pullRequest": 1436,
+      "title": "build(deps): bump the tauri group in /vacs-client with 2 updates",
+      "base": "d0dd0fdb6e8d749fdd6179bcea0dfbc29b43dd75",
+      "head": "327d03ec084d8c202ebbd7551404f35cc8d3c5fa",
+      "changedFiles": [
+        "vacs-client/frontend/package.json",
+        "vacs-client/package-lock.json",
+        "vacs-client/package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "mirakc/mirakc",
+      "language": "Rust",
+      "stars": 289,
+      "pullRequest": 3245,
+      "title": "build(deps): bump vergen-gitcl from 10.0.4 to 10.1.0",
+      "base": "87f6ab1569f85f7cf632c40c8e6d103a751d6305",
+      "head": "2d32b534cd9bcd215be45f4c233fcfcff471512f",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "vinc/moros",
+      "language": "Rust",
+      "stars": 1103,
+      "pullRequest": 941,
+      "title": "Bump sha2 from 0.11.1 to 0.11.2",
+      "base": "2bab4d49e2e53b7646a7eb05c58501ef929cd04f",
+      "head": "dea8af17bd071850c31400d4af3961b8f7a1973a",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "max-sixty/worktrunk",
+      "language": "Rust",
+      "stars": 12843,
+      "pullRequest": 4952,
+      "title": "chore: bump the patch group with 6 updates",
+      "base": "9cbb0a4d685225bfac27cf54d5b6150d49db2dbb",
+      "head": "83937fc1ff693cc3746bf843d691fbb558093410",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "blissd/fotema",
+      "language": "Rust",
+      "stars": 198,
+      "pullRequest": 784,
+      "title": "chore(deps): bump fast_image_resize from 6.1.0 to 6.2.0",
+      "base": "77e370a112ed25235a2c603f9b4edb7234626302",
+      "head": "cf83f2b9028f8d9474265e28912b276ca706063c",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "DrunkOnJava/rvt-rs",
+      "language": "Rust",
+      "stars": 127,
+      "pullRequest": 2197,
+      "title": "build(deps): bump the viewer-minor-and-patch group across 2 directories with 3 updates",
+      "base": "55f86a083b329bec771d01b6b3828f91ac89ce4a",
+      "head": "8d9fd8f02c6bab2f04e7d15917e9cf940db3989b",
+      "changedFiles": [
+        ".devcontainer/tools/package-lock.json",
+        ".devcontainer/tools/package.json",
+        "viewer/package.json",
+        "viewer/pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "AlexsJones/llmfit",
+      "language": "Rust",
+      "stars": 39500,
+      "pullRequest": 1293,
+      "title": "chore(deps): bump the cargo-minor-patch group with 7 updates",
+      "base": "f80afe2b7cc9de25ae3f2d775055da6e13b6daba",
+      "head": "327af5cdfbf8343c5b6ecf3e8a317778c34953b8",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Harry-kp/vortix",
+      "language": "Rust",
+      "stars": 806,
+      "pullRequest": 452,
+      "title": "chore(deps): bump the rust-minor group with 2 updates",
+      "base": "2b5ec208f59920b8521dc6963925e2d95a06b650",
+      "head": "7722a588d251bb7a1fa8ca18a3b505d29e6ee5cd",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "reekta92/clin-rs",
+      "language": "Rust",
+      "stars": 594,
+      "pullRequest": 300,
+      "title": "build(deps): bump clap from 4.6.8 to 4.6.10",
+      "base": "b48160d0312f6b92c3fb9adc2aa748d1a4618027",
+      "head": "1fe504243bde1dc557f3be0930c6af3adda1d69a",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "lindera/lindera",
+      "language": "Rust",
+      "stars": 711,
+      "pullRequest": 1516,
+      "title": "chore(deps): bump the cargo-minor-and-patch group with 2 updates",
+      "base": "37a84591185b17c2208a4df25531499fbb7f0e15",
+      "head": "e136d684d1a5f30f1382e952d3db5f2d31ed7c98",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "intel/MigTD",
+      "language": "Rust",
+      "stars": 59,
+      "pullRequest": 1150,
+      "title": "build(deps): bump anyhow from 1.0.104 to 1.0.105 in /deps/td-shim-AzCVMEmu/azcvm-extract-report",
+      "base": "eaf3507d0cde7c031bde3883feaf5eef136be96b",
+      "head": "dc2b97ca199e965617c96b24ba5cbd9615503f52",
+      "changedFiles": [
+        "deps/td-shim-AzCVMEmu/azcvm-extract-report/Cargo.lock"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "hyperlight-dev/hyperlight",
+      "language": "Rust",
+      "stars": 4834,
+      "pullRequest": 2124,
+      "title": "chore(deps): bump cc from 1.11.2 to 1.11.3",
+      "base": "00f22ac00e069feb29a8e889cacad24adaeb18e1",
+      "head": "4c839511630d5f6a30452d55f7e3d332a7dca7de",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "apache/avro-rs",
+      "language": "Rust",
+      "stars": 133,
+      "pullRequest": 757,
+      "title": "chore(deps): bump rstest from 0.28.0 to 0.29.0",
+      "base": "e669ec06359edc3267f49e20169c186efd65e60e",
+      "head": "0b95f96bdcbc8e8103fe4fd0f6fa9d849860e442",
+      "changedFiles": [
+        "Cargo.lock",
+        "avro/Cargo.toml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "uutils/findutils",
+      "language": "Rust",
+      "stars": 661,
+      "pullRequest": 1078,
+      "title": "build(deps): bump clap from 4.6.9 to 4.6.10",
+      "base": "48e10b32193bfd72dacdea35279b4efb886fdd27",
+      "head": "05ff4a69bca9349d236e807645cfb4d16c1f659d",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "nico-abram/blondie",
+      "language": "Rust",
+      "stars": 60,
+      "pullRequest": 110,
+      "title": "Bump clap from 4.6.9 to 4.6.10",
+      "base": "cc0623091e680ab45969de140a8e7374dd8aeb6b",
+      "head": "b4e1618099ef73182597b2fc0742377aed918fb1",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "CurvineIO/curvine",
+      "language": "Rust",
+      "stars": 1096,
+      "pullRequest": 2675,
+      "title": "build: bump the cargo-minor-patch group across 1 directory with 6 updates",
+      "base": "ea8d3c3bb0c63b1932bd522837900276fc4c954d",
+      "head": "2cd61162539455c68fab8d946ace059d0452de19",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rustls/rustls-ffi",
+      "language": "Rust",
+      "stars": 171,
+      "pullRequest": 718,
+      "title": "build(deps): bump hickory-resolver from 0.26.3 to 0.26.4",
+      "base": "a3635f0006ea738d9b4be5bd132af2369016730b",
+      "head": "d55e6700f52d966db6198447a2489d5f640ae332",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ormsgpack/ormsgpack",
+      "language": "Rust",
+      "stars": 406,
+      "pullRequest": 691,
+      "title": "Bump types-python-dateutil from 2.9.0.20261116 to 2.9.0.20261122",
+      "base": "a1dfec66d4192f0186b9103981b0fe3413c05d33",
+      "head": "a038bfecd18bdaa66f515cd66cdc55d93208c5a0",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "axodotdev/cargo-dist",
+      "language": "Rust",
+      "stars": 2164,
+      "pullRequest": 2594,
+      "title": "chore(deps): bump uuid from 1.29.2 to 1.29.3",
+      "base": "e45101b2449b375b2af6aac37f95709dd2aa17ab",
+      "head": "4f04d9e9a062c1562b8e5909c3b0b2ebeb8ccdb8",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "fastrepl/anarlog",
+      "language": "Rust",
+      "stars": 10033,
+      "pullRequest": 8193,
+      "title": "chore(deps): bump hono from 4.13.13 to 4.13.16 in the security group across 1 directory",
+      "base": "1ddb2ab8a1354507aa7b43f75d5204c8faab4515",
+      "head": "062e3fbdbc9ba8a7292b7c4dbce4561e4cf333af",
+      "changedFiles": [
+        "apps/stripe/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "bensadeh/tailspin",
+      "language": "Rust",
+      "stars": 8098,
+      "pullRequest": 294,
+      "title": "Bump the dependencies group with 3 updates",
+      "base": "62c1860b1f50040453dd9db7fdff47a4e385ce72",
+      "head": "e01784185d9fb9b383bacd314ab86f8c2835fca5",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Zxilly/OnedriveHostsGenerator",
+      "language": "Rust",
+      "stars": 325,
+      "pullRequest": 152,
+      "title": "build(deps): bump hickory-resolver from 0.26.3 to 0.26.4",
+      "base": "353c9b144ce10cdbd98a7ae4031cdf468040a64c",
+      "head": "bab9f588c24d415036536b0f06f4da2b4db18c0d",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "mcbabel/Steam-Manifest-Downloader",
+      "language": "Rust",
+      "stars": 62,
+      "pullRequest": 113,
+      "title": "chore(deps): bump the cargo-workspace group with 4 updates",
+      "base": "8590508c9e93b488bad8cdff666a4cc6b2997e7c",
+      "head": "b47ab3ff96257073bbf223f2b441a126a1941b3b",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "MrDesjardins/audiorouter",
+      "language": "Rust",
+      "stars": 73,
+      "pullRequest": 214,
+      "title": "Bump the npm-minor group across 1 directory with 2 updates",
+      "base": "4b8424c0e6b59762261ffb1c54a7140f3ebff94e",
+      "head": "ffd7e2f3200e5f6e976e4a3c972e6f1709dd26ca",
+      "changedFiles": [
+        "tools/streamdeck/package-lock.json",
+        "ui/package-lock.json",
+        "ui/package.json"
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "peters/horizon",
+      "language": "Rust",
+      "stars": 726,
+      "pullRequest": 2098,
+      "title": "chore(deps): bump rmcp from 3.11.0 to 3.12.0",
+      "base": "9f641b0b57b708450828e0ee0f57da499b6ee246",
+      "head": "4623bf1fff2b9896ce34325a2caca70da60ff088",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "split": "held-out"
+    }
+  ]
+}

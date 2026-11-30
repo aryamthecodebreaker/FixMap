@@ -83,6 +83,17 @@ describe("change conflict detection", () => {
     expect(result.conflicts).toContainEqual(expect.objectContaining({ kind: "edit-edit", severity: "error" }));
   });
 
+  it("treats edits on adjacent lines as a conflict, as Git's merge does, and a one-line gap as disjoint", () => {
+    const pair = (left: [number, number], right: [number, number]) => detectChangeConflicts([
+      intent("a", { edits: [{ identity: authFile, ranges: [{ startLine: left[0], endLine: left[1] }] }] }),
+      intent("b", { edits: [{ identity: authFile, ranges: [{ startLine: right[0], endLine: right[1] }] }] })
+    ]).conflicts.map((conflict) => conflict.kind);
+    expect(pair([2, 2], [3, 3])).toEqual(["edit-edit"]);
+    expect(pair([2, 2], [4, 4])).toEqual(["edit-disjoint-ranges"]);
+    expect(pair([10, 20], [1, 9])).toEqual(["edit-edit"]);
+    expect(pair([10, 20], [1, 8])).toEqual(["edit-disjoint-ranges"]);
+  });
+
   it("is deterministic across input and zone order", () => {
     const a = intent("a", { edits: [{ identity: authFile }, { identity: paymentsFile }] });
     const b = intent("b", { impacts: [{ identity: paymentsFile }, { identity: authFile }] });

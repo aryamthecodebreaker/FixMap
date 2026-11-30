@@ -49,6 +49,79 @@ export type OutcomeCalibration = {
   automaticWeightChanges: false;
 };
 
+export type OutcomeCohorts = {
+  outcomeCohortsVersion: 1;
+  by: "week" | "month";
+  /** Periods with fewer records than this are flagged small: their rates move a lot with one record. */
+  smallCohortThreshold: number;
+  cohorts: Array<{
+    period: string;
+    from: string;
+    to: string;
+    records: number;
+    small: boolean;
+    predictedPaths: number;
+    editedPaths: number;
+    correctlyPredictedEdits: number;
+    precision: number | null;
+    recall: number | null;
+    taskAssessments: Record<OutcomeRecord["taskAssessment"]["status"], number>;
+  }>;
+  automaticWeightChanges: false;
+};
+
+const SMALL_COHORT = 5;
+
+/**
+ * Longitudinal calibration: the same micro precision/recall as summarizeOutcomeCalibration, per
+ * calendar period (UTC ISO week or month) of recordedAt, oldest first. It reports each period and
+ * draws no trend; periods without records are omitted, and small periods are flagged.
+ */
+export function summarizeOutcomeCohorts(store: OutcomeStore, options: { by: "week" | "month" }): OutcomeCohorts {
+  if (options.by !== "week" && options.by !== "month") throw new Error("Outcome cohorts are by week or month.");
+  const records = validateOutcomeStore(store).records;
+  const groups = new Map<string, { from: Date; to: Date; records: OutcomeRecord[] }>();
+  for (const record of records) {
+    const period = calendarPeriod(new Date(record.recordedAt), options.by);
+    const group = groups.get(period.label) ?? { from: period.from, to: period.to, records: [] };
+    group.records.push(record);
+    groups.set(period.label, group);
+  }
+  const cohorts = [...groups].sort(([, left], [, right]) => left.from.getTime() - right.from.getTime()).map(([period, group]) => {
+    const calibration = summarizeOutcomeCalibration({ outcomeStoreVersion: 1, records: group.records });
+    return {
+      period,
+      from: group.from.toISOString(),
+      to: group.to.toISOString(),
+      records: group.records.length,
+      small: group.records.length < SMALL_COHORT,
+      predictedPaths: calibration.totals.predictedPaths,
+      editedPaths: calibration.totals.editedPaths,
+      correctlyPredictedEdits: calibration.totals.correctlyPredictedEdits,
+      precision: calibration.precision,
+      recall: calibration.recall,
+      taskAssessments: calibration.taskAssessments
+    };
+  });
+  return { outcomeCohortsVersion: 1, by: options.by, smallCohortThreshold: SMALL_COHORT, cohorts, automaticWeightChanges: false };
+}
+
+/** UTC calendar month, or ISO-8601 week (Monday start; the week belongs to the year of its Thursday). */
+function calendarPeriod(at: Date, by: "week" | "month"): { label: string; from: Date; to: Date } {
+  if (by === "month") {
+    const from = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), 1));
+    const to = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() + 1, 1));
+    return { label: `${from.getUTCFullYear()}-${String(from.getUTCMonth() + 1).padStart(2, "0")}`, from, to };
+  }
+  const day = (at.getUTCDay() + 6) % 7; // Monday 0
+  const from = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate() - day));
+  const to = new Date(from.getTime() + 7 * 86_400_000);
+  const thursday = new Date(from.getTime() + 3 * 86_400_000);
+  const yearStart = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 1));
+  const week = Math.floor((thursday.getTime() - yearStart.getTime()) / (7 * 86_400_000)) + 1;
+  return { label: `${thursday.getUTCFullYear()}-W${String(week).padStart(2, "0")}`, from, to };
+}
+
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const FINGERPRINT = /^[A-Za-z0-9][A-Za-z0-9._:-]{5,255}$/;
 const MAX_RECORDS = 50_000;

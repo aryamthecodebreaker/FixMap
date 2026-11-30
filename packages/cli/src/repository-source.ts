@@ -557,7 +557,7 @@ export async function buildReportForRepository(
     const bundle = await readEvidenceProviderBundle(path);
     evidenceSources.push({ provider: bundle.provider, documentSha256: bundle.documentSha256 });
   }
-  const supplyChain = input.supplyChainPath ? readSupplyChainBundleFile(input.supplyChainPath) : undefined;
+  const supplyChain = input.supplyChainPath ? readSupplyChainBundleFile(input.supplyChainPath, source.kind === "local" ? source.repoRoot : undefined) : undefined;
 
   return withRepositorySource(
     source,

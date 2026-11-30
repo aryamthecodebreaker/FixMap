@@ -324,6 +324,15 @@ describe("fixmap mcp server", () => {
       changeScopeVersion: 1,
       selected: [{ path: "src/auth/reset-password.ts" }]
     });
+    const draft = await client.callTool({
+      name: "fixmap_change_scope",
+      arguments: { touch: ["src/auth/reset-password.ts"], repo: root, format: "migration-draft", noCache: true }
+    });
+    expect(JSON.parse((draft.content as Array<{ text: string }>)[0]!.text)).toMatchObject({
+      migrationInputVersion: 1,
+      draft: { source: "change-scope", incomplete: [{ fields: expect.arrayContaining(["compatibility", "rollback"]) }] },
+      graph: { identityGraphVersion: 1 }
+    });
 
     const capability = await client.callTool({
       name: "fixmap_capability",
@@ -519,7 +528,7 @@ describe("fixmap mcp server", () => {
     ].sort());
     expect(capability?.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: true, openWorldHint: false });
     const alternatives = tools.tools.find((tool) => tool.name === "fixmap_alternatives");
-    expect(Object.keys(alternatives?.inputSchema.properties ?? {}).sort()).toEqual(["input", "reports", "graphFingerprint", "format"].sort());
+    expect(Object.keys(alternatives?.inputSchema.properties ?? {}).sort()).toEqual(["input", "reports", "graphFingerprint", "timings", "format"].sort());
     expect(alternatives?.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, openWorldHint: false });
     expect(capability?.inputSchema.additionalProperties).toBe(false);
     const workspace = tools.tools.find((tool) => tool.name === "fixmap_workspace");
@@ -531,7 +540,7 @@ describe("fixmap mcp server", () => {
     expect(ask?.inputSchema.required).toEqual(["report", "question"]);
     expect(ask?.inputSchema.additionalProperties).toBe(false);
     const migrate = tools.tools.find((tool) => tool.name === "fixmap_migrate");
-    expect(Object.keys(migrate?.inputSchema.properties ?? {}).sort()).toEqual(["input", "format"].sort());
+    expect(Object.keys(migrate?.inputSchema.properties ?? {}).sort()).toEqual(["input", "format", "runtime"].sort());
     expect(migrate?.inputSchema.required).toEqual(["input"]);
     expect(migrate?.inputSchema.additionalProperties).toBe(false);
     const reverseDocs = tools.tools.find((tool) => tool.name === "fixmap_reverse_docs");

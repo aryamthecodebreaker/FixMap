@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { FixMapReport } from "@aryam/fixmap-core";
+import { buildChangeDossier, renderChangeDossierMarkdown, type FixMapReport } from "@aryam/fixmap-core";
 import { runAction, type ActionDependencies } from "../src/runner.js";
 import { SECTION_PATH_LIMIT, splitPathListInput } from "../src/scope-sections.js";
 
@@ -180,6 +180,36 @@ describe("Action capability maps (preview)", { timeout: 30_000 }, () => {
     expect(await readFile(join(root, ".fixmap/capabilities.json"), "utf8")).toBe(storeText);
     expect((await readdir(join(root, ".fixmap"))).sort()).toEqual(["capabilities.json"]);
     expect(git(root, "status", "--porcelain")).toBe("");
+  });
+
+  it("renders a saved change dossier with the shared renderer and degrades a missing one", async () => {
+    const dossier = buildChangeDossier({
+      id: "dossier-20261130T000000Z-aaaaaaaa",
+      repositoryIdentity: "fixmap://workspace/local/repository/demo",
+      createdAt: "2026-11-30T00:00:00.000Z",
+      updatedAt: "2026-11-30T00:00:00.000Z",
+      request: { summary: "# Injected heading [link](https://example.invalid) @someone", sourceFingerprint: "sha256:abcdef" },
+      assumptions: [],
+      plan: { reportFingerprint: "report:abcdef", graphFingerprint: "graph:abcdef" },
+      decisions: [],
+      diff: { sourceFingerprint: "diff:abcdef", changedFiles: ["src/a.ts"] },
+      tests: [{ command: "npm test", status: "passed", evidenceFingerprint: "run:abcdef", relatedPaths: ["src/a.ts"] }],
+      runtimeEvidence: [],
+      reviews: [],
+      releaseIdentifiers: { commit: "abc123" }
+    });
+    const root = await repoWith({ ...importGraph, [`.fixmap/dossiers/${dossier.id}.json`]: `${JSON.stringify(dossier, null, 2)}
+` });
+    const result = await run(root, { INPUT_DOSSIER: dossier.id });
+    expect(result.summary).toContain(renderChangeDossierMarkdown(dossier, { headingLevel: 2 }));
+    expect(result.summary).toContain("Request: `# Injected heading [link](https://example.invalid) @someone`");
+    expect(result.summary).not.toMatch(/^# Injected/m);
+    expect(git(root, "status", "--porcelain")).toBe("");
+
+    const missing = await run(root, { INPUT_DOSSIER: "dossier-20261130T000000Z-bbbbbbbb" });
+    expect(missing.stdout).toContain("::warning::FixMap change dossier dossier-20261130T000000Z-bbbbbbbb");
+    expect(missing.summary).toContain("Mapped the change.");
+    await expect(run(root, { INPUT_DOSSIER: "../escape" })).rejects.toThrow(/dossier must be one saved change dossier id/);
   });
 
   it("degrades a missing store to a warning and a notice", async () => {

@@ -210,6 +210,19 @@ export function renderWorkspaceReport(report: WorkspaceCommandReport): string {
       : ["No cross-repository package or import dependency was resolved."])
   ];
 
+  if (report.services) {
+    lines.push(
+      "",
+      "## Services (from catalog files)",
+      "",
+      ...(report.services.links.length > 0
+        ? report.services.links.map((link) =>
+          `- ${code(link.consumerRepository)} ${link.relation === "consumes-api" ? "consumes" : "depends on"} ${code(link.entity)} from ${code(link.providerRepository)} via ${[...new Set(link.evidence.map((entry) => entry.path))].map(code).join(", ")}`)
+        : [`${report.services.entities.length.toLocaleString()} catalog ${report.services.entities.length === 1 ? "entity was" : "entities were"} declared; none links two repositories.`]),
+      ...report.services.diagnostics.map((diagnostic) => `- **warning ${diagnostic.code}** — ${diagnostic.message}`)
+    );
+  }
+
   if (report.impact) {
     lines.push(
       "",

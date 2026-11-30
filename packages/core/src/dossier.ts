@@ -1,3 +1,5 @@
+import { inlineProse, markdownCode } from "./markdown.js";
+
 export type DossierAssumption = {
   id: string;
   statement: string;
@@ -201,6 +203,16 @@ function boundedArray(value: unknown): value is unknown[] { return Array.isArray
 function bounded(value: unknown, max: number): value is string { return typeof value === "string" && value.trim().length > 0 && value.length <= max; }
 function validDate(value: unknown): value is string { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
 function fingerprint(value: unknown): value is string { return typeof value === "string" && FINGERPRINT.test(value); }
+/**
+ * The exact bytes an external signature covers: the validated dossier as key-sorted JSON plus a
+ * newline. Reformatting the stored file does not change it; changing any field does. (The
+ * `fingerprint` field is a short content hash for references, not a cryptographic digest, so
+ * signatures cover the full content instead.)
+ */
+export function changeDossierSigningPayload(dossier: ChangeDossier): string {
+  return `${canonicalize(validateChangeDossier(dossier))}\n`;
+}
+
 function dossierFingerprint(value: ChangeDossierInput): string { return `dossier:${stableHash(canonicalize(value))}`; }
 function canonicalize(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalize).join(",")}]`;
@@ -214,3 +226,60 @@ function stableHash(value: string): string {
   return hash.toString(16).padStart(16, "0");
 }
 function isRecord(value: unknown): value is Record<string, unknown> { return typeof value === "object" && value !== null && !Array.isArray(value); }
+
+/**
+ * One Markdown rendering for every interface (CLI show, MCP, GitHub Action). Supplied text (the
+ * request, assumptions, paths, commands) is rendered as code spans or collapsed prose, so a dossier
+ * cannot inject headings, links or mentions into a pull request comment. `headingLevel` 1 renders a
+ * document; 3 renders a section inside a larger comment.
+ */
+export function renderChangeDossierMarkdown(dossier: ChangeDossier, options: { headingLevel?: 1 | 2 | 3 } = {}): string {
+  const level = options.headingLevel ?? 1;
+  const h = (depth: number, text: string) => `${"#".repeat(Math.min(6, level + depth))} ${text}`;
+  const list = <T>(values: readonly T[], line: (value: T) => string, empty: string) =>
+    values.length > 0 ? values.map((value) => `- ${line(value)}`) : [`- ${empty}`];
+  const release = Object.entries(dossier.releaseIdentifiers).filter(([, value]) => value !== undefined);
+  return [
+    h(0, `Change dossier ${markdownCode(dossier.id)}`),
+    "",
+    `Fingerprint: ${markdownCode(dossier.fingerprint)}`,
+    `Created: ${dossier.createdAt}; updated: ${dossier.updatedAt}`,
+    `Request: ${markdownCode(inlineProse(dossier.request.summary))} (${markdownCode(dossier.request.sourceFingerprint)})`,
+    `Plan report: ${markdownCode(dossier.plan.reportFingerprint)}${dossier.plan.artifactPath ? ` at ${markdownCode(dossier.plan.artifactPath)}` : ""}`,
+    `Graph: ${markdownCode(dossier.plan.graphFingerprint)}`,
+    "",
+    h(1, "Assumptions"),
+    "",
+    ...list(dossier.assumptions, (entry) => `${entry.status}: ${markdownCode(inlineProse(entry.statement))}${entry.evidenceFingerprints.length ? ` (evidence ${entry.evidenceFingerprints.map(markdownCode).join(", ")})` : ""}`, "none recorded"),
+    "",
+    h(1, "Decisions"),
+    "",
+    ...list(dossier.decisions, (entry) => `${markdownCode(entry.id)}: ${markdownCode(entry.path)}`, "none"),
+    "",
+    h(1, "Diff"),
+    "",
+    ...(dossier.diff
+      ? [
+        `${dossier.diff.changedFiles.length.toLocaleString()} changed ${dossier.diff.changedFiles.length === 1 ? "path" : "paths"}${dossier.diff.base ? ` against ${markdownCode(dossier.diff.base)}` : ""}${dossier.diff.head ? ` to ${markdownCode(dossier.diff.head)}` : ""}:`,
+        ...list(dossier.diff.changedFiles, markdownCode, "none")
+      ]
+      : ["- not recorded"]),
+    "",
+    h(1, "Commands"),
+    "",
+    ...list(dossier.tests, (test) => `${test.status}: ${markdownCode(test.command)}${test.evidenceFingerprint ? ` (evidence ${markdownCode(test.evidenceFingerprint)})` : ""}`, "none"),
+    "",
+    h(1, "Runtime evidence"),
+    "",
+    ...list(dossier.runtimeEvidence, (entry) => `${entry.kind} ${entry.classification} ${markdownCode(entry.id)} at ${entry.observedAt}`, "none"),
+    "",
+    h(1, "Reviews"),
+    "",
+    ...list(dossier.reviews, (entry) => `${entry.status}: ${markdownCode(entry.id)}`, "none"),
+    "",
+    h(1, "Release identifiers"),
+    "",
+    ...list(release, ([key, value]) => `${key}: ${markdownCode(String(value))}`, "none"),
+    ""
+  ].join("\n");
+}

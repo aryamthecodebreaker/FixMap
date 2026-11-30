@@ -163,6 +163,55 @@ describe("supply-chain evidence in plans", () => {
     expect(buildReportSupplyChain(bundle(), "c".repeat(64), new Set(["services/billing/package.json"])).findings.map((finding) => finding.id)).toEqual(["lic-1"]);
   });
 
+  it("attaches findings for a package the task names, with every manifest declaring it, first", () => {
+    const supply = buildReportSupplyChain(bundle(), "c".repeat(64), new Set(["services/billing/package.json"]), "Bump left-pad from 1.0.0 to 1.0.1");
+    expect(supply.findings.map((finding) => [finding.id, finding.manifestPaths])).toEqual([
+      ["adv-1", ["package.json"]],
+      ["lic-1", ["services/billing/package.json"]]
+    ]);
+    // A different package whose name contains it is not named.
+    expect(buildReportSupplyChain(bundle(), "c".repeat(64), new Set(), "Bump left-pad-extra to 2.0").findings).toEqual([]);
+  });
+
+  it("attaches findings in the task's scope for a dependency update that names no package", () => {
+    const sha = "c".repeat(64);
+    const ids = (task: string, focus: string[] = []) =>
+      buildReportSupplyChain(bundle(), sha, new Set(focus), task).findings.map((finding) => [finding.id, finding.manifestPaths]);
+    // Dependabot group update scoped to a directory: only manifests under it.
+    expect(ids("build(deps): bump the npm group in /services/billing with 3 updates")).toEqual([["lic-1", ["services/billing/package.json"]]]);
+    // No directory: the whole repository, still ordered by the bundle (severity, then id).
+    expect(ids("Bump the npm_and_yarn group across 1 directory with 2 updates")).toEqual([
+      ["adv-1", ["package.json"]],
+      ["lic-1", ["services/billing/package.json"]]
+    ]);
+    expect(ids("Fix the npm audit findings")).toHaveLength(2);
+    // An advisory the task cites counts as naming it.
+    expect(ids("Patch GHSA-xxxx-yyyy-zzzz", ["services/billing/package.json"])).toEqual([
+      ["adv-1", ["package.json"]],
+      ["lic-1", ["services/billing/package.json"]]
+    ]);
+    // Not a dependency task, or a task that names its package: no scope tier.
+    expect(ids("Fix the login redirect")).toEqual([]);
+    expect(ids("Update the README group section")).toEqual([]);
+    expect(ids("Bump left-pad and other dependencies")).toEqual([["adv-1", ["package.json"]]]);
+    // A group named after an ecosystem limits the scope to it; a package without a purl is kept.
+    expect(ids("Bump the cargo group with 2 updates")).toEqual([["lic-1", ["services/billing/package.json"]]]);
+    expect(ids("Bump the npm_and_yarn group with 2 updates")).toHaveLength(2);
+    expect(ids("Bump the security group with 2 updates")).toHaveLength(2);
+
+    // Within the scope, findings with a fixed version come first: an update can resolve only those.
+    const base = bundle();
+    const reordered = validateSupplyChainEvidenceBundle({
+      ...base,
+      findings: [
+        { ...base.findings[0]!, fixedVersion: undefined },
+        { ...base.findings[1]!, kind: "vulnerability", severity: "low", advisoryId: "GHSA-aaaa-bbbb-cccc", fixedVersion: "2.0.1", licenseId: undefined, policy: undefined }
+      ]
+    });
+    expect(buildReportSupplyChain(reordered, sha, new Set(), "Bump the npm_and_yarn group with 2 updates").findings.map((finding) => finding.id))
+      .toEqual(["lic-1", "adv-1"]);
+  });
+
   it("rejects malformed bundles before attachment", () => {
     const valid = {
       supplyChainBundleVersion: 1, generatedAt: "2026-11-01T00:00:00Z",

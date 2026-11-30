@@ -1,8 +1,11 @@
+import { spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { realpath } from "node:fs/promises";
-import { basename, isAbsolute, relative, resolve } from "node:path";
+import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import {
   buildChangeDossier,
+  changeDossierSigningPayload,
+  renderChangeDossierMarkdown,
   createGraphIdentity,
   createOutcomeRecord,
   deleteStoredDossier,
@@ -16,6 +19,7 @@ import {
   saveStoredOutcome,
   scanRepo,
   summarizeOutcomeCalibration,
+  summarizeOutcomeCohorts,
   validateFixMapReport,
   type ChangeDossier,
   type ChangeDossierInput,
@@ -34,7 +38,7 @@ export const OUTCOME_USAGE = `Usage:
   fixmap outcome list [--format markdown|json]
   fixmap outcome show <id> [--format markdown|json]
   fixmap outcome remove <id>
-  fixmap outcome calibrate [--format markdown|json]
+  fixmap outcome calibrate [--by week|month] [--format markdown|json]
   fixmap outcome prune --older-than <days>
 
 Saves what a plan predicted next to what was actually edited, one file per record under
@@ -49,9 +53,16 @@ export const DOSSIER_USAGE = `Usage:
   fixmap dossier list [--format markdown|json]
   fixmap dossier show <id> [--format markdown|json]
   fixmap dossier remove <id>
+  fixmap dossier sign <id> --key <ssh-key> [--signature <file>]
+  fixmap dossier verify <id> --allowed-signers <file> --identity <principal> [--signature <file>]
 
 Saves a fingerprinted change dossier (request, plan and graph references, ADRs, diff, command
 results, commit/PR identifiers) under .fixmap/dossiers/. --redact stores the task text as its SHA-256.
+
+sign and verify use OpenSSH (ssh-keygen -Y, namespace fixmap-dossier) over the dossier's canonical
+content; the signature defaults to .fixmap/dossier-signatures/<id>.sig. FixMap never reads the key
+itself, holds no key, and contacts no service. verify checks the signer against your
+allowed_signers file (the same format git uses for SSH commit signing).
 Every command also accepts --repo <path> (default current directory).
 `;
 
@@ -70,7 +81,7 @@ type ChangeSource = { diffSpec?: string; workingTree?: boolean; includeUntracked
 type Parsed = { action: string; positional: string[]; values: Map<string, string[]>; flags: Set<string> };
 
 const VALUE_FLAGS = new Set(["--repo", "--report", "--diff", "--command-result", "--assessment", "--status", "--reason",
-  "--task-id", "--task", "--pr", "--commit", "--format", "--older-than"]);
+  "--task-id", "--task", "--pr", "--commit", "--format", "--older-than", "--key", "--signature", "--allowed-signers", "--identity", "--by"]);
 const BOOLEAN_FLAGS = new Set(["--working-tree", "--include-untracked", "--redact"]);
 const REPEATABLE = new Set(["--command-result"]);
 const ACTION_OPTIONS: Record<string, readonly string[]> = {
@@ -78,12 +89,14 @@ const ACTION_OPTIONS: Record<string, readonly string[]> = {
   "outcome list": ["--repo", "--format"],
   "outcome show": ["--repo", "--format"],
   "outcome remove": ["--repo"],
-  "outcome calibrate": ["--repo", "--format"],
+  "outcome calibrate": ["--repo", "--format", "--by"],
   "outcome prune": ["--repo", "--older-than"],
   "dossier create": ["--repo", "--report", "--task", "--diff", "--working-tree", "--include-untracked", "--command-result", "--pr", "--commit", "--redact"],
   "dossier list": ["--repo", "--format"],
   "dossier show": ["--repo", "--format"],
-  "dossier remove": ["--repo"]
+  "dossier remove": ["--repo"],
+  "dossier sign": ["--repo", "--key", "--signature"],
+  "dossier verify": ["--repo", "--allowed-signers", "--identity", "--signature"]
 };
 const ASSESSMENT_SOURCE = { human: "human", agent: "agent", external: "external-system", unassessed: "unassessed" } as const;
 const STATUSES = ["passed", "failed", "timeout", "crashed", "unavailable"] as const;
@@ -104,7 +117,7 @@ async function run(group: "outcome" | "dossier", usage: string, args: string[], 
   for (const flag of [...parsed.values.keys(), ...parsed.flags]) {
     if (!allowed.includes(flag)) return fail(`${flag} does not apply to ${group} ${parsed.action}.`);
   }
-  const takesId = parsed.action === "show" || parsed.action === "remove";
+  const takesId = ["show", "remove", "sign", "verify"].includes(parsed.action);
   if (takesId ? parsed.positional.length !== 1 : parsed.positional.length > 0) {
     return fail(takesId ? `${group} ${parsed.action} needs exactly one record id.` : `Unexpected argument: ${parsed.positional[0]}`);
   }
@@ -119,7 +132,11 @@ async function run(group: "outcome" | "dossier", usage: string, args: string[], 
         case "list": return print(io, format, await readStoredOutcomes(repoRoot), renderOutcomeList);
         case "show": return show(io, format, await readStoredOutcome(repoRoot, id), renderOutcome);
         case "remove": await deleteStoredOutcome(repoRoot, id); io.stdout(`Removed .fixmap/outcomes/${id}.json.\n`); return 0;
-        case "calibrate": return calibrate(io, format, await readStoredOutcomes(repoRoot));
+        case "calibrate": {
+          const by = one(parsed, "--by");
+          if (by !== undefined && by !== "week" && by !== "month") return fail("--by must be week or month.");
+          return by ? cohorts(io, format, by, await readStoredOutcomes(repoRoot)) : calibrate(io, format, await readStoredOutcomes(repoRoot));
+        }
         default: return await prune(repoRoot, parsed, io, fail);
       }
     }
@@ -127,12 +144,73 @@ async function run(group: "outcome" | "dossier", usage: string, args: string[], 
       case "create": return await createDossier(repoRoot, parsed, io, fail);
       case "list": return print(io, format, await readStoredDossiers(repoRoot), renderDossierList);
       case "show": return show(io, format, await readStoredDossier(repoRoot, id), renderDossier);
+      case "sign": return await signDossier(repoRoot, id, parsed, io, fail);
+      case "verify": return await verifyDossier(repoRoot, id, parsed, io, fail);
       default: await deleteStoredDossier(repoRoot, id); io.stdout(`Removed .fixmap/dossiers/${id}.json.\n`); return 0;
     }
   } catch (error) {
     io.stderr(`${error instanceof Error ? error.message : String(error)}\n`);
     return 1;
   }
+}
+
+const SIGNATURE_NAMESPACE = "fixmap-dossier";
+
+function signaturePath(repoRoot: string, id: string, parsed: Parsed): string {
+  const explicit = one(parsed, "--signature");
+  return explicit ? resolve(explicit) : join(repoRoot, ".fixmap", "dossier-signatures", `${id}.sig`);
+}
+
+function runSshKeygen(args: string[], input: string): { status: number | null; stdout: string; stderr: string; missing: boolean } {
+  const result = spawnSync("ssh-keygen", args, { input, encoding: "utf8", windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
+  const missing = (result.error as NodeJS.ErrnoException | undefined)?.code === "ENOENT";
+  return { status: result.status, stdout: result.stdout ?? "", stderr: result.stderr ?? "", missing };
+}
+
+async function signDossier(repoRoot: string, id: string, parsed: Parsed, io: RecordCommandIo, fail: (message: string) => number): Promise<number> {
+  const key = one(parsed, "--key");
+  if (!key) return fail("dossier sign requires --key <ssh-key> (a private key, or a public key whose private half is in ssh-agent).");
+  const dossier = await readStoredDossier(repoRoot, id);
+  const signed = runSshKeygen(["-Y", "sign", "-f", resolve(key), "-n", SIGNATURE_NAMESPACE], changeDossierSigningPayload(dossier));
+  if (signed.missing) throw new Error("ssh-keygen (OpenSSH 8.1 or later) was not found on PATH; it signs and verifies dossiers.");
+  if (signed.status !== 0 || !signed.stdout.includes("BEGIN SSH SIGNATURE")) {
+    throw new Error(`ssh-keygen could not sign the dossier: ${signed.stderr.trim() || `exit ${signed.status}`}`);
+  }
+  const out = signaturePath(repoRoot, id, parsed);
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, signed.stdout, "utf8");
+  io.stdout(`Signed change dossier ${id} (${dossier.fingerprint}) with ssh-keygen namespace ${SIGNATURE_NAMESPACE}: ${displayPath(repoRoot, out)}.\n`);
+  return 0;
+}
+
+async function verifyDossier(repoRoot: string, id: string, parsed: Parsed, io: RecordCommandIo, fail: (message: string) => number): Promise<number> {
+  const allowed = one(parsed, "--allowed-signers");
+  const identity = one(parsed, "--identity");
+  if (!allowed || !identity) return fail("dossier verify requires --allowed-signers <file> and --identity <principal>.");
+  const dossier = await readStoredDossier(repoRoot, id);
+  const signature = signaturePath(repoRoot, id, parsed);
+  try {
+    if (!(await readFile(signature, "utf8")).includes("BEGIN SSH SIGNATURE")) throw new Error("not an SSH signature");
+  } catch (error) {
+    throw new Error(`No readable SSH signature at ${displayPath(repoRoot, signature)}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  const verified = runSshKeygen(
+    ["-Y", "verify", "-f", resolve(allowed), "-I", identity, "-n", SIGNATURE_NAMESPACE, "-s", signature],
+    changeDossierSigningPayload(dossier)
+  );
+  if (verified.missing) throw new Error("ssh-keygen (OpenSSH 8.1 or later) was not found on PATH; it signs and verifies dossiers.");
+  const detail = `${verified.stdout}${verified.stderr}`.trim().split(/\r?\n/).filter(Boolean).join(" ");
+  if (verified.status !== 0) {
+    io.stderr(`Signature did not verify for change dossier ${id} (${dossier.fingerprint}) as ${identity}: ${detail || `exit ${verified.status}`}\n`);
+    return 1;
+  }
+  io.stdout(`Verified change dossier ${id} (${dossier.fingerprint}) as ${identity}: ${detail}\n`);
+  return 0;
+}
+
+function displayPath(repoRoot: string, path: string): string {
+  const inside = relative(repoRoot, path);
+  return inside && !inside.startsWith("..") && !isAbsolute(inside) ? inside.replace(/\\/g, "/") : path;
 }
 
 async function recordOutcome(repoRoot: string, parsed: Parsed, io: RecordCommandIo, fail: (message: string) => number): Promise<number> {
@@ -232,6 +310,27 @@ async function prune(repoRoot: string, parsed: Parsed, io: RecordCommandIo, fail
   const result = await pruneStoredOutcomes(repoRoot, cutoff);
   io.stdout(`Removed ${result.removed.length} outcome record(s) recorded before ${cutoff.toISOString()}; kept ${result.kept}.\n` +
     result.removed.map((id) => `- ${id}\n`).join("") + renderProblems(result.problems));
+  return 0;
+}
+
+function cohorts(io: RecordCommandIo, format: string, by: "week" | "month", stored: { records: OutcomeRecord[]; problems: StoredRecordProblem[] }): number {
+  const result = summarizeOutcomeCohorts({ outcomeStoreVersion: 1, records: stored.records }, { by });
+  if (format === "json") {
+    io.stdout(`${JSON.stringify({ ...result, problems: stored.problems }, null, 2)}\n`);
+    return 0;
+  }
+  const rows = result.cohorts.map((cohort) =>
+    `| ${cohort.period}${cohort.small ? " (small)" : ""} | ${cohort.records} | ${percent(cohort.precision)} (${cohort.correctlyPredictedEdits}/${cohort.predictedPaths}) | ${percent(cohort.recall)} (${cohort.correctlyPredictedEdits}/${cohort.editedPaths}) | ${cohort.taskAssessments.succeeded} / ${cohort.taskAssessments.failed} / ${cohort.taskAssessments.partial} / ${cohort.taskAssessments.unknown} |`);
+  io.stdout([
+    `# FixMap Outcome Calibration by ${by}`, "",
+    ...(rows.length === 0 ? ["No outcome records."] : [
+      "| Period | Records | Precision | Recall | Tasks succeeded / failed / partial / unknown |",
+      "| --- | --- | --- | --- | --- |",
+      ...rows
+    ]), "",
+    `Periods with fewer than ${result.smallCohortThreshold} records are marked small; their rates move a lot with one record. FixMap reports each period and draws no trend.`,
+    "Report only: ranking weights are never changed automatically (automaticWeightChanges: false).", ""
+  ].join("\n") + renderProblems(stored.problems));
   return 0;
 }
 
@@ -400,13 +499,5 @@ function renderDossierList(records: ChangeDossier[]): string {
 }
 
 function renderDossier(dossier: ChangeDossier): string {
-  const release = Object.entries(dossier.releaseIdentifiers).map(([key, value]) => `- ${key}: ${value}`);
-  return [`# Change dossier ${dossier.id}`, "", `Fingerprint: ${dossier.fingerprint}`, `Created: ${dossier.createdAt}`,
-    `Request: ${dossier.request.summary}`, `Plan report: ${dossier.plan.reportFingerprint}${dossier.plan.artifactPath ? ` (${dossier.plan.artifactPath})` : ""}`,
-    `Graph: ${dossier.plan.graphFingerprint}`, "",
-    "## Decisions", dossier.decisions.length ? dossier.decisions.map((entry) => `- ${entry.id}: ${entry.path}`).join("\n") : "- none", "",
-    "## Diff", dossier.diff ? `${dossier.diff.changedFiles.length} changed path(s)${dossier.diff.base ? ` against ${dossier.diff.base}` : ""}\n` +
-      dossier.diff.changedFiles.map((path) => `- ${path}`).join("\n") : "- not recorded", "",
-    "## Commands", dossier.tests.length ? dossier.tests.map((test) => `- ${test.status}: ${test.command}`).join("\n") : "- none", "",
-    "## Release identifiers", release.length ? release.join("\n") : "- none", ""].join("\n");
+  return renderChangeDossierMarkdown(dossier);
 }

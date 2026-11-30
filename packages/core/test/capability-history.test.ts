@@ -77,6 +77,36 @@ describe("capability history", () => {
     expect((await exec("git", ["status", "--porcelain=v1"], { cwd: root })).stdout).toBe(statusBefore);
   });
 
+  it("keeps a capability's identity across a file rename and flags anchors left on the old path", { timeout: 30_000 }, async () => {
+    const root = await initialize();
+    await mkdir(join(root, ".fixmap"), { recursive: true });
+    await mkdir(join(root, "src"), { recursive: true });
+    const body = "export function checkout(cart) {\n  return cart.items.reduce((total, item) => total + item.price, 0);\n}\n";
+    await writeFile(join(root, ".fixmap", "capabilities.json"), store(1));
+    await writeFile(join(root, "src", "checkout.js"), body);
+    await writeFile(join(root, "src", "cart.js"), "import { checkout } from './checkout.js'; export { checkout };\n");
+    const before = await commit(root, "before rename");
+
+    await exec("git", ["mv", "src/checkout.js", "src/payment.js"], { cwd: root });
+    await writeFile(join(root, "src", "cart.js"), "import { checkout } from './payment.js'; export { checkout };\n");
+    const staleRef = await commit(root, "rename without updating the capability");
+    await writeFile(join(root, ".fixmap", "capabilities.json"), store(1).replace("src/checkout.js", "src/payment.js"));
+    const followedRef = await commit(root, "follow the rename");
+
+    const stale = await compareCapabilityRefs({ repoRoot: root, id: "checkout", fromRef: before, toRef: staleRef, asOf: "2026-08-26T00:00:00.000Z" });
+    expect(stale.anchorRenames).toEqual([{ operation: "touch", from: "src/checkout.js", to: "src/payment.js", followed: false }]);
+    expect(stale.summary).toContain("still names the old path");
+    expect(renderCapabilityHistoryMarkdown(stale)).toContain("definition still names the old path");
+
+    const followed = await compareCapabilityRefs({ repoRoot: root, id: "checkout", fromRef: before, toRef: followedRef, asOf: "2026-08-26T00:00:00.000Z" });
+    expect(followed.anchorRenames).toEqual([{ operation: "touch", from: "src/checkout.js", to: "src/payment.js", followed: true }]);
+    expect(followed.selected.renamed).toEqual([{ from: "src/checkout.js", to: "src/payment.js", contentChanged: false }]);
+    expect(followed.selected.added).toEqual([]);
+    expect(followed.selected.removed).toEqual([]);
+    expect(followed.summary).not.toContain("still names the old path");
+    expect(renderCapabilityHistoryMarkdown(followed)).toContain("renamed `src/checkout.js` -> `src/payment.js`");
+  });
+
   it("represents a capability added between refs without inventing a previous map", { timeout: 30_000 }, async () => {
     const root = await initialize();
     await mkdir(join(root, "src"), { recursive: true });

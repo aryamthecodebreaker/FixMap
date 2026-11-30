@@ -1,9 +1,13 @@
 import { basename } from "node:path";
 import {
   buildCapabilityMap,
+  capabilityRenamesSinceDefinition,
   buildChangeScope,
   capabilityStoreFromRepo,
   compareCapabilityRefs,
+  isStoredRecordId,
+  readStoredDossier,
+  renderChangeDossierMarkdown,
   scanRepo,
   type CapabilityHistoryDiff,
   type CapabilityMap,
@@ -20,6 +24,7 @@ export type ScopeSectionRequest = {
   touch: string[];
   add: string[];
   capability?: string | undefined;
+  dossier?: string | undefined;
 };
 
 export type ScopeSectionContext = {
@@ -56,8 +61,15 @@ export function parseCapabilityInput(raw: string | undefined): string | undefine
   return id;
 }
 
+export function parseDossierInput(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const id = raw.trim();
+  if (!isStoredRecordId(id)) throw new Error("dossier must be one saved change dossier id, as fixmap dossier list prints it.");
+  return id;
+}
+
 export function hasScopeSections(request: ScopeSectionRequest): boolean {
-  return request.touch.length > 0 || request.add.length > 0 || request.capability !== undefined;
+  return request.touch.length > 0 || request.add.length > 0 || request.capability !== undefined || request.dossier !== undefined;
 }
 
 /**
@@ -97,6 +109,16 @@ export async function buildScopeSections(request: ScopeSectionRequest, context: 
     const result = await buildCapabilitySection(repo, request.capability, context);
     sections.push(result.markdown);
     warnings.push(...result.warnings);
+  }
+
+  if (request.dossier) {
+    try {
+      // The same validated read and the same renderer as `fixmap dossier show` and fixmap_dossier.
+      const dossier = await readStoredDossier(context.repoRoot, request.dossier);
+      sections.push(renderChangeDossierMarkdown(dossier, { headingLevel: 2 }));
+    } catch (error) {
+      warnings.push(`FixMap change dossier ${request.dossier}: ${message(error)}`);
+    }
   }
 
   return {
@@ -170,7 +192,7 @@ async function buildCapabilitySection(
   const warnings: string[] = [];
   let map: CapabilityMap | undefined;
   try {
-    map = buildCapabilityMap(repo, { id, asOf: context.asOf });
+    map = buildCapabilityMap(repo, { id, asOf: context.asOf, renames: await capabilityRenamesSinceDefinition(context.repoRoot) });
   } catch (error) {
     const detail = message(error);
     lines.push(`Capability map unavailable: ${detail}`, "");
@@ -231,7 +253,13 @@ export function renderCapabilityDiffSection(diff: CapabilityHistoryDiff): string
     if (entry.added.length + entry.removed.length + entry.modified.length === 0) continue;
     lines.push(`- ${label}: +${entry.added.length} −${entry.removed.length} ~${entry.modified.length}`);
   }
+  const renamed = diff.selected.renamed.length + diff.affected.renamed.length;
+  if (renamed > 0) lines.push(`- Renamed paths: ${renamed.toLocaleString()}`);
   const pathChanges = [
+    ...diff.anchorRenames.filter((entry) => !entry.followed)
+      .map((entry) => `stale anchor ${markdownCode(entry.from)}, renamed to ${markdownCode(entry.to)}`),
+    ...diff.selected.renamed.map((entry) => `renamed selected ${markdownCode(entry.from)} -> ${markdownCode(entry.to)}`),
+    ...diff.affected.renamed.map((entry) => `renamed affected ${markdownCode(entry.from)} -> ${markdownCode(entry.to)}`),
     ...diff.selected.added.map((path) => `added selected ${markdownCode(path)}`),
     ...diff.selected.removed.map((path) => `removed selected ${markdownCode(path)}`),
     ...diff.affected.added.map((path) => `added affected ${markdownCode(path)}`),

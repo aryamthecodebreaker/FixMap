@@ -94,6 +94,27 @@ describe("fixmap workspace", () => {
     expect(capture.stdout.join("")).toContain("distance 1: `payments`");
   });
 
+  it("links repositories through APIs their catalog files declare and follows them for impact", async () => {
+    const { root } = await fixture();
+    await writeFile(join(root, "auth", "catalog-info.yaml"),
+      "apiVersion: backstage.io/v1alpha1\nkind: Component\nmetadata:\n  name: auth\nspec:\n  providesApis: [login-api]\n");
+    await mkdir(join(root, "web"), { recursive: true });
+    await writeFile(join(root, "web", "catalog-info.yaml"),
+      "apiVersion: backstage.io/v1alpha1\nkind: Component\nmetadata:\n  name: web\nspec:\n  consumesApis:\n    - login-api\n");
+    const withWeb = join(root, "with-web.json");
+    await writeFile(withWeb, JSON.stringify({
+      workspaceConfigVersion: 1,
+      workspace: "acme",
+      repositories: [{ id: "auth", path: "auth" }, { id: "payments", path: "payments" }, { id: "web", path: "web" }]
+    }));
+    const capture = output();
+    expect(await runCli(["workspace", "--config", withWeb, "--seed", "auth", "--no-cache"], capture.io)).toBe(0);
+    const text = capture.stdout.join("");
+    expect(text).toContain("## Services (from catalog files)");
+    expect(text).toContain("- `web` consumes `api:default/login-api` from `auth` via `catalog-info.yaml`");
+    expect(text).toContain("distance 1: `web` — web consumes api:default/login-api from auth (catalog)");
+  });
+
   it("rejects remote paths, duplicate roots, and unknown impact seeds", async () => {
     const { root, config } = await fixture();
     const remoteConfig = join(root, "remote.json");
