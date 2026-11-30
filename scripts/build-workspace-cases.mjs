@@ -19,10 +19,10 @@
 //
 // Usage: node scripts/build-workspace-cases.mjs [--out <path>]
 // This uses public GitHub data during development only; it adds nothing to the FixMap product.
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { gh, rawFile, sleep } from "./lib/gh-api.mjs";
 import { workspaceLinks } from "./lib/lockfile-links.mjs";
 
 const args = process.argv.slice(2);
@@ -34,19 +34,6 @@ const QUERIES = [
 const SIZE_SLICES = ["size:<100000", "size:100000..300000", "size:300000..600000", "size:>600000"];
 const MAX_CASES = 120;
 
-function gh(path, fields = {}) {
-  const flags = Object.entries(fields).flatMap(([key, value]) => ["-f", `${key}=${value}`]);
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return JSON.parse(execFileSync("gh", ["api", "-X", "GET", path, ...flags], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] }));
-    } catch (error) {
-      const message = String(error.stderr ?? error.message);
-      if (/HTTP 404|HTTP 409|HTTP 422/.test(message) || attempt >= 6) return undefined;
-      sleep(Math.min(60_000, 2 ** attempt * 2_000));
-    }
-  }
-}
-function sleep(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
 const isDevelopment = (repo) => createHash("sha256").update(repo).digest()[0] % 4 === 0;
 
 function usedRepositories() {
@@ -68,15 +55,6 @@ function usedRepositories() {
   };
   walk("benchmarks");
   return used;
-}
-
-function rawFile(repo, path, ref) {
-  // The contents API refuses files over 1 MB; the raw endpoint serves them.
-  try {
-    return execFileSync("gh", ["api", "-H", "Accept: application/vnd.github.raw", `repos/${repo}/contents/${path}?ref=${ref}`], { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
-  } catch {
-    return undefined;
-  }
 }
 
 const used = usedRepositories();

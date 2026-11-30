@@ -51,3 +51,11 @@ runs `node scripts/evaluate-dependency.mjs --split development|held-out` (defaul
 3. Evaluator change, made before the held-out run: osv-scanner exit 128 ("No package sources
    found") means there is nothing to scan, so such a case is unscorable, not unavailable. Three
    development cases moved from unavailable to unscorable; no pass or failure changed.
+4. Collection caveat found after freezing: the case builder treated a call that hit GitHub's
+   hourly API limit as a missing repository after about a minute of retries, so a candidate checked
+   while the shared quota was exhausted could have been skipped. The workspace collector ran at the
+   same time and exhausted the quota at least once (11:59 UTC, after this set was frozen at 10:46
+   UTC); whether it did so earlier is not known. A skip depends only on timing, never on FixMap's
+   behavior, so it cannot favor FixMap, but the set may hold fewer cases than the rules allow. The
+   case list stays as frozen. The builders now wait for the quota to reset instead
+   (`scripts/lib/gh-api.mjs`).

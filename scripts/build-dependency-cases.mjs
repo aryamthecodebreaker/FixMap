@@ -21,10 +21,10 @@
 //
 // Usage: node scripts/build-dependency-cases.mjs [--out <path>]
 // This uses public GitHub data during development only; it adds nothing to the FixMap product.
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { gh, sleep } from "./lib/gh-api.mjs";
 
 const args = process.argv.slice(2);
 const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : "benchmarks/feature-bench-8/dependency-risk/cases.json";
@@ -33,19 +33,6 @@ const PER_LANGUAGE = 30;
 const MAX_CASES = 240;
 const MANIFEST = /(?:^|\/)(?:package\.json|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|requirements[^/]*\.txt|Pipfile(?:\.lock)?|poetry\.lock|pyproject\.toml|uv\.lock|setup\.cfg|setup\.py|go\.mod|go\.sum|pom\.xml|build\.gradle(?:\.kts)?|gradle\.lockfile|Gemfile(?:\.lock)?|composer\.(?:json|lock)|Cargo\.(?:toml|lock)|[^/]+\.gemspec)$/;
 
-function gh(path, fields = {}) {
-  const flags = Object.entries(fields).flatMap(([key, value]) => ["-f", `${key}=${value}`]);
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return JSON.parse(execFileSync("gh", ["api", "-X", "GET", path, ...flags], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] }));
-    } catch (error) {
-      const message = String(error.stderr ?? error.message);
-      if (/HTTP 404|HTTP 409|HTTP 422/.test(message) || attempt >= 6) return undefined;
-      sleep(Math.min(60_000, 2 ** attempt * 2_000));
-    }
-  }
-}
-function sleep(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
 const isDevelopment = (repo) => createHash("sha256").update(repo).digest()[0] % 4 === 0;
 
 function usedRepositories() {
