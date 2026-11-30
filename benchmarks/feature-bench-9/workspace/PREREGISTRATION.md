@@ -51,3 +51,16 @@ Push `eval/workspace-development` (repeatable) and `eval/workspace-held-out` (on
    scannable files failed the whole run instead of producing a warning.
 2. Second run, after the fixes: 34 of 34 scored, 938 of 939 links found (recall 0.999), 58 extra
    (precision 0.942), 15 exact. Bars set from it. `results-development.json` is this run.
+
+## Held-out result (run once, 30 Nov 2026): missed the precision bar
+
+81 of 86 repositories scored (5 unavailable: a workspace folder the lockfile lists is missing from
+the checkout). 1,539 of 1,551 lockfile links found: recall 0.992 (bar 0.97, met). 243 extra links:
+precision 0.864 (bar 0.90, **missed**). 33 of 81 repositories exact. `results-held-out.json` is
+the run. The feature stays in preview.
+
+Diagnosis: the extra links are spread over 46 repositories (the top 8 hold 129 of 243). Most are
+links FixMap infers from import statements where the lockfile records no declared dependency, for
+example test or docs code importing another workspace package. Next idea, to be judged on a fresh
+set: report import-only links apart from declared dependencies, so a consumer of the map can tell
+them apart.
