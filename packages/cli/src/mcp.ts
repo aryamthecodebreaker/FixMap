@@ -37,7 +37,8 @@ import {
   validateFixMapReport,
   verifyPlan,
   contractBaselineOrError,
-  type FixMapReport
+  type FixMapReport,
+  type MappedRuntimeEvidence
 } from "@aryam/fixmap-core";
 import { renderDoctorReport, runDoctorChecks } from "./doctor.js";
 import { describeInputReadError, readDecodedTextFile } from "./decode-input.js";
@@ -498,6 +499,10 @@ const MIGRATION_TOOL = {
         description: "Version-1 migration input object or path to a local JSON input file",
         anyOf: [{ type: "object" }, { type: "string" }]
       },
+      runtime: {
+        description: "Mapped runtime evidence (fixmap_runtime json output) object or local path; step runtimeGates are evaluated only against it",
+        anyOf: [{ type: "object" }, { type: "string" }]
+      },
       format: { type: "string", description: "Output format: markdown (default) or json, case-insensitive" }
     },
     required: ["input"],
@@ -931,7 +936,7 @@ export function createFixMapMcpServer(
     }
     if (request.params.name === MIGRATION_TOOL.name) {
       const record = request.params.arguments as Record<string, unknown> | undefined;
-      const unknown = Object.keys(record ?? {}).filter((key) => !["input", "format"].includes(key));
+      const unknown = Object.keys(record ?? {}).filter((key) => !["input", "runtime", "format"].includes(key));
       if (unknown.length > 0) {
         return {
           isError: true,
@@ -948,7 +953,10 @@ export function createFixMapMcpServer(
           ? JSON.parse(readDecodedTextFile(record.input))
           : record.input;
         const input = parseMigrationInput(raw);
-        const plan = buildMigrationPlan(input.graph, input.steps);
+        const runtime = record.runtime === undefined
+          ? input.runtimeEvidence
+          : (typeof record.runtime === "string" ? JSON.parse(readDecodedTextFile(record.runtime)) : record.runtime) as MappedRuntimeEvidence;
+        const plan = buildMigrationPlan(input.graph, input.steps, runtime ? { runtime } : {});
         return {
           content: [{
             type: "text",

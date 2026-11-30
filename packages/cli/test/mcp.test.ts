@@ -540,7 +540,7 @@ describe("fixmap mcp server", () => {
     expect(ask?.inputSchema.required).toEqual(["report", "question"]);
     expect(ask?.inputSchema.additionalProperties).toBe(false);
     const migrate = tools.tools.find((tool) => tool.name === "fixmap_migrate");
-    expect(Object.keys(migrate?.inputSchema.properties ?? {}).sort()).toEqual(["input", "format"].sort());
+    expect(Object.keys(migrate?.inputSchema.properties ?? {}).sort()).toEqual(["input", "format", "runtime"].sort());
     expect(migrate?.inputSchema.required).toEqual(["input"]);
     expect(migrate?.inputSchema.additionalProperties).toBe(false);
     const reverseDocs = tools.tools.find((tool) => tool.name === "fixmap_reverse_docs");

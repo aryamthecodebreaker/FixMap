@@ -88,6 +88,42 @@ describe("migration command", () => {
     expect(markdown.stderr).toEqual([]);
   });
 
+  it("evaluates runtime gates only against supplied mapped runtime evidence", async () => {
+    const root = await mkdtemp(join(tmpdir(), "fixmap-migrate-gates-"));
+    const input = await writeInput(root, [step("contract", {
+      runtimeGates: [{ id: "idle", kind: "no-observations", identities: [service], minimumWindowHours: 24, reason: "Nothing still calls it." }]
+    })]);
+    const runtimePath = join(root, "runtime.json");
+    await writeFile(runtimePath, JSON.stringify({
+      runtimeEvidenceVersion: 1,
+      source: {
+        format: "opentelemetry", tool: "collector", version: "1", documentFingerprint: "sha256:" + "c".repeat(64),
+        capturedFrom: "2026-11-01T00:00:00.000Z", capturedTo: "2026-11-03T00:00:00.000Z",
+        redactionReviewed: true, redactionSummary: "No payloads."
+      },
+      observations: [{
+        id: "s1", kind: "span", name: "GET /users",
+        subject: { repositoryId: "users", path: "src/users.ts", contentFingerprint: "sha256:" + "d".repeat(64) },
+        evidenceReference: "trace-1", measurement: { durationMs: 4, status: "ok" }, classification: "observation"
+      }],
+      unresolved: [], diagnostics: [],
+      claims: { spanDurationIsCpuTime: false, profileSamplesAreWallClockTime: false, causalImpactInferred: false }
+    }), "utf8");
+
+    const without = capture();
+    expect(await runCli(["migrate", "--input", input], without.dependencies)).toBe(0);
+    expect(without.stdout.join("")).toContain("**not-evaluated**");
+
+    const withRuntime = capture();
+    expect(await runCli(["migrate", "--input", input, "--runtime", runtimePath], withRuntime.dependencies)).toBe(0);
+    expect(withRuntime.stdout.join("")).toContain("**fail**");
+    expect(withRuntime.stdout.join("")).toContain("48 hours, 1 mapped observations");
+
+    const collision = capture();
+    expect(await runCli(["migrate", "--input", input, "--runtime", runtimePath, "--output", runtimePath], collision.dependencies)).toBe(1);
+    expect(collision.stderr.join("")).toContain("must not overwrite an input file");
+  });
+
   it("fails closed for cycles and never overwrites its input", async () => {
     const root = await mkdtemp(join(tmpdir(), "fixmap-migrate-cycle-"));
     const input = await writeInput(root, [
@@ -102,7 +138,7 @@ describe("migration command", () => {
     expect(cycle.stdout).toEqual([]);
 
     expect(await runCli(["migrate", "--input", input, "--output", input], collision.dependencies)).toBe(1);
-    expect(collision.stderr.join("")).toContain("must not overwrite the input file");
+    expect(collision.stderr.join("")).toContain("must not overwrite an input file");
   });
 
   it("renders a clean FixMap error when the input path is a directory", async () => {

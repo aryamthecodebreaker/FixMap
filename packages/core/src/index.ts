@@ -63,7 +63,7 @@ export type { AgentIntent, AgentIntentEdit, AgentIntentListing, RecordAgentInten
 export { buildMigrationPlan } from "./migration.js";
 export { deriveMigrationDraft } from "./migration-draft.js";
 export type { MigrationDraft, MigrationDraftStep } from "./migration-draft.js";
-export type { MigrationCompatibility, MigrationPhase, MigrationPlan, MigrationStep } from "./migration.js";
+export type { MigrationCompatibility, MigrationGateResult, MigrationPhase, MigrationPlan, MigrationRuntimeGate, MigrationStep } from "./migration.js";
 export { comparePlanAlternatives } from "./plan-alternatives.js";
 export type { AlternativePlanComparison, PlanAlternative, PlanAlternativeAssessment } from "./plan-alternatives.js";
 export { addOutcomeRecord, createOutcomeRecord, emptyOutcomeStore, removeOutcomeRecord, summarizeOutcomeCalibration, validateOutcomeStore } from "./outcomes.js";
