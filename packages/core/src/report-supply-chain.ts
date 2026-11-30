@@ -47,15 +47,22 @@ const SEVERITIES: readonly string[] = ["critical", "high", "medium", "low", "inf
 export function buildReportSupplyChain(
   bundle: SupplyChainEvidenceBundle,
   documentSha256: string,
-  focusPaths: ReadonlySet<string>
+  focusPaths: ReadonlySet<string>,
+  taskText = ""
 ): ReportSupplyChain {
   const components = new Map(bundle.components.map((component) => [component.id, component]));
   const relevant: ReportSupplyChainFinding[] = [];
+  const named: ReportSupplyChainFinding[] = [];
   for (const finding of bundle.findings) {
     const component = components.get(finding.componentId);
-    const manifestPaths = component?.paths.filter((path) => focusPaths.has(path)) ?? [];
-    if (!component || manifestPaths.length === 0) continue;
-    relevant.push({
+    if (!component) continue;
+    // A package the task names ("Bump lodash from 4.17.20 to 4.17.21") is what the plan is about,
+    // so its findings come with every manifest that declares it, even when ranking left the
+    // lockfile out of the report.
+    const isNamed = namesPackage(taskText, component.name);
+    const manifestPaths = isNamed ? component.paths : component.paths.filter((path) => focusPaths.has(path));
+    if (manifestPaths.length === 0) continue;
+    (isNamed ? named : relevant).push({
       id: finding.id,
       kind: finding.kind,
       severity: finding.severity,
@@ -74,8 +81,9 @@ export function buildReportSupplyChain(
       ...(finding.sourceUrl ? { sourceUrl: finding.sourceUrl } : {})
     });
   }
-  // The validated bundle is already ordered by severity, then id.
-  const findings = relevant.slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
+  // The validated bundle is already ordered by severity, then id; findings for packages the task
+  // names come first.
+  const findings = [...named, ...relevant].slice(0, MAX_REPORT_SUPPLY_CHAIN_FINDINGS);
   return {
     supplyChainVersion: 1,
     source: {
@@ -151,4 +159,11 @@ function optionalText(value: unknown, max: number): boolean {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Whether the task text names the package as a whole word (lodash, @babel/traverse, org.yaml:snakeyaml). */
+function namesPackage(taskText: string, name: string): boolean {
+  if (!taskText || name.length < 2) return false;
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![\\w@/.:-])${escaped}(?![\\w/:-])`, "i").test(taskText);
 }

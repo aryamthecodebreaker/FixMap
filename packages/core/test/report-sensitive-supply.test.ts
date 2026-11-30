@@ -163,6 +163,16 @@ describe("supply-chain evidence in plans", () => {
     expect(buildReportSupplyChain(bundle(), "c".repeat(64), new Set(["services/billing/package.json"])).findings.map((finding) => finding.id)).toEqual(["lic-1"]);
   });
 
+  it("attaches findings for a package the task names, with every manifest declaring it, first", () => {
+    const supply = buildReportSupplyChain(bundle(), "c".repeat(64), new Set(["services/billing/package.json"]), "Bump left-pad from 1.0.0 to 1.0.1");
+    expect(supply.findings.map((finding) => [finding.id, finding.manifestPaths])).toEqual([
+      ["adv-1", ["package.json"]],
+      ["lic-1", ["services/billing/package.json"]]
+    ]);
+    // A different package whose name contains it is not named.
+    expect(buildReportSupplyChain(bundle(), "c".repeat(64), new Set(), "Bump left-pad-extra to 2.0").findings).toEqual([]);
+  });
+
   it("rejects malformed bundles before attachment", () => {
     const valid = {
       supplyChainBundleVersion: 1, generatedAt: "2026-11-01T00:00:00Z",
