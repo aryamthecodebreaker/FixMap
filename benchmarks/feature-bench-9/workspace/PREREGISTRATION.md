@@ -27,7 +27,16 @@ fails.
 
 ## Bars
 
-_To be set from the development cases and committed before the held-out run._
+Set from the second development run (34 of 34 scored: recall 0.999, precision 0.942, 15 exact) and
+committed before the held-out run. The held-out run **passes** when all three hold:
+
+1. At least 70 of the 86 held-out repositories are scored (at most about 19% unavailable).
+2. Recall of 0.97 or more over all lockfile links.
+3. Precision of 0.90 or more over all links FixMap reports.
+
+Also reported, without a bar: the share of repositories matched exactly. Extra links are not all
+errors: some are real imports between packages that the lockfile does not record, which this
+bench still counts against FixMap.
 
 ## How it runs
 
@@ -40,3 +49,5 @@ Push `eval/workspace-development` (repeatable) and `eval/workspace-held-out` (on
    fixed before any held-out run: a repository declaring one package name in several manifests
    (test fixtures) crashed the map with a duplicate graph identity, and a workspace folder with no
    scannable files failed the whole run instead of producing a warning.
+2. Second run, after the fixes: 34 of 34 scored, 938 of 939 links found (recall 0.999), 58 extra
+   (precision 0.942), 15 exact. Bars set from it. `results-development.json` is this run.
