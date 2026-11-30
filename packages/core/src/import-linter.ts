@@ -265,6 +265,7 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
   const paths = files.map((file) => file.path);
   const rootPackages = config.rootPackages.length > 0 ? config.rootPackages : [];
   const bases = packageBases(rootPackages, paths);
+  const modules = repositoryModules(bases, paths);
   const boundaries: TranslatedBoundary[] = [];
   const skipped: string[] = [];
   const notes = [
@@ -277,50 +278,44 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
     const reason = `import-linter contract "${contract.name}"`.slice(0, 1_000);
     const allow = ignoreEntries(contract, bases, contract.name);
     const asPackages = contract.options.as_packages !== false;
-    const resolve = (modules: string[], label: string): string[] => modules.flatMap((module) => {
+    const resolve = (names: string[], label: string): string[] => names.flatMap((module) => {
       const globs = moduleGlobs(module, bases, asPackages);
       if (!globs) skipped.push(`${contract.name}: ${label} ${module} is not a package in this repository (external packages are not checked).`);
       return globs ?? [];
     });
-    let part = 0;
+    // Each (sources, forbidden) pair is collected first; pairs with the same forbidden list merge
+    // into one rule, which keeps large contracts within the policy's 500-rule bound.
+    const pending: Array<{ from: string[]; deny: string[] }> = [];
     const add = (from: string[], deny: string[]): void => {
-      const sources = [...new Set(from)];
-      const targets = [...new Set(deny)];
-      if (sources.length === 0 || targets.length === 0) return;
-      // A rule holds at most 100 patterns per list; larger contracts become several rules.
-      for (let start = 0; start < targets.length; start += MAX_PATTERNS) {
-        for (let fromStart = 0; fromStart < sources.length; fromStart += MAX_PATTERNS) {
-          boundaries.push({
-            id: ruleIdFor(contract, part++), from: sources.slice(fromStart, fromStart + MAX_PATTERNS),
-            deny: targets.slice(start, start + MAX_PATTERNS), reason, severity: "error",
-            ...(allow.length > 0 ? { allow: allow.slice(0, 200) } : {}),
-            ...(config.excludeTypeCheckingImports ? { ignoreTypeOnlyImports: true as const } : {})
-          });
-        }
-      }
+      if (from.length > 0 && deny.length > 0) pending.push({ from, deny });
     };
     const list = (key: string): string[] => {
       const value = contract.options[key];
       return Array.isArray(value) ? value : typeof value === "string" && value ? [value] : [];
     };
     if (contract.type === "forbidden") {
-      const sources = list("source_modules");
-      const forbidden = list("forbidden_modules");
-      // import-linter skips a forbidden module that contains the source module (source plugin.builtin,
-      // forbidden plugin: plugin.mixins stays allowed), so such pairs are left out per source.
+      // Wildcards are expanded to the repository's modules, as import-linter does, so a forbidden
+      // module that contains a source (evo_agents.hub.* as source, evo_agents.hub.server forbidden)
+      // can be left out for that source only.
+      const sources = expandModules(list("source_modules"), modules);
+      const forbidden = expandModules(list("forbidden_modules"), modules);
       if (sources.some((source) => forbidden.some((module) => isWithin(source, module)))) {
+        const bySet = new Map<string, string[]>();
         for (const source of sources) {
-          add(resolve([source], "source module"), resolve(forbidden.filter((module) => !isWithin(source, module)), "forbidden module"));
+          const deny = forbidden.filter((module) => !isWithin(source, module));
+          const key = deny.join("\0");
+          bySet.set(key, [...(bySet.get(key) ?? []), source]);
         }
+        for (const [key, group] of bySet) add(resolve(group, "source module"), resolve(key ? key.split("\0") : [], "forbidden module"));
       } else {
         add(resolve(sources, "source module"), resolve(forbidden, "forbidden module"));
       }
     } else if (contract.type === "independence") {
-      const modules = list("modules");
-      for (const module of modules) add(resolve([module], "module"), resolve(modules.filter((other) => other !== module), "module"));
+      const members = list("modules");
+      for (const module of members) add(resolve([module], "module"), resolve(members.filter((other) => other !== module), "module"));
     } else if (contract.type === "layers") {
       const containers = list("containers");
-      const layers = list("layers").map((layer) => layer.replace(/^\((.*)\)$/, "$1").trim());
+      const layers = list("layers").map((layer) => layer.replace(/^((.*))$/, "$1").trim());
       for (const container of containers.length > 0 ? containers : [""]) {
         const qualify = (name: string): string => container ? `${container}.${name}` : name;
         const groups = layers.map((layer) => ({ independent: layer.includes("|"), members: layer.split(/[|:]/).map((member) => qualify(member.trim())).filter(Boolean) }));
@@ -335,6 +330,55 @@ export function translateImportLinter(config: ImportLinterConfig, files: Readonl
     } else {
       skipped.push(`${contract.name}: contract type "${contract.type || "(none)"}" is not translated.`);
     }
+    const merged = new Map<string, { from: Set<string>; deny: string[] }>();
+    for (const entry of pending) {
+      const deny = [...new Set(entry.deny)];
+      const key = deny.join("\0");
+      const target = merged.get(key) ?? { from: new Set<string>(), deny };
+      for (const pattern of entry.from) target.from.add(pattern);
+      merged.set(key, target);
+    }
+    let part = 0;
+    for (const { from, deny } of merged.values()) {
+      const sources = [...from];
+      // A rule holds at most 100 patterns per list; larger sets become several rules.
+      for (let start = 0; start < deny.length; start += MAX_PATTERNS) {
+        for (let fromStart = 0; fromStart < sources.length; fromStart += MAX_PATTERNS) {
+          boundaries.push({
+            id: ruleIdFor(contract, part++), from: sources.slice(fromStart, fromStart + MAX_PATTERNS),
+            deny: deny.slice(start, start + MAX_PATTERNS), reason, severity: "error",
+            ...(allow.length > 0 ? { allow: allow.slice(0, 200) } : {}),
+            ...(config.excludeTypeCheckingImports ? { ignoreTypeOnlyImports: true as const } : {})
+          });
+        }
+      }
+    }
   }
   return { source: config.source, boundaries, skipped: [...new Set(skipped)], notes };
+}
+
+/** Dotted names of every module and package under the root packages, from repository file paths. */
+function repositoryModules(bases: Map<string, string>, paths: string[]): string[] {
+  const names = new Set<string>();
+  for (const [root, base] of bases) {
+    const prefix = base ? `${base}/` : "";
+    for (const path of paths) {
+      if (!path.startsWith(`${prefix}${root}`) || !path.endsWith(".py")) continue;
+      const relative = path.slice(prefix.length).replace(/(?:\/__init__)?\.py$/, "");
+      if (relative === root || relative.startsWith(`${root}/`)) names.add(relative.replace(/\//g, "."));
+    }
+  }
+  return [...names].sort();
+}
+
+/** Expands import-linter wildcards (`*` one level, `**` any depth) to the repository's modules. */
+function expandModules(patterns: string[], modules: string[]): string[] {
+  return [...new Set(patterns.flatMap((pattern) => {
+    if (!pattern.includes("*")) return [pattern];
+    const segment = (part: string): string =>
+      part === "**" ? "[^.]+(?:[.][^.]+)*" : part === "*" ? "[^.]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const expression = new RegExp(`^${pattern.split(".").map(segment).join("[.]")}$`);
+    const matches = modules.filter((module) => expression.test(module));
+    return matches.length > 0 ? matches : [pattern];
+  }))];
 }

@@ -183,6 +183,38 @@ describe("import-linter translation", () => {
     expect(violations).toEqual([["core/agents.py", "tools/cli.py"]]);
   });
 
+  it("expands wildcard source and forbidden modules so a module never forbids itself", () => {
+    const config = parseImportLinterConfig(".importlinter", [
+      "[importlinter]", "root_packages =", "    evo", "    scripts", "",
+      // evo-agents: the wildcard source evo.hub.* includes evo.hub.server itself.
+      "[importlinter:contract:hub]", "name = only the server imports the server", "type = forbidden",
+      "source_modules =", "    evo.hub.*", "forbidden_modules =", "    evo.hub.server", "",
+      // ai-agents: the wildcard forbidden scripts.* includes every source.
+      "[importlinter:contract:libs]", "name = libs are self-contained", "type = forbidden",
+      "source_modules =", "    scripts.common", "    scripts.core", "forbidden_modules =", "    scripts.*", ""
+    ].join("\n"))!;
+    const files = [
+      file("evo/__init__.py"), file("evo/hub/__init__.py"), file("evo/hub/server/__init__.py", "from evo.hub.server import api\n"),
+      file("evo/hub/server/api.py", "from evo.hub.server.db import x\n"), file("evo/hub/server/db.py", "x = 1\n"),
+      file("evo/hub/cli.py", "from evo.hub.server.api import y\n"),
+      file("scripts/__init__.py"), file("scripts/common/__init__.py", "from scripts.common import util\n"),
+      file("scripts/common/util.py", "from scripts.core import c\n"), file("scripts/core/__init__.py", "c = 1\n"),
+      file("scripts/other.py", "o = 1\n")
+    ];
+    const translation = translateImportLinter(config, files);
+    const policy = parseArchitecturePolicy({
+      path: ".fixmap/policy.json",
+      content: JSON.stringify({ architecturePolicyVersion: 1, boundaries: translation.boundaries }),
+      fingerprint: "test"
+    });
+    const violations = evaluateArchitecturePolicy(policy, { repo: { files, changedFiles: [] } as unknown as RepoMap }).findings
+      .filter((finding) => finding.code === "boundary-violation").map((finding) => finding.paths);
+    expect(violations).toEqual([
+      ["evo/hub/cli.py", "evo/hub/server/api.py"],
+      ["scripts/common/util.py", "scripts/core/__init__.py"]
+    ]);
+  });
+
   it("finds the first configuration in import-linter's lookup order", () => {
     expect(findImportLinterConfig([file("pyproject.toml", TOML), file(".importlinter", INI)])?.source).toBe(".importlinter");
     expect(findImportLinterConfig([file("setup.cfg", "[metadata]\nname = x\n"), file("pyproject.toml", TOML)])?.source).toBe("pyproject.toml");

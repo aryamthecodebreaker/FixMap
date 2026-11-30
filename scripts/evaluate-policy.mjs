@@ -70,6 +70,7 @@ function fixmapViolations(dir, entry, mode) {
   if (init.status !== 0 && /has no contract FixMap can translate/.test(init.stderr)) return new Set();
   if (init.status !== 0) throw new Error(`fixmap policy init failed: ${firstLine(init)}`);
   git(dir, "add", "-A");
+  git(dir, "add", "-f", ".fixmap/policy.json"); // some repositories ignore .fixmap/ or *.json
   git(dir, "-c", "user.email=bench@fixmap.invalid", "-c", "user.name=bench", "commit", "--quiet", "--no-verify", "-m", "bench policy");
   const history = run(process.execPath, [CLI, "history", "--repo", dir, "--from", "HEAD", "--to", "HEAD", "--format", "json", "--no-cache"]);
   if (history.status !== 0) throw new Error(`fixmap history failed: ${firstLine(history)}`);
