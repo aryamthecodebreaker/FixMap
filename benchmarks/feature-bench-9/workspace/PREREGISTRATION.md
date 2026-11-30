@@ -32,3 +32,11 @@ _To be set from the development cases and committed before the held-out run._
 ## How it runs
 
 Push `eval/workspace-development` (repeatable) and `eval/workspace-held-out` (once).
+
+## Development runs (before any held-out run)
+
+1. First run: 29 scored, 5 unavailable. All 852 lockfile links found (recall 1.0), 44 extra links
+   (precision 0.951), 14 of 29 repositories exact. The 5 unavailable cases were two FixMap bugs,
+   fixed before any held-out run: a repository declaring one package name in several manifests
+   (test fixtures) crashed the map with a duplicate graph identity, and a workspace folder with no
+   scannable files failed the whole run instead of producing a warning.

@@ -138,3 +138,27 @@ spec:
     expect(buildWorkspaceVerifyNarrative(map, "platform", ["services/search/src/index.ts"])).toEqual([]);
   });
 });
+
+describe("workspace maps with repeated or missing packages", () => {
+  it("keeps one package per name in a repository and reports fixtures that repeat it", () => {
+    const map = buildWorkspaceMap([
+      { id: "lib", repo: repo("/l", [
+        file("package.json", JSON.stringify({ name: "foo", version: "1.0.0" })),
+        file("test/fixtures/a/package.json", JSON.stringify({ name: "foo", version: "0.0.0" })),
+        file("index.js", "export const foo = 1;\n")
+      ]) },
+      { id: "app", repo: repo("/a", [file("package.json", JSON.stringify({ name: "app", dependencies: { foo: "^1.0.0" } }))]) }
+    ], { workspace: "shop" });
+    expect(map.packages.filter((pkg) => pkg.name === "foo")).toEqual([expect.objectContaining({ manifestPath: "package.json", version: "1.0.0" })]);
+    expect(map.diagnostics).toContainEqual(expect.objectContaining({ code: "duplicate-package", repositories: ["lib"] }));
+    expect(map.dependencies.map((dependency) => `${dependency.consumerRepository}->${dependency.providerRepository}`)).toEqual(["app->lib"]);
+  });
+
+  it("reports a repository with no scannable files as a warning", () => {
+    const map = buildWorkspaceMap([
+      { id: "empty", repo: repo("/e", []) },
+      { id: "app", repo: repo("/a", [file("package.json", JSON.stringify({ name: "app" }))]) }
+    ], { workspace: "shop" });
+    expect(map.diagnostics).toContainEqual(expect.objectContaining({ code: "empty-repository", severity: "warning", repositories: ["empty"] }));
+  });
+});

@@ -1,0 +1,3955 @@
+{
+  "benchmark": "feature-bench-8/dependency-risk-2",
+  "split": "held-out",
+  "combinedFromShards": 4,
+  "evaluatedAt": "2026-11-30T15:55:20.422Z",
+  "summary": {
+    "cases": 162,
+    "scored": 70,
+    "unscorable": 88,
+    "unavailable": 4,
+    "passed": 66,
+    "passRate": 0.943,
+    "surfacedRate": 0.957,
+    "locatedRate": 0.943
+  },
+  "results": [
+    {
+      "repo": "FaserF/hassio-addons",
+      "pullRequest": 1092,
+      "base": "207caa02fd30300afa74e1e0c75bea65bb397488",
+      "head": "b8e1765fd5d429a8e40164b1177ee1ebb84ba08c",
+      "changedFiles": [
+        "package-lock.json",
+        "whatsapp/app/package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-7w5x-hrqm-74c2"
+        ],
+        [
+          "GHSA-2gqq-gqf2-x968"
+        ],
+        [
+          "GHSA-2jfj-6hjv-fm6j"
+        ],
+        [
+          "GHSA-3wwx-pv8p-q78v"
+        ],
+        [
+          "GHSA-3xpg-4rpp-hhhm"
+        ],
+        [
+          "GHSA-8436-99hf-9mmv"
+        ],
+        [
+          "GHSA-pmjh-fq2x-6v4x"
+        ],
+        [
+          "GHSA-r53p-7pc4-xj5r"
+        ],
+        [
+          "GHSA-rfgv-xxqx-mfg5"
+        ],
+        [
+          "GHSA-rx4f-c7p8-82vq"
+        ],
+        [
+          "GHSA-w293-vg96-wgc3"
+        ]
+      ],
+      "status": "scored",
+      "findings": 42,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json",
+        "whatsapp/app/package-lock.json"
+      ]
+    },
+    {
+      "repo": "octokit/graphql-schema",
+      "pullRequest": 1042,
+      "base": "753728ff5ea15c35cd5eefff277339f0f19f71d2",
+      "head": "6bdd329ecb9a57b662903a4bc6cf9a6be0eff4e3",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "openwisp/openwisp-wifi-login-pages",
+      "pullRequest": 1258,
+      "base": "cb7f47db8eac841875fca102361826881d8783fe",
+      "head": "d36595e25f10f24f6d95f903dbf46ece766c249a",
+      "changedFiles": [
+        "yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-27r3-jxmh-p828"
+        ],
+        [
+          "GHSA-v422-hmwv-36x6"
+        ],
+        [
+          "GHSA-27r3-jxmh-p828"
+        ],
+        [
+          "GHSA-v422-hmwv-36x6"
+        ]
+      ],
+      "status": "scored",
+      "findings": 4,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "GSA/touchpoints",
+      "pullRequest": 2187,
+      "base": "19df7a44b5ae3ff7cf63d36b75d0bb0dbd616b6d",
+      "head": "364ca1c3b0bc1e3dbd53b19b2562236329c2b7c2",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-539f-xcgw-2gjg"
+        ],
+        [
+          "GHSA-8gmh-2hhj-2hv9"
+        ],
+        [
+          "GHSA-9crm-g4mf-wc5j"
+        ],
+        [
+          "GHSA-9f42-57jx-vpp3"
+        ],
+        [
+          "GHSA-j82w-28jv-3pmj"
+        ],
+        [
+          "GHSA-qq38-m9mg-xjj5"
+        ],
+        [
+          "GHSA-73v3-wf97-vpgj"
+        ]
+      ],
+      "status": "scored",
+      "findings": 7,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Gemfile.lock"
+      ]
+    },
+    {
+      "repo": "webpack/webpack-dev-middleware",
+      "pullRequest": 2515,
+      "base": "4e17f00367a0061d93a70625efb201f9f3a464c1",
+      "head": "fbe632271354419c2f4e22700c6e59b38ebb513c",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "streetsidesoftware/vscode-spell-checker",
+      "pullRequest": 5599,
+      "base": "4c78a17620d98eb51ff528e7576287a03a9aad51",
+      "head": "242811f42379a12b395b39cec8e14ecaa7b94b87",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "sergiodxa/remix-i18next",
+      "pullRequest": 572,
+      "base": "61c534f86976fb6d51deb6e877de122428aacfa8",
+      "head": "8230bc9d87b1903a9e99ead5386da7b5be765773",
+      "changedFiles": [
+        "bun.lock",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "awslabs/threat-composer",
+      "pullRequest": 387,
+      "base": "c24fb0e4d3f0d9234ea1266bb38c197cb589de38",
+      "head": "11ac7d2cff19cb6d26e390aea8df7e5d1c588c3f",
+      "changedFiles": [
+        "packages/threat-composer-ai/uv.lock"
+      ],
+      "resolved": [
+        [
+          "PYSEC-2026-4372"
+        ],
+        [
+          "GHSA-494p-63j8-28p3",
+          "PYSEC-2026-4373"
+        ],
+        [
+          "GHSA-qmx5-4p3x-wvqf",
+          "PYSEC-2026-4374"
+        ],
+        [
+          "GHSA-cw65-gx24-rc82",
+          "PYSEC-2026-4375"
+        ],
+        [
+          "GHSA-cx28-75q4-x26q",
+          "PYSEC-2026-4376"
+        ],
+        [
+          "GHSA-394h-qwmc-48pf",
+          "PYSEC-2026-4377"
+        ],
+        [
+          "GHSA-hhxq-47xx-j5xx",
+          "PYSEC-2026-4378"
+        ],
+        [
+          "GHSA-fc2g-4w5p-6whm",
+          "PYSEC-2026-4379"
+        ],
+        [
+          "GHSA-558c-9hv2-4prj",
+          "PYSEC-2026-4380"
+        ],
+        [
+          "GHSA-c978-59m8-c77v",
+          "PYSEC-2026-4381"
+        ],
+        [
+          "GHSA-6w3r-xr62-4xcp",
+          "PYSEC-2026-4382"
+        ],
+        [
+          "GHSA-43mp-35q3-x3fq",
+          "PYSEC-2026-4383"
+        ],
+        [
+          "GHSA-vxj4-q4g9-crj7",
+          "PYSEC-2026-4384"
+        ],
+        [
+          "GHSA-5vjq-rrrf-7h2q",
+          "PYSEC-2026-4385"
+        ],
+        [
+          "GHSA-c947-3pg5-gm8q",
+          "PYSEC-2026-4386"
+        ],
+        [
+          "GHSA-8rjx-v5ww-45pp",
+          "PYSEC-2026-4387"
+        ]
+      ],
+      "status": "scored",
+      "findings": 31,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "packages/threat-composer-ai/uv.lock"
+      ]
+    },
+    {
+      "repo": "Heavrnl/nexus-terminal",
+      "pullRequest": 177,
+      "base": "b8278709f833f811f1c65640e0bb97ffe8f164db",
+      "head": "3e3538722167abfa98d5b575418b571b14a6cde7",
+      "changedFiles": [
+        "package-lock.json",
+        "packages/backend/package.json",
+        "packages/frontend/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "turkerdev/fastify-type-provider-zod",
+      "pullRequest": 345,
+      "base": "cf49eb3fad65c026db9b4f36723673b3a60f0713",
+      "head": "4e4351ae26f5141aab4ac5ba2f9773cce3aae403",
+      "changedFiles": [
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "oaslananka/kicad-mcp-pro",
+      "pullRequest": 2010,
+      "base": "23bff8840458eab76b834b5f0de6d82737060de8",
+      "head": "be75aabf5f6b6072e94081a4efbf92940f019ed8",
+      "changedFiles": [
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "tournesol-app/tournesol",
+      "pullRequest": 2315,
+      "base": "0d3e65d873c1abfbf50e82fea0babb2e5e185e3e",
+      "head": "e9a8285bdd0c494fb70df90f4cd272e76288903b",
+      "changedFiles": [
+        "backend/uv.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-hj66-6f7g-4r5v",
+          "PYSEC-2026-4113"
+        ],
+        [
+          "GHSA-xpv3-w29h-x7cv",
+          "PYSEC-2026-4114"
+        ],
+        [
+          "GHSA-3jp2-3mrg-2vxc"
+        ],
+        [
+          "GHSA-7984-qgvg-3j9c"
+        ]
+      ],
+      "status": "scored",
+      "findings": 6,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "backend/uv.lock"
+      ]
+    },
+    {
+      "repo": "Kometa-Team/Kometa",
+      "pullRequest": 3899,
+      "base": "fd8d8489be54950c5b860006e48338943a3c66ea",
+      "head": "87f8d1e44dd6b7282693fc8732acde29543076f8",
+      "changedFiles": [
+        "requirements.txt",
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "OWASP/openshield",
+      "pullRequest": 405,
+      "base": "32abb09909c66d0ab1a87a718e280287aa96250a",
+      "head": "812da5e33ea799ea294aff9ecba8435c538fd9b5",
+      "changedFiles": [
+        "frontend/package-lock.json",
+        "frontend/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-6j4f-fj2g-mc7p"
+        ],
+        [
+          "GHSA-q2hr-2g5m-vwhr"
+        ],
+        [
+          "GHSA-qhr7-859c-m2p7"
+        ],
+        [
+          "GHSA-g3hv-75wg-m249"
+        ],
+        [
+          "GHSA-rj75-hqrm-r3gf"
+        ]
+      ],
+      "status": "scored",
+      "findings": 41,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "frontend/package-lock.json"
+      ]
+    },
+    {
+      "repo": "JinHo-von-Choi/iron-laws",
+      "pullRequest": 21,
+      "base": "3dffd369d015f56063d1ccde2325ef969f1cbad3",
+      "head": "0ab67d37b82f48650764fc0f036729f5126a0546",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "interuss/dss",
+      "pullRequest": 2102,
+      "base": "c88dafc894f4ea4d708392c417d7147e6098a0d7",
+      "head": "301e566171e6710f68cf4b395533063d97de3e71",
+      "changedFiles": [
+        "docs/requirements.txt"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "thomaspoignant/go-feature-flag",
+      "pullRequest": 6622,
+      "base": "197fcb355e7244fae6739b9e1a96c7ea525f6054",
+      "head": "9d49554d4a15dccd1c87a77882b37ca96a6757fd",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "dbulashev/dasha",
+      "pullRequest": 414,
+      "base": "a7c6585c9727efda0efbcebc13b70e44cacabd5a",
+      "head": "3e0bb1e9050522bd0a4b69c54b88b537c54e44ca",
+      "changedFiles": [
+        "backend/go.mod",
+        "backend/go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "engity-com/bifroest",
+      "pullRequest": 756,
+      "base": "4f40ee2e880d16b1ad343432322dfa43f11930de",
+      "head": "aa9b52b25eab1964554a440397ea60a1f29e81e8",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "k3s-io/kine",
+      "pullRequest": 846,
+      "base": "b258b051016407b3d5d65d2cadbf862d05be0054",
+      "head": "f1c4fc320faa55b899385baa3bc2c2b875180ddf",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "paketo-buildpacks/samples",
+      "pullRequest": 1670,
+      "base": "346324528b18567669455fcc8c2f683318258cbd",
+      "head": "6b8b973b6d4015277bcb6b9b669e9586255c310f",
+      "changedFiles": [
+        "nodejs/react-yarn/yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-2328-f5f3-gj25"
+        ],
+        [
+          "GHSA-5m6q-g25r-mvwx"
+        ],
+        [
+          "GHSA-ppp5-5v6c-4jwp"
+        ],
+        [
+          "GHSA-q67f-28xg-22rw"
+        ]
+      ],
+      "status": "scored",
+      "findings": 46,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "nodejs/react-yarn/yarn.lock"
+      ]
+    },
+    {
+      "repo": "apache/camel-kamelets",
+      "pullRequest": 3400,
+      "base": "502accac99bdde4a09fc3bc88b122c1cd0ec411f",
+      "head": "a87f57dd5fb5e1349207b576912f8892fada2ec0",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "grimmory-tools/grimmory",
+      "pullRequest": 3236,
+      "base": "047ea2866f7508c6c3d9ad0b875330197356eb8d",
+      "head": "9ecacf9032c57e8889ef59cf9373752eeea6085f",
+      "changedFiles": [
+        "backend/build.gradle.kts",
+        "backend/gradle.lockfile"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "jbosstm/quickstart",
+      "pullRequest": 848,
+      "base": "98f0a73a0588b84e24a40d502d6f576b4aaf888e",
+      "head": "135aab3bdbdb8648267811ec000ded8ffdb567e1",
+      "changedFiles": [
+        "transactionaldriver/transactionaldriver-standalone/pom.xml"
+      ],
+      "status": "unavailable",
+      "reason": "osv-scanner failed (exit 127): failed resolution for tmp/fixmap-dep-eval-t4PCVs/wildfly/setCheckedActionFactoryExample/pom.xml: failed resolving {Maven:org.jboss.narayana:setCheckedActionFactoryExample[Concrete:7.3.5.Final-SNAPSHOT] {}}: version Maven:org.jboss.narayana.jta:jta[Concrete:7.3.5.Final-"
+    },
+    {
+      "repo": "gocd/gocd",
+      "pullRequest": 14768,
+      "base": "7a6ff335861d84570535b47b129aa1de16660a9e",
+      "head": "8e6b4105463bda9376ae6957a4517916f83a74c0",
+      "changedFiles": [
+        "server/src/main/webapp/WEB-INF/rails/Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "operaton/operaton",
+      "pullRequest": 4178,
+      "base": "722118bd7df7a67099f7d51e0f014bc8f67d6a79",
+      "head": "b469a3357625fd90c11126f5c0aa55d81d2ca861",
+      "changedFiles": [
+        "database/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "entur/schema2proto",
+      "pullRequest": 929,
+      "base": "199cd293eca0816e7a55bd93f4ea1130b437f39e",
+      "head": "fefaf896abe2f8d8d9def2b620c873ac0bb90e43",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "status": "unavailable",
+      "reason": "osv-scanner failed (exit 127): failed resolution for tmp/fixmap-dep-eval-PFr1q8/schema2proto-maven-plugin/pom.xml: failed resolving {Maven:no.entur:schema2proto-maven-plugin[Concrete:0.1-SNAPSHOT] {}}: version Maven:no.entur:schema2proto-lib[Concrete:0.1-SNAPSHOT]: not found"
+    },
+    {
+      "repo": "googleapis/google-cloud-ruby",
+      "pullRequest": 36738,
+      "base": "8fb5d1d43a46f862d97cfa9be4c1154ffba8523b",
+      "head": "5744444aac02d272558079e9f62db1a0ae85163b",
+      "changedFiles": [
+        "google-analytics-admin-v1alpha/Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "kwent/pgbouncerhero",
+      "pullRequest": 87,
+      "base": "4570a27faecf1dff9972db6e3654a40a13987ee1",
+      "head": "599334f531e1051763714650b9da18dea7575901",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "LINCnil/pia-back",
+      "pullRequest": 489,
+      "base": "4bad1224cc2b6398461d058c333f3df483919963",
+      "head": "6d4314fddc58f29ccb88f9b0b697573914cc8df1",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "laravelio/paste.laravel.io",
+      "pullRequest": 560,
+      "base": "b23c1d9654dbd34af5e988f7f701019c040e78a0",
+      "head": "e168966d1d43f17958170e32ef9eee2057da0034",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "acquia/cli",
+      "pullRequest": 2079,
+      "base": "ea73ad61518608c30d8c22ff3accfe201282663b",
+      "head": "80d66c37babb58199efc8d386ef06e8948c42644",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "thorsten/phpMyFAQ",
+      "pullRequest": 4925,
+      "base": "75dffa4ba5269e65e27e64ec4deb91e0c1eae141",
+      "head": "404a4c6e99fa091d693009c107f6586ac7e455df",
+      "changedFiles": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "Cacti/cacti",
+      "pullRequest": 8849,
+      "base": "51980577ac285565fb4e36e3a410f3f779412e5e",
+      "head": "653917d5617fc6e184761f9a5f9698409b06ed3a",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "paradigmxyz/reth",
+      "pullRequest": 28348,
+      "base": "259fa187437891f2a4b7b201e256ca5833839c16",
+      "head": "cd542a775a79aeb982c29913641bc32526bd2e92",
+      "changedFiles": [
+        "scripts/bench-reth-charts/pyproject.toml",
+        "scripts/bench-reth-charts/uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "infinidysk/infinidysk",
+      "pullRequest": 1979,
+      "base": "6903fbcdac186c36b99e2b61e95cceadbb99532b",
+      "head": "be6c714851d2f6fac565b9d5c95be01f2867e877",
+      "changedFiles": [
+        "ui/package-lock.json",
+        "ui/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-g3hv-75wg-m249"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "ui/package-lock.json"
+      ]
+    },
+    {
+      "repo": "lance-format/lance",
+      "pullRequest": 11603,
+      "base": "36595b3137d2ce262ddb80be60200143c52c3062",
+      "head": "0d015be8de4b1271b64f27cb6c2e44a4f0a30ca1",
+      "changedFiles": [
+        "java/pom.xml"
+      ],
+      "resolved": [
+        [
+          "GHSA-xxph-c9ww-hj94"
+        ],
+        [
+          "GHSA-ccrj-gw8r-854m"
+        ]
+      ],
+      "status": "scored",
+      "findings": 0,
+      "surfaced": false,
+      "located": false,
+      "pass": false,
+      "surfacedManifests": [],
+      "diagnosis": {
+        "bundleFindings": 235,
+        "resolvedInBundle": [
+          {
+            "rank": 24,
+            "advisoryId": "GHSA-xxph-c9ww-hj94",
+            "severity": "high",
+            "fixedVersion": "33.7.2",
+            "package": "com.google.guava:guava",
+            "purl": "pkg:maven/com.google.guava/guava@33.7.1-jre",
+            "paths": [
+              "java/pom.xml"
+            ]
+          },
+          {
+            "rank": 130,
+            "advisoryId": "GHSA-ccrj-gw8r-854m",
+            "severity": "medium",
+            "fixedVersion": "1.67.0",
+            "package": "io.opentelemetry:opentelemetry-api",
+            "purl": "pkg:maven/io.opentelemetry/opentelemetry-api@1.64.0",
+            "paths": [
+              "java/pom.xml"
+            ]
+          }
+        ],
+        "resolvedIds": [
+          [
+            "GHSA-xxph-c9ww-hj94"
+          ],
+          [
+            "GHSA-ccrj-gw8r-854m"
+          ]
+        ]
+      }
+    },
+    {
+      "repo": "mxsm/rocketmq-rust",
+      "pullRequest": 13161,
+      "base": "0b1c9b5bf23c0126261c842244dbd9935f633e86",
+      "head": "3a995b4774c388a2421cb13da6b1b4ad464a138b",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "cachix/secretspec",
+      "pullRequest": 566,
+      "base": "968a2e3d0a6203f86c337965154c419637718906",
+      "head": "7244c9b36e2d3cd2279b06f8ca56c971342ca89d",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-7gcf-g7xr-8hxj"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Cargo.lock"
+      ]
+    },
+    {
+      "repo": "cachix/devenv",
+      "pullRequest": 3394,
+      "base": "1670921a17418f3657b823a488d074821338e0fe",
+      "head": "c7e6d09070b9d660236cd0b451cdd1bae163c38a",
+      "changedFiles": [
+        "docs/package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-333x-w4r6-6crp"
+        ],
+        [
+          "GHSA-5jgf-p345-68v8"
+        ],
+        [
+          "GHSA-7p8r-x3mc-p8w7"
+        ],
+        [
+          "GHSA-f65p-4m7j-42xc"
+        ],
+        [
+          "GHSA-fph4-wmhf-6fwf"
+        ],
+        [
+          "GHSA-hrr3-gc8f-f4qj"
+        ],
+        [
+          "GHSA-jqff-g426-hqxp"
+        ],
+        [
+          "GHSA-qw65-cvwx-89v3"
+        ],
+        [
+          "GHSA-w74x-v6f9-j3xg"
+        ],
+        [
+          "GHSA-wjr9-j795-jxcr"
+        ],
+        [
+          "GHSA-xhq7-xmqj-769h"
+        ]
+      ],
+      "status": "scored",
+      "findings": 11,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "docs/package-lock.json"
+      ]
+    },
+    {
+      "repo": "fajarhide/contexere",
+      "pullRequest": 1174,
+      "base": "9f4ba36c412f138ebdd9aaef8d87333617240ead",
+      "head": "dd743479ff4d9d450ba9d160d0eb364930b54918",
+      "changedFiles": [
+        "plugins/pi/package-lock.json",
+        "plugins/pi/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "Yoast/wordpress-seo",
+      "pullRequest": 23867,
+      "base": "4f2b6d3af726a16d004fe0d7cb36c6c52418ef0c",
+      "head": "7462f8f6c91712c7147f8f362fd391d4e8e31f5b",
+      "changedFiles": [
+        "apps/content-analysis-api/yarn.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "Dreamlinerm/Netflix-Prime-Auto-Skip",
+      "pullRequest": 277,
+      "base": "1b19523091b399a14408790629c93bf9c966efb7",
+      "head": "47a2b587ec9a081ec3c54a0dea83031e616e21ff",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-6889-vf6x-f3g5"
+        ],
+        [
+          "GHSA-6cv4-p8m7-4r25"
+        ],
+        [
+          "GHSA-j8rw-jp99-435v"
+        ],
+        [
+          "GHSA-w4xr-hqv8-ch44"
+        ]
+      ],
+      "status": "scored",
+      "findings": 4,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "Fmarzochi/EGC",
+      "pullRequest": 2180,
+      "base": "6436dd12d0f4985614c94e4cba781d0f8ec0616e",
+      "head": "4ec894b0d23651e24dcfff59aae359ba19b3fd1a",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "nearform/autocannon-ui",
+      "pullRequest": 1846,
+      "base": "a0db90a562528a9e1c507af06da4528ff1aa83a9",
+      "head": "2e2d7785a424399ffe52fa129a942d606319da35",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "longhorn/longhorn-ui",
+      "pullRequest": 1095,
+      "base": "ccc3ffa4f198f68986b5517ca63dada8136ca7d1",
+      "head": "137c9e25ca4851261e7cdd4fcd21f563d5ee5211",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-4x5r-pxfx-6jf8"
+        ],
+        [
+          "GHSA-2g4f-4pwh-qvx6"
+        ],
+        [
+          "GHSA-2g4f-4pwh-qvx6"
+        ],
+        [
+          "GHSA-35jp-ww65-95wh"
+        ],
+        [
+          "GHSA-3pq3-5fj3-cg6v"
+        ],
+        [
+          "GHSA-42h9-826w-cgv3"
+        ],
+        [
+          "GHSA-44g4-m2mj-wpvx"
+        ],
+        [
+          "GHSA-4hqw-qxg8-jxx2"
+        ],
+        [
+          "GHSA-542g-h47m-68v8"
+        ],
+        [
+          "GHSA-654m-c8p4-x5fp"
+        ],
+        [
+          "GHSA-777c-7fjr-54vf"
+        ],
+        [
+          "GHSA-7q8q-rj6j-mhjq"
+        ],
+        [
+          "GHSA-898c-q2cr-xwhg"
+        ],
+        [
+          "GHSA-9fr6-4gfg-395g"
+        ],
+        [
+          "GHSA-f4gw-2p7v-4548"
+        ],
+        [
+          "GHSA-gcfj-64vw-6mp9"
+        ],
+        [
+          "GHSA-hcpx-6fm6-wx23"
+        ],
+        [
+          "GHSA-hfxv-24rg-xrqf"
+        ],
+        [
+          "GHSA-j5f8-grm9-p9fc"
+        ],
+        [
+          "GHSA-j8rh-479h-cp32"
+        ],
+        [
+          "GHSA-jqh4-m9w3-8hp9"
+        ],
+        [
+          "GHSA-m8m8-qj5v-23w3"
+        ],
+        [
+          "GHSA-mghh-pgcx-3jjj"
+        ],
+        [
+          "GHSA-mmx7-hfxf-jppx"
+        ],
+        [
+          "GHSA-mwf2-3pr3-8698"
+        ],
+        [
+          "GHSA-p92q-9vqr-4j8v"
+        ],
+        [
+          "GHSA-pjwm-pj3p-43mv"
+        ],
+        [
+          "GHSA-pmv8-rq9r-6j72"
+        ],
+        [
+          "GHSA-vh66-26gq-q6x8"
+        ],
+        [
+          "GHSA-x97p-jq2g-jp4f"
+        ],
+        [
+          "GHSA-xj6q-8x83-jv6g"
+        ],
+        [
+          "GHSA-w5vr-8v7q-w6rv"
+        ],
+        [
+          "GHSA-378v-28hj-76wf"
+        ],
+        [
+          "GHSA-378v-28hj-76wf"
+        ],
+        [
+          "GHSA-27r3-jxmh-p828"
+        ],
+        [
+          "GHSA-v422-hmwv-36x6"
+        ],
+        [
+          "GHSA-27r3-jxmh-p828"
+        ],
+        [
+          "GHSA-v422-hmwv-36x6"
+        ],
+        [
+          "GHSA-6j4f-fj2g-mc7p"
+        ],
+        [
+          "GHSA-q2hr-2g5m-vwhr"
+        ],
+        [
+          "GHSA-qhr7-859c-m2p7"
+        ],
+        [
+          "GHSA-73wf-gq98-2v4g"
+        ],
+        [
+          "GHSA-c83g-rgw3-j3cx"
+        ],
+        [
+          "GHSA-vc2v-76pw-4v95"
+        ],
+        [
+          "GHSA-333x-w4r6-6crp"
+        ],
+        [
+          "GHSA-5jgf-p345-68v8"
+        ],
+        [
+          "GHSA-f65p-4m7j-42xc"
+        ],
+        [
+          "GHSA-fph4-wmhf-6fwf"
+        ],
+        [
+          "GHSA-hrr3-gc8f-f4qj"
+        ],
+        [
+          "GHSA-jqff-g426-hqxp"
+        ],
+        [
+          "GHSA-qw65-cvwx-89v3"
+        ],
+        [
+          "GHSA-w74x-v6f9-j3xg"
+        ],
+        [
+          "GHSA-wjr9-j795-jxcr"
+        ],
+        [
+          "GHSA-xhq7-xmqj-769h"
+        ],
+        [
+          "GHSA-r4q5-vmmm-2653"
+        ],
+        [
+          "GHSA-hmw2-7cc7-3qxx"
+        ],
+        [
+          "GHSA-hmw2-7cc7-3qxx"
+        ],
+        [
+          "GHSA-v56q-mh7h-f735"
+        ],
+        [
+          "GHSA-wf6x-7x77-mvgw"
+        ],
+        [
+          "GHSA-xvcm-6775-5m9r"
+        ],
+        [
+          "GHSA-2883-xcg3-v3hh"
+        ],
+        [
+          "GHSA-52cp-r559-cp3m"
+        ],
+        [
+          "GHSA-5p4m-2wfm-xmqj"
+        ],
+        [
+          "GHSA-h67p-54hq-rp68"
+        ],
+        [
+          "GHSA-3rfm-jhwj-7488"
+        ],
+        [
+          "GHSA-hhq3-ff78-jv3g"
+        ],
+        [
+          "GHSA-r5fr-rjxr-66jc"
+        ],
+        [
+          "GHSA-xxjr-mmjv-4gpg"
+        ],
+        [
+          "GHSA-r5fr-rjxr-66jc"
+        ],
+        [
+          "GHSA-xxjr-mmjv-4gpg"
+        ],
+        [
+          "GHSA-4p3w-j4w9-5jqw"
+        ],
+        [
+          "GHSA-37ch-88jc-xwx2"
+        ],
+        [
+          "GHSA-477h-4r7f-fvrx"
+        ],
+        [
+          "GHSA-w9m9-85wc-3x92"
+        ],
+        [
+          "GHSA-jqcg-44mw-7w3h"
+        ],
+        [
+          "GHSA-4mjr-xmp4-gh2g"
+        ],
+        [
+          "GHSA-6pq8-jhm2-2vcw"
+        ],
+        [
+          "GHSA-6rw7-vpxm-498p"
+        ],
+        [
+          "GHSA-q8mj-m7cp-5q26"
+        ],
+        [
+          "GHSA-w7fw-mjwx-w883"
+        ],
+        [
+          "GHSA-4mjr-xmp4-gh2g"
+        ],
+        [
+          "GHSA-6pq8-jhm2-2vcw"
+        ],
+        [
+          "GHSA-q8mj-m7cp-5q26"
+        ],
+        [
+          "GHSA-x5fp-wj9c-mxmx"
+        ],
+        [
+          "GHSA-4mjr-xmp4-gh2g"
+        ],
+        [
+          "GHSA-6pq8-jhm2-2vcw"
+        ],
+        [
+          "GHSA-q8mj-m7cp-5q26"
+        ],
+        [
+          "GHSA-x5fp-wj9c-mxmx"
+        ],
+        [
+          "GHSA-w5p7-h5w8-2hfq"
+        ],
+        [
+          "GHSA-mp7j-qc5w-4988"
+        ],
+        [
+          "GHSA-xv26-6w52-cph6"
+        ],
+        [
+          "GHSA-96hv-2xvq-fx4p"
+        ],
+        [
+          "GHSA-96hv-2xvq-fx4p"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "DIYgod/RSSHub",
+      "pullRequest": 24080,
+      "base": "4d13e4879c61f3f2abb2c3e1134e11cbb1dc600e",
+      "head": "049bd87ff02ea4a01a266749d0b2b53ba22a9e00",
+      "changedFiles": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "podkrepi-bg/frontend",
+      "pullRequest": 2241,
+      "base": "36939e802de76d6622da867932357f8971b285ac",
+      "head": "e2953c384051152a2379f5171f71c813a78fea3a",
+      "changedFiles": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-6jcc-5g8w-32mx"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "elchininet/isometric",
+      "pullRequest": 391,
+      "base": "4c511f3a7978b04033d0ea4c00174cc2e75c956d",
+      "head": "655f77e53f1cb59f166743be544882b83f3dab13",
+      "changedFiles": [
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [
+        [
+          "GHSA-m5mm-p8h7-m29v"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "danileau/prettypleaseprint",
+      "pullRequest": 131,
+      "base": "135f574d7ad908cf92d4b6b08615a084e2651a75",
+      "head": "67b04d85722d939532d9ff0cfa583d550ebc50ab",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "pwltr/tauthy",
+      "pullRequest": 317,
+      "base": "db887b5143f83a0e84ef58c5e689d7fc9cdc598f",
+      "head": "f57de144510d386acd292093cf52d23bcd0aaafb",
+      "changedFiles": [
+        "yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-2m5v-pch6-74hx"
+        ],
+        [
+          "GHSA-4qv8-2p9j-2685"
+        ],
+        [
+          "GHSA-4w7w-5xrc-9h26"
+        ],
+        [
+          "GHSA-55wc-3pg8-jfw6"
+        ],
+        [
+          "GHSA-9fm3-97px-rjf6"
+        ],
+        [
+          "GHSA-f72v-6w45-q472"
+        ],
+        [
+          "GHSA-qrxm-fqhp-jwvm"
+        ],
+        [
+          "GHSA-xjj6-f33q-929c"
+        ]
+      ],
+      "status": "scored",
+      "findings": 8,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "QuinnDamerell/OctoPrint-OctoEverywhere",
+      "pullRequest": 173,
+      "base": "81749fc2c59b37e68abe10521e00cc5d3d4a4a26",
+      "head": "3501e43610b5da0cfc094ca20609a8307538164d",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-rj75-hqrm-r3gf"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "model-bakers/model_bakery",
+      "pullRequest": 690,
+      "base": "6c6933a7fd1b8453961e16adb29897c34f51f9e9",
+      "head": "4a54c818e4a8fdb6abc9fa79caa707779754af8a",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-4f8h-vr72-p32c",
+          "PYSEC-2026-4372"
+        ],
+        [
+          "GHSA-494p-63j8-28p3",
+          "PYSEC-2026-4373"
+        ],
+        [
+          "GHSA-qmx5-4p3x-wvqf",
+          "PYSEC-2026-4374"
+        ],
+        [
+          "GHSA-cw65-gx24-rc82",
+          "PYSEC-2026-4375"
+        ],
+        [
+          "GHSA-cx28-75q4-x26q",
+          "PYSEC-2026-4376"
+        ],
+        [
+          "GHSA-394h-qwmc-48pf",
+          "PYSEC-2026-4377"
+        ],
+        [
+          "GHSA-hhxq-47xx-j5xx",
+          "PYSEC-2026-4378"
+        ],
+        [
+          "GHSA-fc2g-4w5p-6whm",
+          "PYSEC-2026-4379"
+        ],
+        [
+          "GHSA-558c-9hv2-4prj",
+          "PYSEC-2026-4380"
+        ],
+        [
+          "GHSA-c978-59m8-c77v",
+          "PYSEC-2026-4381"
+        ],
+        [
+          "GHSA-6w3r-xr62-4xcp",
+          "PYSEC-2026-4382"
+        ],
+        [
+          "GHSA-43mp-35q3-x3fq",
+          "PYSEC-2026-4383"
+        ]
+      ],
+      "status": "scored",
+      "findings": 24,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "uv.lock"
+      ]
+    },
+    {
+      "repo": "iMicknl/python-overkiz-api",
+      "pullRequest": 2353,
+      "base": "91cd5b8b167bc7b3680a7b6c52f629f0c36a048b",
+      "head": "3dcdac51de09f2de8d412f0ef6f8a8eace03c5b8",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "TissueImageAnalytics/tiatoolbox",
+      "pullRequest": 1191,
+      "base": "b1ac7a3bf176dabfea73768d523a82bc8a4a61f6",
+      "head": "ffd981934b047d8c87c11881d6b6c5673e515d1e",
+      "changedFiles": [
+        "tiatoolbox/visualization/openlayers/package-lock.json",
+        "tiatoolbox/visualization/openlayers/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-g3hv-75wg-m249"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "tiatoolbox/visualization/openlayers/package-lock.json"
+      ]
+    },
+    {
+      "repo": "karanhudia/borg-ui",
+      "pullRequest": 1596,
+      "base": "0b76bec870ed83c340e00031310785a0c4c908f3",
+      "head": "c92c8ecd44a792fcda5d9bd139201e39590d2d69",
+      "changedFiles": [
+        "frontend/package-lock.json",
+        "frontend/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "caas-team/GoKubeDownscaler",
+      "pullRequest": 636,
+      "base": "81c8bce6a97dfcded42996cbcacd2472c12ed570",
+      "head": "daa6c96e90ed58abfa2f99513a6d6a914e76c609",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "concrnt/concrnt",
+      "pullRequest": 138,
+      "base": "2d5d544181aeb8dc2870fd9170e712e8388a3bb2",
+      "head": "52c27466b2ddadf1888dd8c43020b4a8847dc948",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "semihalev/sdns",
+      "pullRequest": 739,
+      "base": "9d9ae463bac2c78ecf3eace21dee8a0ea98037c4",
+      "head": "a1b3122ad5b4d750738ba278a2614a19ee882943",
+      "changedFiles": [
+        "docs/Gemfile.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-539f-xcgw-2gjg"
+        ],
+        [
+          "GHSA-8gmh-2hhj-2hv9"
+        ],
+        [
+          "GHSA-9crm-g4mf-wc5j"
+        ],
+        [
+          "GHSA-9f42-57jx-vpp3"
+        ],
+        [
+          "GHSA-j82w-28jv-3pmj"
+        ],
+        [
+          "GHSA-qq38-m9mg-xjj5"
+        ]
+      ],
+      "status": "scored",
+      "findings": 6,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "docs/Gemfile.lock"
+      ]
+    },
+    {
+      "repo": "go-openapi/strfmt",
+      "pullRequest": 332,
+      "base": "78741d7049afd172292f8cc0f31471c1b0b6bc72",
+      "head": "09d7d6bfa68748ee6ea62820b1bb96f4ce005155",
+      "changedFiles": [
+        "enable/mongodb/go.mod",
+        "enable/mongodb/go.sum",
+        "internal/testintegration/go.mod",
+        "internal/testintegration/go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "vitessio/vitess",
+      "pullRequest": 22164,
+      "base": "5bf7d702030a385d0955e28f215fb9f9a493584b",
+      "head": "39e873dd5d1268a6f9d28f472ae94919e3e43a0f",
+      "changedFiles": [
+        "java/jdbc/pom.xml",
+        "java/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "apecloud/kubeblocks",
+      "pullRequest": 6855,
+      "base": "9ca602b1eca4968d6610ec03c664371d5e3a2fbd",
+      "head": "6ab4a525f39eec3b31c5d59022b545d03daaf23b",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [
+        [
+          "GHSA-xw73-rw38-6vjc",
+          "GO-2024-2512"
+        ]
+      ],
+      "status": "scored",
+      "findings": 50,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "go.mod"
+      ]
+    },
+    {
+      "repo": "apache/iceberg",
+      "pullRequest": 19172,
+      "base": "ce1ce419f90354a86ea7a8d7552f8418e4da7a1a",
+      "head": "fe821c20c2986cc280796758e67b79aa555239d9",
+      "changedFiles": [
+        "site/requirements.txt"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "eclipse-ee4j/openmq",
+      "pullRequest": 3561,
+      "base": "066cf57bb243944f59c529f26b92a718a5b08c1d",
+      "head": "e0ffa7ef13ecf19ea0a86787eb400ff871ea9c6f",
+      "changedFiles": [
+        "mq/main/pom.xml"
+      ],
+      "status": "unavailable",
+      "reason": "osv-scanner failed (exit 127): failed resolution for tmp/fixmap-dep-eval-6Qhc5g/mq/main/persist/mqdisk-io/pom.xml: failed resolving {Maven:org.glassfish.mq:mqdisk-io[Concrete:6.11.0-SNAPSHOT] {}}: version Maven:org.glassfish.mq:mqcomm-util[Concrete:6.11.0-SNAPSHOT]: not found"
+    },
+    {
+      "repo": "floci-io/testcontainers-floci",
+      "pullRequest": 559,
+      "base": "fd1af47d7e50f54dff73fc71eb6655d7793a9f08",
+      "head": "c603c18477cf743704f180ba22beb8c347cd02ec",
+      "changedFiles": [
+        "testcontainers-floci-aws/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "DIGI-UW/OpenELIS-Global-2",
+      "pullRequest": 5164,
+      "base": "7eafba8bdc4dd46d380a287c9b2a3d7a3d230afe",
+      "head": "49b349b65e2c936051b2b1e5d4876db3865236b1",
+      "changedFiles": [
+        "frontend/package-lock.json",
+        "frontend/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-6jcc-5g8w-32mx"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "frontend/package-lock.json"
+      ]
+    },
+    {
+      "repo": "apache/ranger",
+      "pullRequest": 1294,
+      "base": "e84302dc256f9b86b2b45aee7f062fb5ad504ba9",
+      "head": "94be171e0da39ba165d438fa61f2ab7361bb94fa",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "resolved": [
+        [
+          "GHSA-cxp5-3px4-pw24"
+        ],
+        [
+          "GHSA-wv8q-qhhj-9h54"
+        ],
+        [
+          "GHSA-7hhh-6rmp-j9qf"
+        ],
+        [
+          "GHSA-p6pp-m3f8-5c89"
+        ],
+        [
+          "GHSA-cxp5-3px4-pw24"
+        ],
+        [
+          "GHSA-wv8q-qhhj-9h54"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": false,
+      "pass": false,
+      "surfacedManifests": [
+        "agents-audit/dest-os/pom.xml",
+        "ugsync-util/pom.xml"
+      ],
+      "diagnosis": {
+        "bundleFindings": 190,
+        "resolvedInBundle": [
+          {
+            "rank": 16,
+            "advisoryId": "GHSA-7hhh-6rmp-j9qf",
+            "severity": "high",
+            "fixedVersion": "2.21.7",
+            "package": "com.fasterxml.jackson.core:jackson-core",
+            "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.10",
+            "paths": [
+              "ugsync-util/pom.xml"
+            ]
+          },
+          {
+            "rank": 17,
+            "advisoryId": "GHSA-p6pp-m3f8-5c89",
+            "severity": "high",
+            "fixedVersion": "2.18.11",
+            "package": "com.fasterxml.jackson.core:jackson-core",
+            "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.10",
+            "paths": [
+              "ugsync-util/pom.xml"
+            ]
+          },
+          {
+            "rank": 18,
+            "advisoryId": "GHSA-cxp5-3px4-pw24",
+            "severity": "high",
+            "fixedVersion": "2.21.7",
+            "package": "com.fasterxml.jackson.core:jackson-databind",
+            "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.10",
+            "paths": [
+              "agents-audit/dest-os/pom.xml",
+              "ugsync-util/pom.xml"
+            ]
+          },
+          {
+            "rank": 19,
+            "advisoryId": "GHSA-wv8q-qhhj-9h54",
+            "severity": "high",
+            "fixedVersion": "2.18.11",
+            "package": "com.fasterxml.jackson.core:jackson-databind",
+            "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.10",
+            "paths": [
+              "agents-audit/dest-os/pom.xml",
+              "ugsync-util/pom.xml"
+            ]
+          }
+        ],
+        "resolvedIds": [
+          [
+            "GHSA-cxp5-3px4-pw24"
+          ],
+          [
+            "GHSA-wv8q-qhhj-9h54"
+          ],
+          [
+            "GHSA-7hhh-6rmp-j9qf"
+          ],
+          [
+            "GHSA-p6pp-m3f8-5c89"
+          ],
+          [
+            "GHSA-cxp5-3px4-pw24"
+          ]
+        ]
+      }
+    },
+    {
+      "repo": "pglombardo/PasswordPusher",
+      "pullRequest": 5147,
+      "base": "290e94b150093fb490c30d7c918cfebef3d5530d",
+      "head": "dfb88bbeb0d56b3a97a2e81fc090043b2eeee28e",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "chatwoot/chatwoot",
+      "pullRequest": 11444,
+      "base": "94c58051f1e1a462f87d795ecc33b6365655f3f7",
+      "head": "16e0dbb3aa3849b0e9c9c14b984b67d9da4d19f5",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-gjh7-p2fx-99vx"
+        ],
+        [
+          "GHSA-vpfw-47h7-xj4g"
+        ]
+      ],
+      "status": "scored",
+      "findings": 22,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Gemfile.lock"
+      ]
+    },
+    {
+      "repo": "usetrmnl/trmnlp",
+      "pullRequest": 338,
+      "base": "0d0e97f42d5e73e6fcce7d3df4a36f89dd629091",
+      "head": "d28e7a62270ca3005ec834a0c386e1a7ffd703c8",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-3w22-6jfg-527w"
+        ],
+        [
+          "GHSA-4p39-36wj-23h4"
+        ],
+        [
+          "GHSA-v995-44v6-5fqm"
+        ]
+      ],
+      "status": "scored",
+      "findings": 9,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Gemfile.lock"
+      ]
+    },
+    {
+      "repo": "untra/polyglot",
+      "pullRequest": 319,
+      "base": "1139d9d3815c5f9dfc5053fd6fe157d4c7295d52",
+      "head": "bb4ae095aa8b32322647a83f102cb0cfdc1be1ac",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "FreshRSS/Extensions",
+      "pullRequest": 584,
+      "base": "d72df47a8e8f172c825ac781edaf637f0b44fe59",
+      "head": "78ade738ffa83804bdf47ff2b4191490f3f096a0",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-g3hv-75wg-m249"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "SolidInvoice/SolidInvoice",
+      "pullRequest": 3125,
+      "base": "87adb243fa563dcfcb66e2120101e70bda256b89",
+      "head": "76adae87e31919d790396e7b1c1b29e3d9c2cc50",
+      "changedFiles": [
+        "frankenphp/go.mod",
+        "frankenphp/go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "TasmoAdmin/TasmoAdmin",
+      "pullRequest": 1629,
+      "base": "72da93ebf720f053f9a3ff90cfed1670ca46bcc8",
+      "head": "cc5b08685748d17f61e6d5a8a166c4224da04a37",
+      "changedFiles": [
+        "tasmoadmin/package-lock.json",
+        "tasmoadmin/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-3g3m-2fjr-6pw4"
+        ],
+        [
+          "GHSA-g3hv-75wg-m249"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "tasmoadmin/package-lock.json"
+      ]
+    },
+    {
+      "repo": "ampproject/amp-wp",
+      "pullRequest": 8272,
+      "base": "3eb8cec596cf33b207be4bdd8a2077deddeeb046",
+      "head": "9d6a5e0803e3a74d4e2378500fc9b0f22217b0fc",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-vc2v-76pw-4v95"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "alloy-rs/eips",
+      "pullRequest": 175,
+      "base": "594cced238422582b655b63ba56dcf65b0fae47d",
+      "head": "e58a0dc1f90907532ac276bbac3af2aafe810d2b",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "leandrocp/lumis",
+      "pullRequest": 2136,
+      "base": "4877ab8184129a64b162916efb176b6972a69ca1",
+      "head": "8ceaf0ca1e47f3cdc853b36791028448a9dfb3bc",
+      "changedFiles": [
+        "Cargo.lock",
+        "benchmarks/rust/Cargo.lock",
+        "crates/dev/Cargo.lock",
+        "crates/lumis-core/Cargo.toml",
+        "packages/elixir/lumis/native/lumis_nif/Cargo.lock"
+      ],
+      "resolved": [
+        [
+          "RUSTSEC-2026-0592"
+        ],
+        [
+          "RUSTSEC-2026-0592"
+        ]
+      ],
+      "status": "scored",
+      "findings": 50,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Cargo.lock",
+        "crates/dev/Cargo.lock"
+      ]
+    },
+    {
+      "repo": "Jed556/AutoMidiPlayer",
+      "pullRequest": 89,
+      "base": "e0b8cd79efb9e67a2ca37da10fe6b008339107d2",
+      "head": "77052fe57ad79558f4ccc7b9c5dc36f29d6ccb66",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "tonhowtf/omniget",
+      "pullRequest": 499,
+      "base": "223aa5a75bb52fb58801ac0a9bc65ce35750155c",
+      "head": "edb7ac8d000e79da7dffb89e9a088d851685f1de",
+      "changedFiles": [
+        "src-tauri/Cargo.lock",
+        "src-tauri/omniget-core/Cargo.toml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "ratatui/crates-tui",
+      "pullRequest": 184,
+      "base": "eef4e39b36c9030afb9ceca2296181ed72d38b8f",
+      "head": "55a8e344d739960330c9b1e2df27e2d941eb22dc",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "Xithrius/twitch-tui",
+      "pullRequest": 734,
+      "base": "23fcc60b9333db7abb5c3ca933b8f99ae9423283",
+      "head": "5c5c990df439e3c9d0adb63ea130e08e5399f6b5",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-7gcf-g7xr-8hxj"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Cargo.lock"
+      ]
+    },
+    {
+      "repo": "Hybrid-Mount/meta-hybrid_mount",
+      "pullRequest": 522,
+      "base": "1dec1ff9b6daa61af89d9c46c62ecb2452f9b50b",
+      "head": "a91973b6c46830b71d372a20623198d3f8557528",
+      "changedFiles": [
+        "webui/package.json",
+        "webui/pnpm-lock.yaml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "HTTPArchive/httparchive.org",
+      "pullRequest": 1387,
+      "base": "a0e402578145c318dfe71d5baf1d3be506ba78f3",
+      "head": "cf419dbba13976079f31aa8bfe81328efe27c871",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-jpvv-r467-5p4w"
+        ],
+        [
+          "GHSA-qv5m-9pm6-hqp3"
+        ],
+        [
+          "GHSA-rmxm-3fg6-px4f"
+        ]
+      ],
+      "status": "scored",
+      "findings": 3,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "aeonfun/opendia",
+      "pullRequest": 108,
+      "base": "ad00d3b5888c15d0e8d389f0e16ccdfd2dbac599",
+      "head": "395a9bcecdbd07f0a651651218b2b3406ba15777",
+      "changedFiles": [
+        "opendia-extension/package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-6889-vf6x-f3g5"
+        ],
+        [
+          "GHSA-6cv4-p8m7-4r25"
+        ],
+        [
+          "GHSA-j8rw-jp99-435v"
+        ],
+        [
+          "GHSA-w4xr-hqv8-ch44"
+        ]
+      ],
+      "status": "scored",
+      "findings": 4,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "opendia-extension/package-lock.json"
+      ]
+    },
+    {
+      "repo": "Acode-Foundation/Acode",
+      "pullRequest": 3126,
+      "base": "b549216d4657659811713ca33d58ac26ed622b46",
+      "head": "19e1ba75a1f7cbf2d2a283ff34c2fe9c984d84d0",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "gchq/CyberChef",
+      "pullRequest": 2972,
+      "base": "3aa9805f30d883bce62a168c80d96966be357a5d",
+      "head": "2d82ad577c8a99a279b65deb7c601e614f655d60",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "kawaiier/browserating",
+      "pullRequest": 173,
+      "base": "ee2e7bf85e6fb3fc755ce90b996597a4b3fbce8a",
+      "head": "90ac9301943d4d4c9b55e28062c0ba0b2f27d29b",
+      "changedFiles": [
+        "bun.lock",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "slackapi/bolt-js",
+      "pullRequest": 2456,
+      "base": "9da05b814c8f1c4cb03dc24323c28d04f40a12b1",
+      "head": "895d59ce3c2697c206b9211e67c88ad5c94d2080",
+      "changedFiles": [
+        "docs/package-lock.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "chhoumann/MetaEdit",
+      "pullRequest": 247,
+      "base": "1fe7d4eaedfa252ffe9a2c937e38aecb034b5b34",
+      "head": "d918f04f0ab6e122916ce87a96085ae37f50db7b",
+      "changedFiles": [
+        "website/package.json",
+        "website/pnpm-lock.yaml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "adopted-ember-addons/ember-data-model-fragments",
+      "pullRequest": 550,
+      "base": "43dbde6106884aaad2082cf6f545c330bd993c64",
+      "head": "a6f9dca8f7f58dc9b147e3c1737db95f27be7efc",
+      "changedFiles": [
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [
+        [
+          "GHSA-27p8-2357-5qqv"
+        ],
+        [
+          "GHSA-3px3-54cx-rmw9"
+        ],
+        [
+          "GHSA-4w3w-2rp5-g8jm"
+        ],
+        [
+          "GHSA-6gmq-8vp8-gcm6"
+        ],
+        [
+          "GHSA-6h8r-xr42-gp59"
+        ],
+        [
+          "GHSA-6mj3-qw4j-hgrw"
+        ],
+        [
+          "GHSA-8344-3jmq-59r6"
+        ],
+        [
+          "GHSA-93r5-fhx6-vmg9"
+        ],
+        [
+          "GHSA-965w-775f-mr7g"
+        ],
+        [
+          "GHSA-c7q8-3ch8-vqpv"
+        ],
+        [
+          "GHSA-g53g-w8rj-fmg7"
+        ],
+        [
+          "GHSA-vr34-hp96-76pp"
+        ],
+        [
+          "GHSA-w2rr-34g9-rvrj"
+        ],
+        [
+          "GHSA-3jxr-9vmj-r5cp"
+        ],
+        [
+          "GHSA-6j4f-fj2g-mc7p"
+        ],
+        [
+          "GHSA-mh99-v99m-4gvg"
+        ],
+        [
+          "GHSA-q2hr-2g5m-vwhr"
+        ],
+        [
+          "GHSA-qhr7-859c-m2p7"
+        ],
+        [
+          "GHSA-rgw5-rvv9-x895"
+        ],
+        [
+          "GHSA-6j4f-fj2g-mc7p"
+        ],
+        [
+          "GHSA-q2hr-2g5m-vwhr"
+        ],
+        [
+          "GHSA-qhr7-859c-m2p7"
+        ],
+        [
+          "GHSA-6j4f-fj2g-mc7p"
+        ],
+        [
+          "GHSA-q2hr-2g5m-vwhr"
+        ],
+        [
+          "GHSA-qhr7-859c-m2p7"
+        ],
+        [
+          "GHSA-vc2v-76pw-4v95"
+        ],
+        [
+          "GHSA-8r5x-fm3f-whwj"
+        ],
+        [
+          "GHSA-p8wg-vrv2-v86f"
+        ],
+        [
+          "GHSA-xw65-4hp5-5hc7"
+        ],
+        [
+          "GHSA-22jq-vg5j-6vgg"
+        ],
+        [
+          "GHSA-2vr4-cq9g-pvrc"
+        ],
+        [
+          "GHSA-4xrf-jv44-h6hh"
+        ],
+        [
+          "GHSA-h3mg-xc3c-68pw"
+        ],
+        [
+          "GHSA-j6r3-76f7-8jcv"
+        ],
+        [
+          "GHSA-mwp4-54f8-5fhr"
+        ],
+        [
+          "GHSA-rpw4-54j3-4h4q"
+        ],
+        [
+          "GHSA-rxp7-6hxx-x8q5"
+        ],
+        [
+          "GHSA-2883-xcg3-v3hh"
+        ],
+        [
+          "GHSA-52cp-r559-cp3m"
+        ],
+        [
+          "GHSA-5p4m-2wfm-xmqj"
+        ],
+        [
+          "GHSA-jqcg-44mw-7w3h"
+        ],
+        [
+          "GHSA-4mjr-xmp4-gh2g"
+        ],
+        [
+          "GHSA-6pq8-jhm2-2vcw"
+        ],
+        [
+          "GHSA-x5fp-wj9c-mxmx"
+        ],
+        [
+          "GHSA-2m8v-j782-fhvr"
+        ]
+      ],
+      "status": "scored",
+      "findings": 50,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "FirebaseExtended/reactfire",
+      "pullRequest": 847,
+      "base": "1f1c43618d638328facaacd3aef61e6d16ac27d6",
+      "head": "635b5b8b61a17925040d7bdb356c3e75532e235b",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-rmxm-3fg6-px4f"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "CaoMeiYouRen/push-all-in-one",
+      "pullRequest": 578,
+      "base": "d2b73328a29dacc792e439cab9af51b1bc1f9016",
+      "head": "2b98ebed1ebfc0517ca5e434403f39325f99191e",
+      "changedFiles": [
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [
+        [
+          "GHSA-2m5v-pch6-74hx"
+        ],
+        [
+          "GHSA-4qv8-2p9j-2685"
+        ],
+        [
+          "GHSA-9fm3-97px-rjf6"
+        ],
+        [
+          "GHSA-qrxm-fqhp-jwvm"
+        ],
+        [
+          "GHSA-xjj6-f33q-929c"
+        ]
+      ],
+      "status": "scored",
+      "findings": 5,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "adrienbrignon/mkdocs-exporter",
+      "pullRequest": 94,
+      "base": "13b52638b17b79452a7e0d87dfa50ed5e8cbd332",
+      "head": "286abf56943031e63047fb5b595073f6af0da77a",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "tracefinity/tracefinity",
+      "pullRequest": 280,
+      "base": "85657149558de061387bd3226096c801f55bdc99",
+      "head": "b1489cfd8cefe94d7d0a2972cd93c755310f6989",
+      "changedFiles": [
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml"
+      ],
+      "resolved": [
+        [
+          "GHSA-7qx7-33qx-rqx2"
+        ],
+        [
+          "GHSA-f3mh-rxg3-f5g2"
+        ],
+        [
+          "GHSA-mfr8-8qww-v76h"
+        ],
+        [
+          "GHSA-pc58-hwjq-p385"
+        ],
+        [
+          "GHSA-rhh4-g77r-r9qj"
+        ],
+        [
+          "GHSA-vc7v-qv4w-wrv8"
+        ],
+        [
+          "GHSA-vvgp-ww4w-46vf"
+        ]
+      ],
+      "status": "scored",
+      "findings": 7,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "frontend/pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "yakhyo/uniface",
+      "pullRequest": 172,
+      "base": "18156e9353c6ebdc59468181f7e516bd5b879539",
+      "head": "d7092c686a1b0ff9d7b735307d0142823b66a5de",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "AcademySoftwareFoundation/aswf-docker",
+      "pullRequest": 514,
+      "base": "8d682262a102a8df1bb398842134e5a61c54f205",
+      "head": "917dfc4d8291863a0ffc1cd52332d51f9e6ef2f4",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-cg8m-r9f2-5wm2"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "uv.lock"
+      ]
+    },
+    {
+      "repo": "LegalQuants/lq-ai",
+      "pullRequest": 789,
+      "base": "3573f85c55b92da1e44c1875c2d05b4d871ed745",
+      "head": "c20caa772505427aa1bdeeabd9eae1f645220e66",
+      "changedFiles": [
+        "gateway/pyproject.toml",
+        "gateway/uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "apache/iceberg-go",
+      "pullRequest": 2759,
+      "base": "932fdc21cc9102525c56732fbf3f80c1e54b226b",
+      "head": "d55c3b8d43f7ec05394af8aa4d680b768de782e7",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "harvard-cns/orla",
+      "pullRequest": 75,
+      "base": "1927aa585ab1af333f398314d009df9a8a904aa7",
+      "head": "72b96b66d3b4fe60011f0d93924e814a33420594",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [
+        [
+          "GO-2026-6888"
+        ],
+        [
+          "GO-2026-6865"
+        ],
+        [
+          "GHSA-hfg8-hc9c-6c3h",
+          "GO-2026-6253"
+        ],
+        [
+          "GHSA-mjcv-p78q-w5fw",
+          "GO-2026-6686"
+        ],
+        [
+          "GO-2026-5932"
+        ],
+        [
+          "GO-2026-6860"
+        ],
+        [
+          "GO-2026-6866"
+        ]
+      ],
+      "status": "scored",
+      "findings": 50,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "go.mod"
+      ]
+    },
+    {
+      "repo": "pilinux/gorest",
+      "pullRequest": 449,
+      "base": "99929f7d2693cfebc7c4b37580f3661317c6a1da",
+      "head": "51c763af6f56b90869856b40a98881b5cc7d3f6e",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "hashicorp/terraform-provider-aws",
+      "pullRequest": 50694,
+      "base": "6bfe0fe28ea68066f56a0de8c8a2ca124834ca1a",
+      "head": "32f710f047118b662fd970f514ccb43ee0eb9c3c",
+      "changedFiles": [
+        ".ci/tools/go.mod",
+        ".ci/tools/go.sum"
+      ],
+      "status": "unavailable",
+      "reason": "osv-scanner failed (exit 2): /home/runner/go/pkg/mod/golang.org/x/sync@v0.24.0/errgroup/errgroup.go:78 +0xa5"
+    },
+    {
+      "repo": "StevenWeathers/thunderdome-planning-poker",
+      "pullRequest": 918,
+      "base": "549990fb05867cd26ee04a9e7115766a8eb055ef",
+      "head": "be6d8fb45af4d3c65c1826a9c6915073fe4f7329",
+      "changedFiles": [
+        "e2e/package-lock.json",
+        "e2e/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-5gmw-xhrv-c9v3"
+        ],
+        [
+          "GHSA-85c8-ppgw-ccpr"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "e2e/package-lock.json"
+      ]
+    },
+    {
+      "repo": "gravitl/netmaker",
+      "pullRequest": 4270,
+      "base": "325c998a6cafc2757e2caffd6059421130de2ce7",
+      "head": "b4aee279cd41247dd7e4b762acf0f59c55cb2563",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [
+        [
+          "GHSA-4w3g-jfj2-cw2q"
+        ],
+        [
+          "GHSA-mgcc-cww5-fp2q"
+        ],
+        [
+          "GHSA-vvm8-gf78-28g4"
+        ]
+      ],
+      "status": "scored",
+      "findings": 3,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "go.mod"
+      ]
+    },
+    {
+      "repo": "CourseOrchestra/celesta",
+      "pullRequest": 940,
+      "base": "c0acd0a9de78913a9ecdc1c854659f03ed766784",
+      "head": "2be509ef85206ca636838a3d9b72712f681eabce",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "dhis2/dhis2-core",
+      "pullRequest": 26460,
+      "base": "7d804a62141af30480c9d053fab34177b458dbf8",
+      "head": "195281f2dbf4d2cb85ce8fe1ad752511b228b877",
+      "changedFiles": [
+        "dhis-2/dhis-test-e2e/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "datarobot/datarobot-user-models",
+      "pullRequest": 2633,
+      "base": "2111de98431a5124e2a683333203a666918a38fc",
+      "head": "7af8f8c92690b28dd886209ce09cdfafe6d64197",
+      "changedFiles": [
+        "model_templates/java_unstructured/pom.xml"
+      ],
+      "resolved": [
+        [
+          "GHSA-cxp5-3px4-pw24"
+        ],
+        [
+          "GHSA-wv8q-qhhj-9h54"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "model_templates/java_unstructured/pom.xml"
+      ]
+    },
+    {
+      "repo": "unicode-org/cldr",
+      "pullRequest": 6281,
+      "base": "9917850241f41fa8824180f2264bdec0a1fe9806",
+      "head": "e419137798450ba6e37b5ba91524451c8895e681",
+      "changedFiles": [
+        "docs/site/package-lock.json",
+        "docs/site/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-c6gr-qvv4-5v3f"
+        ],
+        [
+          "GHSA-cg2g-xh64-v4q7"
+        ],
+        [
+          "GHSA-mrv2-3pqr-j5jr"
+        ],
+        [
+          "GHSA-238p-pmpm-9mq7"
+        ],
+        [
+          "GHSA-w5hq-g745-h8pq"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "docs/site/package-lock.json"
+      ]
+    },
+    {
+      "repo": "trinodb/trino",
+      "pullRequest": 32378,
+      "base": "9877e9a5b67e474f3d8019d7dd4745a4f9be5b5c",
+      "head": "bac10073deaa77f98854a8901c689629a0ea5743",
+      "changedFiles": [
+        "core/trino-web-ui/src/main/resources/webapp/bun.lock",
+        "core/trino-web-ui/src/main/resources/webapp/package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "akitaonrails/FrankMega",
+      "pullRequest": 103,
+      "base": "8129773f4716b57d1f87a0b8fd795c6a8a7a0ea6",
+      "head": "57c1cbea49309d82f71a44113fd0818c1a3554c0",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "thewca/worldcubeassociation.org",
+      "pullRequest": 16754,
+      "base": "306a2d83c0fe2f0076120f2bd97347b4b201483e",
+      "head": "a9cb5678a581e6e496e4c22d6cd9469cccd1a68e",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "TheOdinProject/theodinproject",
+      "pullRequest": 5533,
+      "base": "131d4f6aa268ef7a288f12a8d0b96628983fdba5",
+      "head": "431ec3af588d7a05cd608dd014452cda54bf2da9",
+      "changedFiles": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-238p-pmpm-9mq7"
+        ],
+        [
+          "GHSA-f23m-r3pf-42rh"
+        ],
+        [
+          "GHSA-r5fr-rjxr-66jc"
+        ]
+      ],
+      "status": "scored",
+      "findings": 0,
+      "surfaced": false,
+      "located": false,
+      "pass": false,
+      "surfacedManifests": [],
+      "diagnosis": {
+        "bundleFindings": 60,
+        "resolvedInBundle": [
+          {
+            "rank": 10,
+            "advisoryId": "GHSA-r5fr-rjxr-66jc",
+            "severity": "high",
+            "fixedVersion": "4.18.0",
+            "package": "lodash-es",
+            "purl": "pkg:npm/lodash-es@4.17.23",
+            "paths": [
+              "yarn.lock"
+            ]
+          },
+          {
+            "rank": 36,
+            "advisoryId": "GHSA-f23m-r3pf-42rh",
+            "severity": "medium",
+            "fixedVersion": "4.18.1",
+            "package": "lodash-es",
+            "purl": "pkg:npm/lodash-es@4.17.23",
+            "paths": [
+              "yarn.lock"
+            ]
+          },
+          {
+            "rank": 56,
+            "advisoryId": "GHSA-238p-pmpm-9mq7",
+            "severity": "low",
+            "fixedVersion": "0.18.2",
+            "package": "katex",
+            "purl": "pkg:npm/katex@0.16.47",
+            "paths": [
+              "yarn.lock"
+            ]
+          }
+        ],
+        "resolvedIds": [
+          [
+            "GHSA-238p-pmpm-9mq7"
+          ],
+          [
+            "GHSA-f23m-r3pf-42rh"
+          ],
+          [
+            "GHSA-r5fr-rjxr-66jc"
+          ]
+        ]
+      }
+    },
+    {
+      "repo": "mikopbx/Core",
+      "pullRequest": 1421,
+      "base": "f52433e34b7d09716c49d307b724a954e6381bb8",
+      "head": "38f29b9d1d77594501731938260562046a2aca1f",
+      "changedFiles": [
+        "composer.json",
+        "composer.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "WordPress/secure-custom-fields",
+      "pullRequest": 607,
+      "base": "29aef1ac5521e1e4632b2d09f4f7eae2c6aa0619",
+      "head": "4f8ac15ecb58b646591cb4f3ca1b8bf97ef3c3b6",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-jqcg-44mw-7w3h"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "joinloops/loops-server",
+      "pullRequest": 1757,
+      "base": "5dcb261baf0d870db68d0aea980342925563d38c",
+      "head": "da94ef75010a73a08e3fd12c03e9c3ecbcc07168",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "packistry/packistry",
+      "pullRequest": 515,
+      "base": "73bb3b6e16303be400a16cb6fdce17dbfc662bbb",
+      "head": "4c56c3a0318e8b9f8844fc2215d2c9109eca53bc",
+      "changedFiles": [
+        "frontend/package.json",
+        "frontend/pnpm-lock.yaml"
+      ],
+      "resolved": [
+        [
+          "GHSA-8r9p-f939-6h3c"
+        ],
+        [
+          "GHSA-mrwp-f3q8-3g9p"
+        ],
+        [
+          "GHSA-q3jh-wrc6-jgq8"
+        ]
+      ],
+      "status": "scored",
+      "findings": 22,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "frontend/pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "vrkansagara/LaraOutPress",
+      "pullRequest": 41,
+      "base": "877faa84e712e05fc9d72016fde6aaaf68176a39",
+      "head": "0ec12adccb257bce17b6c0e0dd4dbca0b6ace995",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-hmqg-cxww-wqhq"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "composer.lock"
+      ]
+    },
+    {
+      "repo": "alloy-rs/svm-rs",
+      "pullRequest": 295,
+      "base": "75346175949e363bf1cc415e51d30765089547d4",
+      "head": "daa40207fabc42f87df36a9653f2c9b9eb497222",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [
+        [
+          "RUSTSEC-2026-0592"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Cargo.lock"
+      ]
+    },
+    {
+      "repo": "Cloeille/picsou-finance",
+      "pullRequest": 889,
+      "base": "5aaa60b387ea499e150c9a2bccd757746ce2c3a8",
+      "head": "f6758b6ff398fe4c1867eda7bb65e51e77b3055b",
+      "changedFiles": [
+        "frontend/bun.lock",
+        "frontend/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-3jxr-9vmj-r5cp"
+        ],
+        [
+          "GHSA-6j4f-fj2g-mc7p"
+        ],
+        [
+          "GHSA-jxxr-4gwj-5jf2"
+        ],
+        [
+          "GHSA-mh99-v99m-4gvg"
+        ],
+        [
+          "GHSA-q2hr-2g5m-vwhr"
+        ],
+        [
+          "GHSA-qhr7-859c-m2p7"
+        ],
+        [
+          "GHSA-rgw5-rvv9-x895"
+        ],
+        [
+          "GHSA-g3hv-75wg-m249"
+        ]
+      ],
+      "status": "scored",
+      "findings": 42,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "frontend/bun.lock"
+      ]
+    },
+    {
+      "repo": "cortexapps/engrams",
+      "pullRequest": 1840,
+      "base": "28297ff54c1bc52b4fc4623d9b0f7a76210db301",
+      "head": "943399051f3ba3a0f0f28975315aec2d88353e98",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [
+        [
+          "RUSTSEC-2026-0600"
+        ]
+      ],
+      "status": "scored",
+      "findings": 50,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Cargo.lock"
+      ]
+    },
+    {
+      "repo": "qdrant/qdrant",
+      "pullRequest": 11770,
+      "base": "a41f20911afc631154d62b55234cd509a2cbffb1",
+      "head": "5bc9036286d2ae16b307cfd91e2368f66334e814",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [
+        [
+          "RUSTSEC-2026-0592"
+        ]
+      ],
+      "status": "scored",
+      "findings": 50,
+      "surfaced": false,
+      "located": false,
+      "pass": false,
+      "surfacedManifests": [],
+      "diagnosis": {
+        "bundleFindings": 85,
+        "resolvedInBundle": [
+          {
+            "rank": 71,
+            "advisoryId": "RUSTSEC-2026-0592",
+            "severity": "unknown",
+            "fixedVersion": "2.5.9",
+            "package": "url",
+            "purl": "pkg:cargo/url@2.5.8",
+            "paths": [
+              "Cargo.lock"
+            ]
+          }
+        ],
+        "resolvedIds": [
+          [
+            "RUSTSEC-2026-0592"
+          ]
+        ]
+      }
+    },
+    {
+      "repo": "sebadob/hiqlite",
+      "pullRequest": 424,
+      "base": "d097ac09aa46c66eb01a9aaa9842d157781442b2",
+      "head": "59669466accc287f16571614ac8da88b1dbcae51",
+      "changedFiles": [
+        "examples/bench/Cargo.lock",
+        "examples/cache-only/Cargo.lock",
+        "examples/sqlite-only/Cargo.lock",
+        "examples/walkthrough/Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "topoteretes/cognee-rs",
+      "pullRequest": 412,
+      "base": "0299e9bcea35626c5d02e9cfa22b587b56cfafb0",
+      "head": "9da56b27e2d00b696d603e2114305f97b7cff6cc",
+      "changedFiles": [
+        "java/pom.xml"
+      ],
+      "resolved": [
+        [
+          "GHSA-3pjw-73gf-8qr5"
+        ],
+        [
+          "GHSA-5gvw-p9qm-jgwh"
+        ],
+        [
+          "GHSA-5jmj-h7xm-6q6v"
+        ],
+        [
+          "GHSA-cxp5-3px4-pw24"
+        ],
+        [
+          "GHSA-gx83-3vf8-gh7j"
+        ],
+        [
+          "GHSA-hgj6-7826-r7m5"
+        ],
+        [
+          "GHSA-j3rv-43j4-c7qm"
+        ],
+        [
+          "GHSA-q4xh-88c3-wmh7"
+        ],
+        [
+          "GHSA-rmj7-2vxq-3g9f"
+        ],
+        [
+          "GHSA-vvgp-rfg2-7rr6"
+        ],
+        [
+          "GHSA-wjgm-6hv5-3cvf"
+        ],
+        [
+          "GHSA-wv8q-qhhj-9h54"
+        ],
+        [
+          "GHSA-72hv-8253-57qq"
+        ],
+        [
+          "GHSA-7hhh-6rmp-j9qf"
+        ],
+        [
+          "GHSA-p6pp-m3f8-5c89"
+        ],
+        [
+          "GHSA-r7wm-3cxj-wff9"
+        ]
+      ],
+      "status": "scored",
+      "findings": 12,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "java/pom.xml"
+      ]
+    },
+    {
+      "repo": "ioBroker/ioBroker.repositories",
+      "pullRequest": 7237,
+      "base": "5b43fc9d26031e80a7c931afee428b05d8942847",
+      "head": "c47291461bc0b75465099d6c869f761f2f3713e0",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "aeonfun/aeon",
+      "pullRequest": 1365,
+      "base": "3290794c11689e442812649984c2942b88ae7a99",
+      "head": "b352e97ef72b7edc765df7e5c66490331ab20e11",
+      "changedFiles": [
+        "apps/dashboard/package-lock.json",
+        "apps/dashboard/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-7qx7-33qx-rqx2"
+        ],
+        [
+          "GHSA-f3mh-rxg3-f5g2"
+        ],
+        [
+          "GHSA-mfr8-8qww-v76h"
+        ],
+        [
+          "GHSA-pc58-hwjq-p385"
+        ],
+        [
+          "GHSA-rhh4-g77r-r9qj"
+        ],
+        [
+          "GHSA-vc7v-qv4w-wrv8"
+        ],
+        [
+          "GHSA-vvgp-ww4w-46vf"
+        ]
+      ],
+      "status": "scored",
+      "findings": 7,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "apps/dashboard/package-lock.json"
+      ]
+    },
+    {
+      "repo": "up-for-grabs/up-for-grabs.net",
+      "pullRequest": 6492,
+      "base": "babaa4beab599b75d47c6f35fdd73071c8a381f8",
+      "head": "14c9b00b79414fcbbfad9cfef9b16aa9dfcd5063",
+      "changedFiles": [
+        "Gemfile",
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "box/boxcli",
+      "pullRequest": 734,
+      "base": "ece51a73084a7a70ac1698df9147216338ee8419",
+      "head": "54a7debaf2c238ad41a47055c52984801046b7ae",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-m5mm-p8h7-m29v"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "nodejs/node-core-utils",
+      "pullRequest": 1257,
+      "base": "65f6c7f049e3b503a2ca61556153c8a7f260b0e0",
+      "head": "88ccfffdc2d6ca81355208c5929c774fdc682f11",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-2gqq-gqf2-x968"
+        ],
+        [
+          "GHSA-2jfj-6hjv-fm6j"
+        ],
+        [
+          "GHSA-2m5v-pch6-74hx"
+        ],
+        [
+          "GHSA-3wwx-pv8p-q78v"
+        ],
+        [
+          "GHSA-3xpg-4rpp-hhhm"
+        ],
+        [
+          "GHSA-4qv8-2p9j-2685"
+        ],
+        [
+          "GHSA-4w7w-5xrc-9h26"
+        ],
+        [
+          "GHSA-55wc-3pg8-jfw6"
+        ],
+        [
+          "GHSA-8436-99hf-9mmv"
+        ],
+        [
+          "GHSA-9fm3-97px-rjf6"
+        ],
+        [
+          "GHSA-f72v-6w45-q472"
+        ],
+        [
+          "GHSA-pmjh-fq2x-6v4x"
+        ],
+        [
+          "GHSA-qrxm-fqhp-jwvm"
+        ],
+        [
+          "GHSA-r53p-7pc4-xj5r"
+        ],
+        [
+          "GHSA-rfgv-xxqx-mfg5"
+        ],
+        [
+          "GHSA-rx4f-c7p8-82vq"
+        ],
+        [
+          "GHSA-w293-vg96-wgc3"
+        ],
+        [
+          "GHSA-xjj6-f33q-929c"
+        ]
+      ],
+      "status": "scored",
+      "findings": 18,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "glific/glific-frontend",
+      "pullRequest": 3865,
+      "base": "d6fe4ce24df43fd891172e25e6d72d82e024988b",
+      "head": "d26106cfef2c88a68607cf12eb08611f55584969",
+      "changedFiles": [
+        "yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-r5fr-rjxr-66jc"
+        ],
+        [
+          "GHSA-xxjr-mmjv-4gpg"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "nativewind/react-native-css",
+      "pullRequest": 589,
+      "base": "e9e2b739ce8e2d81c2b92e5be2018e7d6d032101",
+      "head": "f69fee00dc2a1eec9fd05f69574cb9d8a74ec9ce",
+      "changedFiles": [
+        "yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-vc2v-76pw-4v95"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "native-html/plugins",
+      "pullRequest": 82,
+      "base": "f3d3db022d52f220c8c6bce9de9dc83a0fb4f155",
+      "head": "7f71245174c6be3da236380c0c3b08513d8d3b98",
+      "changedFiles": [
+        "yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-27p8-2357-5qqv"
+        ],
+        [
+          "GHSA-4w3w-2rp5-g8jm"
+        ],
+        [
+          "GHSA-6gmq-8vp8-gcm6"
+        ],
+        [
+          "GHSA-6h8r-xr42-gp59"
+        ],
+        [
+          "GHSA-8344-3jmq-59r6"
+        ],
+        [
+          "GHSA-93r5-fhx6-vmg9"
+        ],
+        [
+          "GHSA-965w-775f-mr7g"
+        ],
+        [
+          "GHSA-c7q8-3ch8-vqpv"
+        ],
+        [
+          "GHSA-w2rr-34g9-rvrj"
+        ],
+        [
+          "GHSA-x4fp-j954-r2f4"
+        ]
+      ],
+      "status": "scored",
+      "findings": 10,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "yarn.lock"
+      ]
+    },
+    {
+      "repo": "tanle-mtr/ChinaStudyFree",
+      "pullRequest": 22,
+      "base": "877580583c3eeee0879662ee224b9f697d20e9f6",
+      "head": "c9b6febdd8cc7044d4d705fae84f050825dca909",
+      "changedFiles": [
+        "apps/desktop/package.json",
+        "apps/mobile/package.json",
+        "apps/web/package.json",
+        "package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-7qx7-33qx-rqx2"
+        ],
+        [
+          "GHSA-f3mh-rxg3-f5g2"
+        ],
+        [
+          "GHSA-pc58-hwjq-p385"
+        ]
+      ],
+      "status": "scored",
+      "findings": 36,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "cyzus/suzent",
+      "pullRequest": 801,
+      "base": "e3d526495031c71e13ff4a17628de4ef9e5ae6c2",
+      "head": "bc0cc4de474dea1bab3220a7b2c6bf931e4ad65c",
+      "changedFiles": [
+        "website/package-lock.json",
+        "website/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-vc2v-76pw-4v95"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "website/package-lock.json"
+      ]
+    },
+    {
+      "repo": "pydantic/pydantic",
+      "pullRequest": 14439,
+      "base": "2497e321d04a4fe24571d1f6cb8d36a50419e79a",
+      "head": "81b11411582988830b97e273c4625c829b1cf422",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-567q-5qvw-pf92"
+        ],
+        [
+          "GHSA-6627-m3xw-93mp"
+        ],
+        [
+          "GHSA-9c4x-gm8v-wgc4"
+        ],
+        [
+          "GHSA-9j6q-wvj5-jgjg"
+        ],
+        [
+          "GHSA-9vhv-jxww-xfm5"
+        ],
+        [
+          "GHSA-cwqr-hh33-gh44"
+        ],
+        [
+          "GHSA-fq56-3cx3-fjxp"
+        ],
+        [
+          "GHSA-j8f7-rjxc-mr56"
+        ],
+        [
+          "GHSA-m462-7rxw-wvpg"
+        ],
+        [
+          "GHSA-rfpc-qcw5-3pc4"
+        ],
+        [
+          "GHSA-v4x8-3wr5-3wq8"
+        ]
+      ],
+      "status": "scored",
+      "findings": 19,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "uv.lock"
+      ]
+    },
+    {
+      "repo": "Hal0ai/hal0",
+      "pullRequest": 4045,
+      "base": "7828fba0c4861760d85149eb94e74c238400d3b1",
+      "head": "0b14f906a1bf1e92f444fd367b051e2c8fe2450c",
+      "changedFiles": [
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "arnegiacomo/fugleramme",
+      "pullRequest": 417,
+      "base": "3c1e76cf2adac6158ee053b6b6244190086f74eb",
+      "head": "a47dd232c2e29d0608ceeaf7366825a7bcb167be",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "whitphx/streamlit-webrtc",
+      "pullRequest": 2709,
+      "base": "2349148f533170ae99aaa5d877fdc54d564b710a",
+      "head": "b0f5609c034babbfd3963e274ad267c6d0f87d8d",
+      "changedFiles": [
+        "uv.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-6q48-6c7w-9gw2",
+          "PYSEC-2026-4320"
+        ],
+        [
+          "GHSA-23mf-xhv8-69c2"
+        ],
+        [
+          "GHSA-83vg-56qc-22m7"
+        ],
+        [
+          "GHSA-f9j4-qggq-h239"
+        ],
+        [
+          "GHSA-fx3j-rwgx-fr94"
+        ],
+        [
+          "GHSA-gq48-pqfc-9p58"
+        ],
+        [
+          "GHSA-m64x-33q8-m5h7"
+        ],
+        [
+          "GHSA-w8jc-g24h-crhw"
+        ],
+        [
+          "PYSEC-2026-4372"
+        ],
+        [
+          "GHSA-494p-63j8-28p3",
+          "PYSEC-2026-4373"
+        ],
+        [
+          "GHSA-qmx5-4p3x-wvqf",
+          "PYSEC-2026-4374"
+        ],
+        [
+          "GHSA-cw65-gx24-rc82",
+          "PYSEC-2026-4375"
+        ],
+        [
+          "GHSA-cx28-75q4-x26q",
+          "PYSEC-2026-4376"
+        ],
+        [
+          "GHSA-394h-qwmc-48pf",
+          "PYSEC-2026-4377"
+        ],
+        [
+          "GHSA-hhxq-47xx-j5xx",
+          "PYSEC-2026-4378"
+        ],
+        [
+          "GHSA-fc2g-4w5p-6whm",
+          "PYSEC-2026-4379"
+        ],
+        [
+          "GHSA-558c-9hv2-4prj",
+          "PYSEC-2026-4380"
+        ],
+        [
+          "GHSA-c978-59m8-c77v",
+          "PYSEC-2026-4381"
+        ],
+        [
+          "GHSA-6w3r-xr62-4xcp",
+          "PYSEC-2026-4382"
+        ],
+        [
+          "GHSA-43mp-35q3-x3fq",
+          "PYSEC-2026-4383"
+        ],
+        [
+          "GHSA-vxj4-q4g9-crj7",
+          "PYSEC-2026-4384"
+        ],
+        [
+          "GHSA-5vjq-rrrf-7h2q",
+          "PYSEC-2026-4385"
+        ],
+        [
+          "GHSA-c947-3pg5-gm8q",
+          "PYSEC-2026-4386"
+        ],
+        [
+          "GHSA-8rjx-v5ww-45pp",
+          "PYSEC-2026-4387"
+        ]
+      ],
+      "status": "scored",
+      "findings": 50,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "uv.lock"
+      ]
+    },
+    {
+      "repo": "tinkerologie/unraid-management-agent",
+      "pullRequest": 383,
+      "base": "26bf63906f3f92d3c712868d8d2e266c3c0fb1b0",
+      "head": "2d605331f556d9637d84cf9f1dcc717ad36fe08f",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "yanstd888/9routerx",
+      "pullRequest": 47,
+      "base": "e6c0b11f4bca35eeb668a0e76a4ae2ee14c13f14",
+      "head": "8fb9760505dc32067d1a33d51de9dcb5b79e2468",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [
+        [
+          "GHSA-j6qf-3m9c-vwj3"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "go.mod"
+      ]
+    },
+    {
+      "repo": "cbomkit/cbomkit-theia",
+      "pullRequest": 246,
+      "base": "d6c6b5e93327acdd4466aeb9cfd2470c54b1f73e",
+      "head": "9a6d96be8a457d4f002deccead6f09ea5958a4a1",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [
+        [
+          "GHSA-vwhp-8p66-mq4f",
+          "GO-2026-7007"
+        ],
+        [
+          "GHSA-mgcc-cww5-fp2q"
+        ],
+        [
+          "GHSA-q7gw-24fr-5p69",
+          "GO-2026-6974"
+        ]
+      ],
+      "status": "scored",
+      "findings": 15,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "go.mod"
+      ]
+    },
+    {
+      "repo": "shenaba/2s-ui",
+      "pullRequest": 322,
+      "base": "5a6d9692b35d8d0323d292c57568571f6b763a47",
+      "head": "95aa773c7cce980daeae32734087680640c49cc7",
+      "changedFiles": [
+        "frontend/package-lock.json",
+        "frontend/package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-g3hv-75wg-m249"
+        ]
+      ],
+      "status": "scored",
+      "findings": 16,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "frontend/package-lock.json"
+      ]
+    },
+    {
+      "repo": "akuity/kargo",
+      "pullRequest": 8201,
+      "base": "709a319a35d3ce6391fff582a049d9b20cd40f3c",
+      "head": "93651bb56151355b9066647a41eb21eb9d0d5b8b",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "hangxie/parquet-tools",
+      "pullRequest": 1219,
+      "base": "9818a7bd3ef54951f9c46d714651076fd9d71116",
+      "head": "e36612344bb43c0273bdcc9e72a9c9644a39b651",
+      "changedFiles": [
+        "go.mod",
+        "go.sum"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "GregorStocks/mage-bench",
+      "pullRequest": 1583,
+      "base": "6fee2605a4610d4e7b8ed65dc18d813fa9a29bad",
+      "head": "1a5778004e3cc1f061c4a356c66dbeeb94823330",
+      "changedFiles": [
+        "Mage.Client/pom.xml",
+        "Mage.Server/pom.xml",
+        "Mage/pom.xml",
+        "pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "plan-player-analytics/Plan",
+      "pullRequest": 5030,
+      "base": "a76dc12c7eb3bc9a7c7e06c75b76d4eade53a903",
+      "head": "3d3d04bee7f9025f2a219e004b241fc07f303707",
+      "changedFiles": [
+        "Plan/build.gradle"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "apache/james-project",
+      "pullRequest": 3472,
+      "base": "2c9844a441d2748c57231c765e7dfb8d7de357a6",
+      "head": "c2bb96fd94aae21d4f9f81ba6b3a0864ce890a7d",
+      "changedFiles": [
+        "server/mailet/integration-testing/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "apache/maven-surefire",
+      "pullRequest": 3637,
+      "base": "3e013ebb98636914b5fe679c5ce58a25fc68817d",
+      "head": "e4ee4854770f9494f8a38bb801c6965fcd0ad820",
+      "changedFiles": [
+        "surefire-its/src/test/resources/surefire-1260-new-tests-pattern/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "commoncrawl/cc-index-table",
+      "pullRequest": 120,
+      "base": "9cfe080f79281cbd500f99bc368160d36bbca1c7",
+      "head": "91ac8f0ac4c7d43e96e0063724273562a6ff9f00",
+      "changedFiles": [
+        "pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "apache/camel",
+      "pullRequest": 30770,
+      "base": "23bceb01ae5e374b6f2fd00743bf849de75d5ebc",
+      "head": "6001af90cef4ebb868edbf5c507e6a3cc6767bfb",
+      "changedFiles": [
+        "parent/pom.xml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "cloudfoundry/cloud_controller_ng",
+      "pullRequest": 5707,
+      "base": "ea0afccd3e54de0110adedf3b6a4153a325e6e70",
+      "head": "8c156ff3b890b43cb40718ebde4cc4aad5c5f251",
+      "changedFiles": [
+        "docs/openapi/yarn.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-r5fr-rjxr-66jc"
+        ],
+        [
+          "GHSA-xxjr-mmjv-4gpg"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "docs/openapi/yarn.lock"
+      ]
+    },
+    {
+      "repo": "zquestz/em-shorty",
+      "pullRequest": 31,
+      "base": "271c4742933d4782cf57c5049cff0434c62d5fd8",
+      "head": "c1ed948011df6adf61bf58afdce4b1b56779f9a5",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [
+        [
+          "GHSA-539f-xcgw-2gjg"
+        ],
+        [
+          "GHSA-8gmh-2hhj-2hv9"
+        ],
+        [
+          "GHSA-9crm-g4mf-wc5j"
+        ],
+        [
+          "GHSA-9f42-57jx-vpp3"
+        ],
+        [
+          "GHSA-j82w-28jv-3pmj"
+        ],
+        [
+          "GHSA-qq38-m9mg-xjj5"
+        ]
+      ],
+      "status": "scored",
+      "findings": 6,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "Gemfile.lock"
+      ]
+    },
+    {
+      "repo": "RenoFi/graphql-pagination",
+      "pullRequest": 289,
+      "base": "1ec9d0304e02ee991f4fd684adbc4e7fac1e23a0",
+      "head": "0c257ae00117ad1438fabbcbc6355083f65439fd",
+      "changedFiles": [
+        "Gemfile.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "laravelio/laravel.io",
+      "pullRequest": 1570,
+      "base": "6a3f89503ffa76a06b70663955d06cd698916990",
+      "head": "e0a2bc0c2720b0c7c2ae330e935777ed2015c314",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "omegaup/omegaup",
+      "pullRequest": 10571,
+      "base": "07d8aab1ee49b6d0868be8f3aab6f0c73ac8fda9",
+      "head": "21d628e87b717c005e844565c0cd4453f792023c",
+      "changedFiles": [
+        "pnpm-lock.yaml"
+      ],
+      "resolved": [
+        [
+          "GHSA-v56q-mh7h-f735"
+        ],
+        [
+          "GHSA-xvcm-6775-5m9r"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "repo": "pH7Software/pH7-Social-Dating-CMS",
+      "pullRequest": 1279,
+      "base": "e6aea676e91cbe113b5f3a23a136ae7d911c187e",
+      "head": "1e606b8879800d3cb29f77d9fb05c649d6372397",
+      "changedFiles": [
+        "composer.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "pelican/panel",
+      "pullRequest": 2804,
+      "base": "3b592c00f5dae5b9026be4bffd42fbf576e22941",
+      "head": "ae07c6d185b94308b4095d7f3382773910c737b5",
+      "changedFiles": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "algirdasc/expensave",
+      "pullRequest": 641,
+      "base": "718bccd125b41c0f33ea760d496b18073f7e416e",
+      "head": "1fab988d2db5148a953682407a4e94149d4269e4",
+      "changedFiles": [
+        "frontend/package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-jpvv-r467-5p4w"
+        ],
+        [
+          "GHSA-qv5m-9pm6-hqp3"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "frontend/package-lock.json"
+      ]
+    },
+    {
+      "repo": "PyO3/pyo3",
+      "pullRequest": 6640,
+      "base": "a684bd059f7bbbba78cf50277468b5286ce35d22",
+      "head": "4186f422bcfdd17b8cfd6330fd1b9a464e372339",
+      "changedFiles": [
+        "Cargo.lock",
+        "pyo3-introspection/Cargo.toml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "anglee0323/agy-switch",
+      "pullRequest": 148,
+      "base": "f0bb80fd8dec17947dc53d285dd2b6ba633564b5",
+      "head": "302dd48c75e2df76724efd5c15aea93c8e12a2bf",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-6jcc-5g8w-32mx"
+        ]
+      ],
+      "status": "scored",
+      "findings": 1,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "repo": "arkflow-rs/arkflow",
+      "pullRequest": 1398,
+      "base": "e658ef4793035f23bbf4753a6d1b70a45edfe5f3",
+      "head": "6625ca419eec915575e1c820a7c06010520f2900",
+      "changedFiles": [
+        "Cargo.lock",
+        "crates/arkflow-plugin/Cargo.toml"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "ruffle-rs/ruffle",
+      "pullRequest": 25363,
+      "base": "d1049cc76dc712d6642e8d48e08855fecba693f6",
+      "head": "57f88ce7ad56ea1c8f572153bb8239108f543a15",
+      "changedFiles": [
+        "web/package-lock.json"
+      ],
+      "resolved": [
+        [
+          "GHSA-gfhx-hw2g-v5hg"
+        ],
+        [
+          "GHSA-m5mm-p8h7-m29v"
+        ]
+      ],
+      "status": "scored",
+      "findings": 2,
+      "surfaced": true,
+      "located": true,
+      "pass": true,
+      "surfacedManifests": [
+        "web/package-lock.json"
+      ]
+    },
+    {
+      "repo": "mlir-rs/melior",
+      "pullRequest": 1053,
+      "base": "c1a9e14e1e148a0ab05c1480804452016f73de4e",
+      "head": "8b4de4649be97e50358363b10647f705022fca59",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    },
+    {
+      "repo": "andymai/occt-wasm",
+      "pullRequest": 523,
+      "base": "b022b0710b881dc4f3d062dc194e96b12e1c93bb",
+      "head": "e34daf48a47a1f67484aadb9c0003d6490122b96",
+      "changedFiles": [
+        "Cargo.lock"
+      ],
+      "resolved": [],
+      "status": "unscorable"
+    }
+  ]
+}

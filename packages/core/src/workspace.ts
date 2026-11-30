@@ -71,7 +71,7 @@ export type WorkspaceAlias = {
 };
 
 export type WorkspaceDiagnostic = {
-  code: "duplicate-package" | "unresolved-dependency" | "alias-unresolved" | "invalid-submodule-parent" | "decision-unresolved-target" | "decision-source-invalid";
+  code: "duplicate-package" | "empty-repository" | "unresolved-dependency" | "alias-unresolved" | "invalid-submodule-parent" | "decision-unresolved-target" | "decision-source-invalid";
   severity: "info" | "warning";
   message: string;
   repositories: string[];
@@ -140,10 +140,33 @@ export function buildWorkspaceMap(
         repositories: [repository.id]
       });
     }
+    if (repository.fileCount === 0) {
+      diagnostics.push({
+        code: "empty-repository",
+        severity: "warning",
+        message: `Repository ${repository.id} has no scannable files, so it provides and consumes nothing here.`,
+        repositories: [repository.id]
+      });
+    }
   }
 
-  const packages = ordered.flatMap((input) => extractRepositoryPackages(input, options.workspace))
-    .sort((a, b) => a.id.localeCompare(b.id));
+  // One repository can declare a package name in several manifests (test fixtures, examples).
+  // Keep the manifest closest to the repository root as that package and report the rest.
+  const byIdentity = new Map<string, WorkspacePackage[]>();
+  for (const pkg of ordered.flatMap((input) => extractRepositoryPackages(input, options.workspace))) {
+    byIdentity.set(pkg.identity, [...byIdentity.get(pkg.identity) ?? [], pkg]);
+  }
+  const packages = [...byIdentity.values()].map((group) => {
+    const [kept, ...others] = [...group].sort((a, b) =>
+      a.manifestPath.split("/").length - b.manifestPath.split("/").length || a.manifestPath.localeCompare(b.manifestPath));
+    if (others.length > 0) diagnostics.push({
+      code: "duplicate-package",
+      severity: "warning",
+      message: `Repository ${kept!.repository} declares ${kept!.ecosystem} package ${kept!.name} in ${group.length} manifests; FixMap uses ${kept!.manifestPath} and ignores ${others.map((pkg) => pkg.manifestPath).join(", ")}.`,
+      repositories: [kept!.repository]
+    });
+    return kept!;
+  }).sort((a, b) => a.id.localeCompare(b.id));
   const packageIndex = new Map<string, WorkspacePackage[]>();
   for (const pkg of packages) {
     for (const namespace of packageLookupKeys(pkg)) {
