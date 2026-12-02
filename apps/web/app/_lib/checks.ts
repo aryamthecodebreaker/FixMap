@@ -62,7 +62,7 @@ export const wins: Win[] = ([
 /** What is not proven yet, shown after the results: an even comparison and the unmeasured claim. */
 export const stillMeasuring = [
   ...(checkStatus.keyword === "pass" ? [] : [{ id: "keyword", status: "neutral" as const, title: "Beats plain keyword search at finding the file", detail: `About even so far: ${fixmapHits} against ${keywordHits} in the top 5, not a significant difference (p = ${fresh.top5PValue}).` }]),
-  { id: "agents", status: "skip" as const, title: "Saves your AI tool time, tokens or money", detail: "Not measured yet. The study is written down; until real runs are done, we make no claim." }
+  { id: "agents", status: "skip" as const, title: "Saves your AI tool time, tokens or money", detail: "We make no claim that FixMap makes an AI coding tool faster, cheaper or more likely to finish a task." }
 ];
 
 const keywordWin = checkStatus.keyword === "pass" ? 1 : 0;
@@ -73,11 +73,11 @@ export const checkCounts = {
   total: wins.length + keywordWin + stillMeasuring.length
 };
 
-/** For example "2 passed · 1 about even · 1 not run yet". */
+/** For example "2 passed · 1 about even · 1 no claim". */
 export function checkSummary(separator = " · "): string {
   return [
     checkCounts.pass ? `${checkCounts.pass} passed` : "",
     checkCounts.neutral ? `${checkCounts.neutral} about even` : "",
-    checkCounts.skip ? `${checkCounts.skip} not run yet` : ""
+    checkCounts.skip ? `${checkCounts.skip} no claim` : ""
   ].filter(Boolean).join(separator);
 }

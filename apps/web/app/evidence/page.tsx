@@ -31,10 +31,10 @@ const summary: Array<{ id: string; href: string; status: Status; title: string; 
   { id: "reviewers", href: "#features", status: bench.reviewers.meetsBar ? "pass" : "fail", title: "Reviewer suggestions beat the busiest committers", result: bench.reviewers.meetsBar ? "met" : "missed" },
   { id: "evidence", href: "#features", status: siteStats.evidenceImport.meetsBar ? "pass" : "fail", title: "Scanner findings a pull request fixed reach its plan", result: `${siteStats.evidenceImport.passed}/${siteStats.evidenceImport.scored}, bar every case` },
   { id: "labels", href: "#labels", status: "neutral", title: "Confidence labels match accuracy", result: "small sample" },
-  { id: "agents", href: "#agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "not run yet" }
+  { id: "agents", href: "#agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "no claim" }
 ];
 const passed = summary.filter((item) => item.status === "pass").length;
-const tocSections: Array<[string, string]> = [["features", "Feature tests"], ["languages", "Seven languages"], ["keyword", "Keyword search"], ["unsure", "When it is not sure"], ["labels", "Confidence labels"], ["agents", "Not measured yet"]];
+const tocSections: Array<[string, string]> = [["features", "Feature tests"], ["languages", "Seven languages"], ["keyword", "Keyword search"], ["unsure", "When it is not sure"], ["labels", "Confidence labels"], ["agents", "No claim about agents"]];
 
 export default function EvidencePage() {
   return (
@@ -163,10 +163,9 @@ export default function EvidencePage() {
               </table>
             </div>
 
-            <h2 id="agents">Not measured yet</h2>
+            <h2 id="agents">No claim about agents</h2>
             <p>
-              Whether FixMap makes an AI coding tool faster, cheaper or more likely to finish a task has not been measured. A four-arm study is written
-              down (<a href={`${repoUrl}/blob/main/docs/AGENT_STUDY.md`}>read the protocol</a>), but until real runs are done and checked, this site makes no such claim.
+              This site makes no claim that FixMap makes an AI coding tool faster, cheaper or more likely to finish a task.
             </p>
             <p>You can measure FixMap on your own project&apos;s history any time: <code>fixmap benchmark --repo . --last 50</code>.</p>
 
