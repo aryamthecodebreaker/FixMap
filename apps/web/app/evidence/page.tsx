@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
 import { CheckCircle, CircleDashed, Hash, MinusCircle, XCircle } from "@phosphor-icons/react/ssr";
-import { checkStatus, comparison } from "../_lib/checks";
+import { checkStatus, comparison, wins } from "../_lib/checks";
+import { rate } from "../_lib/format";
 import { repoUrl, siteStats } from "../_lib/site-data";
 
 export const metadata: Metadata = {
   title: "Evidence",
-  description: "Every FixMap measurement: fresh projects in seven languages, keyword-search baselines, features, confidence and the things not measured yet.",
+  description: "Every FixMap measurement: feature tests passed on projects it had never seen, seven languages, keyword-search baselines, and what is still being measured.",
   alternates: { canonical: "/evidence" },
-  openGraph: { title: "FixMap evidence", description: "Every result, including the misses and the checks that did not pass.", url: "/evidence" }
+  openGraph: { title: "FixMap evidence", description: `${wins.length} tests passed on projects FixMap had never seen, with every result and miss on record.`, url: "/evidence" }
 };
 
-// Whole percents, except that a rate short of 100% (or above 0%) never rounds to 100% (or 0%):
-// 0.995 reads 99.5%, not 100%.
-const rate = (value: number | null | undefined) => {
-  if (value === null || value === undefined) return "—";
-  const whole = Math.round(value * 100);
-  if (whole === 100 && value < 1) return `${(Math.floor(value * 1000) / 10).toFixed(1)}%`;
-  if (whole === 0 && value > 0) return `${(Math.ceil(value * 1000) / 10).toFixed(1)}%`;
-  return `${whole}%`;
-};
 const count = (value: number | null | undefined, cases: number) => (value === null || value === undefined ? 0 : Math.round(value * cases));
 
 const fresh = siteStats.languages;
@@ -27,21 +19,21 @@ const baselines = siteStats.baselines.heldout;
 const bench = siteStats.featureBench.bars;
 
 type Status = "pass" | "neutral" | "fail" | "skip";
-const barsMet = [bench.verify, bench.changeScope, bench.reviewers, bench.historicalPlans].filter((bar) => bar.meetsBar).length;
-const featureStatus: Status = barsMet === 4 ? "pass" : barsMet > 0 ? "neutral" : "fail";
 const icon = (status: Status) =>
   status === "pass" ? <CheckCircle weight="fill" aria-hidden /> :
     status === "neutral" ? <MinusCircle weight="fill" aria-hidden /> :
       status === "fail" ? <XCircle weight="fill" aria-hidden /> : <CircleDashed weight="bold" aria-hidden />;
 
-const summary: Array<{ id: string; status: Status; title: string; result: string }> = [
-  { id: "languages", status: "pass", title: "Finds the file a real fix changed, in 7 languages", result: `${count(fresh.fixmapTop5, fresh.cases)}/${fresh.cases} in top 5` },
-  { id: "keyword", status: checkStatus.keyword, title: "Beats plain keyword search", result: `${checkStatus.keyword === "pass" ? "ahead" : "about even"} (p = ${fresh.top5PValue})` },
-  { id: "unsure", status: checkStatus.unsure, title: "Says when it is not sure", result: `${siteStats.adversarial.passed}/${siteStats.adversarial.cases}` },
-  { id: "features", status: featureStatus, title: "Features beat simple baselines", result: `${[bench.verify, bench.changeScope, bench.reviewers, bench.historicalPlans].filter((bar) => bar.meetsBar).length} of 4 bars met` },
-  { id: "labels", status: "neutral", title: "Confidence labels match accuracy", result: "small sample" },
-  { id: "agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "not run yet" }
+const sectionFor = (id: string) => (id === "languages" || id === "unsure" ? id : "features");
+const summary: Array<{ id: string; href: string; status: Status; title: string; result: string }> = [
+  ...wins.map((win) => ({ id: win.id, href: `#${sectionFor(win.id)}`, status: "pass" as Status, title: win.title, result: win.headline })),
+  { id: "keyword", href: "#keyword", status: checkStatus.keyword, title: "Beats plain keyword search", result: `${checkStatus.keyword === "pass" ? "ahead" : "about even"} (p = ${fresh.top5PValue})` },
+  { id: "reviewers", href: "#features", status: bench.reviewers.meetsBar ? "pass" : "fail", title: "Reviewer suggestions beat the busiest committers", result: bench.reviewers.meetsBar ? "met" : "missed" },
+  { id: "labels", href: "#labels", status: "neutral", title: "Confidence labels match accuracy", result: "small sample" },
+  { id: "agents", href: "#agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "not run yet" }
 ];
+const passed = summary.filter((item) => item.status === "pass").length;
+const tocSections: Array<[string, string]> = [["features", "Feature tests"], ["languages", "Seven languages"], ["keyword", "Keyword search"], ["unsure", "When it is not sure"], ["labels", "Confidence labels"], ["agents", "Not measured yet"]];
 
 export default function EvidencePage() {
   return (
@@ -49,30 +41,74 @@ export default function EvidencePage() {
       <div className="shell page-head">
         <h1>Evidence</h1>
         <p>
-          Each test case is a real bug later fixed by a merged pull request. FixMap sees the project as it was before the fix and tries
-          to point at the file that changed. Pass bars were written down before each run, and the misses stay on this page.
+          Every number here comes from a test on real open-source projects FixMap had never seen, checked against an independent
+          source of truth, with the pass bar written down before the run. {passed} tests passed. What is still open, and every miss,
+          is on this page too.
         </p>
       </div>
 
       <div className="shell read-layout">
         <nav className="toc" aria-label="Evidence sections">
-          {summary.map((item) => <a key={item.id} href={`#${item.id}`}><Hash aria-hidden />{item.title.split(",")[0]}</a>)}
+          {tocSections.map(([id, label]) => <a key={id} href={`#${id}`}><Hash aria-hidden />{label}</a>)}
           <a href="#cases"><Hash aria-hidden />Every case</a>
         </nav>
 
         <div>
           <div className="checks">
-            <div className="checks-head"><strong>{summary.length} checks</strong><span>Each check links to its full results below.</span></div>
+            <div className="checks-head"><strong>{passed} of {summary.length} passed</strong><span>Each one links to its full results below.</span></div>
             {summary.map((item) => (
               <div key={item.id} className={`check ${item.status === "fail" ? "neutral" : item.status}`}>
                 {icon(item.status)}
-                <div><strong><a href={`#${item.id}`}>{item.title}</a></strong></div>
+                <div><strong><a href={item.href}>{item.title}</a></strong></div>
                 <span className="result">{item.result}</span>
               </div>
             ))}
           </div>
 
           <article className="prose" style={{ padding: "0" }}>
+            <h2 id="features">Feature tests on projects it had never seen</h2>
+            <p>
+              Each feature is tested on real projects it had never seen, against an independent source of truth, with the pass mark written down before the
+              run. The first four rows share one test of {siteStats.featureBench.available} fixes in seven languages; the others each have their own. A feature
+              that passes leaves preview; one that misses keeps its preview label until it passes on a new set of projects.
+              {" "}<a href={`${repoUrl}/blob/main/docs/HOW-WE-TEST.md`}>How we test</a>.
+            </p>
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr><th>Feature</th><th className="num">FixMap</th><th>Bar</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Verify names every changed file</td><td className="num">{bench.verify.passed}/{bench.verify.of}</td><td>every case</td><td>{bench.verify.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Change scope finds the other changed files</td><td className="num">{rate(bench.changeScope.fixmapRecall)}</td><td>above same-folder listing ({rate(bench.changeScope.baselineRecall)})</td><td>{bench.changeScope.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Plans for an older commit match a checkout</td><td className="num">{bench.historicalPlans.passed}/{bench.historicalPlans.of}</td><td>every case</td><td>{bench.historicalPlans.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Contract checks call a breaking change breaking (vs oasdiff and buf)</td><td className="num">{rate(siteStats.contracts.all.breakingRecall)} caught, {rate(siteStats.contracts.all.falseAlarmRate)} false alarms</td><td>at least 80% caught, at most 15% false alarms</td><td>{siteStats.contracts.all.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Architecture drift reports the import edges a commit added and removed (vs go list, grimp and dependency-cruiser)</td><td className="num">{rate(siteStats.architectureDrift.precision)} precision, {rate(siteStats.architectureDrift.recall)} recall</td><td>at least 95% each, 90% of commits exact</td><td>{siteStats.architectureDrift.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Architecture rules report the same boundary violations as import-linter (real exceptions removed)</td><td className="num">{rate(siteStats.architectureRules.precision)} precision, {rate(siteStats.architectureRules.recall)} recall</td><td>at least 95% each, 85% of repositories exact</td><td>{siteStats.architectureRules.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Dependency risk names the advisory a real security fix resolved (vs osv-scanner)</td><td className="num">{siteStats.dependencyRisk.passed}/{siteStats.dependencyRisk.scored} ({rate(siteStats.dependencyRisk.passRate)})</td><td>at least 80%</td><td>{siteStats.dependencyRisk.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Agent conflicts flag the pull-request pairs Git conflicts on</td><td className="num">{rate(siteStats.agentConflicts.recall)} of {siteStats.agentConflicts.realConflicts} found, {rate(siteStats.agentConflicts.precision)} of warnings real</td><td>at least 90% found, warnings 1.5 times as precise as &quot;same file&quot; ({rate(siteStats.agentConflicts.baselinePrecision)})</td><td>{siteStats.agentConflicts.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Multiple repositories find the links manifests declare (vs the lockfile)</td><td className="num">{rate(siteStats.workspaceLinks.recall)} found, {rate(siteStats.workspaceLinks.precision)} of reported links in the lockfile</td><td>at least 97% found, 90% in the lockfile</td><td>{siteStats.workspaceLinks.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Change dossiers record a real pull request correctly (files, validation, signature, tamper check)</td><td className="num">{siteStats.changeDossier.passed}/{siteStats.changeDossier.scored}</td><td>every case</td><td>{siteStats.changeDossier.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Reviewer suggestions include the fix&apos;s author</td><td className="num">{rate(bench.reviewers.fixmapHitRate)}</td><td>above busiest committers ({rate(bench.reviewers.baselineHitRate)})</td><td>{bench.reviewers.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Sensitive-data flows point at real leak fixes</td><td className="num">{rate(siteStats.sensitiveData.fixmap.recall)}</td><td>at least keyword search ({rate(siteStats.sensitiveData.baseline.recall)})</td><td>{siteStats.sensitiveData.bars.meetsBar ? "Met" : "Missed"}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Contract checks: on OpenAPI alone they catch {rate(siteStats.contracts.openapi.breakingRecall)} of breaking changes, below the bar; protobuf
+              carries the overall result ({rate(siteStats.contracts.protobuf.breakingRecall)}). Sensitive data: FixMap flags far less of each repository than
+              keyword search ({rate(siteStats.sensitiveData.fixmap.medianShare)} against {rate(siteStats.sensitiveData.baseline.medianShare)}) but finds fewer
+              of the real leak fixes, which were labeled by hand without seeing either result. Multiple repositories: the first fresh set missed
+              ({rate(siteStats.workspaceLinks.firstPrecision)} of reported links in the lockfile, bar 90%), mostly real imports that no manifest declares,
+              so the lockfile never records them. Links now say declared or import-only, and a second fresh set scored the declared ones.{" "}
+              Each test&apos;s rules, cases and results are public: <a href={`${repoUrl}/tree/main/benchmarks/feature-bench`}>first four rows</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-3`}>contracts and sensitive data</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-6`}>architecture drift</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-7`}>architecture rules</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-8`}>dependency risk</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-9`}>multiple repositories</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-10`}>agent conflicts</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-11`}>change dossiers</a>.
+            </p>
+
             <h2 id="languages">Fresh projects in seven languages</h2>
             <p>{fresh.cases} merged fixes, 15 per language, from open-source projects no FixMap test had used. The projects, cases and bar were committed to GitHub before FixMap ran on them. &ldquo;Top 5&rdquo; means the changed file was in the first five results.</p>
             <div className="table-wrap">
@@ -111,49 +147,6 @@ export default function EvidencePage() {
             <p>
               {siteStats.adversarial.cases} tasks were built to tempt a confident wrong answer: made-up function names, the wrong project, tasks with no clues,
               and generated files. FixMap passed {siteStats.adversarial.passed} of {siteStats.adversarial.cases}, with a false-confidence rate of {rate(siteStats.adversarial.falseConfidenceRate)}.
-            </p>
-
-            <h2 id="features">Features against simple baselines</h2>
-            <p>
-              Each feature is tested on real projects it had never seen, against an independent source of truth, with the pass mark written down before the
-              run. The first four rows share one test of {siteStats.featureBench.available} fixes in seven languages; the others each have their own. A feature
-              that passes leaves preview; one that misses keeps its preview label until it passes on a new set of projects.
-              {" "}<a href={`${repoUrl}/blob/main/docs/HOW-WE-TEST.md`}>How we test</a>.
-            </p>
-            <div className="table-wrap">
-              <table className="data-table">
-                <thead><tr><th>Feature</th><th className="num">FixMap</th><th>Bar</th><th>Result</th></tr></thead>
-                <tbody>
-                  <tr><td>Verify names every changed file</td><td className="num">{bench.verify.passed}/{bench.verify.of}</td><td>every case</td><td>{bench.verify.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Change scope finds the other changed files</td><td className="num">{rate(bench.changeScope.fixmapRecall)}</td><td>above same-folder listing ({rate(bench.changeScope.baselineRecall)})</td><td>{bench.changeScope.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Reviewer suggestions include the fix&apos;s author</td><td className="num">{rate(bench.reviewers.fixmapHitRate)}</td><td>above busiest committers ({rate(bench.reviewers.baselineHitRate)})</td><td>{bench.reviewers.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Plans for an older commit match a checkout</td><td className="num">{bench.historicalPlans.passed}/{bench.historicalPlans.of}</td><td>every case</td><td>{bench.historicalPlans.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Contract checks call a breaking change breaking (vs oasdiff and buf)</td><td className="num">{rate(siteStats.contracts.all.breakingRecall)} caught, {rate(siteStats.contracts.all.falseAlarmRate)} false alarms</td><td>at least 80% caught, at most 15% false alarms</td><td>{siteStats.contracts.all.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Architecture drift reports the import edges a commit added and removed (vs go list, grimp and dependency-cruiser)</td><td className="num">{rate(siteStats.architectureDrift.precision)} precision, {rate(siteStats.architectureDrift.recall)} recall</td><td>at least 95% each, 90% of commits exact</td><td>{siteStats.architectureDrift.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Architecture rules report the same boundary violations as import-linter (real exceptions removed)</td><td className="num">{rate(siteStats.architectureRules.precision)} precision, {rate(siteStats.architectureRules.recall)} recall</td><td>at least 95% each, 85% of repositories exact</td><td>{siteStats.architectureRules.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Dependency risk names the advisory a real security fix resolved (vs osv-scanner)</td><td className="num">{siteStats.dependencyRisk.passed}/{siteStats.dependencyRisk.scored} ({rate(siteStats.dependencyRisk.passRate)})</td><td>at least 80%</td><td>{siteStats.dependencyRisk.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Agent conflicts flag the pull-request pairs Git conflicts on</td><td className="num">{rate(siteStats.agentConflicts.recall)} of {siteStats.agentConflicts.realConflicts} found, {rate(siteStats.agentConflicts.precision)} of warnings real</td><td>at least 90% found, warnings 1.5 times as precise as &quot;same file&quot; ({rate(siteStats.agentConflicts.baselinePrecision)})</td><td>{siteStats.agentConflicts.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Multiple repositories find the links manifests declare (vs the lockfile)</td><td className="num">{rate(siteStats.workspaceLinks.recall)} found, {rate(siteStats.workspaceLinks.precision)} of reported links in the lockfile</td><td>at least 97% found, 90% in the lockfile</td><td>{siteStats.workspaceLinks.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Change dossiers record a real pull request correctly (files, validation, signature, tamper check)</td><td className="num">{siteStats.changeDossier.passed}/{siteStats.changeDossier.scored}</td><td>every case</td><td>{siteStats.changeDossier.meetsBar ? "Met" : "Missed"}</td></tr>
-                  <tr><td>Sensitive-data flows point at real leak fixes</td><td className="num">{rate(siteStats.sensitiveData.fixmap.recall)}</td><td>at least keyword search ({rate(siteStats.sensitiveData.baseline.recall)})</td><td>{siteStats.sensitiveData.bars.meetsBar ? "Met" : "Missed"}</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>
-              Contract checks: on OpenAPI alone they catch {rate(siteStats.contracts.openapi.breakingRecall)} of breaking changes, below the bar; protobuf
-              carries the overall result ({rate(siteStats.contracts.protobuf.breakingRecall)}). Sensitive data: FixMap flags far less of each repository than
-              keyword search ({rate(siteStats.sensitiveData.fixmap.medianShare)} against {rate(siteStats.sensitiveData.baseline.medianShare)}) but finds fewer
-              of the real leak fixes, which were labeled by hand without seeing either result. Multiple repositories: the first fresh set missed
-              ({rate(siteStats.workspaceLinks.firstPrecision)} of reported links in the lockfile, bar 90%), mostly real imports that no manifest declares,
-              so the lockfile never records them. Links now say declared or import-only, and a second fresh set scored the declared ones.{" "}
-              Each test&apos;s rules, cases and results are public: <a href={`${repoUrl}/tree/main/benchmarks/feature-bench`}>first four rows</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-3`}>contracts and sensitive data</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-6`}>architecture drift</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-7`}>architecture rules</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-8`}>dependency risk</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-9`}>multiple repositories</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-10`}>agent conflicts</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-11`}>change dossiers</a>.
             </p>
 
             <h2 id="labels">Confidence labels</h2>

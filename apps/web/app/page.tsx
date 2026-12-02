@@ -16,16 +16,13 @@ import { Mark } from "./_components/logo";
 import { PrTabs } from "./_components/pr-tabs";
 import { actionWorkflow, repoUrl, siteStats } from "./_lib/site-data";
 import { loadUsageStats, USAGE_REFRESH_SECONDS } from "./_lib/usage-stats";
-import { checkCounts, checkStatus, checkSummary, fixmapHits, keywordHits, type CheckStatus } from "./_lib/checks";
+import { checkCounts, stillMeasuring, wins } from "./_lib/checks";
 import { Review } from "./demo";
 
 export const revalidate = 300;
 
-const fresh = siteStats.languages;
-const adversarial = siteStats.adversarial;
-const statusIcon = (status: CheckStatus) =>
-  status === "pass" ? <CheckCircle weight="fill" aria-hidden /> :
-    status === "neutral" ? <MinusCircle weight="fill" aria-hidden /> : <CircleDashed weight="bold" aria-hidden />;
+const topWins = wins.slice(0, 4);
+const { proven, total } = siteStats.roadmap;
 
 export default async function Home() {
   const usage = await loadUsageStats().catch(() => null);
@@ -50,9 +47,24 @@ export default async function Home() {
         <p className="pr-lede">
           Describe the bug. FixMap tells <strong>Claude Code, Codex, Cursor</strong> or any AI coding tool which files to open, which test to run and what else to check.
         </p>
+        <a className="proof" href="#checks" aria-label={`${wins.length} tests passed on projects FixMap had never seen; see them all`}>
+          <span className="proof-label"><CheckCircle weight="fill" aria-hidden /> {wins.length} tests passed on projects it had never seen</span>
+          <span className="proof-grid">
+            {topWins.map((win) => (
+              <span className="proof-item" key={win.id}>
+                <b>{win.headline}</b>
+                <span>{win.title}</span>
+              </span>
+            ))}
+          </span>
+        </a>
+        <p className="roadmap">
+          <span className="roadmap-bar" aria-hidden><span style={{ width: `${Math.round((proven / total) * 100)}%` }} /></span>
+          <span><strong>Road to v0.10.0:</strong> {proven} of {total} features finished. The other {total - proven} are previews, and each must pass a test on projects it has never seen before v0.10.0 ships. <Link href="/changelog">Follow the releases</Link></span>
+        </p>
       </div>
 
-      <PrTabs />
+      <PrTabs checks={wins.length} />
 
       <div className="shell pr-layout" id="conversation">
         <Review />
@@ -133,54 +145,25 @@ export default async function Home() {
         <div className="avatar" aria-hidden><ListChecks weight="bold" /></div>
         <div>
         <div className="section-head">
-          <h2 id="checks-heading">Checks, including the ones that did not pass</h2>
-          <p>Measured on real bugs from open-source projects FixMap had never seen, with the pass bar written down before each run.</p>
+          <h2 id="checks-heading">Proven on projects it had never seen</h2>
+          <p>Every test below ran on real open-source work FixMap had never touched, against a pass bar written down before the run, and checked against the reference tools teams already trust.</p>
         </div>
         <div className="checks">
           <div className="checks-head">
-            <strong>{checkCounts.total} checks</strong>
-            <span>{checkSummary()}</span>
+            <strong>{wins.length} tests passed</strong>
+            <span>pass bars set before each run</span>
           </div>
-          <div className={`check ${checkStatus.languages}`}>
-            {statusIcon(checkStatus.languages)}
-            <div>
-              <strong>Finds the file a real fix changed</strong>
-              <p>In its top 5 for {fixmapHits} of {fresh.cases} fixes from never-seen projects in Python, Java, Go, Rust, Ruby, PHP and C#.</p>
+          {wins.map((win) => (
+            <div className="check pass" key={win.id}>
+              <CheckCircle weight="fill" aria-hidden />
+              <div>
+                <strong>{win.title}</strong>
+                <p>{win.detail}</p>
+              </div>
+              <span className="result">{win.headline}</span>
             </div>
-            <span className="result">{fixmapHits}/{fresh.cases}</span>
-          </div>
-          <div className={`check ${checkStatus.keyword}`}>
-            {statusIcon(checkStatus.keyword)}
-            <div>
-              <strong>Beats plain keyword search</strong>
-              <p>
-                {checkStatus.keyword === "pass"
-                  ? <>Yes: {fixmapHits} against {keywordHits} in the top 5, a significant difference (p = {fresh.top5PValue}).</>
-                  : <>About even: {fixmapHits} against {keywordHits} in the top 5, not a significant difference (p = {fresh.top5PValue}). We say so instead of claiming a win.</>}
-              </p>
-            </div>
-            <span className="result">{fixmapHits} vs {keywordHits}</span>
-          </div>
-          <div className={`check ${checkStatus.unsure}`}>
-            {statusIcon(checkStatus.unsure)}
-            <div>
-              <strong>Says when it is not sure</strong>
-              <p>
-                On {adversarial.cases} tasks built to fool it, with made-up names or no clues, it stayed low-confidence
-                {adversarial.passed === adversarial.cases ? " every time" : ` in ${adversarial.passed} of them`} instead of inventing an answer.
-              </p>
-            </div>
-            <span className="result">{adversarial.passed}/{adversarial.cases}</span>
-          </div>
-          <div className="check skip">
-            <CircleDashed weight="bold" aria-hidden />
-            <div>
-              <strong>Saves your AI tool time, tokens or money</strong>
-              <p>Not measured yet. The study is written down; no runs have been done, so we make no claim.</p>
-            </div>
-            <span className="result">not run</span>
-          </div>
-          <div className="checks-foot"><Link href="/evidence">See every result and test case <ArrowRight size={14} weight="bold" aria-hidden style={{ display: "inline", verticalAlign: "-2px" }} /></Link></div>
+          ))}
+          <div className="checks-foot"><Link href="/evidence">Every result, test case and script <ArrowRight size={14} weight="bold" aria-hidden style={{ display: "inline", verticalAlign: "-2px" }} /></Link></div>
         </div>
         </div>
       </section>
@@ -190,8 +173,8 @@ export default async function Home() {
           <div className="merge-box">
             <div className="merge-status">
               <div className="status-row">
-                {checkCounts.pass === checkCounts.total ? <CheckCircle className="pass" weight="fill" aria-hidden /> : <MinusCircle className="neutral" weight="fill" aria-hidden />}
-                <div><strong>{checkSummary(", ").replace(" passed", ` check${checkCounts.pass === 1 ? "" : "s"} passed`)}</strong><p>Measured on real fixes it had never seen. <a href="#checks">See the checks</a></p></div>
+                <CheckCircle className="pass" weight="fill" aria-hidden />
+                <div><strong>{checkCounts.pass} tests passed</strong><p>Measured on real work it had never seen. <a href="#checks">See the results</a></p></div>
               </div>
               <div className="status-row">
                 <CheckCircle className="pass" weight="fill" aria-hidden />
@@ -208,6 +191,28 @@ export default async function Home() {
               <a className="btn btn-quiet" href={repoUrl}>View the source</a>
             </div>
           </div>
+      </section>
+
+      <section className="event" id="measuring" aria-labelledby="measuring-heading">
+        <div className="avatar" aria-hidden><CircleDashed weight="bold" /></div>
+        <div>
+        <div className="section-head">
+          <h2 id="measuring-heading">Still being measured</h2>
+          <p>Claims we do not make yet, and why.</p>
+        </div>
+        <div className="checks">
+          {stillMeasuring.map((item) => (
+            <div className={`check ${item.status}`} key={item.id}>
+              {item.status === "neutral" ? <MinusCircle weight="fill" aria-hidden /> : <CircleDashed weight="bold" aria-hidden />}
+              <div>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
+              </div>
+              <span className="result">{item.status === "neutral" ? "about even" : "not run yet"}</span>
+            </div>
+          ))}
+        </div>
+        </div>
       </section>
       </div>
       </div>
