@@ -10,7 +10,7 @@
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { delimiter, join, resolve } from "node:path";
 
 const args = process.argv.slice(2);
@@ -133,8 +133,8 @@ function runAgent(prompt, repo, env) {
 mkdirSync(join(OUT, "transcripts"), { recursive: true });
 for (const task of tasks) {
   const id = `${agent}-${arm}-${task.taskId}`;
-  const repo = join(WORK, "runs", id);
-  rmSync(repo, { recursive: true, force: true, maxRetries: 5 });
+  // A fresh folder per run: a background opencode service can keep an earlier run's folder open.
+  const repo = join(WORK, "runs", `${id}-${Date.now()}`);
   mkdirSync(repo, { recursive: true });
   run("git", ["init", "-q"], repo);
   run("git", ["remote", "add", "origin", task.repository], repo);
