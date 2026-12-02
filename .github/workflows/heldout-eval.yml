@@ -45,6 +45,8 @@ jobs:
             echo "kind=conflicts" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" == "dossier" ]]; then
             echo "kind=dossier" >> "$GITHUB_OUTPUT"
+          elif [[ "$suite" =~ ^evidence-(collect|development|held-out)$ ]]; then
+            echo "kind=evidence" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^feature-bench(-[0-9]+)?$ ]] && [[ -f "benchmarks/feature-bench/PREREGISTRATION${suite#feature-bench}.md" ]]; then
             echo "kind=features" >> "$GITHUB_OUTPUT"
           elif [[ ! "$suite" =~ ^[a-z0-9-]+$ ]] || [[ ! -f "benchmarks/$suite/dataset.json" ]]; then
@@ -55,7 +57,7 @@ jobs:
       - run: npm ci
       - run: npm run build:core
       - name: Build the CLI (architecture bench runs fixmap history)
-        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy' || steps.suite.outputs.kind == 'dependency' || steps.suite.outputs.kind == 'workspace' || steps.suite.outputs.kind == 'dossier'
+        if: steps.suite.outputs.kind == 'architecture' || steps.suite.outputs.kind == 'policy' || steps.suite.outputs.kind == 'dependency' || steps.suite.outputs.kind == 'workspace' || steps.suite.outputs.kind == 'dossier' || steps.suite.outputs.kind == 'evidence'
         run: npm run build:cli
       - name: Install pinned contract checkers (bench only)
         if: steps.suite.outputs.kind == 'contracts'
@@ -86,6 +88,18 @@ jobs:
           # go install verifies module checksums against sum.golang.org.
           go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Install pinned Semgrep and rules (bench only)
+        if: steps.suite.outputs.kind == 'evidence'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/semgrepvenv"
+          "$RUNNER_TEMP/semgrepvenv/bin/pip" install --quiet semgrep==1.185.0
+          echo "$RUNNER_TEMP/semgrepvenv/bin" >> "$GITHUB_PATH"
+          git init -q "$RUNNER_TEMP/semgrep-rules"
+          git -C "$RUNNER_TEMP/semgrep-rules" fetch -q --depth 1 https://github.com/semgrep/semgrep-rules.git a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+          git -C "$RUNNER_TEMP/semgrep-rules" checkout -q FETCH_HEAD
+          echo "SEMGREP_RULES=$RUNNER_TEMP/semgrep-rules" >> "$GITHUB_ENV"
+          echo "SEMGREP_VERSION=1.185.0" >> "$GITHUB_ENV"
+          echo "SEMGREP_RULES_SHA=a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2" >> "$GITHUB_ENV"
       - name: Evaluate once
         env:
           # The feature bench looks up pull request heads with gh (read-only public data).
@@ -106,6 +120,14 @@ jobs:
               node scripts/evaluate-architecture.mjs --set "$suite" --split all 2>&1 | tee evaluation.log
             else
               node scripts/evaluate-architecture.mjs --split "${suite#architecture-}" 2>&1 | tee evaluation.log
+            fi
+          elif [[ "${{ steps.suite.outputs.kind }}" == "evidence" ]]; then
+            semgrep --version
+            suite="${GITHUB_REF_NAME#eval/evidence-}"
+            if [[ "$suite" == "collect" ]]; then
+              node scripts/build-evidence-cases.mjs --max 120 2>&1 | tee evaluation.log
+            else
+              node scripts/evaluate-evidence.mjs --split "$suite" 2>&1 | tee evaluation.log
             fi
           elif [[ "${{ steps.suite.outputs.kind }}" == "dossier" ]]; then
             ssh -V 2>&1 || true
@@ -169,5 +191,7 @@ jobs:
             benchmarks/feature-bench-9/*/results-*.json
             benchmarks/feature-bench-10/*/results-*.json
             benchmarks/feature-bench-11/*/results-*.json
+            benchmarks/feature-bench-12/*/results-*.json
+            benchmarks/feature-bench-12/*/cases.json
             evaluation.log
           if-no-files-found: warn
