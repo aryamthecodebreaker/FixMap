@@ -1,0 +1,17 @@
+diff --git a/src/types/types-external.ts b/src/types/types-external.ts
+index 8c8fedd..6b4a44a 100644
+--- a/src/types/types-external.ts
++++ b/src/types/types-external.ts
+@@ -234,6 +234,12 @@ export interface IProduce {
+ export interface IProduceWithPatches {
+ 	// Types copied from IProduce, wrapped with PatchesTuple
+ 	<Recipe extends AnyFunc>(recipe: Recipe): InferCurriedFromRecipe<Recipe, true>
++	<State>(
++		recipe: (state: Draft<State>) => ValidRecipeReturnType<State>
++	): (state: State) => PatchesTuple<State>
++	<State, Args extends any[]>(
++		recipe: (state: Draft<State>, ...args: Args) => ValidRecipeReturnType<State>
++	): (state: State, ...args: Args) => PatchesTuple<State>
+ 	<State, Recipe extends Function>(
+ 		recipe: Recipe,
+ 		initialState: State

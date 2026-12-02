@@ -1,0 +1,13 @@
+diff --git a/packages/engine.io-client/lib/socket.ts b/packages/engine.io-client/lib/socket.ts
+index eb2fa86..749bde9 100644
+--- a/packages/engine.io-client/lib/socket.ts
++++ b/packages/engine.io-client/lib/socket.ts
+@@ -1167,7 +1167,7 @@ export class Socket extends SocketWithUpgrade {
+   constructor(uri?: string, opts?: SocketOptions);
+   constructor(opts: SocketOptions);
+   constructor(uri?: string | SocketOptions, opts: SocketOptions = {}) {
+-    const o = typeof uri === "object" ? uri : opts;
++    const o = Object.assign({}, typeof uri === "object" ? uri : opts);
+ 
+     if (
+       !o.transports ||

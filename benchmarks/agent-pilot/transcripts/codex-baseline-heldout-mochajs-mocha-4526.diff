@@ -1,0 +1,23 @@
+diff --git a/lib/reporters/xunit.js b/lib/reporters/xunit.js
+index 4842890..d7a1c44 100644
+--- a/lib/reporters/xunit.js
++++ b/lib/reporters/xunit.js
+@@ -24,7 +24,17 @@ var EVENT_TEST_FAIL = constants.EVENT_TEST_FAIL;
+ var EVENT_RUN_END = constants.EVENT_RUN_END;
+ var EVENT_TEST_PENDING = constants.EVENT_TEST_PENDING;
+ var STATE_FAILED = Runnable.constants.STATE_FAILED;
+-var escape = utils.escape;
++// Strip terminal control sequences before HTML escaping turns ESC into an
++// invalid XML character reference. This also applies to attribute values.
++var ansiPattern = new RegExp(
++  "\\u001B\\][^\\u0007\\u001B]*(?:\\u0007|\\u001B\\\\)|" +
++    "[\\u001B\\u009B][[\\]()#;?]*(?:(?:[a-zA-Z\\d]*(?:;[-a-zA-Z\\d\\/#&.:=?%@~_]+)*)?\\u0007|(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PR-TZcf-nq-uy=><~])",
++  "g",
++);
++
++function escape(value) {
++  return utils.escape(String(value).replace(ansiPattern, ""));
++}
+ 
+ /**
+  * Save timer references to avoid Sinon interfering (see GH-237).

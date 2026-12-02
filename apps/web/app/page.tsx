@@ -208,7 +208,7 @@ export default async function Home() {
                 <strong>{item.title}</strong>
                 <p>{item.detail}</p>
               </div>
-              <span className="result">{item.status === "neutral" ? "about even" : "no claim"}</span>
+              <span className="result">{item.id === "agents" ? "no gain yet" : item.status === "neutral" ? "about even" : "no claim"}</span>
             </div>
           ))}
         </div>

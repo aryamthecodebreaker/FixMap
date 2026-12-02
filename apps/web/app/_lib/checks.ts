@@ -60,9 +60,9 @@ export const wins: Win[] = ([
 ] as Array<[boolean, Win]>).filter(([met]) => met).map(([, win]) => win);
 
 /** What is not proven yet, shown after the results: an even comparison and the unmeasured claim. */
-export const stillMeasuring = [
+export const stillMeasuring: Array<{ id: string; status: "neutral" | "skip"; title: string; detail: string }> = [
   ...(checkStatus.keyword === "pass" ? [] : [{ id: "keyword", status: "neutral" as const, title: "Beats plain keyword search at finding the file", detail: `About even so far: ${fixmapHits} against ${keywordHits} in the top 5, not a significant difference (p = ${fresh.top5PValue}).` }]),
-  { id: "agents", status: "skip" as const, title: "Saves your AI tool time, tokens or money", detail: "We make no claim that FixMap makes an AI coding tool faster, cheaper or more likely to finish a task." }
+  { id: "agents", status: "neutral" as const, title: "Makes AI coding agents fix bugs better", detail: "Not on easy tasks yet: in a 6-task pilot, Claude Code and Codex found the right file as often without FixMap, and used fewer tokens. A harder test is next." }
 ];
 
 const keywordWin = checkStatus.keyword === "pass" ? 1 : 0;

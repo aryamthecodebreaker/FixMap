@@ -19,6 +19,7 @@ import workspaceLinks from "../../../../benchmarks/feature-bench-9/workspace-2/r
 import agentConflicts from "../../../../benchmarks/feature-bench-10/conflicts/results-held-out.json";
 import changeDossier from "../../../../benchmarks/feature-bench-11/dossier/results-run-2.json";
 import evidenceImport from "../../../../benchmarks/feature-bench-12/evidence/results-held-out.json";
+import agentPilot from "../../../../benchmarks/agent-pilot/summary.json";
 import cli from "../../../../packages/cli/package.json";
 import { FIXMAP_FEATURES } from "@aryam/fixmap-core";
 
@@ -160,6 +161,8 @@ export const siteStats = {
     };
   })(),
   changeDossier: { scored: changeDossier.summary.scored, passed: changeDossier.summary.passed, meetsBar: changeDossier.summary.meetsBar },
+  /** Agent pilot: real coding agents with and without FixMap on six frozen tasks (right-file measure). */
+  agentPilot: agentPilot.rows,
   evidenceImport: { scored: evidenceImport.summary.scored, passed: evidenceImport.summary.passed, meetsBar: evidenceImport.summary.meetsBar },
   version: cli.version,
   /** The road to v0.10.0: it ships when no feature is left in preview (each must pass a test on unseen projects). */

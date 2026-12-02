@@ -31,10 +31,10 @@ const summary: Array<{ id: string; href: string; status: Status; title: string; 
   { id: "reviewers", href: "#features", status: bench.reviewers.meetsBar ? "pass" : "fail", title: "Reviewer suggestions beat the busiest committers", result: bench.reviewers.meetsBar ? "met" : "missed" },
   { id: "evidence", href: "#features", status: siteStats.evidenceImport.meetsBar ? "pass" : "fail", title: "Scanner findings a pull request fixed reach its plan", result: `${siteStats.evidenceImport.passed}/${siteStats.evidenceImport.scored}, bar every case` },
   { id: "labels", href: "#labels", status: "neutral", title: "Confidence labels match accuracy", result: "small sample" },
-  { id: "agents", href: "#agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "no claim" }
+  { id: "agents", href: "#agents", status: "neutral", title: "AI coding agents fix bugs better with FixMap", result: "no gain on 6 easy tasks" }
 ];
 const passed = summary.filter((item) => item.status === "pass").length;
-const tocSections: Array<[string, string]> = [["features", "Feature tests"], ["languages", "Seven languages"], ["keyword", "Keyword search"], ["unsure", "When it is not sure"], ["labels", "Confidence labels"], ["agents", "No claim about agents"]];
+const tocSections: Array<[string, string]> = [["features", "Feature tests"], ["languages", "Seven languages"], ["keyword", "Keyword search"], ["unsure", "When it is not sure"], ["labels", "Confidence labels"], ["agents", "AI agents with FixMap"]];
 
 export default function EvidencePage() {
   return (
@@ -163,9 +163,26 @@ export default function EvidencePage() {
               </table>
             </div>
 
-            <h2 id="agents">No claim about agents</h2>
+            <h2 id="agents">AI agents with and without FixMap</h2>
             <p>
-              This site makes no claim that FixMap makes an AI coding tool faster, cheaper or more likely to finish a task.
+              A pilot with the rules written down first: real coding agents on six real issues (vite, jest, immer, socket.io, svelte, mocha), each
+              at the commit before its fix, once with FixMap and once without. The measure is whether the agent changed the file the real fix changed.
+            </p>
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr><th>Agent</th><th>FixMap</th><th className="num">Right file</th><th className="num">Tokens</th><th className="num">Time</th></tr></thead>
+                <tbody>
+                  {siteStats.agentPilot.map((row) => (
+                    <tr key={`${row.agent}-${row.arm}`}><td>{row.agent}</td><td>{row.arm === "fixmap" ? "with" : "without"}</td><td className="num">{row.rightFile}/{row.tasks}</td><td className="num">{(row.totalTokens / 1e6).toFixed(2)}M</td><td className="num">{row.minutes} min</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>No gain on these tasks.</strong> Both agents already found the right file almost every time on their own, and used more tokens
+              with FixMap. Claude Code&apos;s one miss came from FixMap ranking the wrong file with high confidence; that is fixed. These issues mostly
+              name the code involved, in famous repositories, which leaves little room to help. A harder test is next.{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/agent-pilot`}>Every run, transcript and diff</a>.
             </p>
             <p>You can measure FixMap on your own project&apos;s history any time: <code>fixmap benchmark --repo . --last 50</code>.</p>
 

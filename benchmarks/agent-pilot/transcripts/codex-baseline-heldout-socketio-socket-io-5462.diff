@@ -1,0 +1,56 @@
+diff --git a/packages/engine.io-client/lib/socket.ts b/packages/engine.io-client/lib/socket.ts
+index eb2fa86..fa81b84 100644
+--- a/packages/engine.io-client/lib/socket.ts
++++ b/packages/engine.io-client/lib/socket.ts
+@@ -378,6 +378,8 @@ export class SocketWithoutUpgrade extends Emitter<
+       uri = null;
+     }
+ 
++    opts = Object.assign({}, opts);
++
+     if (uri) {
+       const parsedUri = parse(uri as string);
+       opts.hostname = parsedUri.host;
+@@ -1167,7 +1169,7 @@ export class Socket extends SocketWithUpgrade {
+   constructor(uri?: string, opts?: SocketOptions);
+   constructor(opts: SocketOptions);
+   constructor(uri?: string | SocketOptions, opts: SocketOptions = {}) {
+-    const o = typeof uri === "object" ? uri : opts;
++    const o = Object.assign({}, typeof uri === "object" ? uri : opts);
+ 
+     if (
+       !o.transports ||
+@@ -1178,6 +1180,6 @@ export class Socket extends SocketWithUpgrade {
+         .filter((t) => !!t);
+     }
+ 
+-    super(uri as string, o as BaseSocketOptions);
++    super(typeof uri === "object" ? null : uri, o as BaseSocketOptions);
+   }
+ }
+diff --git a/packages/socket.io-client/lib/index.ts b/packages/socket.io-client/lib/index.ts
+index 98e94c5..5663acc 100644
+--- a/packages/socket.io-client/lib/index.ts
++++ b/packages/socket.io-client/lib/index.ts
+@@ -36,7 +36,7 @@ function lookup(
+     uri = undefined;
+   }
+ 
+-  opts = opts || {};
++  opts = Object.assign({}, opts);
+ 
+   const parsed = url(uri as string, opts.path || "/socket.io");
+   const source = parsed.source;
+diff --git a/packages/socket.io-client/lib/manager.ts b/packages/socket.io-client/lib/manager.ts
+index 2b56a23..12146ba 100644
+--- a/packages/socket.io-client/lib/manager.ts
++++ b/packages/socket.io-client/lib/manager.ts
+@@ -163,7 +163,7 @@ export class Manager<
+       opts = uri;
+       uri = undefined;
+     }
+-    opts = opts || {};
++    opts = Object.assign({}, opts);
+ 
+     opts.path = opts.path || "/socket.io";
+     this.opts = opts;

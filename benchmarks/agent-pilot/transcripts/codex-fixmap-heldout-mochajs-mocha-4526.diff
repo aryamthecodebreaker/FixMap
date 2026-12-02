@@ -1,0 +1,53 @@
+diff --git a/lib/reporters/xunit.js b/lib/reporters/xunit.js
+index 4842890..876cec3 100644
+--- a/lib/reporters/xunit.js
++++ b/lib/reporters/xunit.js
+@@ -24,7 +24,16 @@ var EVENT_TEST_FAIL = constants.EVENT_TEST_FAIL;
+ var EVENT_RUN_END = constants.EVENT_RUN_END;
+ var EVENT_TEST_PENDING = constants.EVENT_TEST_PENDING;
+ var STATE_FAILED = Runnable.constants.STATE_FAILED;
+-var escape = utils.escape;
++// Strip terminal control sequences before XML escaping, including OSC hyperlinks.
++var ansiPattern = new RegExp(
++  "\\u001B\\][\\s\\S]*?(?:\\u0007|\\u001B\\\\|\\u009C)" +
++    "|[\\u001B\\u009B][[\\]()#;?]*(?:(?:(?:[a-zA-Z\\d]*(?:;[a-zA-Z\\d]*)*)?\\u0007)|(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PR-TZcf-nq-uy=><~]))",
++  "g",
++);
++
++function escape(value) {
++  return utils.escape(String(value).replace(ansiPattern, ""));
++}
+ 
+ /**
+  * Save timer references to avoid Sinon interfering (see GH-237).
+diff --git a/test/reporters/xunit.spec.cjs b/test/reporters/xunit.spec.cjs
+index 2a255b7..04ec47d 100644
+--- a/test/reporters/xunit.spec.cjs
++++ b/test/reporters/xunit.spec.cjs
+@@ -353,6 +353,26 @@ describe("XUnit reporter", function () {
+     });
+ 
+     describe("on test failure", function () {
++      it("strips ANSI sequences before escaping XML", function () {
++        var xunit = new XUnit(runner);
++        var colored = "\u001b[31m<&\u001b[0m";
++        var hyperlink = "\u001b]8;;https://example.com\u0007link\u001b]8;;\u0007";
++        var test = {
++          state: STATE_FAILED,
++          title: colored,
++          file: expectedFile,
++          parent: { fullTitle: () => colored },
++          err: { message: colored, stack: hyperlink },
++        };
++
++        xunit.test.call(fakeThis, test);
++
++        expect(expectedWrite, "not to contain", "\u001b");
++        expect(expectedWrite, "to contain", 'classname="&#x3C;&#x26;"');
++        expect(expectedWrite, "to contain", 'name="&#x3C;&#x26;"');
++        expect(expectedWrite, "to contain", "<failure>&#x3C;&#x26;\n\nlink</failure>");
++      });
++
+       it("should write expected tag with error details", function () {
+         var xunit = new XUnit(runner);
+         var expectedTest = {

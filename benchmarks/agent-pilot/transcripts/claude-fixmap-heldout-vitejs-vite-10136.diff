@@ -1,0 +1,13 @@
+diff --git a/packages/vite/src/node/optimizer/scan.ts b/packages/vite/src/node/optimizer/scan.ts
+index 1f2844b..0227068 100644
+--- a/packages/vite/src/node/optimizer/scan.ts
++++ b/packages/vite/src/node/optimizer/scan.ts
+@@ -624,7 +624,7 @@ function rolldownScanPlugin(
+           if (shouldExternalizeDep(resolved, id)) {
+             return externalUnlessEntry({ path: id })
+           }
+-          return resolved
++          return path.resolve(cleanUrl(resolved))
+         }
+ 
+         // bare imports: record and externalize ----------------------------------

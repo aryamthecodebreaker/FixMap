@@ -1,0 +1,71 @@
+diff --git a/packages/jest-mock/__typetests__/mock-functions.test.ts b/packages/jest-mock/__typetests__/mock-functions.test.ts
+index 184083f..1b30426 100644
+--- a/packages/jest-mock/__typetests__/mock-functions.test.ts
++++ b/packages/jest-mock/__typetests__/mock-functions.test.ts
+@@ -530,6 +530,28 @@ describe('jest.fn()', () => {
+     ).type.not.toBeCallableWith();
+   });
+ 
++  test('promise helpers support overloaded functions', () => {
++    type Overloaded = {
++      (): Promise<string>;
++      (callback: (error: Error) => void): void;
++    };
++    const mocked = fn<Overloaded>();
++
++    expect(mocked.mockResolvedValue).type.toBeCallableWith('value');
++    expect(mocked.mockResolvedValueOnce).type.toBeCallableWith('value');
++    expect(mocked.mockResolvedValue).type.not.toBeCallableWith(123);
++    expect(mocked.mockRejectedValue).type.toBeCallableWith(new Error());
++    expect(mocked.mockRejectedValueOnce).type.toBeCallableWith(new Error());
++
++    type SyncOverloaded = {
++      (): string;
++      (value: number): void;
++    };
++    const syncMock = fn<SyncOverloaded>();
++    expect(syncMock.mockResolvedValue).type.not.toBeCallableWith('value');
++    expect(syncMock.mockRejectedValue).type.not.toBeCallableWith(new Error());
++  });
++
+   test('.withImplementation()', () => {
+     expect(mockFn.withImplementation(mockFnImpl, () => {})).type.toBe<void>();
+     expect(mockFn.withImplementation(mockFnImpl, async () => {})).type.toBe<
+diff --git a/packages/jest-mock/src/index.ts b/packages/jest-mock/src/index.ts
+index ecdaf8a..57477bd 100644
+--- a/packages/jest-mock/src/index.ts
++++ b/packages/jest-mock/src/index.ts
+@@ -131,11 +131,31 @@ export interface Mock<T extends FunctionLike = UnknownFunction>
+   (...args: Parameters<T>): ReturnType<T>;
+ }
+ 
++// ReturnType<T> selects only the last overload. Preserve up to four overload
++// return types so a callback overload does not hide a promise overload.
++type OverloadedReturnType<T extends FunctionLike> = T extends {
++  (...args: any): infer R1;
++  (...args: any): infer R2;
++  (...args: any): infer R3;
++  (...args: any): infer R4;
++}
++  ? R1 | R2 | R3 | R4
++  : ReturnType<T>;
++
++type PromiseReturnType<T extends FunctionLike> = Extract<
++  OverloadedReturnType<T>,
++  PromiseLike<any>
++>;
++
+ type ResolveType<T extends FunctionLike> =
+-  ReturnType<T> extends PromiseLike<infer U> ? U : never;
++  [PromiseReturnType<T>] extends [never]
++    ? never
++    : PromiseReturnType<T> extends PromiseLike<infer U>
++      ? U
++      : never;
+ 
+ type RejectType<T extends FunctionLike> =
+-  ReturnType<T> extends PromiseLike<any> ? unknown : never;
++  [PromiseReturnType<T>] extends [never] ? never : unknown;
+ 
+ export interface MockInstance<
+   T extends FunctionLike = UnknownFunction,

@@ -1,0 +1,42 @@
+{
+  "pilot": "fixmap-agent-pilot-1",
+  "generatedFrom": "runs.jsonl",
+  "rows": [
+    {
+      "agent": "Claude Code (Sonnet 5.5)",
+      "arm": "baseline",
+      "tasks": 6,
+      "rightFile": 6,
+      "totalTokens": 1398041,
+      "costUsd": 0.79,
+      "minutes": 4
+    },
+    {
+      "agent": "Claude Code (Sonnet 5.5)",
+      "arm": "fixmap",
+      "tasks": 6,
+      "rightFile": 5,
+      "totalTokens": 2036452,
+      "costUsd": 0.77,
+      "minutes": 6.7
+    },
+    {
+      "agent": "Codex (gpt-6.1-terra)",
+      "arm": "baseline",
+      "tasks": 6,
+      "rightFile": 5,
+      "totalTokens": 1773034,
+      "costUsd": null,
+      "minutes": 15.2
+    },
+    {
+      "agent": "Codex (gpt-6.1-terra)",
+      "arm": "fixmap",
+      "tasks": 6,
+      "rightFile": 5,
+      "totalTokens": 2476638,
+      "costUsd": null,
+      "minutes": 16.8
+    }
+  ]
+}

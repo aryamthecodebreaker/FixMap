@@ -1,0 +1,46 @@
+diff --git a/packages/vite/src/node/server/bundledDev.ts b/packages/vite/src/node/server/bundledDev.ts
+index 8c7bdbf..22abba0 100644
+--- a/packages/vite/src/node/server/bundledDev.ts
++++ b/packages/vite/src/node/server/bundledDev.ts
+@@ -346,17 +346,31 @@ export class BundledDev {
+     for (const plugin of plugins) {
+       const transform =
+         plugin && 'transform' in plugin ? plugin.transform : undefined
+-      if (!transform) continue
+-      const handler =
+-        typeof transform === 'function' ? transform : transform.handler
+-      const wrappedHandler: typeof handler = function (this, code, id, opts) {
+-        if (id.includes('?rolldown-lazy=')) return null
+-        return handler.call(this, code, id, opts)
++      if (transform) {
++        const handler =
++          typeof transform === 'function' ? transform : transform.handler
++        const wrappedHandler: typeof handler = function (this, code, id, opts) {
++          if (id.includes('?rolldown-lazy=')) return null
++          return handler.call(this, code, id, opts)
++        }
++        if (typeof transform === 'function') {
++          ;(plugin as any).transform = wrappedHandler
++        } else {
++          transform.handler = wrappedHandler
++        }
+       }
+-      if (typeof transform === 'function') {
+-        ;(plugin as any).transform = wrappedHandler
+-      } else {
+-        transform.handler = wrappedHandler
++      const load = plugin && 'load' in plugin ? plugin.load : undefined
++      if (load) {
++        const loadHandler = typeof load === 'function' ? load : load.handler
++        const wrappedLoad: typeof loadHandler = function (this, id, opts) {
++          if (id.includes('?rolldown-lazy=')) return null
++          return loadHandler.call(this, id, opts)
++        }
++        if (typeof load === 'function') {
++          ;(plugin as any).load = wrappedLoad
++        } else {
++          load.handler = wrappedLoad
++        }
+       }
+     }
+     rolldownOptions.plugins = plugins
