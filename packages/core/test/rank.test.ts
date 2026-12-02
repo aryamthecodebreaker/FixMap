@@ -395,6 +395,37 @@ describe("rankContextFiles", () => {
     expect(ranked[0]?.reasons).toContain("explicitly named in the task");
   });
 
+  // Agent pilot, vite#10136: the reporter's own `src/App.vue` matched two template App.vue files,
+  // both were called "explicitly named" and the first was high confidence, which sent Claude Code
+  // to the wrong file. A path that matches several files names none of them for certain.
+  it("treats a task path that matches several files as ambiguous, not explicit", () => {
+    const repo: RepoMap = {
+      root: "/repo",
+      packageScripts: [],
+      changedFiles: [],
+      diffText: "",
+      packageManager: "npm",
+      diagnostics: [],
+      files: [
+        { path: "packages/create-app/template-vue/src/App.vue", extension: ".vue", sizeBytes: 100, isSource: true, isTest: false, kind: "code", textSample: "<template><h1>Hello</h1></template>" },
+        { path: "packages/create-app/template-vue-ts/src/App.vue", extension: ".vue", sizeBytes: 100, isSource: true, isTest: false, kind: "code", textSample: "<template><h1>Hello</h1></template>" },
+        { path: "packages/core/src/server/bundle.ts", extension: ".ts", sizeBytes: 100, isSource: true, isTest: false, kind: "code", textSample: "export function bundle() {}" }
+      ]
+    };
+
+    const ranked = rankContextFiles(repo, {
+      issueText: "The dev server panics after I change line 2 of the `src/App.vue` file in my project"
+    });
+
+    const templates = ranked.filter((file) => file.path.endsWith("App.vue"));
+    expect(templates).toHaveLength(2);
+    for (const file of templates) {
+      expect(file.reasons).not.toContain("explicitly named in the task");
+      expect(file.reasons).toContain("path in the task matches 2 files");
+      expect(file.confidence).not.toBe("high");
+    }
+  });
+
   it.each(["README", "README.md"])("ranks %s for a terse README typo task", (path) => {
     const repo: RepoMap = {
       root: "/repo",
