@@ -25,6 +25,10 @@ before its merged fix. The answer key is the file that fix changed (from `benchm
 Agents, each with one pinned model for every run: Claude Code 2.1.332 (`claude-sonnet-5-5`), Codex
 CLI 0.163.0 (`gpt-6.2-sol`, reasoning high), opencode 2.4.2 (`opencode/deepseek-v4.1-flash-free`).
 
+T3 Code (also installed) is a desktop app that runs the same model as opencode here and has no
+command-line mode, so the opencode runs stand for it in these numbers; the film may show T3 Code's
+own window on a task, labelled as a demonstration rather than a measured run.
+
 Two arms per agent, identical except for FixMap:
 
 - **baseline:** the agent gets the issue in `TASK.md` and the prompt below. FixMap is not installed.
