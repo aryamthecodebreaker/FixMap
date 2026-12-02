@@ -1,0 +1,1011 @@
+{
+  "benchmark": "feature-bench-9/workspace-2",
+  "frozenAt": "2026-12-02T07:22:52.665Z",
+  "rules": "scripts/build-workspace-cases.mjs header",
+  "excludedRepositoryCount": 1152,
+  "counts": {
+    "development": 22,
+    "heldOut": 89
+  },
+  "cases": [
+    {
+      "repo": "excalidraw/excalidraw",
+      "stars": 136726,
+      "commit": "30a4c631a5e4ffc1c1f9dab6a54b6dca495bc676",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 11,
+      "links": 25,
+      "split": "held-out"
+    },
+    {
+      "repo": "supabase/supabase",
+      "stars": 115745,
+      "commit": "0265ff935e03fdcccc3cbd45e11f7b26188f0ed5",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 31,
+      "links": 105,
+      "split": "held-out"
+    },
+    {
+      "repo": "mui/material-ui",
+      "stars": 99436,
+      "commit": "e6780ad2aca4dffb311ada5f04ad071d255b4723",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 30,
+      "links": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "slidevjs/slidev",
+      "stars": 49709,
+      "commit": "dd05e1d93e4fd1aa23ff68714f25886abac92be2",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 17,
+      "split": "held-out"
+    },
+    {
+      "repo": "reactive-resume/reactive-resume",
+      "stars": 46285,
+      "commit": "22449107d00b983989ddeb3a8705ef8d95957878",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 22,
+      "links": 105,
+      "split": "held-out"
+    },
+    {
+      "repo": "chakra-ui/chakra-ui",
+      "stars": 40763,
+      "commit": "d8d067df7c3796f7570f201e2056dfa813dafd0a",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 20,
+      "links": 22,
+      "split": "held-out"
+    },
+    {
+      "repo": "RSSNext/Folo",
+      "stars": 39402,
+      "commit": "7107b7fe1192783a4cdabfa51445d2365895d65d",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 25,
+      "links": 92,
+      "split": "held-out"
+    },
+    {
+      "repo": "xyflow/xyflow",
+      "stars": 39227,
+      "commit": "9635a064f9d44cc10c460e3a0c9ca20ad0852450",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 19,
+      "split": "held-out"
+    },
+    {
+      "repo": "pmndrs/react-spring",
+      "stars": 29360,
+      "commit": "f04909a395ef580b60bbc5601a356b99f48be23b",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 11,
+      "links": 20,
+      "split": "held-out"
+    },
+    {
+      "repo": "eyaltoledano/claude-task-master",
+      "stars": 28590,
+      "commit": "c0c98d367c55296bfe69e65680625b6db437af02",
+      "lockfile": "package-lock.json",
+      "workspaces": 10,
+      "links": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "element-plus/element-plus",
+      "stars": 27884,
+      "commit": "3645a6bc79a8e949f8dfff04da3d643cef1fcf50",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 16,
+      "links": 17,
+      "split": "held-out"
+    },
+    {
+      "repo": "quasarframework/quasar",
+      "stars": 27200,
+      "commit": "7de7b9f8fd64848fa64b9dd5cb303ffa05e71f23",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 17,
+      "links": 34,
+      "split": "held-out"
+    },
+    {
+      "repo": "angular/angular-cli",
+      "stars": 27024,
+      "commit": "612cde0dfc7d6232413de38c5a26f5e55a4e21d0",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 14,
+      "links": 31,
+      "split": "held-out"
+    },
+    {
+      "repo": "discordjs/discord.js",
+      "stars": 26841,
+      "commit": "4f18e1534d3f434db4059ac784e059bae5136255",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 29,
+      "links": 63,
+      "split": "held-out"
+    },
+    {
+      "repo": "apify/crawlee",
+      "stars": 26633,
+      "commit": "8287f4a14376d73b84d76f808f212028e607d9c5",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 22,
+      "links": 71,
+      "split": "development"
+    },
+    {
+      "repo": "browserbase/stagehand",
+      "stars": 26223,
+      "commit": "3d901dc9ed8fb6ddba7e0cc9080b6d47f6172dcf",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 29,
+      "links": 43,
+      "split": "held-out"
+    },
+    {
+      "repo": "angular/components",
+      "stars": 25052,
+      "commit": "a81c84f26b91591a798220c5a967c7a9e0c8bc7a",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 16,
+      "links": 51,
+      "split": "held-out"
+    },
+    {
+      "repo": "docmost/docmost",
+      "stars": 22482,
+      "commit": "28dafef2d1527d1f5361a40b705b93953364bf4f",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 4,
+      "links": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "vueuse/vueuse",
+      "stars": 22403,
+      "commit": "6680e578f1499c2071dcbf2c8e94dd0aa235745c",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 14,
+      "split": "development"
+    },
+    {
+      "repo": "resend/react-email",
+      "stars": 20026,
+      "commit": "02cbb444c3a8ba1d338ea20ad82fdfada0852b46",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 13,
+      "links": 25,
+      "split": "development"
+    },
+    {
+      "repo": "wasp-lang/wasp",
+      "stars": 18820,
+      "commit": "b67b37f79d6513e9dd7a4c7e2d386d17acbaedac",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 17,
+      "links": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "ether/etherpad",
+      "stars": 18641,
+      "commit": "b1b57f357ac157a062cc0519ea34726729e16a6b",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 6,
+      "links": 2,
+      "split": "development"
+    },
+    {
+      "repo": "signalapp/Signal-Desktop",
+      "stars": 16756,
+      "commit": "01e59719454fec204b3f7902fb663d68419848c9",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 7,
+      "links": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "typescript-eslint/typescript-eslint",
+      "stars": 16481,
+      "commit": "904973196321a8b480ae4da7414c7dfbd2dbc9ac",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 19,
+      "links": 55,
+      "split": "held-out"
+    },
+    {
+      "repo": "infernojs/inferno",
+      "stars": 16460,
+      "commit": "b02ed58246726ada3b6e37162a0c8bd54462926b",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 18,
+      "links": 59,
+      "split": "held-out"
+    },
+    {
+      "repo": "rjsf-team/react-jsonschema-form",
+      "stars": 15949,
+      "commit": "1a8c90eae84c1c820fa80e948505af9a25c85702",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 17,
+      "links": 58,
+      "split": "held-out"
+    },
+    {
+      "repo": "Chocobozzz/PeerTube",
+      "stars": 15442,
+      "commit": "117db93cf92da48532c7df371b95d4b28e1a6520",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 15,
+      "links": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "soybeanjs/soybean-admin",
+      "stars": 15394,
+      "commit": "c0e8a0d1814cbeaf2b312d2f77ce7187f36df47c",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 8,
+      "links": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "vuejs/pinia",
+      "stars": 14777,
+      "commit": "990d5a173887c8c4da8317142a47dcda1e502038",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 7,
+      "links": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "e2e-inc/e2e",
+      "stars": 14560,
+      "commit": "614bb3d73677c199fa6fd66e10f60f34eb1da377",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 30,
+      "links": 74,
+      "split": "development"
+    },
+    {
+      "repo": "shikijs/shiki",
+      "stars": 13962,
+      "commit": "de15fd2efb709ea4528d894ab857ac145f3dc277",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 26,
+      "links": 40,
+      "split": "held-out"
+    },
+    {
+      "repo": "element-hq/element-web",
+      "stars": 13689,
+      "commit": "6b51ad0334b1a65cde78858a3b0cffd2c2a79edd",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 13,
+      "links": 16,
+      "split": "held-out"
+    },
+    {
+      "repo": "doocs/md",
+      "stars": 13578,
+      "commit": "dcd3b0b12269c3c3a2657193940dc4e2893f1326",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 10,
+      "links": 10,
+      "split": "held-out"
+    },
+    {
+      "repo": "markmap/markmap",
+      "stars": 13323,
+      "commit": "f5c2f161f2ad1d02da48a5fedfe3a0fc0cf9e772",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 11,
+      "links": 37,
+      "split": "held-out"
+    },
+    {
+      "repo": "elie222/inbox-zero",
+      "stars": 13199,
+      "commit": "de20e0860b141c30bdf81717bceb5ba8d80bf37a",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 21,
+      "links": 29,
+      "split": "held-out"
+    },
+    {
+      "repo": "mui/base-ui",
+      "stars": 11548,
+      "commit": "ecd391a1e65ed44f4dc837ae8d5ddba03fb08601",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 9,
+      "links": 1,
+      "split": "development"
+    },
+    {
+      "repo": "misskey-dev/misskey",
+      "stars": 11416,
+      "commit": "f752eeaee0a9bd63a1426f5cfc5a7a3b39c4b045",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 16,
+      "links": 21,
+      "split": "held-out"
+    },
+    {
+      "repo": "47ng/nuqs",
+      "stars": 10922,
+      "commit": "15e373956c6e3532c08364bcf7ece48014d48ed8",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 18,
+      "links": 20,
+      "split": "held-out"
+    },
+    {
+      "repo": "basketikun/infinite-canvas",
+      "stars": 10849,
+      "commit": "a848b4694c81409992bff6950a188a8c97ec6e1b",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 17,
+      "links": 21,
+      "split": "development"
+    },
+    {
+      "repo": "usekaneo/kaneo",
+      "stars": 9950,
+      "commit": "654267a92fd7559ee57e17b6fce80415f7323bb1",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 19,
+      "links": 34,
+      "split": "held-out"
+    },
+    {
+      "repo": "withastro/starlight",
+      "stars": 9690,
+      "commit": "05cd777884aac512b0a90ea51cb1d57cf109d3eb",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 17,
+      "links": 16,
+      "split": "development"
+    },
+    {
+      "repo": "huntabyte/shadcn-svelte",
+      "stars": 9273,
+      "commit": "7da90a37d6d55912dac175b6eac988e6830f0136",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 6,
+      "links": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "open-circle/valibot",
+      "stars": 9138,
+      "commit": "1dedcd1fa7e77559192f8104756b37cdec6785c1",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 6,
+      "links": 4,
+      "split": "development"
+    },
+    {
+      "repo": "artilleryio/artillery",
+      "stars": 9127,
+      "commit": "664806bb60218c06c4fc34f49fdb8854de83b000",
+      "lockfile": "package-lock.json",
+      "workspaces": 12,
+      "links": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "heyform/heyform",
+      "stars": 9092,
+      "commit": "02b1d51992a45e954c9093d2496342b71b2fad02",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 6,
+      "links": 12,
+      "split": "held-out"
+    },
+    {
+      "repo": "urql-graphql/urql",
+      "stars": 8990,
+      "commit": "70626db68cd9bb04e7b3eced1fe7686b7df1f779",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 21,
+      "links": 24,
+      "split": "held-out"
+    },
+    {
+      "repo": "locomotivemtl/locomotive-scroll",
+      "stars": 8902,
+      "commit": "b56121d70e40337236a789dbfb482ac1835eefd3",
+      "lockfile": "package-lock.json",
+      "workspaces": 4,
+      "links": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "primer/octicons",
+      "stars": 8788,
+      "commit": "3373ca66d742139a82ba6cac8e25bde287b79c15",
+      "lockfile": "package-lock.json",
+      "workspaces": 8,
+      "links": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "founded-labs/react-native-reusables",
+      "stars": 8747,
+      "commit": "7df9e76c65c6f866a0865aa2697635c162d3484f",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 4,
+      "links": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "react-cosmos/react-cosmos",
+      "stars": 8697,
+      "commit": "47332e1273a437eb9fde23fd9d970562d7d191aa",
+      "lockfile": "package-lock.json",
+      "workspaces": 15,
+      "links": 35,
+      "split": "held-out"
+    },
+    {
+      "repo": "growthbook/growthbook",
+      "stars": 8679,
+      "commit": "4f5fb5581a5a499640ae0ecaa74b77588995d852",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 9,
+      "links": 12,
+      "split": "held-out"
+    },
+    {
+      "repo": "ariakit/ariakit",
+      "stars": 8664,
+      "commit": "6753a229fbb3a5d3a3b8f2139dc523b2023f1485",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 21,
+      "links": 75,
+      "split": "held-out"
+    },
+    {
+      "repo": "vercel-labs/deepsec",
+      "stars": 8664,
+      "commit": "631c499e3a5ee0c520d4f68a7f9fe40f66d9b75d",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 5,
+      "links": 6,
+      "split": "held-out"
+    },
+    {
+      "repo": "NomaDamas/k-skill",
+      "stars": 8600,
+      "commit": "c41a11703b0ea25b8c5c3c62bd0f06f31997f7f8",
+      "lockfile": "package-lock.json",
+      "workspaces": 29,
+      "links": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "ccch1mneyyy/dsh-TUI",
+      "stars": 8562,
+      "commit": "9f4906d72f72cbe9dfe58c2abed55ddfbe83fd3e",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 9,
+      "links": 10,
+      "split": "held-out"
+    },
+    {
+      "repo": "conventional-changelog/conventional-changelog",
+      "stars": 8536,
+      "commit": "0cdedf882b7d2c86ea8e03ce0c4fafc597fa2108",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 24,
+      "split": "held-out"
+    },
+    {
+      "repo": "markdoc/markdoc",
+      "stars": 8535,
+      "commit": "8ade120c029040dd98fde883312b4552b2d8e239",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 4,
+      "links": 5,
+      "split": "development"
+    },
+    {
+      "repo": "mockoon/mockoon",
+      "stars": 8510,
+      "commit": "2a82e4f5d439c93c25a56bac967ce4d760c3ee3d",
+      "lockfile": "package-lock.json",
+      "workspaces": 6,
+      "links": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "openapi-ts/openapi-typescript",
+      "stars": 8446,
+      "commit": "7e922d10e2972f101bae2e9bf6128a1b4a1a7157",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 8,
+      "links": 11,
+      "split": "held-out"
+    },
+    {
+      "repo": "vastsa/PI-Desktop",
+      "stars": 8385,
+      "commit": "3dc506e117638183656aa8cef7916968d2c78b63",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 13,
+      "links": 25,
+      "split": "held-out"
+    },
+    {
+      "repo": "google/model-viewer",
+      "stars": 8370,
+      "commit": "13c3c9821c9f97b1901ed2956f4e16b9f2477dbc",
+      "lockfile": "package-lock.json",
+      "workspaces": 5,
+      "links": 5,
+      "split": "held-out"
+    },
+    {
+      "repo": "OpenCoworkAI/open-codesign",
+      "stars": 8312,
+      "commit": "c9b36cc975933a8b4dabdaf8d7c1eca09018797f",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 22,
+      "split": "held-out"
+    },
+    {
+      "repo": "vercel-labs/ui",
+      "stars": 8277,
+      "commit": "cfd026e52d46e012c959c1c19de3cfca584e049c",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 13,
+      "links": 27,
+      "split": "held-out"
+    },
+    {
+      "repo": "jackocnr/intl-tel-input",
+      "stars": 8262,
+      "commit": "886bc93fd11aba97fa8e26125a40e6f700ec9a59",
+      "lockfile": "package-lock.json",
+      "workspaces": 6,
+      "links": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "fonoster/fonoster",
+      "stars": 8182,
+      "commit": "9e8ea9e3bfc8cc9c8fbbc5ea95bfe68df0e17202",
+      "lockfile": "package-lock.json",
+      "workspaces": 24,
+      "links": 60,
+      "split": "held-out"
+    },
+    {
+      "repo": "inertiajs/inertia",
+      "stars": 8159,
+      "commit": "5d892c6bfb02852ca18aaf986a9ef9798ce59ad2",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 22,
+      "split": "held-out"
+    },
+    {
+      "repo": "bombshell-dev/clack",
+      "stars": 8155,
+      "commit": "9ab99dec7fd9093203e8316dbd39e382420e7ec4",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 4,
+      "links": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "logancyang/obsidian-copilot",
+      "stars": 8066,
+      "commit": "8e8dfe6cb68c1d7f7c5cb8710dce96091feee3a8",
+      "lockfile": "package-lock.json",
+      "workspaces": 3,
+      "links": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "FullHuman/purgecss",
+      "stars": 8052,
+      "commit": "c36a02a6b5cd0971c9d024dc0f6654e2c9472b3b",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 8,
+      "split": "held-out"
+    },
+    {
+      "repo": "arktypeio/arktype",
+      "stars": 7888,
+      "commit": "8aa2699d495f33f24814bf7b36c8d88d444ed029",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 18,
+      "links": 40,
+      "split": "held-out"
+    },
+    {
+      "repo": "juliencrn/usehooks-ts",
+      "stars": 7859,
+      "commit": "61949134144d3690fe9f521260a16c779a6d3797",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 3,
+      "links": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "barvian/number-flow",
+      "stars": 7856,
+      "commit": "c5906cf35c86583e756a6b91e043291c10b416e0",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 9,
+      "links": 11,
+      "split": "development"
+    },
+    {
+      "repo": "hotoo/pinyin",
+      "stars": 7836,
+      "commit": "e10af8b6377943ac170ea96cb38736726ecbc535",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 5,
+      "links": 4,
+      "split": "development"
+    },
+    {
+      "repo": "binaricat/Netcatty",
+      "stars": 7768,
+      "commit": "cb7e49c4093085b453187191cbc41710cdc45cf1",
+      "lockfile": "package-lock.json",
+      "workspaces": 9,
+      "links": 5,
+      "split": "held-out"
+    },
+    {
+      "repo": "aidenybai/react-grab",
+      "stars": 7748,
+      "commit": "c695bdbaea103d3dae1a28c1bd03ea5c64561cbc",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 12,
+      "links": 14,
+      "split": "development"
+    },
+    {
+      "repo": "ChatLab/ChatLab",
+      "stars": 7713,
+      "commit": "f6fc654ca80336db6008a69ec0dd07ef189c233f",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 14,
+      "links": 39,
+      "split": "held-out"
+    },
+    {
+      "repo": "mnfst/llm-gateway",
+      "stars": 7667,
+      "commit": "61ce6c1d9336b857fc1ccf8c236f26202ffb46c0",
+      "lockfile": "package-lock.json",
+      "workspaces": 5,
+      "links": 3,
+      "split": "held-out"
+    },
+    {
+      "repo": "colyseus/colyseus",
+      "stars": 7613,
+      "commit": "7ec712e979e46ccb4cfeb0ceb30d6f5cc52a94f1",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 28,
+      "links": 85,
+      "split": "held-out"
+    },
+    {
+      "repo": "Vanilagy/mediabunny",
+      "stars": 7583,
+      "commit": "52ca0157194bad6ae3f2a4238cf7cffaa7b8449a",
+      "lockfile": "package-lock.json",
+      "workspaces": 8,
+      "links": 1,
+      "split": "development"
+    },
+    {
+      "repo": "refly-ai/refly",
+      "stars": 7570,
+      "commit": "80de1cbf54cd5400734249777c788545e0d6e91f",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 22,
+      "links": 61,
+      "split": "held-out"
+    },
+    {
+      "repo": "hedgedoc/hedgedoc",
+      "stars": 7533,
+      "commit": "67e3cb91de7176a10be6cff49315e3a455fde57c",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 8,
+      "links": 5,
+      "split": "held-out"
+    },
+    {
+      "repo": "TraderAlice/OpenAlice",
+      "stars": 7530,
+      "commit": "91a316db2da9c6e4d15a9911c3d66e97af07fd24",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 17,
+      "links": 22,
+      "split": "held-out"
+    },
+    {
+      "repo": "BrowserMCP/mcp",
+      "stars": 7436,
+      "commit": "a51ddc4ee2210b102468a52b114e6f00e5bd206e",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 4,
+      "links": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "civitai/civitai",
+      "stars": 7333,
+      "commit": "f3d5fac66cbe2ba4adc34c9a5b19075e6107174b",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 31,
+      "links": 82,
+      "split": "development"
+    },
+    {
+      "repo": "tech-leads-club/agent-skills",
+      "stars": 7234,
+      "commit": "4d424cb0eb119e758f2749cb91f0d6c968cc76af",
+      "lockfile": "package-lock.json",
+      "workspaces": 5,
+      "links": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "microsoft/SandDance",
+      "stars": 7164,
+      "commit": "2bb9ae6e53e66a41e5aa5ef81f17f33a6537618e",
+      "lockfile": "package-lock.json",
+      "workspaces": 22,
+      "links": 20,
+      "split": "held-out"
+    },
+    {
+      "repo": "gitalk/gitalk",
+      "stars": 7153,
+      "commit": "b1b478e877fac68d6632b843b00c33d3f32c2dad",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 11,
+      "links": 5,
+      "split": "held-out"
+    },
+    {
+      "repo": "stalniy/casl",
+      "stars": 7125,
+      "commit": "4a2bd85e153296903b1acbdd644fe29b215be3d7",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 8,
+      "links": 13,
+      "split": "development"
+    },
+    {
+      "repo": "ai/size-limit",
+      "stars": 7055,
+      "commit": "67eca850f776bd8a528a4f660e448e42662536e1",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 13,
+      "links": 34,
+      "split": "held-out"
+    },
+    {
+      "repo": "marionettejs/marionette",
+      "stars": 7049,
+      "commit": "0c2ab97b28f57b0db481297b2e0380bf1685b638",
+      "lockfile": "package-lock.json",
+      "workspaces": 3,
+      "links": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "cssinjs/jss",
+      "stars": 7040,
+      "commit": "1e9824cfe69ba0f2088e922b04fd84fbb3490f8c",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 19,
+      "links": 48,
+      "split": "held-out"
+    },
+    {
+      "repo": "melonjs/melonJS",
+      "stars": 6539,
+      "commit": "d5d64fc4490bc97e6409044b87db7942826a83b2",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 14,
+      "links": 34,
+      "split": "held-out"
+    },
+    {
+      "repo": "imba/imba",
+      "stars": 6515,
+      "commit": "4623ff0de905fee8e1de150775e7c9acaa07b383",
+      "lockfile": "package-lock.json",
+      "workspaces": 7,
+      "links": 7,
+      "split": "development"
+    },
+    {
+      "repo": "moxiecode/plupload",
+      "stars": 5609,
+      "commit": "15bde23bb51a0a0d9431a9f6c08d26f955ca7fb4",
+      "lockfile": "package-lock.json",
+      "workspaces": 5,
+      "links": 4,
+      "split": "held-out"
+    },
+    {
+      "repo": "ohmjs/ohm",
+      "stars": 5559,
+      "commit": "b4d320d0a4e94ce4d777d78466dfd5999f732860",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 18,
+      "links": 18,
+      "split": "held-out"
+    },
+    {
+      "repo": "harlan-zw/unlighthouse",
+      "stars": 4975,
+      "commit": "591fda16bbe8c8f70bb0fed40dc2c287714f85ad",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 7,
+      "links": 11,
+      "split": "held-out"
+    },
+    {
+      "repo": "shower/shower",
+      "stars": 4879,
+      "commit": "08d4b6c8c0fdba208e7d1ca0a4d2dd8e4b5f2e8f",
+      "lockfile": "package-lock.json",
+      "workspaces": 6,
+      "links": 4,
+      "split": "development"
+    },
+    {
+      "repo": "adaltas/node-csv",
+      "stars": 4290,
+      "commit": "c72cc6c89923837a38ab1fc7458d5d786ef0f16b",
+      "lockfile": "package-lock.json",
+      "workspaces": 14,
+      "links": 40,
+      "split": "development"
+    },
+    {
+      "repo": "spencermountain/spacetime",
+      "stars": 4103,
+      "commit": "02099360723d432fd51b7fbd24cdd2c59117b2f3",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 8,
+      "links": 1,
+      "split": "held-out"
+    },
+    {
+      "repo": "didi/mpx",
+      "stars": 3954,
+      "commit": "c35e88a6681fe62b967457a29d217f499f4832d7",
+      "lockfile": "package-lock.json",
+      "workspaces": 14,
+      "links": 18,
+      "split": "held-out"
+    },
+    {
+      "repo": "umijs/dumi",
+      "stars": 3797,
+      "commit": "20e7f118b141b1be473705f01197562b3b54e6f5",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 10,
+      "links": 5,
+      "split": "development"
+    },
+    {
+      "repo": "getgauge/taiko",
+      "stars": 3667,
+      "commit": "5344e073021fca0eefd26e6b7de3a71ef395b236",
+      "lockfile": "package-lock.json",
+      "workspaces": 4,
+      "links": 2,
+      "split": "development"
+    },
+    {
+      "repo": "Dailin521/codex-provider-sync",
+      "stars": 3650,
+      "commit": "895df41d2b8e34b57973b9fc470b35c131275afc",
+      "lockfile": "package-lock.json",
+      "workspaces": 9,
+      "links": 14,
+      "split": "held-out"
+    },
+    {
+      "repo": "react/react-strict-dom",
+      "stars": 3582,
+      "commit": "d8e6d9a28a615daf3a94c455ded0f8ee66229b44",
+      "lockfile": "package-lock.json",
+      "workspaces": 11,
+      "links": 9,
+      "split": "held-out"
+    },
+    {
+      "repo": "noflo/noflo",
+      "stars": 3556,
+      "commit": "f649de3e33f8c1b1161a6777b65d3ebbba444f22",
+      "lockfile": "package-lock.json",
+      "workspaces": 15,
+      "links": 37,
+      "split": "held-out"
+    },
+    {
+      "repo": "UI5/openui5",
+      "stars": 3324,
+      "commit": "c586680fda4fa2c4b0bdc055a00ea39ff51e30c2",
+      "lockfile": "package-lock.json",
+      "workspaces": 27,
+      "links": 153,
+      "split": "held-out"
+    },
+    {
+      "repo": "conversejs/converse.js",
+      "stars": 3311,
+      "commit": "055ad1701d1050a4a02528a66814c6b5e671d718",
+      "lockfile": "package-lock.json",
+      "workspaces": 4,
+      "links": 3,
+      "split": "development"
+    },
+    {
+      "repo": "jscad/OpenJSCAD.org",
+      "stars": 3288,
+      "commit": "4375468d31b1c9c5ff612360ff9b71c1d664509f",
+      "lockfile": "package-lock.json",
+      "workspaces": 27,
+      "links": 67,
+      "split": "held-out"
+    },
+    {
+      "repo": "guilhermerodz/input-otp",
+      "stars": 3279,
+      "commit": "cf81845e59ff43c5885c66b4755085a36f071cc1",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 3,
+      "links": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "ember-cli/ember-cli",
+      "stars": 3235,
+      "commit": "8c05d41d9764a3e938a99cabff6cf56dbd30cc3c",
+      "lockfile": "pnpm-lock.yaml",
+      "workspaces": 4,
+      "links": 2,
+      "split": "held-out"
+    },
+    {
+      "repo": "youpi-pg/YouPI-PG",
+      "stars": 3226,
+      "commit": "405327c27d78ae9d0dccdb1e2d2426cefc359477",
+      "lockfile": "package-lock.json",
+      "workspaces": 15,
+      "links": 24,
+      "split": "held-out"
+    }
+  ]
+}
