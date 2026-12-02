@@ -26,7 +26,7 @@ if (!["claude", "codex", "opencode"].includes(agent) || !["baseline", "fixmap"].
 }
 
 const PILOT = "fixmap-agent-pilot-1";
-const MODELS = { claude: "claude-sonnet-5-5", codex: "gpt-6.2-sol", opencode: "opencode/deepseek-v4.1-flash-free" };
+const MODELS = { claude: "claude-sonnet-5-5", codex: "gpt-6.1-terra", opencode: "opencode/deepseek-v4.1-flash-free" };
 const FIXMAP_VERSION = "0.9.24";
 const TIME_LIMIT_MS = 20 * 60_000;
 const WORK = "C:/fixmap-agent-pilot";
