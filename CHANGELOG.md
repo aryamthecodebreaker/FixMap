@@ -6,6 +6,28 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.24 - 2026-12-02
+
+Multiple repositories leave preview after passing a fresh test on 89 unseen repositories, and the CLI, MCP server and GitHub Action are now checked to give the same answer for every feature the Action offers.
+
+### Changed
+
+- Multiple repositories (`fixmap workspace`, `fixmap verify --workspace`, MCP `fixmap_workspace` and the Action `workspace` input) leave preview. On a second fresh set of 89 JavaScript and TypeScript monorepos, run once against bars committed before any run, FixMap found 99.5% of the workspace links each repository's lockfile records (2,153 of 2,164), 94.0% of the declared links it reported were in the lockfile, and 87 of 89 repositories were scored (bars: 97%, 90%, 72). The first fresh set missed in 0.9.21 (86.4% against 90%), mostly on real imports that no manifest declares; since 0.9.22 those are labeled import-only and reported apart.
+
+### Tests
+
+- The cross-interface test now sets every GitHub Action feature input on one pull request (imported findings, supply chain, ask, change scope, product areas, change dossier, workspace, contracts, reviewers and architecture drift) and requires each Action section to state exactly what the CLI's answer for the same request says. The CLI and the MCP server must also give the same JSON and the same readable report for 11 features. A deliberate mismatch makes it fail.
+
+### Fixed
+
+- The standalone-download workflow waits for the GitHub release instead of racing the publish workflow.
+- Help and README no longer call architecture drift (`history`), architecture rules (`policy`) or change dossiers previews; they left preview in 0.9.18, 0.9.19 and 0.9.22.
+- Dated launch documents point at the current site, fixmap.aryam.me.
+
+### Notes
+
+- Evidence import stays in preview; its real-world test on Semgrep findings is being collected.
+
 ## 0.9.23 - 2026-12-02
 
 Plans can now show findings from almost any code scanner (`--evidence` reads SARIF), MCP and the CLI now give the same supply-chain answers, and a critical dependency advisory is fixed.
