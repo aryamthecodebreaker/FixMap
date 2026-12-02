@@ -15148,19 +15148,28 @@ async function buildWorkspaceSection(configPath, context) {
   if (!repository) {
     throw new Error("workspace config does not list this checkout; add its path so FixMap can trace what depends on it.");
   }
-  const statements = buildWorkspaceVerifyNarrative(loaded.map, repository, context.changedPaths);
+  return renderWorkspaceSection({
+    workspace: loaded.map.workspace,
+    repository,
+    repositoryCount: loaded.map.repositories.length,
+    dependencyCount: loaded.map.dependencies.length,
+    changedPathCount: context.changedPaths.length,
+    statements: buildWorkspaceVerifyNarrative(loaded.map, repository, context.changedPaths)
+  });
+}
+function renderWorkspaceSection(input) {
   const lines = [
-    "## Cross-repository impact (preview)",
+    "## Cross-repository impact",
     "",
-    `Workspace ${markdownCode2(loaded.map.workspace)}, this checkout ${markdownCode2(repository)}, ${count2(loaded.map.repositories.length, "repository", "repositories")}, ${count2(loaded.map.dependencies.length, "cross-repository dependency", "cross-repository dependencies")}.`,
+    `Workspace ${markdownCode2(input.workspace)}, this checkout ${markdownCode2(input.repository)}, ${count2(input.repositoryCount, "repository", "repositories")}, ${count2(input.dependencyCount, "cross-repository dependency", "cross-repository dependencies")}.`,
     ""
   ];
-  if (context.changedPaths.length === 0) {
+  if (input.changedPathCount === 0) {
     lines.push("- No changed files to trace.");
-  } else if (statements.length === 0) {
+  } else if (input.statements.length === 0) {
     lines.push("- No other workspace checkout consumes a package this pull request changes.");
   } else {
-    for (const statement of statements.slice(0, WORKSPACE_STATEMENT_LIMIT)) {
+    for (const statement of input.statements.slice(0, WORKSPACE_STATEMENT_LIMIT)) {
       const source = statement.evidence.find((entry2) => entry2.kind === "cross-repository");
       lines.push(`- **${statement.classification}** ${safeText(statement.text)}${source?.path ? ` (evidence: ${markdownCode2(source.path)})` : ""}`);
     }

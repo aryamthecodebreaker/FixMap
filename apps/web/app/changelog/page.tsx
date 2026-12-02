@@ -36,9 +36,29 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "0.9.23",
+    version: "0.9.24",
     date: "December 2, 2026",
     label: "Latest release",
+    summary: "Multiple repositories leave preview after a fresh test on 89 unseen repositories, and the CLI, MCP server and GitHub Action are checked to give the same answer for every Action feature.",
+    groups: [
+      {
+        label: "Evidence",
+        items: [
+          "fixmap workspace (and verify --workspace, the MCP tool and the Action input) is no longer a preview: on 89 unseen monorepos it found 99.5% of lockfile links, and 94.0% of the declared links it reported were real."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "Standalone downloads wait for the GitHub release instead of racing it.",
+          "Help no longer calls history, policy or change dossiers previews."
+        ]
+      }
+    ]
+  },
+  {
+    version: "0.9.23",
+    date: "December 2, 2026",
     summary: "Plans can show findings from almost any code scanner: --evidence now reads SARIF. Also a critical dependency fix and matching CLI and MCP answers.",
     groups: [
       {

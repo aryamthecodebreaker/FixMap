@@ -1,7 +1,7 @@
 # FixMap 5,000-star growth kit
 
 This is an evidence-based operating kit for earning adoption, not a forecast that any post will produce a fixed number of stars. Recheck every version, command, benchmark result, and platform rule immediately before using it.
-> **Dated document.** This kit is revised between releases, not continuously. Accuracy figures below were correct when written and are **not** kept current — the live numbers are on <https://usefixmap.vercel.app/evidence>, generated from the recorded suites. Check any figure there before quoting it.
+> **Dated document.** This kit is revised between releases, not continuously. Accuracy figures below were correct when written and are **not** kept current — the live numbers are on <https://fixmap.aryam.me/evidence>, generated from the recorded suites. Check any figure there before quoting it.
 
 
 ## The hook
@@ -204,7 +204,7 @@ The latest work includes:
 
 The evaluation is intentionally public and modest. Across 12 pinned real bugs in repositories the ranker was never tuned against, FixMap ranks an expected file in the top 1 for 7 and in the top 3 for 9. Every per-case ranking is published, including the three misses, and 12 cases are not a general accuracy claim.
 
-Watch the film and try the live experience: https://usefixmap.vercel.app/fixmap-launch.mp4
+Watch the film and try the live experience: https://fixmap.aryam.me/fixmap-launch.mp4
 
 GitHub: https://github.com/aryamthecodebreaker/FixMap
 

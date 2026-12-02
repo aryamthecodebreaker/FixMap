@@ -4,7 +4,8 @@ import {
   findWorkspaceRepository,
   loadWorkspaceConfig,
   withoutMentions,
-  type LoadedWorkspace
+  type LoadedWorkspace,
+  type VerifyNarrativeStatement
 } from "@aryam/fixmap-core";
 
 /** Statements shown in the comment; the CLI and MCP return the same bounded list. */
@@ -42,19 +43,39 @@ export async function buildWorkspaceSection(configPath: string, context: Workspa
   if (!repository) {
     throw new Error("workspace config does not list this checkout; add its path so FixMap can trace what depends on it.");
   }
-  const statements = buildWorkspaceVerifyNarrative(loaded.map, repository, context.changedPaths);
+  return renderWorkspaceSection({
+    workspace: loaded.map.workspace,
+    repository,
+    repositoryCount: loaded.map.repositories.length,
+    dependencyCount: loaded.map.dependencies.length,
+    changedPathCount: context.changedPaths.length,
+    statements: buildWorkspaceVerifyNarrative(loaded.map, repository, context.changedPaths)
+  });
+}
+
+export type WorkspaceSectionInput = {
+  workspace: string;
+  repository: string;
+  repositoryCount: number;
+  dependencyCount: number;
+  changedPathCount: number;
+  statements: readonly VerifyNarrativeStatement[];
+};
+
+/** Renders the cross-repository section from the same statements `fixmap verify --workspace` reports. */
+export function renderWorkspaceSection(input: WorkspaceSectionInput): string {
   const lines = [
-    "## Cross-repository impact (preview)",
+    "## Cross-repository impact",
     "",
-    `Workspace ${markdownCode(loaded.map.workspace)}, this checkout ${markdownCode(repository)}, ${count(loaded.map.repositories.length, "repository", "repositories")}, ${count(loaded.map.dependencies.length, "cross-repository dependency", "cross-repository dependencies")}.`,
+    `Workspace ${markdownCode(input.workspace)}, this checkout ${markdownCode(input.repository)}, ${count(input.repositoryCount, "repository", "repositories")}, ${count(input.dependencyCount, "cross-repository dependency", "cross-repository dependencies")}.`,
     ""
   ];
-  if (context.changedPaths.length === 0) {
+  if (input.changedPathCount === 0) {
     lines.push("- No changed files to trace.");
-  } else if (statements.length === 0) {
+  } else if (input.statements.length === 0) {
     lines.push("- No other workspace checkout consumes a package this pull request changes.");
   } else {
-    for (const statement of statements.slice(0, WORKSPACE_STATEMENT_LIMIT)) {
+    for (const statement of input.statements.slice(0, WORKSPACE_STATEMENT_LIMIT)) {
       const source = statement.evidence.find((entry) => entry.kind === "cross-repository");
       lines.push(`- **${statement.classification}** ${safeText(statement.text)}${source?.path ? ` (evidence: ${markdownCode(source.path)})` : ""}`);
     }

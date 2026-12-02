@@ -84,7 +84,7 @@ describe("Action cross-repository impact (preview)", { timeout: 60_000 }, () => 
   it("names the consuming checkout with its evidence and never mentions anyone", async () => {
     const { root, api } = await workspaceFixture();
     const result = await run(api, { INPUT_WORKSPACE: "../workspace.json", GITHUB_WORKSPACE: root }, ["packages/client/src/index.ts", "README.md"]);
-    expect(result.comment).toContain("## Cross-repository impact (preview)");
+    expect(result.comment).toContain("## Cross-repository impact");
     expect(result.comment).toContain("Workspace `acme`, this checkout `api`, 2 repositories, 1 cross-repository dependency.");
     expect(result.comment).toContain("- **observation** web depends on `@acme/api-client`, and this diff changes 1 file in it: packages/client/src/index.ts. (evidence: `package.json`)");
     expect(result.comment!.replace(/`[^`]*`/g, "")).not.toMatch(/(^|[^A-Za-z0-9_.+-])@[A-Za-z0-9]/m);
