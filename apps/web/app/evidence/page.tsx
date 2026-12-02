@@ -10,7 +10,15 @@ export const metadata: Metadata = {
   openGraph: { title: "FixMap evidence", description: "Every result, including the misses and the checks that did not pass.", url: "/evidence" }
 };
 
-const rate = (value: number | null | undefined) => (value === null || value === undefined ? "—" : `${Math.round(value * 100)}%`);
+// Whole percents, except that a rate short of 100% (or above 0%) never rounds to 100% (or 0%):
+// 0.995 reads 99.5%, not 100%.
+const rate = (value: number | null | undefined) => {
+  if (value === null || value === undefined) return "—";
+  const whole = Math.round(value * 100);
+  if (whole === 100 && value < 1) return `${(Math.floor(value * 1000) / 10).toFixed(1)}%`;
+  if (whole === 0 && value > 0) return `${(Math.ceil(value * 1000) / 10).toFixed(1)}%`;
+  return `${whole}%`;
+};
 const count = (value: number | null | undefined, cases: number) => (value === null || value === undefined ? 0 : Math.round(value * cases));
 
 const fresh = siteStats.languages;
@@ -102,7 +110,7 @@ export default function EvidencePage() {
             <h2 id="unsure">Saying when it is not sure</h2>
             <p>
               {siteStats.adversarial.cases} tasks were built to tempt a confident wrong answer: made-up function names, the wrong project, tasks with no clues,
-              and generated files. FixMap passed {siteStats.adversarial.passed} of {siteStats.adversarial.cases}, with a false-confidence rate of {Math.round(siteStats.adversarial.falseConfidenceRate * 100)}%.
+              and generated files. FixMap passed {siteStats.adversarial.passed} of {siteStats.adversarial.cases}, with a false-confidence rate of {rate(siteStats.adversarial.falseConfidenceRate)}.
             </p>
 
             <h2 id="features">Features against simple baselines</h2>
