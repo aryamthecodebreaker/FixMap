@@ -29,6 +29,7 @@ const summary: Array<{ id: string; href: string; status: Status; title: string; 
   ...wins.map((win) => ({ id: win.id, href: `#${sectionFor(win.id)}`, status: "pass" as Status, title: win.title, result: win.headline })),
   { id: "keyword", href: "#keyword", status: checkStatus.keyword, title: "Beats plain keyword search", result: `${checkStatus.keyword === "pass" ? "ahead" : "about even"} (p = ${fresh.top5PValue})` },
   { id: "reviewers", href: "#features", status: bench.reviewers.meetsBar ? "pass" : "fail", title: "Reviewer suggestions beat the busiest committers", result: bench.reviewers.meetsBar ? "met" : "missed" },
+  { id: "evidence", href: "#features", status: siteStats.evidenceImport.meetsBar ? "pass" : "fail", title: "Scanner findings a pull request fixed reach its plan", result: `${siteStats.evidenceImport.passed}/${siteStats.evidenceImport.scored}, bar every case` },
   { id: "labels", href: "#labels", status: "neutral", title: "Confidence labels match accuracy", result: "small sample" },
   { id: "agents", href: "#agents", status: "skip", title: "Saves AI tools time, tokens or money", result: "not run yet" }
 ];
@@ -88,6 +89,7 @@ export default function EvidencePage() {
                   <tr><td>Multiple repositories find the links manifests declare (vs the lockfile)</td><td className="num">{rate(siteStats.workspaceLinks.recall)} found, {rate(siteStats.workspaceLinks.precision)} of reported links in the lockfile</td><td>at least 97% found, 90% in the lockfile</td><td>{siteStats.workspaceLinks.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Change dossiers record a real pull request correctly (files, validation, signature, tamper check)</td><td className="num">{siteStats.changeDossier.passed}/{siteStats.changeDossier.scored}</td><td>every case</td><td>{siteStats.changeDossier.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Reviewer suggestions include the fix&apos;s author</td><td className="num">{rate(bench.reviewers.fixmapHitRate)}</td><td>above busiest committers ({rate(bench.reviewers.baselineHitRate)})</td><td>{bench.reviewers.meetsBar ? "Met" : "Missed"}</td></tr>
+                  <tr><td>Evidence import puts the scanner findings a pull request fixed into its plan (pinned Semgrep)</td><td className="num">{siteStats.evidenceImport.passed}/{siteStats.evidenceImport.scored}</td><td>every case</td><td>{siteStats.evidenceImport.meetsBar ? "Met" : "Missed"}</td></tr>
                   <tr><td>Sensitive-data flows point at real leak fixes</td><td className="num">{rate(siteStats.sensitiveData.fixmap.recall)}</td><td>at least keyword search ({rate(siteStats.sensitiveData.baseline.recall)})</td><td>{siteStats.sensitiveData.bars.meetsBar ? "Met" : "Missed"}</td></tr>
                 </tbody>
               </table>
@@ -106,7 +108,8 @@ export default function EvidencePage() {
               <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-8`}>dependency risk</a>,{" "}
               <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-9`}>multiple repositories</a>,{" "}
               <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-10`}>agent conflicts</a>,{" "}
-              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-11`}>change dossiers</a>.
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-11`}>change dossiers</a>,{" "}
+              <a href={`${repoUrl}/tree/main/benchmarks/feature-bench-12`}>evidence import</a>.
             </p>
 
             <h2 id="languages">Fresh projects in seven languages</h2>
