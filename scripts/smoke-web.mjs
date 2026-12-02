@@ -61,14 +61,16 @@ async function assertProseMatchesNumbers() {
   }
   if (!/(ahead of|behind|level with) keyword search in the top 5/.test(evidence)) problems.push("evidence page lost its keyword-search comparison sentence");
 
-  const home = await text("/");
-  const summary = home.match(/(\d+) checks (?:(\d+) passed)?(?: · (\d+) about even)?(?: · (\d+) not run yet)?/);
-  if (!summary) problems.push("homepage checks summary not found");
-  else {
-    const [, total, ...parts] = summary;
-    const sum = parts.reduce((acc, part) => acc + Number(part ?? 0), 0);
-    if (sum !== Number(total)) problems.push(`homepage says ${total} checks but its summary adds up to ${sum}`);
-  }
+  const homeHtml = await (await fetch(`${origin}/`)).text();
+  const home = homeHtml.replace(/<!--.*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;|\s+/g, " ");
+  // The headline count must equal the passed tests listed in the results section.
+  const claimed = home.match(/(\d+) tests passed on projects it had never seen/);
+  const rows = (homeHtml.match(/class="check pass"/g) ?? []).length;
+  if (!claimed) problems.push("homepage proof headline not found");
+  else if (Number(claimed[1]) !== rows) problems.push(`homepage says ${claimed[1]} tests passed but lists ${rows}`);
+  const road = home.match(/(\d+) of (\d+) features finished\. The other (\d+) are previews/);
+  if (!road) problems.push("homepage road to v0.10.0 not found");
+  else if (Number(road[1]) + Number(road[3]) !== Number(road[2])) problems.push(`road to v0.10.0 does not add up: ${road[0]}`);
   const unsure = home.match(/stayed low-confidence (every time|in \d+ of them).*?(\d+)\/(\d+)/);
   if (unsure && unsure[1] === "every time" && unsure[2] !== unsure[3]) problems.push(`homepage says "every time" but shows ${unsure[2]}/${unsure[3]}`);
   if (problems.length) throw new Error(`Web prose contradicts its numbers:\n- ${problems.join("\n- ")}`);
