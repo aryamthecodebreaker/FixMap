@@ -141,12 +141,20 @@ for (const task of tasks) {
   run("git", ["fetch", "-q", "--depth", "1", "origin", task.revision], repo);
   run("git", ["checkout", "-q", "FETCH_HEAD"], repo);
   writeFileSync(join(repo, "TASK.md"), `${task.taskText}\n`);
-  const env = { ...process.env, FIXMAP_CACHE_DIR: join(WORK, "cache", id) };
+  // PWD must name the run's checkout: Git Bash exports the launcher's folder, and opencode takes its
+  // working folder from PWD, which sent the first smoke run into this repository instead.
+  const env = { ...process.env, PWD: repo, FIXMAP_CACHE_DIR: join(WORK, "cache", id) };
+  delete env.OLDPWD;
   if (arm === "fixmap") env.PATH = `${join(fixmapBin, "node_modules", ".bin")}${delimiter}${env.PATH ?? env.Path}`;
   if (env.Path && arm === "fixmap") env.Path = env.PATH;
 
   console.error(`[${id}] running`);
+  const before = run("git", ["status", "--porcelain"], process.cwd());
+  if (before.trim()) throw new Error("The pilot's own repository has uncommitted changes; commit or clean them before running.");
   const result = await runAgent(arm === "fixmap" ? FIXMAP_PROMPT : BASE_PROMPT, repo, env);
+  // An agent must only ever change its own checkout. Stop the pilot if this repository was touched.
+  const touched = run("git", ["status", "--porcelain"], process.cwd()).split(/\r?\n/).filter((line) => line && !line.includes("benchmarks/agent-pilot/"));
+  if (touched.length) throw new Error(`${id} changed files outside its checkout: ${touched.join(", ")}`);
   const changed = run("git", ["status", "--porcelain", "--untracked-files=all"], repo).split(/\r?\n/).filter(Boolean)
     .map((line) => line.slice(3).replace(/^"|"$/g, "").replace(/\\/g, "/")).filter((path) => !OWN_FILES.has(path));
   const diff = run("git", ["diff"], repo);
