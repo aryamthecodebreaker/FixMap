@@ -121,7 +121,7 @@ inputs:
   evidence:
     description: >-
       Preview. Plan mode only. Newline- or comma-separated paths inside the job workspace to FixMap
-      evidence bundles from other tools. Their findings about files in the plan are shown as
+      evidence bundles or SARIF logs (CodeQL, Semgrep, ESLint and others) from other tools. Their findings about files in the plan are shown as
       supplied, as fixmap plan --evidence does; nothing is executed or verified.
     required: false
   workspace:

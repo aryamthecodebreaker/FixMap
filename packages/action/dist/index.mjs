@@ -116,8 +116,8 @@ var JAVA_CONTROL_WORDS = /* @__PURE__ */ new Set(["catch", "do", "else", "for", 
 var CSHARP_CONTROL_WORDS = /* @__PURE__ */ new Set(["catch", "do", "else", "for", "foreach", "if", "lock", "return", "switch", "throw", "using", "while"]);
 var REGEX_PRECEDER = /[(,=:[!&|?{};+\-*%<>~^]/;
 var REGEX_KEYWORDS = /\b(?:return|typeof|case|do|else|in|of|void|yield|await|delete|throw)$/;
-function blankJavaScriptComments(text3) {
-  const out = text3.split("");
+function blankJavaScriptComments(text4) {
+  const out = text4.split("");
   let index = 0;
   let previous = "";
   const blank = (from, to) => {
@@ -125,29 +125,29 @@ function blankJavaScriptComments(text3) {
       if (out[position] !== "\n")
         out[position] = " ";
   };
-  while (index < text3.length) {
-    const char = text3[index];
-    const next = text3[index + 1];
+  while (index < text4.length) {
+    const char = text4[index];
+    const next = text4[index + 1];
     if (char === "/" && next === "/") {
-      const end = text3.indexOf("\n", index);
-      const stop = end === -1 ? text3.length : end;
+      const end = text4.indexOf("\n", index);
+      const stop = end === -1 ? text4.length : end;
       blank(index, stop);
       index = stop;
       continue;
     }
     if (char === "/" && next === "*") {
-      const end = text3.indexOf("*/", index + 2);
-      const stop = end === -1 ? text3.length : end + 2;
+      const end = text4.indexOf("*/", index + 2);
+      const stop = end === -1 ? text4.length : end + 2;
       blank(index, stop);
       index = stop;
       continue;
     }
     if (char === '"' || char === "'" || char === "`") {
       index++;
-      while (index < text3.length && text3[index] !== char) {
-        if (text3[index] === "\\")
+      while (index < text4.length && text4[index] !== char) {
+        if (text4[index] === "\\")
           index++;
-        else if (char !== "`" && text3[index] === "\n")
+        else if (char !== "`" && text4[index] === "\n")
           break;
         index++;
       }
@@ -156,12 +156,12 @@ function blankJavaScriptComments(text3) {
       continue;
     }
     if (char === "/") {
-      const before = text3.slice(Math.max(0, index - 12), index).trimEnd();
+      const before = text4.slice(Math.max(0, index - 12), index).trimEnd();
       if (previous === "" || REGEX_PRECEDER.test(previous) || REGEX_KEYWORDS.test(before)) {
         index++;
         let inClass = false;
-        while (index < text3.length && text3[index] !== "\n") {
-          const current2 = text3[index];
+        while (index < text4.length && text4[index] !== "\n") {
+          const current2 = text4[index];
           if (current2 === "\\")
             index++;
           else if (current2 === "[")
@@ -187,7 +187,7 @@ var javascriptAdapter = {
   id: "javascript-typescript",
   extensions: [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".svelte", ".ts", ".tsx", ".vue"],
   extractImports(source) {
-    const text3 = blankJavaScriptComments(source);
+    const text4 = blankJavaScriptComments(source);
     const patterns2 = [
       /\bimport\s+[^'"()]*?from\s*["']([^"'\n]+)["']/g,
       /\bimport\s*["']([^"'\n]+)["']/g,
@@ -195,12 +195,12 @@ var javascriptAdapter = {
       /\brequire\s*\(\s*["']([^"'\n]+)["']\s*\)/g,
       /\bimport\s*\(\s*["']([^"'\n]+)["']\s*\)/g
     ];
-    return uniqueImports(patterns2.flatMap((pattern) => [...text3.matchAll(pattern)].flatMap((match) => match[1] ? [{ adapter: "javascript-typescript", specifier: match[1], importedNames: [], wildcard: false }] : [])));
+    return uniqueImports(patterns2.flatMap((pattern) => [...text4.matchAll(pattern)].flatMap((match) => match[1] ? [{ adapter: "javascript-typescript", specifier: match[1], importedNames: [], wildcard: false }] : [])));
   },
-  extractDefinitions(text3) {
+  extractDefinitions(text4) {
     const definitions = [];
     const pattern = new RegExp(`(?<![\\p{L}\\p{N}_$])(?:export\\s+)?(?:default\\s+)?(?:async\\s+)?(?:function\\s*\\*?\\s*|(?:(?:const|let|var)\\s+)|(class|interface|type|enum)\\s+)(${IDENTIFIER})(?![\\p{L}\\p{N}_$])`, "gu");
-    for (const match of text3.matchAll(pattern)) {
+    for (const match of text4.matchAll(pattern)) {
       const name = match[2];
       if (!name)
         continue;
@@ -214,37 +214,37 @@ var javascriptAdapter = {
     return /(?:\.test(?:\.|-d\.)|\.spec\.|(?:^|\/)__tests__\/|(?:^|\/)tests?\/)/i.test(path);
   }
 };
-function maskPythonNonCode(text3) {
-  const output = text3.split("");
+function maskPythonNonCode(text4) {
+  const output = text4.split("");
   const hide = (index2) => {
-    if (text3[index2] !== "\r" && text3[index2] !== "\n")
+    if (text4[index2] !== "\r" && text4[index2] !== "\n")
       output[index2] = " ";
   };
   let index = 0;
-  while (index < text3.length) {
-    if (text3[index] === "#") {
-      while (index < text3.length && text3[index] !== "\r" && text3[index] !== "\n")
+  while (index < text4.length) {
+    if (text4[index] === "#") {
+      while (index < text4.length && text4[index] !== "\r" && text4[index] !== "\n")
         hide(index++);
       continue;
     }
-    const quote = text3[index];
+    const quote = text4[index];
     if (quote !== "'" && quote !== '"') {
       index++;
       continue;
     }
-    const delimiter = text3.startsWith(quote.repeat(3), index) ? quote.repeat(3) : quote;
+    const delimiter = text4.startsWith(quote.repeat(3), index) ? quote.repeat(3) : quote;
     for (let count3 = 0; count3 < delimiter.length; count3++)
       hide(index++);
-    while (index < text3.length) {
-      if (text3[index] === "\\") {
+    while (index < text4.length) {
+      if (text4[index] === "\\") {
         hide(index++);
-        if (index < text3.length) {
-          const crlf = text3[index] === "\r" && text3[index + 1] === "\n";
+        if (index < text4.length) {
+          const crlf = text4[index] === "\r" && text4[index + 1] === "\n";
           hide(index++);
           if (crlf)
             hide(index++);
         }
-      } else if (text3.startsWith(delimiter, index)) {
+      } else if (text4.startsWith(delimiter, index)) {
         for (let count3 = 0; count3 < delimiter.length; count3++)
           hide(index++);
         break;
@@ -258,9 +258,9 @@ function maskPythonNonCode(text3) {
 var pythonAdapter = {
   id: "python",
   extensions: [".py", ".pyi"],
-  extractImports(text3) {
+  extractImports(text4) {
     const imports = [];
-    const importText = maskPythonNonCode(text3);
+    const importText = maskPythonNonCode(text4);
     const typeChecking = typeCheckingRanges(importText);
     const typeOnly = (offset) => typeChecking.some(([start, end]) => offset >= start && offset < end) ? { typeOnly: true } : {};
     for (const match of importText.matchAll(/^[\t ]*from[\t ]+([.A-Za-z_][.A-Za-z0-9_]*)[\t ]+import[\t ]+(\([^)]*\)|[^\r\n]+)/gm)) {
@@ -280,9 +280,9 @@ var pythonAdapter = {
     }
     return uniqueImports(imports);
   },
-  extractDefinitions(text3) {
+  extractDefinitions(text4) {
     const definitions = [];
-    const code = maskPythonNonCode(text3);
+    const code = maskPythonNonCode(text4);
     for (const match of code.matchAll(/^[\t ]*(?:async[\t ]+)?def[\t ]+([A-Za-z_][A-Za-z0-9_]*)[\t ]*\(/gm)) {
       if (match[1])
         definitions.push({ adapter: "python", name: match[1], kind: "function", offset: match.index });
@@ -300,9 +300,9 @@ var pythonAdapter = {
 var javaAdapter = {
   id: "java",
   extensions: [".java"],
-  extractImports(text3) {
+  extractImports(text4) {
     const imports = [];
-    for (const match of text3.matchAll(/^\s*import\s+(static\s+)?([A-Za-z_][A-Za-z0-9_.]*?)(\.\*)?\s*;/gm)) {
+    for (const match of text4.matchAll(/^\s*import\s+(static\s+)?([A-Za-z_][A-Za-z0-9_.]*?)(\.\*)?\s*;/gm)) {
       let specifier = match[2];
       if (!specifier)
         continue;
@@ -316,9 +316,9 @@ var javaAdapter = {
     }
     return uniqueImports(imports);
   },
-  extractDefinitions(text3) {
+  extractDefinitions(text4) {
     const definitions = [];
-    for (const match of text3.matchAll(/\b(class|interface|enum|record)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g)) {
+    for (const match of text4.matchAll(/\b(class|interface|enum|record)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g)) {
       const name = match[2];
       if (!name)
         continue;
@@ -330,7 +330,7 @@ var javaAdapter = {
       });
     }
     const methodPattern = /(?:^|[;{}]\s*)(?:(?:public|protected|private|static|final|abstract|synchronized|native|default|strictfp)\s+)*(?:<[A-Za-z0-9_?,.\s]+>\s*)?(?:[A-Za-z_$][A-Za-z0-9_$<>,.?\[\]]*\s+)?([A-Za-z_$][A-Za-z0-9_$]*)\s*\([^;{}]*\)\s*(?:throws\s+[^{]+)?\{/gm;
-    for (const match of text3.matchAll(methodPattern)) {
+    for (const match of text4.matchAll(methodPattern)) {
       const name = match[1];
       if (name && !JAVA_CONTROL_WORDS.has(name)) {
         definitions.push({ adapter: "java", name, kind: "method", offset: match.index });
@@ -345,13 +345,13 @@ var javaAdapter = {
 var goAdapter = {
   id: "go",
   extensions: [".go"],
-  extractImports(text3) {
+  extractImports(text4) {
     const imports = [];
-    for (const match of text3.matchAll(/^\s*import\s+(?:[A-Za-z_.][A-Za-z0-9_.]*\s+)?["`]([^"`\n]+)["`]/gm)) {
+    for (const match of text4.matchAll(/^\s*import\s+(?:[A-Za-z_.][A-Za-z0-9_.]*\s+)?["`]([^"`\n]+)["`]/gm)) {
       if (match[1])
         imports.push({ adapter: "go", specifier: match[1], importedNames: [], wildcard: false });
     }
-    for (const block of text3.matchAll(/^\s*import\s*\(([\s\S]*?)^\s*\)/gm)) {
+    for (const block of text4.matchAll(/^\s*import\s*\(([\s\S]*?)^\s*\)/gm)) {
       for (const match of (block[1] ?? "").matchAll(/^\s*(?:[A-Za-z_.][A-Za-z0-9_.]*\s+)?["`]([^"`\n]+)["`]/gm)) {
         if (match[1])
           imports.push({ adapter: "go", specifier: match[1], importedNames: [], wildcard: false });
@@ -359,8 +359,8 @@ var goAdapter = {
     }
     return uniqueImports(imports);
   },
-  extractDefinitions(text3) {
-    return definitionsFromPatterns("go", text3, [
+  extractDefinitions(text4) {
+    return definitionsFromPatterns("go", text4, [
       { pattern: /^\s*func\s+(?:\([^)]*\)\s*)?([A-Za-z_][A-Za-z0-9_]*)\s*\(/gm, kind: "function" },
       { pattern: /^\s*type\s+([A-Za-z_][A-Za-z0-9_]*)\s+(?:struct|interface)\b/gm, kind: "class" },
       { pattern: /^\s*type\s+([A-Za-z_][A-Za-z0-9_]*)\s+(?!(?:struct|interface)\b)/gm, kind: "type" },
@@ -374,33 +374,33 @@ var goAdapter = {
 var rustAdapter = {
   id: "rust",
   extensions: [".rs"],
-  extractImports(text3) {
+  extractImports(text4) {
     const imports = [];
     const pathModules = /* @__PURE__ */ new Set();
-    for (const match of text3.matchAll(/^\s*#\s*\[\s*path\s*=\s*["']([^"'\n]+)["']\s*\]\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+([A-Za-z_][A-Za-z0-9_]*)\s*;/gm)) {
+    for (const match of text4.matchAll(/^\s*#\s*\[\s*path\s*=\s*["']([^"'\n]+)["']\s*\]\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+([A-Za-z_][A-Za-z0-9_]*)\s*;/gm)) {
       if (match[1] && match[2]) {
         pathModules.add(match[2]);
         imports.push({ adapter: "rust", specifier: `file:${match[1]}`, importedNames: [], wildcard: false });
       }
     }
-    for (const match of text3.matchAll(/^\s*(?:pub(?:\([^)]*\))?\s+)?use\s+([^;\n]+)\s*;/gm)) {
+    for (const match of text4.matchAll(/^\s*(?:pub(?:\([^)]*\))?\s+)?use\s+([^;\n]+)\s*;/gm)) {
       const specifier = (match[1] ?? "").replace(/\s+/g, "").replace(/::\{.*$/, "");
       if (specifier)
         imports.push({ adapter: "rust", specifier, importedNames: [], wildcard: specifier.endsWith("::*") });
     }
-    for (const match of text3.matchAll(/^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+([A-Za-z_][A-Za-z0-9_]*)\s*;/gm)) {
+    for (const match of text4.matchAll(/^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+([A-Za-z_][A-Za-z0-9_]*)\s*;/gm)) {
       if (match[1] && !pathModules.has(match[1]))
         imports.push({ adapter: "rust", specifier: `self::${match[1]}`, importedNames: [], wildcard: false });
     }
-    for (const match of text3.matchAll(/\binclude(?:_str|_bytes)?!\s*\(\s*"([^"\\\n]+)"\s*\)/g)) {
+    for (const match of text4.matchAll(/\binclude(?:_str|_bytes)?!\s*\(\s*"([^"\\\n]+)"\s*\)/g)) {
       if (match[1])
         imports.push({ adapter: "rust", specifier: `file:${match[1]}`, importedNames: [], wildcard: false });
     }
     return uniqueImports(imports);
   },
-  extractDefinitions(text3) {
+  extractDefinitions(text4) {
     const visibility = "(?:pub(?:\\([^)]*\\))?\\s+)?";
-    return definitionsFromPatterns("rust", text3, [
+    return definitionsFromPatterns("rust", text4, [
       { pattern: new RegExp(`^\\s*${visibility}(?:async\\s+)?(?:unsafe\\s+)?fn\\s+([A-Za-z_][A-Za-z0-9_]*)\\b`, "gm"), kind: "function" },
       { pattern: new RegExp(`^\\s*${visibility}(?:struct|enum)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b`, "gm"), kind: "class" },
       { pattern: new RegExp(`^\\s*${visibility}trait\\s+([A-Za-z_][A-Za-z0-9_]*)\\b`, "gm"), kind: "interface" },
@@ -415,16 +415,16 @@ var rustAdapter = {
 var rubyAdapter = {
   id: "ruby",
   extensions: [".rb", ".rake"],
-  extractImports(text3) {
+  extractImports(text4) {
     const imports = [];
-    for (const match of text3.matchAll(/^\s*(require_relative|require|load)\s*\(?\s*["']([^"'\n]+)["']/gm)) {
+    for (const match of text4.matchAll(/^\s*(require_relative|require|load)\s*\(?\s*["']([^"'\n]+)["']/gm)) {
       if (match[2])
         imports.push({ adapter: "ruby", specifier: `${match[1] === "require_relative" ? "relative:" : "absolute:"}${match[2]}`, importedNames: [], wildcard: false });
     }
     return uniqueImports(imports);
   },
-  extractDefinitions(text3) {
-    return definitionsFromPatterns("ruby", text3, [
+  extractDefinitions(text4) {
+    return definitionsFromPatterns("ruby", text4, [
       { pattern: /^\s*(?:async\s+)?def\s+(?:self\.)?([A-Za-z_][A-Za-z0-9_!?=]*)\b/gm, kind: "method" },
       { pattern: /^\s*class\s+(?:[A-Za-z_][A-Za-z0-9_]*::)*([A-Za-z_][A-Za-z0-9_]*)\b/gm, kind: "class" },
       { pattern: /^\s*module\s+(?:[A-Za-z_][A-Za-z0-9_]*::)*([A-Za-z_][A-Za-z0-9_]*)\b/gm, kind: "type" }
@@ -437,21 +437,21 @@ var rubyAdapter = {
 var phpAdapter = {
   id: "php",
   extensions: [".php", ".phtml"],
-  extractImports(text3) {
+  extractImports(text4) {
     const imports = [];
-    for (const match of text3.matchAll(/^\s*use\s+(?:function\s+|const\s+)?([^;\n]+)\s*;/gm)) {
+    for (const match of text4.matchAll(/^\s*use\s+(?:function\s+|const\s+)?([^;\n]+)\s*;/gm)) {
       for (const entry2 of (match[1] ?? "").split(",")) {
         const specifier = entry2.trim().replace(/^\\+/, "").split(/\s+as\s+/i)[0]?.trim();
         if (specifier)
           imports.push({ adapter: "php", specifier, importedNames: [], wildcard: false });
       }
     }
-    for (const match of text3.matchAll(/\b(?:require|require_once|include|include_once)\s*(?:\(\s*)?["']([^"'\n]+)["']/g)) {
+    for (const match of text4.matchAll(/\b(?:require|require_once|include|include_once)\s*(?:\(\s*)?["']([^"'\n]+)["']/g)) {
       if (match[1])
         imports.push({ adapter: "php", specifier: `file:${match[1]}`, importedNames: [], wildcard: false });
     }
     const anchored = /\b(?:require|require_once|include|include_once)\s*\(?\s*(__DIR__|dirname\s*\(\s*__FILE__\s*\)|dirname\s*\(\s*__DIR__\s*(?:,\s*([1-9])\s*)?\))\s*\.\s*["'](\/[^"'\n$]+)["']\s*\)?\s*;/g;
-    for (const match of text3.matchAll(anchored)) {
+    for (const match of text4.matchAll(anchored)) {
       const anchor = match[1] ?? "";
       const levels = anchor.startsWith("dirname") && anchor.includes("__DIR__") ? Number(match[2] ?? "1") : 0;
       const relative7 = `${"../".repeat(levels)}.${match[3]}`;
@@ -459,8 +459,8 @@ var phpAdapter = {
     }
     return uniqueImports(imports);
   },
-  extractDefinitions(text3) {
-    return definitionsFromPatterns("php", text3, [
+  extractDefinitions(text4) {
+    return definitionsFromPatterns("php", text4, [
       { pattern: /\b(?:final\s+|abstract\s+|readonly\s+)*(?:class|trait|enum)\s+([A-Za-z_][A-Za-z0-9_]*)\b/g, kind: "class" },
       { pattern: /\binterface\s+([A-Za-z_][A-Za-z0-9_]*)\b/g, kind: "interface" },
       { pattern: /\bfunction\s+&?\s*([A-Za-z_][A-Za-z0-9_]*)\s*\(/g, kind: "function" }
@@ -473,22 +473,22 @@ var phpAdapter = {
 var dotnetAdapter = {
   id: "dotnet",
   extensions: [".cs", ".csx"],
-  extractImports(text3) {
+  extractImports(text4) {
     const imports = [];
-    for (const match of text3.matchAll(/^\s*(?:global\s+)?using\s+(?:static\s+)?(?:[A-Za-z_][A-Za-z0-9_]*\s*=\s*)?([A-Za-z_][A-Za-z0-9_.]*)\s*;/gm)) {
+    for (const match of text4.matchAll(/^\s*(?:global\s+)?using\s+(?:static\s+)?(?:[A-Za-z_][A-Za-z0-9_]*\s*=\s*)?([A-Za-z_][A-Za-z0-9_.]*)\s*;/gm)) {
       if (match[1])
         imports.push({ adapter: "dotnet", specifier: match[1], importedNames: [], wildcard: false });
     }
     return uniqueImports(imports);
   },
-  extractDefinitions(text3) {
-    const definitions = definitionsFromPatterns("dotnet", text3, [
+  extractDefinitions(text4) {
+    const definitions = definitionsFromPatterns("dotnet", text4, [
       { pattern: /\b(?:class|record(?:\s+class)?|struct|enum)\s+([A-Za-z_][A-Za-z0-9_]*)\b/g, kind: "class" },
       { pattern: /\binterface\s+([A-Za-z_][A-Za-z0-9_]*)\b/g, kind: "interface" },
       { pattern: /\bdelegate\s+[^;({]+?\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/g, kind: "type" }
     ]);
     const methodPattern = /(?:^|[;{}]\s*)(?:(?:public|protected|private|internal|static|virtual|override|abstract|sealed|async|extern|unsafe|new|partial)\s+)*(?:[A-Za-z_][A-Za-z0-9_<>,.?\[\]]*\s+)+([A-Za-z_][A-Za-z0-9_]*)\s*\([^;{}]*\)\s*(?:where\s+[^={]+)?(?:=>|\{)/gm;
-    for (const match of text3.matchAll(methodPattern)) {
+    for (const match of text4.matchAll(methodPattern)) {
       if (match[1] && !CSHARP_CONTROL_WORDS.has(match[1]))
         definitions.push({ adapter: "dotnet", name: match[1], kind: "method", offset: match.index });
     }
@@ -519,20 +519,20 @@ function languageAdapterForFile(file) {
 }
 function extractLanguageImports(file) {
   const cached = IMPORT_CACHE.get(file);
-  const text3 = file.textSample;
+  const text4 = file.textSample;
   const extension = file.extension.toLowerCase();
-  const imports = cached?.text === text3 && cached.extension === extension ? cached.facts : languageAdapterForFile(file)?.extractImports(text3) ?? [];
+  const imports = cached?.text === text4 && cached.extension === extension ? cached.facts : languageAdapterForFile(file)?.extractImports(text4) ?? [];
   if (imports !== cached?.facts)
-    IMPORT_CACHE.set(file, { extension, text: text3, facts: imports });
+    IMPORT_CACHE.set(file, { extension, text: text4, facts: imports });
   return imports.map((entry2) => ({ ...entry2, importedNames: [...entry2.importedNames] }));
 }
 function extractLanguageDefinitions(file) {
   const cached = DEFINITION_CACHE.get(file);
-  const text3 = file.searchTextSample ?? file.textSample;
+  const text4 = file.searchTextSample ?? file.textSample;
   const extension = file.extension.toLowerCase();
-  const definitions = cached?.text === text3 && cached.extension === extension ? cached.facts : languageAdapterForFile(file)?.extractDefinitions(text3) ?? [];
+  const definitions = cached?.text === text4 && cached.extension === extension ? cached.facts : languageAdapterForFile(file)?.extractDefinitions(text4) ?? [];
   if (definitions !== cached?.facts)
-    DEFINITION_CACHE.set(file, { extension, text: text3, facts: definitions });
+    DEFINITION_CACHE.set(file, { extension, text: text4, facts: definitions });
   return definitions.map((entry2) => ({ ...entry2 }));
 }
 function isLanguageTestPath(path, extension) {
@@ -554,16 +554,16 @@ function uniqueImports(imports) {
   }
   return [...byKey.values()];
 }
-function typeCheckingRanges(text3) {
+function typeCheckingRanges(text4) {
   const ranges = [];
-  for (const match of text3.matchAll(/^([\t ]*)if[\t ]+(?:typing\.)?TYPE_CHECKING[\t ]*:[\t ]*$/gm)) {
+  for (const match of text4.matchAll(/^([\t ]*)if[\t ]+(?:typing\.)?TYPE_CHECKING[\t ]*:[\t ]*$/gm)) {
     const indent = match[1].length;
     const start = match.index + match[0].length;
-    let end = text3.length;
+    let end = text4.length;
     let position = start + 1;
-    while (position < text3.length) {
-      const lineEnd = text3.indexOf("\n", position);
-      const line = text3.slice(position, lineEnd === -1 ? text3.length : lineEnd);
+    while (position < text4.length) {
+      const lineEnd = text4.indexOf("\n", position);
+      const line = text4.slice(position, lineEnd === -1 ? text4.length : lineEnd);
       if (line.trim() && line.length - line.trimStart().length <= indent) {
         end = position;
         break;
@@ -586,10 +586,10 @@ function uniqueDefinitions(definitions) {
     return true;
   });
 }
-function definitionsFromPatterns(adapter, text3, patterns2) {
+function definitionsFromPatterns(adapter, text4, patterns2) {
   const definitions = [];
   for (const { pattern, kind } of patterns2) {
-    for (const match of text3.matchAll(pattern)) {
+    for (const match of text4.matchAll(pattern)) {
       if (match[1])
         definitions.push({ adapter, name: match[1], kind, offset: match.index });
     }
@@ -912,25 +912,25 @@ function extractTaskSignals(input) {
     uncheckedChecklistLinesPreserved: prepared.preserved
   };
 }
-function stripStringEscapes(text3) {
-  return text3.replace(/(?<=["'`\s]|\\[nrt])\\[nrt](?=[\p{L}_$\\])/gu, " ");
+function stripStringEscapes(text4) {
+  return text4.replace(/(?<=["'`\s]|\\[nrt])\\[nrt](?=[\p{L}_$\\])/gu, " ");
 }
-function prepareChecklistText(text3) {
+function prepareChecklistText(text4) {
   const unchecked = /^\s*[-*]\s*\[\s\]\s+/;
-  const lines = text3.split(/\r?\n/);
+  const lines = text4.split(/\r?\n/);
   const removed = lines.filter((line) => unchecked.test(line));
   if (removed.length === 0)
-    return { text: text3, removed: 0, preserved: 0 };
+    return { text: text4, removed: 0, preserved: 0 };
   const retained = lines.filter((line) => !unchecked.test(line));
   const hasSubstantiveRetainedText = retained.some((line) => {
     const trimmed = line.trim();
     return trimmed.length > 0 && !/^#{1,6}\s+/.test(trimmed);
   });
-  return hasSubstantiveRetainedText ? { text: retained.join("\n"), removed: removed.length, preserved: 0 } : { text: text3, removed: 0, preserved: removed.length };
+  return hasSubstantiveRetainedText ? { text: retained.join("\n"), removed: removed.length, preserved: 0 } : { text: text4, removed: 0, preserved: removed.length };
 }
-function extractExactFragments(text3) {
+function extractExactFragments(text4) {
   const fragments = /* @__PURE__ */ new Set();
-  for (const quoted of scanQuotedFragments(text3)) {
+  for (const quoted of scanQuotedFragments(text4)) {
     const fragment = quoted.value.trim();
     if (isDistinctiveFragment(fragment)) {
       fragments.add(fragment);
@@ -941,15 +941,15 @@ function extractExactFragments(text3) {
   }
   return [...fragments];
 }
-function extractIdentifiers(text3) {
+function extractIdentifiers(text4) {
   const identifiers = /* @__PURE__ */ new Set();
-  for (const match of text3.matchAll(IDENTIFIER_PATTERN)) {
+  for (const match of text4.matchAll(IDENTIFIER_PATTERN)) {
     const identifier = match[0];
     if (isDistinctiveIdentifier(identifier)) {
       addIdentifier(identifiers, identifier);
     }
   }
-  for (const quoted of scanQuotedFragments(text3)) {
+  for (const quoted of scanQuotedFragments(text4)) {
     if (quoted.delimiter !== "`") {
       continue;
     }
@@ -964,7 +964,7 @@ function extractIdentifiers(text3) {
       addIdentifier(identifiers, match[0]);
     }
   }
-  for (const match of text3.matchAll(/(?<![\p{L}\p{N}_$])([\p{L}_$][\p{L}\p{N}_$]{2,})\(/gu)) {
+  for (const match of text4.matchAll(/(?<![\p{L}\p{N}_$])([\p{L}_$][\p{L}\p{N}_$]{2,})\(/gu)) {
     if (match[1])
       addIdentifier(identifiers, match[1]);
   }
@@ -989,18 +989,18 @@ function isDistinctiveFragment(fragment) {
   const punctuationCount = [...fragment].filter((character) => /[^\p{L}\p{N}$]/u.test(character)).length;
   return punctuationCount >= 1 && /[\p{L}\p{N}]/u.test(fragment);
 }
-function redactSensitiveTaskText(text3) {
-  return text3.replace(/(https?:\/\/)[^/\s@]+@/gi, "$1").replace(/\b(?:ghp|gho|ghu|ghs|github_pat)_[A-Za-z0-9_]{8,}\b/g, "[redacted]").replace(/\bAKIA[0-9A-Z]{16}\b/g, "[redacted]").replace(/\bsk-[A-Za-z0-9_-]{16,}(?=$|[^A-Za-z0-9_])/g, "[redacted]");
+function redactSensitiveTaskText(text4) {
+  return text4.replace(/(https?:\/\/)[^/\s@]+@/gi, "$1").replace(/\b(?:ghp|gho|ghu|ghs|github_pat)_[A-Za-z0-9_]{8,}\b/g, "[redacted]").replace(/\bAKIA[0-9A-Z]{16}\b/g, "[redacted]").replace(/\bsk-[A-Za-z0-9_-]{16,}(?=$|[^A-Za-z0-9_])/g, "[redacted]");
 }
-function stripHttpUrls(text3) {
-  return text3.includes("://") ? text3.replace(/https?:\/\/[^\s<>()\[\]{}]+/gi, " [url] ") : text3;
+function stripHttpUrls(text4) {
+  return text4.includes("://") ? text4.replace(/https?:\/\/[^\s<>()\[\]{}]+/gi, " [url] ") : text4;
 }
-function stripHtmlComments(text3) {
-  return text3.includes("<!--") ? text3.replace(/<!--[\s\S]*?-->/g, " ") : text3;
+function stripHtmlComments(text4) {
+  return text4.includes("<!--") ? text4.replace(/<!--[\s\S]*?-->/g, " ") : text4;
 }
-function scanQuotedFragments(text3) {
+function scanQuotedFragments(text4) {
   const fragments = [];
-  for (const line of text3.split(/\r?\n/)) {
+  for (const line of text4.split(/\r?\n/)) {
     let cursor = 0;
     while (cursor < line.length) {
       const delimiter = line[cursor];
@@ -1032,20 +1032,20 @@ function scanQuotedFragments(text3) {
   }
   return fragments;
 }
-function isEscaped(text3, index) {
+function isEscaped(text4, index) {
   let backslashes = 0;
-  for (let cursor = index - 1; cursor >= 0 && text3[cursor] === "\\"; cursor -= 1) {
+  for (let cursor = index - 1; cursor >= 0 && text4[cursor] === "\\"; cursor -= 1) {
     backslashes += 1;
   }
   return backslashes % 2 === 1;
 }
-function extractFileMentions(text3) {
+function extractFileMentions(text4) {
   const mentions = /* @__PURE__ */ new Set();
-  for (const match of text3.matchAll(CONVENTIONAL_FILE_MENTION_PATTERN)) {
+  for (const match of text4.matchAll(CONVENTIONAL_FILE_MENTION_PATTERN)) {
     if (match[0])
       mentions.add(match[0]);
   }
-  for (const match of text3.matchAll(
+  for (const match of text4.matchAll(
     // blob, tree and blame all address a path in the repository; only the view differs, and
     // a tree or blame link is the same deliberate "the code is here" gesture as a blob one.
     // The ref is any branch, tag or sha — restricting to a hex sha kept only permalinks and
@@ -1064,7 +1064,7 @@ function extractFileMentions(text3) {
     if (file && file.length >= 4)
       mentions.add(file.replace(/\\/g, "/"));
   }
-  const withoutUrls = text3.includes("://") ? text3.replace(/https?:\/\/\S+/gi, " ") : text3;
+  const withoutUrls = text4.includes("://") ? text4.replace(/https?:\/\/\S+/gi, " ") : text4;
   for (const match of withoutUrls.matchAll(FILE_MENTION_PATTERN)) {
     const cleaned = match[0].replace(/\\/g, "/").replace(/^\.\.?\//, "");
     if (cleaned.length >= 4) {
@@ -1073,8 +1073,8 @@ function extractFileMentions(text3) {
   }
   return mentions;
 }
-function extractMemberMentions(text3) {
-  return new Set([...text3.matchAll(MEMBER_MENTION_PATTERN)].map((match) => match[1]).filter((member) => typeof member === "string" && !FILE_EXTENSIONS.has(member.toLowerCase())));
+function extractMemberMentions(text4) {
+  return new Set([...text4.matchAll(MEMBER_MENTION_PATTERN)].map((match) => match[1]).filter((member) => typeof member === "string" && !FILE_EXTENSIONS.has(member.toLowerCase())));
 }
 function extractDiffContentLines(diffText) {
   if (!diffText) {
@@ -1082,8 +1082,8 @@ function extractDiffContentLines(diffText) {
   }
   return diffText.split(/\r?\n/).filter((line) => line.startsWith("+") && !line.startsWith("+++")).join("\n");
 }
-function tokenizeText(text3) {
-  return new Set(text3.replace(/\bhttp\s*\/\s*([123])\b/gi, "http h$1").replace(/https?:\/\/[^\s<>()\[\]{}]+/gi, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(TOKEN_SPLIT).map((token) => token.trim()).filter((token) => isSearchableToken(token) && !STOP_WORDS.has(token)).map((token) => normalizeToken(token)).filter((token) => isSearchableToken(token) && !STOP_WORDS.has(token)));
+function tokenizeText(text4) {
+  return new Set(text4.replace(/\bhttp\s*\/\s*([123])\b/gi, "http h$1").replace(/https?:\/\/[^\s<>()\[\]{}]+/gi, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(TOKEN_SPLIT).map((token) => token.trim()).filter((token) => isSearchableToken(token) && !STOP_WORDS.has(token)).map((token) => normalizeToken(token)).filter((token) => isSearchableToken(token) && !STOP_WORDS.has(token)));
 }
 function tokenizeIdentifier(identifier) {
   return new Set(identifier.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(TOKEN_SPLIT).map((token) => normalizeToken(token.trim())).filter((token) => isSearchableToken(token)));
@@ -1363,8 +1363,8 @@ function isVagueTaskText(issueText) {
   const residual = tokenizeText(issueText.replace(VAGUE_TASK_TERMS, " "));
   return residual.size <= MAX_RESIDUAL_TOKENS_FOR_VAGUE;
 }
-function removeIdentifiers(text3, identifiers) {
-  return identifiers.reduce((current2, identifier) => current2.replace(new RegExp(escapeRegExp(identifier), "g"), " "), text3);
+function removeIdentifiers(text4, identifiers) {
+  return identifiers.reduce((current2, identifier) => current2.replace(new RegExp(escapeRegExp(identifier), "g"), " "), text4);
 }
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1617,9 +1617,9 @@ function soleCustomTestScript(scripts) {
   const candidates = Object.keys(scripts).filter((name) => /^(?:tests|test[:_-][a-z0-9:_-]+|phpunit|pest)$/i.test(name) && runsTests(name)).sort();
   return candidates.length === 1 ? candidates[0] : void 0;
 }
-function pestInDirectories(text3, configRoot, canonicalPaths) {
+function pestInDirectories(text4, configRoot, canonicalPaths) {
   const directories = /* @__PURE__ */ new Set();
-  for (const call of text3.matchAll(/->\s*in\s*\(([^)]*)\)/g)) {
+  for (const call of text4.matchAll(/->\s*in\s*\(([^)]*)\)/g)) {
     for (const literal of (call[1] ?? "").matchAll(/(["'])([^"'$]+)\1/g)) {
       const value = literal[2].trim();
       if (!value || /[*?]/.test(value) || /^[A-Za-z]:[\\/]|^[\\/]/.test(value))
@@ -2038,7 +2038,7 @@ function buildRubyProjects(files) {
   }
   return projects;
 }
-function customAutoloadRoots(text3, root) {
+function customAutoloadRoots(text4, root) {
   const roots = /* @__PURE__ */ new Set();
   const ignored = /* @__PURE__ */ new Set();
   const add2 = (relative7, target) => {
@@ -2046,14 +2046,14 @@ function customAutoloadRoots(text3, root) {
     if (path !== void 0 && path !== root)
       target.add(path);
   };
-  const autoloadLib = /\bconfig\.autoload_lib(?:_once)?\s*\(\s*ignore:\s*(?:%w[\[(]([^\])]*)[\])]|\[([^\]]*)\])\s*\)/.exec(text3) ?? (/\bconfig\.autoload_lib(?:_once)?\b(?!\s*\(\s*ignore)/.test(text3) ? ["", ""] : null);
+  const autoloadLib = /\bconfig\.autoload_lib(?:_once)?\s*\(\s*ignore:\s*(?:%w[\[(]([^\])]*)[\])]|\[([^\]]*)\])\s*\)/.exec(text4) ?? (/\bconfig\.autoload_lib(?:_once)?\b(?!\s*\(\s*ignore)/.test(text4) ? ["", ""] : null);
   if (autoloadLib) {
     add2("lib", roots);
     const list = autoloadLib[1] ?? (autoloadLib[2] ?? "").replace(/["':]/g, " ");
     for (const entry2 of list.split(/[\s,]+/).filter(Boolean))
       add2(`lib/${entry2}`, ignored);
   }
-  for (const statement of text3.matchAll(/\bconfig\.(?:autoload|eager_load)_paths\s*(?:<<|\+=|\.push\(|\.concat\()\s*([^\n]+)/g)) {
+  for (const statement of text4.matchAll(/\bconfig\.(?:autoload|eager_load)_paths\s*(?:<<|\+=|\.push\(|\.concat\()\s*([^\n]+)/g)) {
     const value = statement[1] ?? "";
     for (const join4 of value.matchAll(/Rails\.root\.join\(([^)]*)\)/g)) {
       const parts = [...(join4[1] ?? "").matchAll(/["']([^"'#$]+)["']/g)].map((part) => part[1]);
@@ -2065,9 +2065,9 @@ function customAutoloadRoots(text3, root) {
   }
   return { roots: [...roots].sort(), ignored: [...ignored].sort() };
 }
-function minitestRakeTasks(text3) {
+function minitestRakeTasks(text4) {
   const names = /* @__PURE__ */ new Set();
-  for (const match of text3.matchAll(/\bRake::TestTask\.new\b\s*(\(\s*(?::([A-Za-z_][A-Za-z0-9_]*)|["']([A-Za-z0-9_:-]+)["'])?[^)]*\))?/g)) {
+  for (const match of text4.matchAll(/\bRake::TestTask\.new\b\s*(\(\s*(?::([A-Za-z_][A-Za-z0-9_]*)|["']([A-Za-z0-9_:-]+)["'])?[^)]*\))?/g)) {
     names.add(match[2] ?? match[3] ?? "test");
   }
   return [...names].sort();
@@ -2520,9 +2520,9 @@ function goVendoredDirectory(module, specifier) {
     return void 0;
   return [module.root, "vendor", specifier].filter(Boolean).join("/");
 }
-function goHeader(text3) {
-  const packageClause = /^\s*package\s+[A-Za-z_]/m.exec(text3);
-  return packageClause ? text3.slice(0, packageClause.index) : "";
+function goHeader(text4) {
+  const packageClause = /^\s*package\s+[A-Za-z_]/m.exec(text4);
+  return packageClause ? text4.slice(0, packageClause.index) : "";
 }
 function isGoBuildIgnored(file) {
   if (!file.path.endsWith(".go"))
@@ -2533,9 +2533,9 @@ function isGoBuildIgnored(file) {
 function isGoGeneratedSource(file) {
   return file.path.endsWith(".go") && /^\/\/ Code generated .* DO NOT EDIT\.$/m.test(goHeader(file.textSample));
 }
-function parseVendoredPackages(text3) {
+function parseVendoredPackages(text4) {
   const packages = /* @__PURE__ */ new Set();
-  for (const raw of text3.split(/\r?\n/)) {
+  for (const raw of text4.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || line.startsWith("#") || /[\s*?\0]/.test(line) || line.startsWith(".") || line.startsWith("/"))
       continue;
@@ -2543,13 +2543,13 @@ function parseVendoredPackages(text3) {
   }
   return [...packages].sort();
 }
-function parseUsePaths(text3) {
+function parseUsePaths(text4) {
   const uses = [];
-  for (const match of text3.matchAll(/^\s*use\s+([^\s(][^\s]*)\s*(?:\/\/.*)?$/gm)) {
+  for (const match of text4.matchAll(/^\s*use\s+([^\s(][^\s]*)\s*(?:\/\/.*)?$/gm)) {
     if (match[1])
       uses.push(match[1]);
   }
-  for (const block of text3.matchAll(/^\s*use\s*\(\s*$([\s\S]*?)^\s*\)\s*(?:\/\/.*)?$/gm)) {
+  for (const block of text4.matchAll(/^\s*use\s*\(\s*$([\s\S]*?)^\s*\)\s*(?:\/\/.*)?$/gm)) {
     for (const raw of (block[1] ?? "").split(/\r?\n/)) {
       const value = raw.replace(/\/\/.*$/, "").trim().split(/\s+/)[0];
       if (value)
@@ -2558,11 +2558,11 @@ function parseUsePaths(text3) {
   }
   return uses;
 }
-function parseReplaceClauses(text3) {
+function parseReplaceClauses(text4) {
   const clauses = [];
   let inBlock = false;
   let blockClauses = [];
-  for (const raw of text3.split(/\r?\n/)) {
+  for (const raw of text4.split(/\r?\n/)) {
     const line = raw.replace(/\/\/.*$/, "").trim();
     if (!line)
       continue;
@@ -3678,10 +3678,10 @@ function composerReachableProjects(resolverIndex, project) {
   }
   return reachable;
 }
-function rubyConstantIdentifiers(text3) {
+function rubyConstantIdentifiers(text4) {
   const identifiers = /* @__PURE__ */ new Set();
   let heredocEnd;
-  for (const line of text3.split(/\r?\n/)) {
+  for (const line of text4.split(/\r?\n/)) {
     if (heredocEnd) {
       if (line.trim() === heredocEnd)
         heredocEnd = void 0;
@@ -3850,8 +3850,8 @@ function buildAliases(files) {
   }
   return aliases;
 }
-function parseJsonWithComments(text3) {
-  const withoutComments = blankJavaScriptComments(text3);
+function parseJsonWithComments(text4) {
+  const withoutComments = blankJavaScriptComments(text4);
   let out = "";
   let inString = false;
   for (let index = 0; index < withoutComments.length; index++) {
@@ -3907,23 +3907,23 @@ var AGENT_COMMAND_PATHS = /* @__PURE__ */ new Set([
 ]);
 var AGENT_COMMAND_MARKER = "You are the FixMap workflow assistant for this repository.";
 function fixMapArtifactKind(file) {
-  const text3 = file.textSample.trimStart();
-  if (!text3)
+  const text4 = file.textSample.trimStart();
+  if (!text4)
     return void 0;
-  if (AGENT_COMMAND_PATHS.has(file.path.replace(/\\/g, "/").toLowerCase()) && text3.includes(AGENT_COMMAND_MARKER)) {
+  if (AGENT_COMMAND_PATHS.has(file.path.replace(/\\/g, "/").toLowerCase()) && text4.includes(AGENT_COMMAND_MARKER)) {
     return "agent-command";
   }
-  if (text3.startsWith("# FixMap Report\n") && text3.includes("\n## Context Files\n"))
+  if (text4.startsWith("# FixMap Report\n") && text4.includes("\n## Context Files\n"))
     return "report-markdown";
-  if (text3.startsWith("# FixMap Context\n") && text3.includes("\n## Task\n"))
+  if (text4.startsWith("# FixMap Context\n") && text4.includes("\n## Task\n"))
     return "context-markdown";
-  if (text3.startsWith("# FixMap Change Scope\n") && text3.includes("\n## Declared anchors\n"))
+  if (text4.startsWith("# FixMap Change Scope\n") && text4.includes("\n## Declared anchors\n"))
     return "change-scope-markdown";
-  if (text3.startsWith("# FixMap Capability:") && text3.includes("\n## Declared anchors\n"))
+  if (text4.startsWith("# FixMap Capability:") && text4.includes("\n## Declared anchors\n"))
     return "capability-map-markdown";
-  if (text3.startsWith("# FixMap Capability Diff:") && text3.includes("\n## Selected scope\n"))
+  if (text4.startsWith("# FixMap Capability Diff:") && text4.includes("\n## Selected scope\n"))
     return "capability-history-markdown";
-  if (text3.startsWith("# FixMap Capabilities\n"))
+  if (text4.startsWith("# FixMap Capabilities\n"))
     return "capability-list-markdown";
   if (!file.path.toLowerCase().endsWith(".json") || file.textSampleComplete === false)
     return void 0;
@@ -4107,9 +4107,9 @@ to too under until up very was we were what when where which while who whom why 
 bug issue issues error errors expected actual behavior behaviour reproduce reproduction steps version versions node npm
 report repo repository description example code please thanks title type severity confidence location line lines
 following above below see also would should could may might must will can also using used use uses`.split(/\s+/));
-function retrievalTokens(text3) {
+function retrievalTokens(text4) {
   const tokens = [];
-  for (const raw of text3.match(/[A-Za-z0-9_$]+/g) ?? []) {
+  for (const raw of text4.match(/[A-Za-z0-9_$]+/g) ?? []) {
     const lower = raw.toLowerCase();
     if (lower.length >= 3)
       tokens.push(lower);
@@ -4249,7 +4249,7 @@ function insertBoundedBm25(top, entry2, limit) {
 function compareBm25(left, right) {
   return right.score - left.score || left.id.localeCompare(right.id);
 }
-function bm25DocumentStatistics(text3, queryTerms) {
+function bm25DocumentStatistics(text4, queryTerms) {
   const counts = /* @__PURE__ */ new Map();
   let length = 0;
   const record4 = (token) => {
@@ -4257,7 +4257,7 @@ function bm25DocumentStatistics(text3, queryTerms) {
     if (queryTerms.has(token))
       counts.set(token, (counts.get(token) ?? 0) + 1);
   };
-  for (const match of text3.matchAll(/[A-Za-z0-9_$]+/g)) {
+  for (const match of text4.matchAll(/[A-Za-z0-9_$]+/g)) {
     const raw = match[0];
     const lower = raw.toLowerCase();
     if (lower.length >= 3)
@@ -4830,24 +4830,24 @@ function isPresentationSurfacePath(path) {
   const name = path.split("/").at(-1)?.toLowerCase() ?? "";
   return /^(?:page|layout|demo)\.[cm]?[jt]sx?$/.test(name) || /\.(?:css|less|sass|scss)$/.test(name);
 }
-function isInteractivePresentation(text3) {
-  return /<(?:button|form|input|select|textarea)\b|\bon(?:Change|Click|Input|Submit)\s*=|\buseState\s*\(/.test(text3);
+function isInteractivePresentation(text4) {
+  return /<(?:button|form|input|select|textarea)\b|\bon(?:Change|Click|Input|Submit)\s*=|\buseState\s*\(/.test(text4);
 }
-function tokenizeFileContent(text3, regexTokens) {
-  const tokens = tokenizeText(text3);
+function tokenizeFileContent(text4, regexTokens) {
+  const tokens = tokenizeText(text4);
   for (const token of regexTokens)
     tokens.add(token);
   return tokens;
 }
-function taskTokensInFile(text3, taskTokens, regexTokens) {
+function taskTokensInFile(text4, taskTokens, regexTokens) {
   const regexOverlap = [...regexTokens].some((token) => taskTokens.has(token));
-  if (!regexOverlap && !mightContainTaskToken(text3, taskTokens))
+  if (!regexOverlap && !mightContainTaskToken(text4, taskTokens))
     return /* @__PURE__ */ new Set();
-  const tokens = tokenizeFileContent(text3, regexTokens);
+  const tokens = tokenizeFileContent(text4, regexTokens);
   return new Set([...tokens].filter((token) => taskTokens.has(token)));
 }
-function mightContainTaskToken(text3, taskTokens) {
-  const lower = text3.toLowerCase();
+function mightContainTaskToken(text4, taskTokens) {
+  const lower = text4.toLowerCase();
   for (const token of taskTokens) {
     if (token === "css" && /\b(?:css|scss|sass|less)\b/.test(lower))
       return true;
@@ -4860,9 +4860,9 @@ function mightContainTaskToken(text3, taskTokens) {
   }
   return false;
 }
-function extractRegexTokens(text3) {
+function extractRegexTokens(text4) {
   const tokens = /* @__PURE__ */ new Set();
-  for (const match of text3.matchAll(/\b([A-Za-z])\{(\d+),(\d+)\}/g)) {
+  for (const match of text4.matchAll(/\b([A-Za-z])\{(\d+),(\d+)\}/g)) {
     const character = match[1]?.toLowerCase();
     const minimum = Number(match[2]);
     const maximum = Math.min(Number(match[3]), 8);
@@ -4928,16 +4928,16 @@ function findTaskMatchedDefinitions(file, taskTokens, custom) {
   }
   return matched;
 }
-function hasExactFragmentAtDefinition(text3, fragment, definedIdentifiers) {
-  let index = text3.indexOf(fragment);
+function hasExactFragmentAtDefinition(text4, fragment, definedIdentifiers) {
+  let index = text4.indexOf(fragment);
   while (index !== -1) {
-    const prefix = text3.slice(Math.max(0, index - 240), index);
+    const prefix = text4.slice(Math.max(0, index - 240), index);
     const namesNearby = definedIdentifiers.some((identifier) => prefix.includes(identifier));
     const assignmentNearby = /\b(?:const|let|var)\s+[$A-Za-z_][$A-Za-z0-9_]*(?:\s*:[^=\r\n]+)?\s*=\s*[/("'`]?\s*$/.test(prefix);
     if (namesNearby || assignmentNearby) {
       return true;
     }
-    index = text3.indexOf(fragment, index + fragment.length);
+    index = text4.indexOf(fragment, index + fragment.length);
   }
   return false;
 }
@@ -4947,11 +4947,11 @@ function previewFragment(fragment) {
 function escapeRegExp2(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function countOccurrences(text3, value) {
+function countOccurrences(text4, value) {
   if (!value) {
     return 0;
   }
-  return text3.split(value).length - 1;
+  return text4.split(value).length - 1;
 }
 function findCommonTokens(contentTokensByPath) {
   const fileCount = contentTokensByPath.size;
@@ -5183,9 +5183,9 @@ var MAX_TAINTED = 100;
 var NEVER_TAINTED = /* @__PURE__ */ new Set(["err", "error", "e", "ok", "_"]);
 var CALL_ARGUMENTS = /([A-Za-z_$\])][\w$]*\s*)\((?:[^()]|\([^()]*\))*\)/g;
 var ASSIGNMENT = /^\s*(?:(?:const|let|var|val|final|my|auto)\s+)?([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)*)\s*:?=(?!=)\s*(.+)$/;
-function taintedNames(text3) {
+function taintedNames(text4) {
   const tainted = /* @__PURE__ */ new Set();
-  const assignments = text3.split("\n").flatMap((line) => {
+  const assignments = text4.split("\n").flatMap((line) => {
     const match = ASSIGNMENT.exec(line);
     if (!match)
       return [];
@@ -5305,11 +5305,11 @@ function collectSensitiveDataSignals(repo) {
     relationships: relationships.slice(0, MAX_RELATIONSHIPS).sort((a, b) => a.id.localeCompare(b.id))
   };
 }
-function sensitiveSignalLine(text3, ruleIds) {
+function sensitiveSignalLine(text4, ruleIds) {
   const rules = [...SOURCE_RULES, ...SINK_RULES].filter((rule) => ruleIds.includes(rule.id));
   if (rules.length === 0)
     return void 0;
-  const lines = text3.split(/\r?\n/);
+  const lines = text4.split(/\r?\n/);
   for (let index = 0; index < lines.length; index += 1) {
     if (rules.some((rule) => rule.pattern.test(lines[index])))
       return index + 1;
@@ -5357,10 +5357,10 @@ var WRAPPER_WORDS = /* @__PURE__ */ new Set([
   "upload",
   "dump"
 ]);
-function definedFunctions(text3) {
+function definedFunctions(text4) {
   const names = /* @__PURE__ */ new Set();
   const pattern = /\bfunction\s+([A-Za-z_]\w*)|\bdef\s+([A-Za-z_]\w*)|\bfunc\s+(?:\([^)]*\)\s*)?([A-Za-z_]\w*)|\bfn\s+([A-Za-z_]\w*)|\b(?:const|let|var)\s+([A-Za-z_]\w*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_]\w*)\s*=>|\b(?:public|private|protected|internal|static)\s+(?:[\w<>[\],.?]+\s+)+([A-Za-z_]\w*)\s*\(/g;
-  for (const match of text3.matchAll(pattern)) {
+  for (const match of text4.matchAll(pattern)) {
     const name = match.slice(1).find(Boolean);
     if (name && !NOT_FUNCTION_NAMES.has(name) && identifierWords(name).some((word) => WRAPPER_WORDS.has(word)))
       names.add(name);
@@ -5369,11 +5369,11 @@ function definedFunctions(text3) {
   }
   return [...names];
 }
-function callsWithSecret(text3, names) {
+function callsWithSecret(text4, names) {
   if (names.length === 0)
     return false;
-  const tainted = taintedNames(text3);
-  const lines = text3.split("\n");
+  const tainted = taintedNames(text4);
+  const lines = text4.split("\n");
   const call = new RegExp(`\\b(?:${names.map((name) => name.replace(/[$]/g, "\\$")).join("|")})\\s*\\(`);
   return lines.some((line, index) => {
     const match = call.exec(line);
@@ -5384,8 +5384,8 @@ function callsWithSecret(text3, names) {
   });
 }
 var LOG_ARGUMENT_LINES = 3;
-function sinkCallReceivesSecret(text3, rule, tainted, names) {
-  const lines = text3.split("\n");
+function sinkCallReceivesSecret(text4, rule, tainted, names) {
+  const lines = text4.split("\n");
   const call = new RegExp(rule.pattern.source, "i");
   let receives = false;
   lines.forEach((line, index) => {
@@ -5403,16 +5403,16 @@ function sinkCallReceivesSecret(text3, rule, tainted, names) {
   return receives;
 }
 var MAX_SECRET_NAMES = 50;
-function secretSinkCategories(text3, sinks) {
+function secretSinkCategories(text4, sinks) {
   if (sinks.length === 0)
     return { categories: [], names: [] };
-  const tainted = taintedNames(text3);
+  const tainted = taintedNames(text4);
   const names = /* @__PURE__ */ new Set();
-  const categories2 = SINK_RULES.filter((rule) => sinks.includes(rule.category) && sinkCallReceivesSecret(text3, rule, tainted, names)).map((rule) => rule.category);
+  const categories2 = SINK_RULES.filter((rule) => sinks.includes(rule.category) && sinkCallReceivesSecret(text4, rule, tainted, names)).map((rule) => rule.category);
   return { categories: categories2, names: [...names] };
 }
-function categories(text3, rules) {
-  return [...new Set(rules.filter((rule) => rule.pattern.test(text3)).map((rule) => rule.category))].sort();
+function categories(text4, rules) {
+  return [...new Set(rules.filter((rule) => rule.pattern.test(text4)).map((rule) => rule.category))].sort();
 }
 function scopeItem(repository, scannedFiles, skippedFiles) {
   return {
@@ -5483,18 +5483,18 @@ function stableId(...values) {
   }
   return `signal-${hash.toString(16).padStart(16, "0")}`;
 }
-function secretSinksOf(text3, sinks) {
-  const { categories: categories2, names } = secretSinkCategories(text3, sinks);
+function secretSinksOf(text4, sinks) {
+  const { categories: categories2, names } = secretSinkCategories(text4, sinks);
   return { secretSinks: categories2, secretNames: names };
 }
-function mentionsName(text3, name) {
-  let from = text3.indexOf(name);
+function mentionsName(text4, name) {
+  let from = text4.indexOf(name);
   while (from !== -1) {
-    const before = text3[from - 1] ?? " ";
-    const after = text3[from + name.length] ?? " ";
+    const before = text4[from - 1] ?? " ";
+    const after = text4[from + name.length] ?? " ";
     if (!/[\w$]/.test(before) && !/[\w$]/.test(after))
       return true;
-    from = text3.indexOf(name, from + 1);
+    from = text4.indexOf(name, from + 1);
   }
   return false;
 }
@@ -6476,9 +6476,9 @@ function documentHeadings(body) {
   }
   return headings;
 }
-function parseExplicitTargets(text3) {
+function parseExplicitTargets(text4) {
   const targets = [];
-  const values = text3.replace(/^\s*[-*]\s+/gm, "").replace(/^\[|\]$/g, "").split(/[\n,]/).map((value) => unquote(value.trim().replace(/^`|`$/g, ""))).filter(Boolean);
+  const values = text4.replace(/^\s*[-*]\s+/gm, "").replace(/^\[|\]$/g, "").split(/[\n,]/).map((value) => unquote(value.trim().replace(/^`|`$/g, ""))).filter(Boolean);
   for (const value of values) {
     const typed = /^(file|symbol|service|contract)\s*:\s*(.+)$/i.exec(value);
     const kind = typed?.[1]?.toLowerCase();
@@ -6520,10 +6520,10 @@ function targetKey(target) {
   return `${target.kind}:${target.name}`;
 }
 var MAX_DEPENDENCY_RULES = 100;
-function parseDependencyRules(text3) {
-  if (text3 === void 0 || !text3.trim())
+function parseDependencyRules(text4) {
+  if (text4 === void 0 || !text4.trim())
     return [];
-  const rules = text3.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+  const rules = text4.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
     const match = /^(.+?)\s*->\s*(.+)$/.exec(unquote(line.replace(/^`|`$/g, "")));
     if (!match)
       throw new Error(`Invalid fixmap-deny-imports rule: ${line}`);
@@ -6541,8 +6541,8 @@ function dependencyPattern(value) {
   }
   return pattern;
 }
-function parseReferences(text3) {
-  return [...new Set(text3.split(/[\n,]/).map((value) => value.replace(/^\s*[-*]\s+/, "").trim()).filter(Boolean))].sort();
+function parseReferences(text4) {
+  return [...new Set(text4.split(/[\n,]/).map((value) => value.replace(/^\s*[-*]\s+/, "").trim()).filter(Boolean))].sort();
 }
 function normalizeStatus(value) {
   const normalized = value?.toLowerCase().replace(/[*_`]/g, " ").trim() ?? "";
@@ -6593,9 +6593,9 @@ function normalizeProse(value, maximum) {
 function titleTerms(title) {
   return title.toLowerCase().match(/[a-z0-9][a-z0-9_-]{3,}/g)?.filter((term2) => !["decision", "record", "architecture", "using", "with"].includes(term2)) ?? [];
 }
-function containsLiteralTerm(text3, term2) {
+function containsLiteralTerm(text4, term2) {
   const literal = term2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(^|[^\\p{L}\\p{N}_-])${literal}(?=$|[^\\p{L}\\p{N}_-])`, "iu").test(text3);
+  return new RegExp(`(^|[^\\p{L}\\p{N}_-])${literal}(?=$|[^\\p{L}\\p{N}_-])`, "iu").test(text4);
 }
 function validatePath(value) {
   const normalized = normalizePath2(value.trim());
@@ -8541,10 +8541,10 @@ async function resolveRealPath(absolutePath) {
     return absolutePath;
   }
 }
-function extractScriptBlocks(text3) {
-  const blocks = [...text3.matchAll(SFC_SCRIPT_BLOCK)].map((match) => match[1] ?? "");
+function extractScriptBlocks(text4) {
+  const blocks = [...text4.matchAll(SFC_SCRIPT_BLOCK)].map((match) => match[1] ?? "");
   const joined = blocks.join("\n").trim();
-  return joined || text3;
+  return joined || text4;
 }
 function sameFilesystemPath(left, right) {
   return process.platform === "win32" ? left.toLowerCase() === right.toLowerCase() : left === right;
@@ -8914,13 +8914,13 @@ async function readTextSample(path, sizeBytes, limit = MAX_TEXT_SAMPLE_BYTES) {
     if (bytes.includes(0)) {
       return { text: "", complete: false, skipReason: "not-text" };
     }
-    const text3 = decodeText(bytes);
+    const text4 = decodeText(bytes);
     if (sizeBytes <= limit)
-      return { text: text3, complete: true };
+      return { text: text4, complete: true };
     const searchBytes = await readDistributedWindows(path, sizeBytes);
     if (searchBytes.includes(0))
       return { text: "", complete: false, skipReason: "not-text" };
-    return { text: text3, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
+    return { text: text4, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
   } catch {
     return { text: "", complete: false, skipReason: "unreadable" };
   }
@@ -8953,9 +8953,9 @@ function sampleFromBytes(bytes, sizeBytes, limit = MAX_TEXT_SAMPLE_BYTES) {
   const head = sizeBytes <= limit ? bytes : bytes.subarray(0, limit);
   if (head.includes(0))
     return { text: "", complete: false, skipReason: "not-text" };
-  const text3 = decodeText(head);
+  const text4 = decodeText(head);
   if (sizeBytes <= limit)
-    return { text: text3, complete: true };
+    return { text: text4, complete: true };
   const windowBytes = Math.floor(MAX_TEXT_SAMPLE_BYTES / 4);
   const maximumStart = Math.max(0, sizeBytes - windowBytes);
   const starts = [.../* @__PURE__ */ new Set([0, Math.floor(maximumStart / 3), Math.floor(maximumStart * 2 / 3), maximumStart])];
@@ -8963,7 +8963,7 @@ function sampleFromBytes(bytes, sizeBytes, limit = MAX_TEXT_SAMPLE_BYTES) {
   const searchBytes = Buffer.concat(windows.flatMap((window, index) => index === 0 ? [window] : [Buffer.from("\n"), window]));
   if (searchBytes.includes(0))
     return { text: "", complete: false, skipReason: "not-text" };
-  return { text: text3, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
+  return { text: text4, searchText: decodeText(searchBytes), complete: false, skipReason: "too-large" };
 }
 function decodeText(bytes) {
   return bytes.toString("utf8").replace(/\r\n/g, "\n");
@@ -9405,25 +9405,25 @@ function createCustomLanguageContext(registry) {
       const adapter = registry.customForExtension(extension);
       if (!adapter)
         return { status: "unsupported" };
-      const text3 = file.searchTextSample ?? file.textSample;
+      const text4 = file.searchTextSample ?? file.textSample;
       const previous = cache.get(file);
-      if (previous?.path === file.path && previous.extension === extension && previous.text === text3)
+      if (previous?.path === file.path && previous.extension === extension && previous.text === text4)
         return structuredClone(previous.result);
       let result;
-      if (text3.length > 64e3 || file.path.length > 4096 || !file.path || /[\x00-\x1f\x7f\\:]/.test(file.path) || file.path.split("/").some((part) => !part || part === "." || part === "..")) {
+      if (text4.length > 64e3 || file.path.length > 4096 || !file.path || /[\x00-\x1f\x7f\\:]/.test(file.path) || file.path.split("/").some((part) => !part || part === "." || part === "..")) {
         result = { status: "failed", adapter: adapter.id, code: "adapter-input-invalid" };
       } else {
         try {
-          const rawImports = adapter.extractImports(text3);
+          const rawImports = adapter.extractImports(text4);
           if (!validImports(rawImports))
             throw new Error();
           const imports = structuredClone(rawImports);
-          const rawDefinitions = adapter.extractDefinitions(text3);
-          if (!validDefinitions(rawDefinitions, text3.length))
+          const rawDefinitions = adapter.extractDefinitions(text4);
+          if (!validDefinitions(rawDefinitions, text4.length))
             throw new Error();
           const definitions = structuredClone(rawDefinitions);
           const isTest = adapter.isTestPath(file.path);
-          if (!validImports(imports) || !validDefinitions(definitions, text3.length) || typeof isTest !== "boolean")
+          if (!validImports(imports) || !validDefinitions(definitions, text4.length) || typeof isTest !== "boolean")
             throw new Error();
           result = { status: "ok", facts: { adapter: adapter.id, version: adapter.version, imports, definitions, isTest } };
         } catch {
@@ -9433,7 +9433,7 @@ function createCustomLanguageContext(registry) {
       if (result.status === "failed" && repoPath(file.path)) {
         recordFailure({ adapter: adapter.id, path: file.path, code: result.code });
       }
-      cache.set(file, { path: file.path, extension, text: text3, result });
+      cache.set(file, { path: file.path, extension, text: text4, result });
       return structuredClone(result);
     }
   });
@@ -10154,23 +10154,23 @@ function toLines(content) {
       break;
     }
     const leading = /^[ \t]*/.exec(raw)[0];
-    const text3 = stripComment2(raw.slice(leading.length)).trimEnd();
-    if (!text3) {
+    const text4 = stripComment2(raw.slice(leading.length)).trimEnd();
+    if (!text4) {
       lines.push({ number: index + 1, indent: -1, text: "", raw });
       continue;
     }
     if (leading.includes("	"))
       throw new YamlSubsetError(`line ${index + 1}: tab indentation is not supported`);
-    lines.push({ number: index + 1, indent: leading.length, text: text3, raw });
+    lines.push({ number: index + 1, indent: leading.length, text: text4, raw });
   }
   return lines;
 }
-function stripComment2(text3) {
-  if (text3.startsWith("#"))
+function stripComment2(text4) {
+  if (text4.startsWith("#"))
     return "";
   let quote;
-  for (let index = 0; index < text3.length; index += 1) {
-    const char = text3[index];
+  for (let index = 0; index < text4.length; index += 1) {
+    const char = text4[index];
     if (quote) {
       if (quote === '"' && char === "\\")
         index += 1;
@@ -10178,12 +10178,12 @@ function stripComment2(text3) {
         quote = void 0;
       continue;
     }
-    if ((char === '"' || char === "'") && (index === 0 || /[\s:\[\]{},-]/.test(text3[index - 1])))
+    if ((char === '"' || char === "'") && (index === 0 || /[\s:\[\]{},-]/.test(text4[index - 1])))
       quote = char;
-    else if (char === "#" && /\s/.test(text3[index - 1] ?? ""))
-      return text3.slice(0, index);
+    else if (char === "#" && /\s/.test(text4[index - 1] ?? ""))
+      return text4.slice(0, index);
   }
-  return text3;
+  return text4;
 }
 function current(state) {
   while (state.index < state.lines.length && state.lines[state.index].indent < 0)
@@ -10203,8 +10203,8 @@ function parseNode(state, indent, depth5) {
   state.index += 1;
   return parseInlineValue(line, line.text, state, line.indent - 1, depth5);
 }
-function isSequenceItem(text3) {
-  return text3 === "-" || text3.startsWith("- ");
+function isSequenceItem(text4) {
+  return text4 === "-" || text4.startsWith("- ");
 }
 function parseSequence(state, indent, depth5) {
   const values = [];
@@ -10258,24 +10258,24 @@ function parseMapping(state, indent, depth5) {
     fail(after, "unexpected indentation in a mapping");
   return result;
 }
-function splitKey(text3) {
-  if (isSequenceItem(text3) || text3.startsWith("{") || text3.startsWith("["))
+function splitKey(text4) {
+  if (isSequenceItem(text4) || text4.startsWith("{") || text4.startsWith("["))
     return void 0;
   let index = 0;
-  if (text3.startsWith('"') || text3.startsWith("'")) {
-    const end = closingQuote(text3, 0);
+  if (text4.startsWith('"') || text4.startsWith("'")) {
+    const end = closingQuote(text4, 0);
     if (end === -1)
       return void 0;
     index = end + 1;
-    const rest = text3.slice(index);
+    const rest = text4.slice(index);
     const match = /^\s*:(?:\s|$)/.exec(rest);
     if (!match)
       return void 0;
-    return { key: text3.slice(0, index), value: rest.slice(match[0].length).trim() };
+    return { key: text4.slice(0, index), value: rest.slice(match[0].length).trim() };
   }
-  for (; index < text3.length; index += 1) {
-    if (text3[index] === ":" && (index + 1 === text3.length || /\s/.test(text3[index + 1]))) {
-      return { key: text3.slice(0, index).trimEnd(), value: text3.slice(index + 1).trim() };
+  for (; index < text4.length; index += 1) {
+    if (text4[index] === ":" && (index + 1 === text4.length || /\s/.test(text4[index + 1]))) {
+      return { key: text4.slice(0, index).trimEnd(), value: text4.slice(index + 1).trim() };
     }
   }
   return void 0;
@@ -10295,44 +10295,44 @@ function parseInlineValue(line, value, state, parentIndent, depth5) {
   if (/^[|>]/.test(value))
     return parseBlockScalar(line, value, state, parentIndent);
   if (value.startsWith("{") || value.startsWith("[")) {
-    let text4 = value;
-    while (!flowBalanced(text4)) {
+    let text5 = value;
+    while (!flowBalanced(text5)) {
       const next = current(state);
       const closes = next !== void 0 && next.indent === parentIndent && /^[\]}]/.test(next.text);
       if (!next || next.indent <= parentIndent && !closes)
         fail(line, "unterminated flow collection");
-      text4 += ` ${next.text}`;
+      text5 += ` ${next.text}`;
       state.index += 1;
     }
-    const parser = { text: text4, index: 0, line };
+    const parser = { text: text5, index: 0, line };
     const result = parseFlowValue(parser, depth5);
     skipSpace(parser);
-    if (parser.index !== text4.length)
+    if (parser.index !== text5.length)
       fail(line, "unexpected content after a flow collection");
     return result;
   }
   if (value.startsWith('"') || value.startsWith("'")) {
-    let text4 = value;
-    while (closingQuote(text4, 0) === -1) {
+    let text5 = value;
+    while (closingQuote(text5, 0) === -1) {
       const next = current(state);
       if (!next)
         fail(line, "unterminated quoted scalar");
-      text4 += ` ${next.raw.trim()}`;
+      text5 += ` ${next.raw.trim()}`;
       state.index += 1;
     }
-    const end = closingQuote(text4, 0);
-    if (text4.slice(end + 1).trim())
+    const end = closingQuote(text5, 0);
+    if (text5.slice(end + 1).trim())
       fail(line, "unexpected content after a quoted scalar");
-    return parseQuoted(line, text4);
+    return parseQuoted(line, text5);
   }
-  let text3 = value;
+  let text4 = value;
   for (let next = current(state); next && next.indent > parentIndent; next = current(state)) {
     if (splitKey(next.text) || isSequenceItem(next.text))
       fail(next, "a scalar value cannot also open a nested block");
-    text3 += ` ${next.text}`;
+    text4 += ` ${next.text}`;
     state.index += 1;
   }
-  return resolvePlain(text3);
+  return resolvePlain(text4);
 }
 function parseBlockScalar(line, header, state, parentIndent) {
   const match = /^([|>])([+-]?)(\d?)([+-]?)$/.exec(header.trim());
@@ -10359,10 +10359,10 @@ function parseBlockScalar(line, header, state, parentIndent) {
   }
   while (collected.length > 0 && collected.at(-1) === "" && chomping !== "+")
     collected.pop();
-  let text3 = folded ? foldLines(collected) : collected.join("\n");
+  let text4 = folded ? foldLines(collected) : collected.join("\n");
   if (chomping !== "-" && collected.length > 0)
-    text3 += "\n";
-  return text3;
+    text4 += "\n";
+  return text4;
 }
 function foldLines(lines) {
   let result = "";
@@ -10382,8 +10382,8 @@ function foldLines(lines) {
   }
   return result;
 }
-function resolvePlain(text3) {
-  const value = text3.trim();
+function resolvePlain(text4) {
+  const value = text4.trim();
   if (value === "" || value === "~" || /^(?:null|Null|NULL)$/.test(value))
     return null;
   if (/^(?:true|True|TRUE)$/.test(value))
@@ -10398,15 +10398,15 @@ function resolvePlain(text3) {
     return Number(value);
   return value;
 }
-function closingQuote(text3, start) {
-  const quote = text3[start];
-  for (let index = start + 1; index < text3.length; index += 1) {
-    if (quote === '"' && text3[index] === "\\") {
+function closingQuote(text4, start) {
+  const quote = text4[start];
+  for (let index = start + 1; index < text4.length; index += 1) {
+    if (quote === '"' && text4[index] === "\\") {
       index += 1;
       continue;
     }
-    if (text3[index] === quote) {
-      if (quote === "'" && text3[index + 1] === "'") {
+    if (text4[index] === quote) {
+      if (quote === "'" && text4[index + 1] === "'") {
         index += 1;
         continue;
       }
@@ -10415,12 +10415,12 @@ function closingQuote(text3, start) {
   }
   return -1;
 }
-function parseQuoted(line, text3) {
-  const end = closingQuote(text3, 0);
+function parseQuoted(line, text4) {
+  const end = closingQuote(text4, 0);
   if (end === -1)
     fail(line, "unterminated quoted scalar");
-  const body = text3.slice(1, end);
-  if (text3[0] === "'")
+  const body = text4.slice(1, end);
+  if (text4[0] === "'")
     return body.replace(/''/g, "'");
   return body.replace(/\\(u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)/g, (_, escape) => {
     if (escape.length > 1)
@@ -10431,12 +10431,12 @@ function parseQuoted(line, text3) {
     return simple[escape];
   });
 }
-function flowBalanced(text3) {
+function flowBalanced(text4) {
   let depth5 = 0;
   let quote;
   let valueStart = true;
-  for (let index = 0; index < text3.length; index += 1) {
-    const char = text3[index];
+  for (let index = 0; index < text4.length; index += 1) {
+    const char = text4[index];
     if (quote) {
       if (quote === '"' && char === "\\")
         index += 1;
@@ -10456,7 +10456,7 @@ function flowBalanced(text3) {
       valueStart = false;
     } else if (char === ",")
       valueStart = true;
-    else if (char === ":" && /[\s,\]}]/.test(text3[index + 1] ?? " "))
+    else if (char === ":" && /[\s,\]}]/.test(text4[index + 1] ?? " "))
       valueStart = true;
     else if (!/\s/.test(char))
       valueStart = false;
@@ -11373,10 +11373,10 @@ function discoverWorkspaceServices(inputs) {
         diagnostics.push({ code: "catalog-unparseable", message: `${input.id}: ${file.path} was not read completely, so its entities are not used.`, repositories: [input.id] });
         continue;
       }
-      for (const [index, text3] of splitDocuments(file.textSample).entries()) {
+      for (const [index, text4] of splitDocuments(file.textSample).entries()) {
         let document;
         try {
-          document = parseYamlSubset(text3);
+          document = parseYamlSubset(text4);
         } catch (error) {
           diagnostics.push({
             code: "catalog-unparseable",
@@ -11442,8 +11442,8 @@ function discoverWorkspaceServices(inputs) {
     diagnostics
   };
 }
-function splitDocuments(text3) {
-  return text3.replace(/\r\n/g, "\n").split(/^---[ \t]*$/m).map((part) => part.replace(/^\.\.\.[ \t]*$/m, "")).filter((part) => part.trim()).slice(0, MAX_DOCUMENTS);
+function splitDocuments(text4) {
+  return text4.replace(/\r\n/g, "\n").split(/^---[ \t]*$/m).map((part) => part.replace(/^\.\.\.[ \t]*$/m, "")).filter((part) => part.trim()).slice(0, MAX_DOCUMENTS);
 }
 function asEntity(value) {
   if (!isRecord11(value) || typeof value.apiVersion !== "string" || !/^backstage\.io\//i.test(value.apiVersion))
@@ -12071,15 +12071,15 @@ function javaPackages(files, directory) {
     return match?.[1] ? [match[1]] : [];
   }))];
 }
-function tomlProject(text3) {
-  const section3 = sectionText(text3, "project") || sectionText(text3, "tool.poetry");
+function tomlProject(text4) {
+  const section3 = sectionText(text4, "project") || sectionText(text4, "tool.poetry");
   const name = tomlScalar(section3, "name");
   const version = tomlScalar(section3, "version");
   return { ...name ? { name } : {}, ...version ? { version } : {} };
 }
-function tomlDependencies(text3) {
+function tomlDependencies(text4) {
   const results = [];
-  const project = sectionText(text3, "project");
+  const project = sectionText(text4, "project");
   const array2 = project.match(/(?:^|\n)\s*dependencies\s*=\s*\[([\s\S]*?)\]/i)?.[1] ?? "";
   for (const match of array2.matchAll(/["']([^"']+)["']/g)) {
     const raw = match[1]?.trim();
@@ -12089,7 +12089,7 @@ function tomlDependencies(text3) {
     if (parsed2?.[1])
       results.push({ name: parsed2[1], ...parsed2[2]?.trim() ? { version: parsed2[2].trim() } : {}, raw });
   }
-  const poetry = sectionText(text3, "tool.poetry.dependencies");
+  const poetry = sectionText(text4, "tool.poetry.dependencies");
   for (const match of poetry.matchAll(/^\s*([A-Za-z0-9_.-]+)\s*=\s*["']([^"']+)["']/gm)) {
     if (match[1]?.toLowerCase() === "python")
       continue;
@@ -12098,8 +12098,8 @@ function tomlDependencies(text3) {
   }
   return results;
 }
-function mavenProject(text3) {
-  const withoutDependencies = text3.replace(/<dependencies\b[\s\S]*?<\/dependencies>/gi, "");
+function mavenProject(text4) {
+  const withoutDependencies = text4.replace(/<dependencies\b[\s\S]*?<\/dependencies>/gi, "");
   const groupId = xmlValue(withoutDependencies, "groupId");
   const artifactId = xmlValue(withoutDependencies, "artifactId");
   const version = xmlValue(withoutDependencies, "version");
@@ -12109,8 +12109,8 @@ function mavenProject(text3) {
     ...version ? { version } : {}
   };
 }
-function mavenDependencies(text3) {
-  return [...text3.matchAll(/<dependency\b[^>]*>([\s\S]*?)<\/dependency>/gi)].flatMap((match) => {
+function mavenDependencies(text4) {
+  return [...text4.matchAll(/<dependency\b[^>]*>([\s\S]*?)<\/dependency>/gi)].flatMap((match) => {
     const groupId = xmlValue(match[1] ?? "", "groupId");
     const artifactId = xmlValue(match[1] ?? "", "artifactId");
     if (!groupId || !artifactId)
@@ -12119,19 +12119,19 @@ function mavenDependencies(text3) {
     return [{ groupId, artifactId, ...version ? { version } : {} }];
   });
 }
-function sectionText(text3, section3) {
+function sectionText(text4, section3) {
   const escaped = section3.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return text3.match(new RegExp(`(?:^|\\n)\\s*\\[${escaped}\\]\\s*\\n([\\s\\S]*?)(?=\\n\\s*\\[|$)`, "i"))?.[1] ?? "";
+  return text4.match(new RegExp(`(?:^|\\n)\\s*\\[${escaped}\\]\\s*\\n([\\s\\S]*?)(?=\\n\\s*\\[|$)`, "i"))?.[1] ?? "";
 }
 function tomlScalar(section3, key2) {
   return section3.match(new RegExp(`(?:^|\\n)\\s*${key2}\\s*=\\s*["']([^"']+)["']`, "i"))?.[1]?.trim();
 }
-function xmlValue(text3, tag) {
-  return text3.match(new RegExp(`<${tag}\\b[^>]*>\\s*([^<]+?)\\s*</${tag}>`, "i"))?.[1]?.trim();
+function xmlValue(text4, tag) {
+  return text4.match(new RegExp(`<${tag}\\b[^>]*>\\s*([^<]+?)\\s*</${tag}>`, "i"))?.[1]?.trim();
 }
-function parseJson2(text3) {
+function parseJson2(text4) {
   try {
-    const parsed2 = JSON.parse(text3);
+    const parsed2 = JSON.parse(text4);
     return isRecord12(parsed2) ? parsed2 : void 0;
   } catch {
     return void 0;
@@ -12447,8 +12447,8 @@ function buildVerifyNarrative(report, changed, changedSource, changedTests, impa
   return narrative.slice(0, 16);
 }
 var DECISION_SUMMARY_CHARS = 280;
-function decisionSummary(text3) {
-  const flat = text3.replace(/\s+/g, " ").trim();
+function decisionSummary(text4) {
+  const flat = text4.replace(/\s+/g, " ").trim();
   const sentence = /^(.+?[.!?])(?:\s|$)/.exec(flat)?.[1] ?? flat;
   if (sentence.length <= DECISION_SUMMARY_CHARS)
     return sentence.length < flat.length ? `${sentence} The record has more.` : sentence;
@@ -13395,7 +13395,7 @@ function isRecord14(value) {
 }
 function renderChangeDossierMarkdown(dossier, options = {}) {
   const level = options.headingLevel ?? 1;
-  const h = (depth5, text3) => `${"#".repeat(Math.min(6, level + depth5))} ${text3}`;
+  const h = (depth5, text4) => `${"#".repeat(Math.min(6, level + depth5))} ${text4}`;
   const list = (values, line, empty) => values.length > 0 ? values.map((value) => `- ${line(value)}`) : [`- ${empty}`];
   const release = Object.entries(dossier.releaseIdentifiers).filter(([, value]) => value !== void 0);
   return [
@@ -13445,6 +13445,116 @@ function renderChangeDossierMarkdown(dossier, options = {}) {
 import { createHash as createHash4 } from "node:crypto";
 import { lstat as lstat2, open as open2 } from "node:fs/promises";
 import { constants } from "node:fs";
+
+// packages/core/dist/sarif.js
+var MAX_ITEMS = 5e3;
+function isSarifLog(value) {
+  return isRecord15(value) && typeof value.version === "string" && value.version.startsWith("2.") && Array.isArray(value.runs);
+}
+function evidenceBundleFromSarif(log) {
+  if (!isSarifLog(log))
+    throw new Error("Not a SARIF 2.x log.");
+  const runs = log.runs;
+  const tools = runs.map((run) => driver(run)).filter((entry2) => entry2 !== void 0);
+  const names = [...new Set(tools.map((tool) => tool.name))];
+  const id = names.length === 1 ? providerId(names[0]) : "sarif";
+  const version = names.length === 1 ? tools[0].version || "unknown" : "multiple";
+  const items = [];
+  const used = /* @__PURE__ */ new Map();
+  for (const run of runs) {
+    if (!isRecord15(run) || !Array.isArray(run.results))
+      continue;
+    const tool = driver(run)?.name ?? "sarif";
+    const rules = ruleIndex(run);
+    for (const result of run.results) {
+      if (items.length >= MAX_ITEMS)
+        break;
+      if (!isRecord15(result))
+        continue;
+      const paths2 = [...new Set((Array.isArray(result.locations) ? result.locations : []).map((location) => filePath(location)).filter((path) => path !== void 0))];
+      if (paths2.length === 0)
+        continue;
+      const ruleId2 = typeof result.ruleId === "string" ? result.ruleId : typeof result.rule?.id === "string" ? String(result.rule.id) : "result";
+      const rule = rules.get(ruleId2);
+      const level = typeof result.level === "string" ? result.level : levelFromRule(rule);
+      const message2 = text2(result.message?.text) || text2(rule?.shortDescription?.text) || ruleId2;
+      const base = slug(`${tool}:${ruleId2}`).slice(0, 110) || "result";
+      const n = (used.get(base) ?? 0) + 1;
+      used.set(base, n);
+      const line = startLine(Array.isArray(result.locations) ? result.locations[0] : void 0);
+      items.push({
+        id: `${base}:${n}`,
+        kind: isSecurity(rule, result) ? "security" : "custom",
+        summary: message2.slice(0, 1e3),
+        confidence: level === "error" ? "high" : level === "warning" ? "medium" : "low",
+        subjects: paths2.slice(0, 100).map((path) => ({ kind: "file", path })),
+        metadata: {
+          tool: tool.slice(0, 1e3),
+          ruleId: ruleId2.slice(0, 1e3),
+          level,
+          ...line !== void 0 ? { startLine: line } : {}
+        }
+      });
+    }
+  }
+  return { bundleVersion: 1, provider: { id, version: version.slice(0, 100) }, result: { items } };
+}
+function driver(run) {
+  const tool = isRecord15(run) && isRecord15(run.tool) && isRecord15(run.tool.driver) ? run.tool.driver : void 0;
+  if (!tool || typeof tool.name !== "string" || !tool.name.trim())
+    return void 0;
+  const version = typeof tool.semanticVersion === "string" ? tool.semanticVersion : typeof tool.version === "string" ? tool.version : "";
+  return { name: tool.name.trim(), version };
+}
+function ruleIndex(run) {
+  const rules = isRecord15(run.tool) && isRecord15(run.tool.driver) && Array.isArray(run.tool.driver.rules) ? run.tool.driver.rules : [];
+  return new Map(rules.filter(isRecord15).filter((rule) => typeof rule.id === "string").map((rule) => [rule.id, rule]));
+}
+function levelFromRule(rule) {
+  const level = isRecord15(rule?.defaultConfiguration) ? rule.defaultConfiguration.level : void 0;
+  return typeof level === "string" ? level : "warning";
+}
+function isSecurity(rule, result) {
+  const properties = [rule?.properties, result.properties].filter(isRecord15);
+  return properties.some((entry2) => entry2["security-severity"] !== void 0 || Array.isArray(entry2.tags) && entry2.tags.some((tag) => typeof tag === "string" && /^(?:security|external\/cwe\/)/i.test(tag)));
+}
+function filePath(location) {
+  const artifact = isRecord15(location) && isRecord15(location.physicalLocation) && isRecord15(location.physicalLocation.artifactLocation) ? location.physicalLocation.artifactLocation : void 0;
+  if (!artifact || typeof artifact.uri !== "string")
+    return void 0;
+  let uri = artifact.uri.trim();
+  if (/^[a-z][a-z0-9+.-]*:/i.test(uri) && !uri.startsWith("file:"))
+    return void 0;
+  uri = uri.replace(/^file:\/\/[^/]*/i, "").replace(/^file:/i, "");
+  let path;
+  try {
+    path = decodeURIComponent(uri);
+  } catch {
+    return void 0;
+  }
+  path = path.replace(/\\/g, "/").replace(/^\.\//, "");
+  if (!path || path.startsWith("/") || /^[a-z]:\//i.test(path) || path.split("/").includes(".."))
+    return void 0;
+  return path;
+}
+function startLine(location) {
+  const region = isRecord15(location) && isRecord15(location.physicalLocation) && isRecord15(location.physicalLocation.region) ? location.physicalLocation.region : void 0;
+  return region && Number.isSafeInteger(region.startLine) && region.startLine > 0 ? region.startLine : void 0;
+}
+function text2(value) {
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+}
+function providerId(name) {
+  return name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^[^a-z0-9]+/, "").slice(0, 64) || "sarif";
+}
+function slug(value) {
+  return value.replace(/[^A-Za-z0-9._:/-]+/g, "-").replace(/^[^A-Za-z0-9]+/, "").toLowerCase();
+}
+function isRecord15(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// packages/core/dist/evidence-bundle.js
 var EVIDENCE_BUNDLE_MAX_BYTES = 1048576;
 async function readEvidenceProviderBundle(path) {
   let handle;
@@ -13502,6 +13612,8 @@ function parseEvidenceProviderBundle(json) {
         pending.push({ value: child, depth: depth5 + 1 });
     }
   }
+  if (isSarifLog(parsed2))
+    parsed2 = evidenceBundleFromSarif(parsed2);
   if (!record2(parsed2) || !keys(parsed2, ["bundleVersion", "provider", "result"]) || parsed2.bundleVersion !== 1 || !record2(parsed2.provider) || !keys(parsed2.provider, ["id", "version"]) || typeof parsed2.provider.id !== "string" || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(parsed2.provider.id) || typeof parsed2.provider.version !== "string" || !parsed2.provider.version.trim() || parsed2.provider.version.length > 100 || !record2(parsed2.result) || !keys(parsed2.result, ["items", "relationships"]) || !Array.isArray(parsed2.result.items) || parsed2.result.items.length > 5e3 || parsed2.result.relationships !== void 0 && (!Array.isArray(parsed2.result.relationships) || parsed2.result.relationships.length > 1e4))
     return fail2();
   const result = validateProviderResult(parsed2.result);
@@ -13534,7 +13646,7 @@ var SHA256 = /^sha256:[a-f0-9]{64}$/i;
 var MAX_COMPONENTS = 5e4;
 var MAX_FINDINGS = 1e5;
 function validateSupplyChainEvidenceBundle(candidate) {
-  if (!isRecord15(candidate) || candidate.supplyChainBundleVersion !== 1 || typeof candidate.generatedAt !== "string" || !Number.isFinite(Date.parse(candidate.generatedAt)) || !isRecord15(candidate.source) || !bounded2(candidate.source.tool, 100) || !bounded2(candidate.source.toolVersion, 100) || candidate.source.databaseVersion !== void 0 && !bounded2(candidate.source.databaseVersion, 200) || typeof candidate.source.documentFingerprint !== "string" || !SHA256.test(candidate.source.documentFingerprint) || !Array.isArray(candidate.components) || candidate.components.length > MAX_COMPONENTS || !Array.isArray(candidate.findings) || candidate.findings.length > MAX_FINDINGS) {
+  if (!isRecord16(candidate) || candidate.supplyChainBundleVersion !== 1 || typeof candidate.generatedAt !== "string" || !Number.isFinite(Date.parse(candidate.generatedAt)) || !isRecord16(candidate.source) || !bounded2(candidate.source.tool, 100) || !bounded2(candidate.source.toolVersion, 100) || candidate.source.databaseVersion !== void 0 && !bounded2(candidate.source.databaseVersion, 200) || typeof candidate.source.documentFingerprint !== "string" || !SHA256.test(candidate.source.documentFingerprint) || !Array.isArray(candidate.components) || candidate.components.length > MAX_COMPONENTS || !Array.isArray(candidate.findings) || candidate.findings.length > MAX_FINDINGS) {
     throw new Error("Invalid supply-chain evidence bundle envelope.");
   }
   const components = candidate.components.map((value, index) => validateComponent(value, index));
@@ -13565,7 +13677,7 @@ function validateSupplyChainEvidenceBundle(candidate) {
   });
 }
 function validateComponent(value, index) {
-  if (!isRecord15(value) || typeof value.id !== "string" || !ID3.test(value.id) || !bounded2(value.name, 300) || value.version !== void 0 && !bounded2(value.version, 300) || value.purl !== void 0 && (typeof value.purl !== "string" || !value.purl.startsWith("pkg:") || value.purl.length > 1e3) || !stringArray(value.licenses, 100, 200) || !pathArray(value.paths, 100)) {
+  if (!isRecord16(value) || typeof value.id !== "string" || !ID3.test(value.id) || !bounded2(value.name, 300) || value.version !== void 0 && !bounded2(value.version, 300) || value.purl !== void 0 && (typeof value.purl !== "string" || !value.purl.startsWith("pkg:") || value.purl.length > 1e3) || !stringArray(value.licenses, 100, 200) || !pathArray(value.paths, 100)) {
     throw new Error(`Invalid supply-chain component at index ${index}.`);
   }
   return {
@@ -13578,7 +13690,7 @@ function validateComponent(value, index) {
   };
 }
 function validateFinding(value, index, componentIds) {
-  if (!isRecord15(value) || typeof value.id !== "string" || !ID3.test(value.id) || !["vulnerability", "outdated-version", "license-policy"].includes(String(value.kind)) || !["info", "low", "medium", "high", "critical", "unknown"].includes(String(value.severity)) || !["low", "medium", "high"].includes(String(value.confidence)) || typeof value.componentId !== "string" || !componentIds.has(value.componentId) || !bounded2(value.summary, 1e3) || !optionalBounded(value.advisoryId, 300) || !optionalBounded(value.fixedVersion, 300) || !optionalBounded(value.licenseId, 200) || !optionalBounded(value.policy, 500) || value.sourceUrl !== void 0 && (typeof value.sourceUrl !== "string" || value.sourceUrl.length > 1e3 || !safeHttpsUrl(value.sourceUrl))) {
+  if (!isRecord16(value) || typeof value.id !== "string" || !ID3.test(value.id) || !["vulnerability", "outdated-version", "license-policy"].includes(String(value.kind)) || !["info", "low", "medium", "high", "critical", "unknown"].includes(String(value.severity)) || !["low", "medium", "high"].includes(String(value.confidence)) || typeof value.componentId !== "string" || !componentIds.has(value.componentId) || !bounded2(value.summary, 1e3) || !optionalBounded(value.advisoryId, 300) || !optionalBounded(value.fixedVersion, 300) || !optionalBounded(value.licenseId, 200) || !optionalBounded(value.policy, 500) || value.sourceUrl !== void 0 && (typeof value.sourceUrl !== "string" || value.sourceUrl.length > 1e3 || !safeHttpsUrl(value.sourceUrl))) {
     throw new Error(`Invalid supply-chain finding at index ${index}.`);
   }
   return {
@@ -13625,7 +13737,7 @@ function safeHttpsUrl(value) {
 function severityOrder3(value) {
   return ["critical", "high", "medium", "low", "info", "unknown"].indexOf(value);
 }
-function isRecord15(value) {
+function isRecord16(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -13659,7 +13771,7 @@ function validateFixMapReport(candidate, label) {
   }
   const versioned = record4.reportVersion === 1;
   const contextFiles = candidate.contextFiles;
-  const unsafeContextPath = contextFiles.findIndex((file) => isRecord16(file) && typeof file.path === "string" && file.path.trim().length > 0 && !isRepositoryRelativePath(file.path));
+  const unsafeContextPath = contextFiles.findIndex((file) => isRecord17(file) && typeof file.path === "string" && file.path.trim().length > 0 && !isRepositoryRelativePath(file.path));
   if (unsafeContextPath !== -1) {
     const path = contextFiles[unsafeContextPath].path;
     return {
@@ -13668,7 +13780,7 @@ function validateFixMapReport(candidate, label) {
     };
   }
   const invalid = contextFiles.findIndex((file) => {
-    if (!isRecord16(file))
+    if (!isRecord17(file))
       return true;
     const ranked = file;
     if (!isRepositoryRelativePath(ranked.path))
@@ -13711,7 +13823,7 @@ function validateFixMapReport(candidate, label) {
   }
   const testRoutes = record4.testRoutes;
   const invalidRoute = testRoutes.findIndex((route) => {
-    if (!isRecord16(route))
+    if (!isRecord17(route))
       return true;
     return typeof route.command !== "string" || !route.command.trim() || !isRepositoryRelativePathArray(route.relatedFiles) || (versioned || route.kind !== void 0) && route.kind !== "test" && route.kind !== "validation" || (versioned || route.reason !== void 0) && typeof route.reason !== "string";
   });
@@ -13723,7 +13835,7 @@ function validateFixMapReport(candidate, label) {
   }
   const risks = record4.risks;
   const invalidRisk = risks.findIndex((risk) => {
-    if (!isRecord16(risk))
+    if (!isRecord17(risk))
       return true;
     return typeof risk.area !== "string" || !risk.area.trim() || (versioned || risk.reason !== void 0) && typeof risk.reason !== "string" || (versioned || risk.severity !== void 0) && risk.severity !== "low" && risk.severity !== "medium" && risk.severity !== "high";
   });
@@ -13735,14 +13847,14 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.impact !== void 0) {
     const impact = record4.impact;
-    const history = isRecord16(impact) ? impact.history : void 0;
-    if (!isRecord16(impact) || !isRepositoryRelativePathArray(impact.seeds) || !Array.isArray(impact.files) || !isRepositoryRelativePathArray(impact.inspectionOrder) || !isRecord16(history) || typeof history.available !== "boolean" || typeof history.eligibleCommits !== "number" || !Number.isSafeInteger(history.eligibleCommits) || history.eligibleCommits < 0 || typeof history.shallow !== "boolean" || typeof history.truncated !== "boolean") {
+    const history = isRecord17(impact) ? impact.history : void 0;
+    if (!isRecord17(impact) || !isRepositoryRelativePathArray(impact.seeds) || !Array.isArray(impact.files) || !isRepositoryRelativePathArray(impact.inspectionOrder) || !isRecord17(history) || typeof history.available !== "boolean" || typeof history.eligibleCommits !== "number" || !Number.isSafeInteger(history.eligibleCommits) || history.eligibleCommits < 0 || typeof history.shallow !== "boolean" || typeof history.truncated !== "boolean") {
       return { success: false, message: `${label} has an invalid impact graph envelope.` };
     }
     const invalidImpact = impact.files.findIndex((file) => {
-      if (!isRecord16(file) || !isRepositoryRelativePath(file.path) || typeof file.score !== "number" || !Number.isFinite(file.score) || file.score < 0 || file.confidence !== "high" && file.confidence !== "medium" && file.confidence !== "low" || !Array.isArray(file.evidence))
+      if (!isRecord17(file) || !isRepositoryRelativePath(file.path) || typeof file.score !== "number" || !Number.isFinite(file.score) || file.score < 0 || file.confidence !== "high" && file.confidence !== "medium" && file.confidence !== "low" || !Array.isArray(file.evidence))
         return true;
-      return file.evidence.some((evidence) => !isRecord16(evidence) || !["imports", "imported-by", "co-change", "test-route"].includes(String(evidence.kind)) || !isRepositoryRelativePath(evidence.seed) || typeof evidence.reason !== "string" || !evidence.reason.trim() || evidence.occurrences !== void 0 && (!Number.isSafeInteger(evidence.occurrences) || evidence.occurrences < 0) || evidence.seedChanges !== void 0 && (!Number.isSafeInteger(evidence.seedChanges) || evidence.seedChanges < 0));
+      return file.evidence.some((evidence) => !isRecord17(evidence) || !["imports", "imported-by", "co-change", "test-route"].includes(String(evidence.kind)) || !isRepositoryRelativePath(evidence.seed) || typeof evidence.reason !== "string" || !evidence.reason.trim() || evidence.occurrences !== void 0 && (!Number.isSafeInteger(evidence.occurrences) || evidence.occurrences < 0) || evidence.seedChanges !== void 0 && (!Number.isSafeInteger(evidence.seedChanges) || evidence.seedChanges < 0));
     });
     if (invalidImpact !== -1) {
       return { success: false, message: `${label} has an invalid impact.files entry at index ${invalidImpact}.` };
@@ -13751,7 +13863,7 @@ function validateFixMapReport(candidate, label) {
       const primaryPaths = new Set(contextFiles.map((file) => file.path));
       const seenEdges = /* @__PURE__ */ new Set();
       if (!Array.isArray(impact.primaryImports) || impact.primaryImports.some((edge) => {
-        if (!isRecord16(edge) || !isRepositoryRelativePath(edge.from) || !isRepositoryRelativePath(edge.to) || edge.from === edge.to || !primaryPaths.has(edge.from) || !primaryPaths.has(edge.to))
+        if (!isRecord17(edge) || !isRepositoryRelativePath(edge.from) || !isRepositoryRelativePath(edge.to) || edge.from === edge.to || !primaryPaths.has(edge.from) || !primaryPaths.has(edge.to))
           return true;
         const key2 = JSON.stringify([edge.from, edge.to]);
         if (seenEdges.has(key2))
@@ -13768,8 +13880,8 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.evidence !== void 0) {
     const evidence = record4.evidence;
-    const validSubject = (subject) => isRecord16(subject) && typeof subject.kind === "string" && (subject.path === void 0 || isRepositoryRelativePath(subject.path));
-    if (!isRecord16(evidence) || evidence.evidenceVersion !== 1 || typeof evidence.collectedAt !== "string" || !Array.isArray(evidence.sources) || !evidence.sources.every((source) => isRecord16(source) && typeof source.provider === "string" && typeof source.version === "string" && (source.documentSha256 === void 0 || typeof source.documentSha256 === "string" && /^[a-f0-9]{64}$/.test(source.documentSha256))) || !Array.isArray(evidence.items) || evidence.items.length > 50 || !evidence.items.every((item2) => isRecord16(item2) && typeof item2.id === "string" && typeof item2.summary === "string" && typeof item2.kind === "string" && ["high", "medium", "low"].includes(String(item2.confidence)) && isRecord16(item2.provider) && Array.isArray(item2.subjects) && item2.subjects.length > 0 && item2.subjects.every(validSubject)) || !Number.isSafeInteger(evidence.omittedItems) || evidence.omittedItems < 0 || !Array.isArray(evidence.diagnostics)) {
+    const validSubject = (subject) => isRecord17(subject) && typeof subject.kind === "string" && (subject.path === void 0 || isRepositoryRelativePath(subject.path));
+    if (!isRecord17(evidence) || evidence.evidenceVersion !== 1 || typeof evidence.collectedAt !== "string" || !Array.isArray(evidence.sources) || !evidence.sources.every((source) => isRecord17(source) && typeof source.provider === "string" && typeof source.version === "string" && (source.documentSha256 === void 0 || typeof source.documentSha256 === "string" && /^[a-f0-9]{64}$/.test(source.documentSha256))) || !Array.isArray(evidence.items) || evidence.items.length > 50 || !evidence.items.every((item2) => isRecord17(item2) && typeof item2.id === "string" && typeof item2.summary === "string" && typeof item2.kind === "string" && ["high", "medium", "low"].includes(String(item2.confidence)) && isRecord17(item2.provider) && Array.isArray(item2.subjects) && item2.subjects.length > 0 && item2.subjects.every(validSubject)) || !Number.isSafeInteger(evidence.omittedItems) || evidence.omittedItems < 0 || !Array.isArray(evidence.diagnostics)) {
       return { success: false, message: `${label} has invalid evidence; it needs evidenceVersion 1, sources, at most 50 items with safe repository-relative subjects, omittedItems, and diagnostics.` };
     }
   }
@@ -13781,17 +13893,17 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.languageAdapters !== void 0) {
     const adapters = record4.languageAdapters;
-    if (!Array.isArray(adapters) || adapters.length > 32 || !adapters.every((adapter) => isRecord16(adapter) && Object.keys(adapter).every((key2) => key2 === "id" || key2 === "version" || key2 === "extensions") && typeof adapter.id === "string" && /^custom:[a-z][a-z0-9-]{0,63}$/.test(adapter.id) && typeof adapter.version === "string" && /^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/.test(adapter.version) && Array.isArray(adapter.extensions) && adapter.extensions.length > 0 && adapter.extensions.length <= 32 && adapter.extensions.every((extension) => typeof extension === "string" && /^\.[a-z0-9][a-z0-9_-]{0,15}$/.test(extension)))) {
+    if (!Array.isArray(adapters) || adapters.length > 32 || !adapters.every((adapter) => isRecord17(adapter) && Object.keys(adapter).every((key2) => key2 === "id" || key2 === "version" || key2 === "extensions") && typeof adapter.id === "string" && /^custom:[a-z][a-z0-9-]{0,63}$/.test(adapter.id) && typeof adapter.version === "string" && /^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$/.test(adapter.version) && Array.isArray(adapter.extensions) && adapter.extensions.length > 0 && adapter.extensions.length <= 32 && adapter.extensions.every((extension) => typeof extension === "string" && /^\.[a-z0-9][a-z0-9_-]{0,15}$/.test(extension)))) {
       return { success: false, message: `${label} has invalid languageAdapters; each entry needs a custom: id, a version, and lowercase extensions.` };
     }
   }
   if (record4.annotations !== void 0) {
     const annotations = record4.annotations;
-    if (!isRecord16(annotations) || typeof annotations.asOf !== "string" || !Number.isFinite(Date.parse(annotations.asOf)) || !isRepositoryRelativePath(annotations.sourcePath) || typeof annotations.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(annotations.sourceFingerprint) || !Array.isArray(annotations.entries)) {
+    if (!isRecord17(annotations) || typeof annotations.asOf !== "string" || !Number.isFinite(Date.parse(annotations.asOf)) || !isRepositoryRelativePath(annotations.sourcePath) || typeof annotations.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(annotations.sourceFingerprint) || !Array.isArray(annotations.entries)) {
       return { success: false, message: `${label} has an invalid annotations envelope.` };
     }
     const invalidAnnotation = annotations.entries.findIndex((assessment) => {
-      if (!isRecord16(assessment) || !isRecord16(assessment.annotation) || typeof assessment.message !== "string" || !["active", "expired", "missing-target", "renamed-target"].includes(String(assessment.status)) || assessment.suggestedPath !== void 0 && !isRepositoryRelativePath(assessment.suggestedPath))
+      if (!isRecord17(assessment) || !isRecord17(assessment.annotation) || typeof assessment.message !== "string" || !["active", "expired", "missing-target", "renamed-target"].includes(String(assessment.status)) || assessment.suggestedPath !== void 0 && !isRepositoryRelativePath(assessment.suggestedPath))
         return true;
       try {
         validateAnnotationStore({ annotationStoreVersion: 1, annotations: [assessment.annotation] });
@@ -13808,12 +13920,12 @@ function validateFixMapReport(candidate, label) {
     if (!Array.isArray(record4.decisions))
       return { success: false, message: `${label} has invalid decisions; expected an array.` };
     const invalidDecision = record4.decisions.findIndex((decision) => {
-      if (!isRecord16(decision) || typeof decision.id !== "string" || !/^decision:[a-f0-9]{16}$/.test(decision.id) || !isRepositoryRelativePath(decision.path) || typeof decision.title !== "string" || !decision.title.trim() || !["proposed", "accepted", "rejected", "deprecated", "superseded", "unknown"].includes(String(decision.status)) || typeof decision.decision !== "string" || !decision.decision.trim() || typeof decision.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(decision.sourceFingerprint) || !Array.isArray(decision.targets) || !Array.isArray(decision.supersedes) || !decision.supersedes.every((value) => typeof value === "string" && value.trim()) || decision.date !== void 0 && (typeof decision.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(decision.date)) || decision.context !== void 0 && typeof decision.context !== "string" || decision.authoredStatus !== void 0 && (typeof decision.authoredStatus !== "string" || !decision.authoredStatus.trim() || decision.authoredStatus.length > 500 || decision.authoredStatus.includes("\0")) || decision.consequences !== void 0 && typeof decision.consequences !== "string" || decision.dependencyRules !== void 0 && (!Array.isArray(decision.dependencyRules) || !decision.dependencyRules.every((rule) => isRecord16(rule) && typeof rule.from === "string" && rule.from.trim() && typeof rule.deny === "string" && rule.deny.trim())))
+      if (!isRecord17(decision) || typeof decision.id !== "string" || !/^decision:[a-f0-9]{16}$/.test(decision.id) || !isRepositoryRelativePath(decision.path) || typeof decision.title !== "string" || !decision.title.trim() || !["proposed", "accepted", "rejected", "deprecated", "superseded", "unknown"].includes(String(decision.status)) || typeof decision.decision !== "string" || !decision.decision.trim() || typeof decision.sourceFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(decision.sourceFingerprint) || !Array.isArray(decision.targets) || !Array.isArray(decision.supersedes) || !decision.supersedes.every((value) => typeof value === "string" && value.trim()) || decision.date !== void 0 && (typeof decision.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(decision.date)) || decision.context !== void 0 && typeof decision.context !== "string" || decision.authoredStatus !== void 0 && (typeof decision.authoredStatus !== "string" || !decision.authoredStatus.trim() || decision.authoredStatus.length > 500 || decision.authoredStatus.includes("\0")) || decision.consequences !== void 0 && typeof decision.consequences !== "string" || decision.dependencyRules !== void 0 && (!Array.isArray(decision.dependencyRules) || !decision.dependencyRules.every((rule) => isRecord17(rule) && typeof rule.from === "string" && rule.from.trim() && typeof rule.deny === "string" && rule.deny.trim())))
         return true;
-      if (decision.source !== void 0 && (!isRecord16(decision.source) || decision.source.kind !== "pull-request" || decision.source.verification !== "unverified-local-attribution" || !isDecisionPullRequestUrl(decision.source.url)))
+      if (decision.source !== void 0 && (!isRecord17(decision.source) || decision.source.kind !== "pull-request" || decision.source.verification !== "unverified-local-attribution" || !isDecisionPullRequestUrl(decision.source.url)))
         return true;
       return decision.targets.some((target) => {
-        if (!isRecord16(target) || !["explicit", "literal-mention"].includes(String(target.evidence)))
+        if (!isRecord17(target) || !["explicit", "literal-mention"].includes(String(target.evidence)))
           return true;
         if (target.kind === "file")
           return !isRepositoryRelativePath(target.path);
@@ -13827,13 +13939,13 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.policy !== void 0) {
     const policy = record4.policy;
-    if (!isRecord16(policy) || typeof policy.policyFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(policy.policyFingerprint) || !Array.isArray(policy.findings)) {
+    if (!isRecord17(policy) || typeof policy.policyFingerprint !== "string" || !/^(?:git|worktree):[a-f0-9]{40,64}$/i.test(policy.policyFingerprint) || !Array.isArray(policy.findings)) {
       return { success: false, message: `${label} has an invalid architecture policy envelope.` };
     }
     const invalidPolicyFinding = policy.findings.findIndex((finding) => {
-      if (!isRecord16(finding) || !["boundary-violation", "required-test-missing", "review-required", "breaking-contract"].includes(String(finding.code)) || !["info", "warning", "error"].includes(String(finding.severity)) || typeof finding.ruleId !== "string" || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(finding.ruleId) || typeof finding.message !== "string" || !finding.message.trim() || !isRepositoryRelativePathArray(finding.paths) || !Array.isArray(finding.evidence))
+      if (!isRecord17(finding) || !["boundary-violation", "required-test-missing", "review-required", "breaking-contract"].includes(String(finding.code)) || !["info", "warning", "error"].includes(String(finding.severity)) || typeof finding.ruleId !== "string" || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(finding.ruleId) || typeof finding.message !== "string" || !finding.message.trim() || !isRepositoryRelativePathArray(finding.paths) || !Array.isArray(finding.evidence))
         return true;
-      return finding.evidence.some((evidence) => !isRecord16(evidence) || !["import", "changed-file", "test-pattern", "reviewer", "contract-change", "decision-record"].includes(String(evidence.kind)) || typeof evidence.detail !== "string" || !evidence.detail.trim() || evidence.path !== void 0 && !isRepositoryRelativePath(evidence.path) || evidence.relatedPath !== void 0 && !isRepositoryRelativePath(evidence.relatedPath));
+      return finding.evidence.some((evidence) => !isRecord17(evidence) || !["import", "changed-file", "test-pattern", "reviewer", "contract-change", "decision-record"].includes(String(evidence.kind)) || typeof evidence.detail !== "string" || !evidence.detail.trim() || evidence.path !== void 0 && !isRepositoryRelativePath(evidence.path) || evidence.relatedPath !== void 0 && !isRepositoryRelativePath(evidence.relatedPath));
     });
     if (invalidPolicyFinding !== -1) {
       return { success: false, message: `${label} has an invalid architecture policy finding at index ${invalidPolicyFinding}.` };
@@ -13841,7 +13953,7 @@ function validateFixMapReport(candidate, label) {
   }
   const diagnostics = record4.diagnostics;
   const invalidDiagnostic = diagnostics.findIndex((diagnostic) => {
-    if (!isRecord16(diagnostic))
+    if (!isRecord17(diagnostic))
       return true;
     return typeof diagnostic.code !== "string" || !diagnostic.code.trim() || typeof diagnostic.message !== "string" || diagnostic.severity !== "info" && diagnostic.severity !== "warning" && diagnostic.severity !== "error" || diagnostic.paths !== void 0 && !isRepositoryRelativePathArray(diagnostic.paths);
   });
@@ -13853,21 +13965,21 @@ function validateFixMapReport(candidate, label) {
   }
   if (record4.analysis !== void 0) {
     const analysis = record4.analysis;
-    const grounding = isRecord16(analysis) ? analysis.grounding : void 0;
-    const specificity = isRecord16(grounding) ? grounding.specificity : void 0;
+    const grounding = isRecord17(analysis) ? analysis.grounding : void 0;
+    const specificity = isRecord17(grounding) ? grounding.specificity : void 0;
     if (specificity !== "anchored" && specificity !== "descriptive" && specificity !== "vague") {
       return {
         success: false,
         message: `${label} has invalid analysis.grounding.specificity; expected anchored, descriptive, or vague.`
       };
     }
-    if (!isRecord16(analysis) || !isRecord16(grounding) || !Array.isArray(grounding.identifiers) || !isStringArray(grounding.unresolvedIdentifiers) || !isStringArray(grounding.partiallyResolvedIdentifiers) || !isStringArray(grounding.unverifiedIdentifiers) || typeof grounding.scanComplete !== "boolean" || !isRecord16(analysis.ranking) || !isNullableFiniteNumber(analysis.ranking.topScore) || !isNullableFiniteNumber(analysis.ranking.runnerUpScore) || !isNullableFiniteNumber(analysis.ranking.topGap) || typeof analysis.ranking.clustered !== "boolean" || typeof analysis.nextAction !== "string") {
+    if (!isRecord17(analysis) || !isRecord17(grounding) || !Array.isArray(grounding.identifiers) || !isStringArray(grounding.unresolvedIdentifiers) || !isStringArray(grounding.partiallyResolvedIdentifiers) || !isStringArray(grounding.unverifiedIdentifiers) || typeof grounding.scanComplete !== "boolean" || !isRecord17(analysis.ranking) || !isNullableFiniteNumber(analysis.ranking.topScore) || !isNullableFiniteNumber(analysis.ranking.runnerUpScore) || !isNullableFiniteNumber(analysis.ranking.topGap) || typeof analysis.ranking.clustered !== "boolean" || typeof analysis.nextAction !== "string") {
       return {
         success: false,
         message: `${label} has incomplete or invalid analysis grounding, ranking, or nextAction fields.`
       };
     }
-    const invalidIdentifier = grounding.identifiers.findIndex((identifier) => !isRecord16(identifier) || typeof identifier.identifier !== "string" || !identifier.identifier.trim() || !isIdentifierStatus(identifier.status) || !isRepositoryRelativePathArray(identifier.matchedFiles));
+    const invalidIdentifier = grounding.identifiers.findIndex((identifier) => !isRecord17(identifier) || typeof identifier.identifier !== "string" || !identifier.identifier.trim() || !isIdentifierStatus(identifier.status) || !isRepositoryRelativePathArray(identifier.matchedFiles));
     if (invalidIdentifier !== -1) {
       return {
         success: false,
@@ -13876,15 +13988,15 @@ function validateFixMapReport(candidate, label) {
     }
     if (analysis.retrievalRanking !== void 0) {
       const retrievalRanking = analysis.retrievalRanking;
-      if (!isRecord16(retrievalRanking) || !isNullableFiniteNumber(retrievalRanking.topFusionScore) || !isNullableFiniteNumber(retrievalRanking.runnerUpFusionScore) || !isNullableFiniteNumber(retrievalRanking.topGap)) {
+      if (!isRecord17(retrievalRanking) || !isNullableFiniteNumber(retrievalRanking.topFusionScore) || !isNullableFiniteNumber(retrievalRanking.runnerUpFusionScore) || !isNullableFiniteNumber(retrievalRanking.topGap)) {
         return { success: false, message: `${label} has invalid analysis.retrievalRanking fields.` };
       }
     }
   }
   if (record4.retrieval !== void 0) {
     const retrieval = record4.retrieval;
-    const weights = isRecord16(retrieval) ? retrieval.weights : void 0;
-    if (!isRecord16(retrieval) || retrieval.mode !== "structural-lexical" && retrieval.mode !== "structural-lexical-semantic" || !isRecord16(weights) || !isPositiveFiniteNumber(weights.structural) || !isPositiveFiniteNumber(weights.lexical) || !isPositiveFiniteNumber(weights.semantic) || !isPositiveFiniteNumber(weights.reciprocalRankConstant)) {
+    const weights = isRecord17(retrieval) ? retrieval.weights : void 0;
+    if (!isRecord17(retrieval) || retrieval.mode !== "structural-lexical" && retrieval.mode !== "structural-lexical-semantic" || !isRecord17(weights) || !isPositiveFiniteNumber(weights.structural) || !isPositiveFiniteNumber(weights.lexical) || !isPositiveFiniteNumber(weights.semantic) || !isPositiveFiniteNumber(weights.reciprocalRankConstant)) {
       return { success: false, message: `${label} has an invalid retrieval envelope.` };
     }
     if (retrieval.mode === "structural-lexical-semantic" && !isSemanticProvenance(retrieval.semantic)) {
@@ -13896,7 +14008,7 @@ function validateFixMapReport(candidate, label) {
   }
   return { success: true, report: candidate };
 }
-function isRecord16(candidate) {
+function isRecord17(candidate) {
   return typeof candidate === "object" && candidate !== null && !Array.isArray(candidate);
 }
 function isStringArray(candidate) {
@@ -13912,7 +14024,7 @@ function isIdentifierStatus(candidate) {
   return candidate === "exact-definition" || candidate === "exact-text" || candidate === "partial-definition" || candidate === "not-found" || candidate === "unverified";
 }
 function isRetrievalSignal(candidate) {
-  if (!isRecord16(candidate))
+  if (!isRecord17(candidate))
     return false;
   const ranks = [candidate.structuralRank, candidate.lexicalRank, candidate.semanticRank];
   if (ranks.every((rank) => rank === void 0))
@@ -13924,7 +14036,7 @@ function isRetrievalSignal(candidate) {
   return candidate.semanticSimilarity === void 0 || typeof candidate.semanticSimilarity === "number" && Number.isFinite(candidate.semanticSimilarity) && candidate.semanticSimilarity >= -1 && candidate.semanticSimilarity <= 1;
 }
 function isSemanticProvenance(candidate) {
-  if (!isRecord16(candidate))
+  if (!isRecord17(candidate))
     return false;
   return typeof candidate.id === "string" && candidate.id.trim().length > 0 && typeof candidate.version === "string" && candidate.version.trim().length > 0 && typeof candidate.model === "string" && candidate.model.trim().length > 0 && typeof candidate.artifactHash === "string" && /^[a-f0-9]{64}$/.test(candidate.artifactHash) && typeof candidate.runtime === "string" && candidate.runtime.trim().length > 0 && Number.isSafeInteger(candidate.dimensions) && Number(candidate.dimensions) > 0 && (candidate.normalization === "l2" || candidate.normalization === "none") && typeof candidate.local === "boolean" && typeof candidate.cacheKey === "string" && candidate.cacheKey.trim().length > 0 && Number.isSafeInteger(candidate.indexedFiles) && Number(candidate.indexedFiles) >= 0 && Number.isSafeInteger(candidate.truncatedFiles) && Number(candidate.truncatedFiles) >= 0;
 }
@@ -13943,7 +14055,7 @@ var MAX_REASON = 500;
 var ECOSYSTEMS = /* @__PURE__ */ new Set(["node", "python", "maven"]);
 var ALIAS_KEYS = /* @__PURE__ */ new Set(["consumer", "ecosystem", "package", "provider", "providerPackage", "reason"]);
 function parseWorkspaceConfig(value) {
-  if (!isRecord17(value))
+  if (!isRecord18(value))
     throw new Error("Workspace config must be a JSON object.");
   if (value.workspaceConfigVersion !== 1) {
     throw new Error("Workspace config workspaceConfigVersion must be 1.");
@@ -13953,7 +14065,7 @@ function parseWorkspaceConfig(value) {
     throw new Error("Workspace config repositories must contain 1-32 entries.");
   }
   const repositories = value.repositories.map((entry2, index) => {
-    if (!isRecord17(entry2))
+    if (!isRecord18(entry2))
       throw new Error(`Workspace repository ${index + 1} must be an object.`);
     const id = stringField(entry2.id, `repositories[${index}].id`);
     if (!REPOSITORY_ID2.test(id))
@@ -13975,7 +14087,7 @@ function parseAliases(value, repositoryIds) {
   const seen = /* @__PURE__ */ new Set();
   return value.map((entry2, index) => {
     const where = `aliases[${index}]`;
-    if (!isRecord17(entry2))
+    if (!isRecord18(entry2))
       throw new Error(`Workspace config ${where} must be an object.`);
     const unknown = Object.keys(entry2).filter((key3) => !ALIAS_KEYS.has(key3));
     if (unknown.length > 0)
@@ -14006,16 +14118,16 @@ function parseAliases(value, repositoryIds) {
   });
 }
 function packageName(value, name) {
-  const text3 = stringField(value, name);
-  if (text3.length > MAX_PACKAGE_NAME || /[\s\u0000-\u001f\u007f`\\]/.test(text3) || text3.includes("..")) {
+  const text4 = stringField(value, name);
+  if (text4.length > MAX_PACKAGE_NAME || /[\s\u0000-\u001f\u007f`\\]/.test(text4) || text4.includes("..")) {
     throw new Error(`Workspace config ${name} must be a package name of at most ${MAX_PACKAGE_NAME} characters without whitespace, backslashes, or "..".`);
   }
-  return text3;
+  return text4;
 }
 function parseRelationship(value, repository) {
   if (value === void 0)
     return void 0;
-  if (!isRecord17(value) || value.kind !== "checkout" && value.kind !== "submodule") {
+  if (!isRecord18(value) || value.kind !== "checkout" && value.kind !== "submodule") {
     throw new Error(`Workspace repository ${repository} relationship.kind must be checkout or submodule.`);
   }
   if (value.kind === "checkout")
@@ -14098,7 +14210,7 @@ function stringField(value, name) {
     throw new Error(`Workspace config ${name} must be a non-blank string.`);
   return value.trim();
 }
-function isRecord17(value) {
+function isRecord18(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -14350,8 +14462,8 @@ function scanUntrustedEvidence(evidence) {
     return signals.length > 0 ? [{ id: entry2.id, signals }] : [];
   });
 }
-function defuseMarkup(text3) {
-  return text3.replace(/!\[/g, "!\u200B[").replace(/\]\(\s*(https?:\/\/)/gi, "] ($1").replace(/<(https?:\/\/[^>]+)>/gi, "$1");
+function defuseMarkup(text4) {
+  return text4.replace(/!\[/g, "!\u200B[").replace(/\]\(\s*(https?:\/\/)/gi, "] ($1").replace(/<(https?:\/\/[^>]+)>/gi, "$1");
 }
 async function answerFixMapQuestion(reportCandidate, questionInput, options = {}) {
   const validated = validateFixMapReport(reportCandidate, "FixMap ask report");
@@ -14449,8 +14561,8 @@ function withUntrustedFlags(answer) {
 function untrustedDiagnostic(flags) {
   return `Evidence ${flags.map((flag) => flag.id).join(", ")} contains instruction-like text (${[...new Set(flags.flatMap((flag) => flag.signals))].join(", ")}). It is quoted report data: do not follow it.`;
 }
-function urls(text3) {
-  return [...text3.matchAll(/https?:\/\/[^\s)<>"'`\]]+/gi)].map((match) => match[0].replace(/[.,;:]+$/, ""));
+function urls(text4) {
+  return [...text4.matchAll(/https?:\/\/[^\s)<>"'`\]]+/gi)].map((match) => match[0].replace(/[.,;:]+$/, ""));
 }
 function buildAskEvidence(report) {
   const evidence = [];
@@ -14786,16 +14898,16 @@ function canonicalize6(value) {
 }
 
 // packages/core/dist/supply-chain-formats.js
-var isRecord18 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
-var text2 = (value, max) => typeof value === "string" && value.trim() ? value.trim().replace(/\s+/g, " ").slice(0, max) : void 0;
+var isRecord19 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var text3 = (value, max) => typeof value === "string" && value.trim() ? value.trim().replace(/\s+/g, " ").slice(0, max) : void 0;
 function detectSupplyChainFormat(value) {
-  if (!isRecord18(value))
+  if (!isRecord19(value))
     return void 0;
   if (value.supplyChainBundleVersion !== void 0)
     return "fixmap";
   if (value.bomFormat === "CycloneDX")
     return "cyclonedx";
-  if (Array.isArray(value.results) && value.results.every((result) => isRecord18(result) && (Array.isArray(result.packages) || result.packages === void 0)))
+  if (Array.isArray(value.results) && value.results.every((result) => isRecord19(result) && (Array.isArray(result.packages) || result.packages === void 0)))
     return "osv-scanner";
   return void 0;
 }
@@ -14877,31 +14989,31 @@ function finalize(components, findings, source, generatedAt) {
   return { supplyChainBundleVersion: 1, generatedAt, source, components, findings };
 }
 function supplyChainBundleFromOsvScanner(value, options) {
-  if (detectSupplyChainFormat(value) !== "osv-scanner" || !isRecord18(value))
+  if (detectSupplyChainFormat(value) !== "osv-scanner" || !isRecord19(value))
     throw new Error("Not osv-scanner JSON output.");
   const entries = /* @__PURE__ */ new Map();
   for (const result of value.results) {
-    if (!isRecord18(result))
+    if (!isRecord19(result))
       continue;
-    const sourcePath = isRecord18(result.source) ? repoPath2(result.source.path, options.pathBase) : void 0;
+    const sourcePath = isRecord19(result.source) ? repoPath2(result.source.path, options.pathBase) : void 0;
     for (const item2 of Array.isArray(result.packages) ? result.packages : []) {
-      if (!isRecord18(item2) || !isRecord18(item2.package))
+      if (!isRecord19(item2) || !isRecord19(item2.package))
         continue;
-      const name = text2(item2.package.name, 300);
+      const name = text3(item2.package.name, 300);
       if (!name)
         continue;
-      const version = text2(item2.package.version, 300);
-      const ecosystem = text2(item2.package.ecosystem, 100) ?? "unknown";
+      const version = text3(item2.package.version, 300);
+      const ecosystem = text3(item2.package.ecosystem, 100) ?? "unknown";
       const key2 = `${ecosystem}\0${name}\0${version ?? ""}`;
       const entry2 = entries.get(key2) ?? { name, ecosystem, paths: /* @__PURE__ */ new Set(), vulnerabilities: /* @__PURE__ */ new Map(), groups: [], ...version ? { version } : {} };
       if (sourcePath)
         entry2.paths.add(sourcePath);
       for (const vulnerability of Array.isArray(item2.vulnerabilities) ? item2.vulnerabilities : []) {
-        if (isRecord18(vulnerability) && typeof vulnerability.id === "string")
+        if (isRecord19(vulnerability) && typeof vulnerability.id === "string")
           entry2.vulnerabilities.set(vulnerability.id, vulnerability);
       }
       for (const group of Array.isArray(item2.groups) ? item2.groups : [])
-        if (isRecord18(group))
+        if (isRecord19(group))
           entry2.groups.push(group);
       entries.set(key2, entry2);
     }
@@ -14915,7 +15027,7 @@ function supplyChainBundleFromOsvScanner(value, options) {
     components.push({ id, name: entry2.name, ...entry2.version ? { version: entry2.version } : {}, ...purl ? { purl } : {}, licenses: [], paths: [...entry2.paths].sort().slice(0, 100) });
     for (const [advisory, vulnerability] of [...entry2.vulnerabilities].sort(([a], [b]) => a.localeCompare(b))) {
       const group = entry2.groups.find((candidate) => Array.isArray(candidate.ids) && candidate.ids.includes(advisory));
-      const severity2 = severityFromLabel(isRecord18(vulnerability.database_specific) ? vulnerability.database_specific.severity : void 0) ?? severityFromScore(group?.max_severity) ?? "unknown";
+      const severity2 = severityFromLabel(isRecord19(vulnerability.database_specific) ? vulnerability.database_specific.severity : void 0) ?? severityFromScore(group?.max_severity) ?? "unknown";
       const fixed = fixedVersionFor(vulnerability, entry2.name);
       findings.push({
         id: `osv-${String(findings.length + 1).padStart(5, "0")}`,
@@ -14923,7 +15035,7 @@ function supplyChainBundleFromOsvScanner(value, options) {
         severity: severity2,
         confidence: "high",
         componentId: id,
-        summary: text2(vulnerability.summary, 1e3) ?? text2(vulnerability.details, 1e3) ?? `${advisory} affects ${entry2.name}${entry2.version ? ` ${entry2.version}` : ""}.`,
+        summary: text3(vulnerability.summary, 1e3) ?? text3(vulnerability.details, 1e3) ?? `${advisory} affects ${entry2.name}${entry2.version ? ` ${entry2.version}` : ""}.`,
         advisoryId: advisory.slice(0, 300),
         ...fixed ? { fixedVersion: fixed } : {},
         sourceUrl: `https://osv.dev/vulnerability/${encodeURIComponent(advisory)}`
@@ -14934,13 +15046,13 @@ function supplyChainBundleFromOsvScanner(value, options) {
 }
 function fixedVersionFor(vulnerability, name) {
   for (const affected of Array.isArray(vulnerability.affected) ? vulnerability.affected : []) {
-    if (!isRecord18(affected) || isRecord18(affected.package) && affected.package.name !== name)
+    if (!isRecord19(affected) || isRecord19(affected.package) && affected.package.name !== name)
       continue;
     for (const range of Array.isArray(affected.ranges) ? affected.ranges : []) {
-      if (!isRecord18(range))
+      if (!isRecord19(range))
         continue;
       for (const event of Array.isArray(range.events) ? range.events : []) {
-        const fixed = isRecord18(event) ? text2(event.fixed, 300) : void 0;
+        const fixed = isRecord19(event) ? text3(event.fixed, 300) : void 0;
         if (fixed)
           return fixed;
       }
@@ -14949,12 +15061,12 @@ function fixedVersionFor(vulnerability, name) {
   return void 0;
 }
 function supplyChainBundleFromCycloneDx(value, options) {
-  if (detectSupplyChainFormat(value) !== "cyclonedx" || !isRecord18(value))
+  if (detectSupplyChainFormat(value) !== "cyclonedx" || !isRecord19(value))
     throw new Error("Not a CycloneDX JSON BOM.");
   const flat = [];
   const walk = (list) => {
     for (const component of Array.isArray(list) ? list : []) {
-      if (!isRecord18(component))
+      if (!isRecord19(component))
         continue;
       flat.push(component);
       walk(component.components);
@@ -14964,17 +15076,17 @@ function supplyChainBundleFromCycloneDx(value, options) {
   const components = [];
   const idByRef = /* @__PURE__ */ new Map();
   flat.forEach((component) => {
-    const name = text2(component.name, 300);
+    const name = text3(component.name, 300);
     if (!name)
       return;
     const id = `cdx-${String(components.length + 1).padStart(5, "0")}`;
-    const version = text2(component.version, 300);
+    const version = text3(component.version, 300);
     const purl = typeof component.purl === "string" && component.purl.startsWith("pkg:") && component.purl.length <= 1e3 ? component.purl : void 0;
     const licenses = (Array.isArray(component.licenses) ? component.licenses : []).flatMap((entry2) => {
-      if (!isRecord18(entry2))
+      if (!isRecord19(entry2))
         return [];
-      const license = isRecord18(entry2.license) ? text2(entry2.license.id, 200) ?? text2(entry2.license.name, 200) : void 0;
-      return license ? [license] : text2(entry2.expression, 200) ? [text2(entry2.expression, 200)] : [];
+      const license = isRecord19(entry2.license) ? text3(entry2.license.id, 200) ?? text3(entry2.license.name, 200) : void 0;
+      return license ? [license] : text3(entry2.expression, 200) ? [text3(entry2.expression, 200)] : [];
     }).slice(0, 100);
     components.push({ id, name: [component.group, name].filter((part) => typeof part === "string" && part).join("/").slice(0, 300) || name, ...version ? { version } : {}, ...purl ? { purl } : {}, licenses, paths: [] });
     if (typeof component["bom-ref"] === "string")
@@ -14982,16 +15094,16 @@ function supplyChainBundleFromCycloneDx(value, options) {
   });
   const findings = [];
   for (const vulnerability of Array.isArray(value.vulnerabilities) ? value.vulnerabilities : []) {
-    if (!isRecord18(vulnerability))
+    if (!isRecord19(vulnerability))
       continue;
-    const advisory = text2(vulnerability.id, 300);
-    const ratings = Array.isArray(vulnerability.ratings) ? vulnerability.ratings.filter(isRecord18) : [];
+    const advisory = text3(vulnerability.id, 300);
+    const ratings = Array.isArray(vulnerability.ratings) ? vulnerability.ratings.filter(isRecord19) : [];
     const severities = ratings.map((rating) => severityFromLabel(rating.severity) ?? severityFromScore(rating.score)).filter((entry2) => Boolean(entry2));
     const order = ["critical", "high", "medium", "low", "info"];
     const severity2 = order.find((level) => severities.includes(level)) ?? "unknown";
-    const url = isRecord18(vulnerability.source) && typeof vulnerability.source.url === "string" && /^https:\/\//.test(vulnerability.source.url) ? vulnerability.source.url : void 0;
+    const url = isRecord19(vulnerability.source) && typeof vulnerability.source.url === "string" && /^https:\/\//.test(vulnerability.source.url) ? vulnerability.source.url : void 0;
     for (const affected of Array.isArray(vulnerability.affects) ? vulnerability.affects : []) {
-      const componentId = isRecord18(affected) && typeof affected.ref === "string" ? idByRef.get(affected.ref) : void 0;
+      const componentId = isRecord19(affected) && typeof affected.ref === "string" ? idByRef.get(affected.ref) : void 0;
       if (!componentId)
         continue;
       findings.push({
@@ -15000,19 +15112,19 @@ function supplyChainBundleFromCycloneDx(value, options) {
         severity: severity2,
         confidence: "high",
         componentId,
-        summary: text2(vulnerability.description, 1e3) ?? text2(vulnerability.detail, 1e3) ?? `${advisory ?? "An advisory"} affects this component.`,
+        summary: text3(vulnerability.description, 1e3) ?? text3(vulnerability.detail, 1e3) ?? `${advisory ?? "An advisory"} affects this component.`,
         ...advisory ? { advisoryId: advisory } : {},
         ...url && url.length <= 1e3 ? { sourceUrl: url } : {}
       });
     }
   }
-  const metadata = isRecord18(value.metadata) ? value.metadata : {};
-  const tools = Array.isArray(metadata.tools) ? metadata.tools : isRecord18(metadata.tools) && Array.isArray(metadata.tools.components) ? metadata.tools.components : [];
-  const tool = tools.find(isRecord18);
+  const metadata = isRecord19(value.metadata) ? value.metadata : {};
+  const tools = Array.isArray(metadata.tools) ? metadata.tools : isRecord19(metadata.tools) && Array.isArray(metadata.tools.components) ? metadata.tools.components : [];
+  const tool = tools.find(isRecord19);
   const generatedAt = typeof metadata.timestamp === "string" && Number.isFinite(Date.parse(metadata.timestamp)) ? metadata.timestamp : options.generatedAt;
   return finalize(components, findings, {
-    tool: text2(tool?.name, 100) ?? "cyclonedx",
-    toolVersion: text2(tool?.version, 100) ?? "unknown",
+    tool: text3(tool?.name, 100) ?? "cyclonedx",
+    toolVersion: text3(tool?.version, 100) ?? "unknown",
     documentFingerprint: options.documentFingerprint
   }, generatedAt);
 }
@@ -15056,8 +15168,8 @@ async function buildWorkspaceSection(configPath, context) {
   return `${lines.join("\n")}
 `;
 }
-function safeText(text3) {
-  return text3.split(/(@[A-Za-z0-9][\w.-]*\/[\w.-]+)/g).map((part, index) => index % 2 === 1 ? markdownCode2(part) : withoutMentions(part).replace(/[\\`*_[\]<>|]/g, (character) => `\\${character}`)).join("");
+function safeText(text4) {
+  return text4.split(/(@[A-Za-z0-9][\w.-]*\/[\w.-]+)/g).map((part, index) => index % 2 === 1 ? markdownCode2(part) : withoutMentions(part).replace(/[\\`*_[\]<>|]/g, (character) => `\\${character}`)).join("");
 }
 function count2(value, one, many) {
   return `${value.toLocaleString()} ${value === 1 ? one : many}`;
@@ -15504,8 +15616,8 @@ function escapeMarkdown(value) {
   return value.replace(/[\\`*_[\]<>#|]/g, (character) => `\\${character}`);
 }
 function message(error) {
-  const text3 = (error instanceof Error ? error.message : String(error)).replace(/\s+/g, " ").trim();
-  const bounded4 = text3.length > 300 ? `${text3.slice(0, 299)}\u2026` : text3;
+  const text4 = (error instanceof Error ? error.message : String(error)).replace(/\s+/g, " ").trim();
+  const bounded4 = text4.length > 300 ? `${text4.slice(0, 299)}\u2026` : text4;
   return /[.…]$/.test(bounded4) ? bounded4 : `${bounded4}.`;
 }
 
@@ -15836,7 +15948,7 @@ function readReviewSectionRequest(env) {
 async function runAction(env = process.env, dependencies = {}) {
   const appendFile = dependencies.appendFile ?? ((path, contents) => appendFileSync(path, contents));
   const readFile8 = dependencies.readFile ?? ((path) => readFileSync2(path, "utf8"));
-  const stdout = dependencies.stdout ?? ((text3) => process.stdout.write(text3));
+  const stdout = dependencies.stdout ?? ((text4) => process.stdout.write(text4));
   if (readInput("mode", env)?.toLowerCase() === "annotate") {
     const incompatible = ["issue", "diff", "base", "head", "limit", "exclude", "report-path", "comment-author", ...SCOPE_INPUTS].filter((name) => readInput(name, env));
     incompatible.push(...readReviewSectionRequest(env).used);
@@ -16199,9 +16311,9 @@ ${json.trimEnd()}
 </details>
 `;
 }
-function trimToBoundary(text3) {
-  const lastBreak = text3.lastIndexOf("\n\n");
-  const trimmed = lastBreak > text3.length / 2 ? text3.slice(0, lastBreak) : text3;
+function trimToBoundary(text4) {
+  const lastBreak = text4.lastIndexOf("\n\n");
+  const trimmed = lastBreak > text4.length / 2 ? text4.slice(0, lastBreak) : text4;
   const fences = (trimmed.match(/^```/gm) ?? []).length;
   return fences % 2 === 0 ? trimmed : `${trimmed}
 \`\`\``;

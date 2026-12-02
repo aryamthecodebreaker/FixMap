@@ -339,5 +339,7 @@ export type {
 } from "./types.js";
 export * from "./import-linter.js";
 export * from "./supply-chain-formats.js";
+export { evidenceBundleFromSarif, isSarifLog } from "./sarif.js";
+export type { SarifEvidenceBundle } from "./sarif.js";
 export { discoverWorkspaceServices } from "./workspace-services.js";
 export type { WorkspaceServiceEntity, WorkspaceServiceLink, WorkspaceServices } from "./workspace-services.js";

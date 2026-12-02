@@ -36,9 +36,29 @@ type Release = {
 
 const releases: Release[] = [
   {
+    version: "0.9.23",
+    date: "December 2, 2026",
+    label: "Latest release",
+    summary: "Plans can show findings from almost any code scanner: --evidence now reads SARIF. Also a critical dependency fix and matching CLI and MCP answers.",
+    groups: [
+      {
+        label: "Added",
+        items: [
+          "--evidence accepts SARIF logs from CodeQL, Semgrep, ESLint and most other scanners, attaching each finding to its file with its rule, line and severity."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "MCP supply-chain answers now match the CLI for osv-scanner and CycloneDX reports.",
+          "cross-spawn 7.1.0 for a critical command-injection advisory on Windows."
+        ]
+      }
+    ]
+  },
+  {
     version: "0.9.22",
     date: "November 30, 2026",
-    label: "Latest release",
     summary: "Change dossiers leave preview, saved files from every release since 0.9.0 are proven readable, and cross-repository links say whether a manifest declares them.",
     groups: [
       {
