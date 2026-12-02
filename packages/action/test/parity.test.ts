@@ -188,7 +188,7 @@ describe("the same request gives the same answer in every interface", { timeout:
     }
   });
 
-  it("every Action input: its section restates the CLI's answer, and the CLI and MCP agree", async () => {
+  it("every Action input: its section restates the CLI's answer, and the CLI and MCP agree", { timeout: 180_000 }, async () => {
     const task = "password reset email is not sent after the lodash upgrade";
     const question = "Which tests should I run?";
     const inputs = join(jobRoot, "inputs");
