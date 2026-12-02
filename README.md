@@ -14,7 +14,7 @@ Every feature is checked on real projects it has never seen before it loses its 
 [![Marketplace](https://img.shields.io/badge/GitHub_Marketplace-FixMap-2ea44f?logo=github)](https://github.com/marketplace/actions/fixmap)
 [![MIT](https://img.shields.io/badge/license-MIT-74f0ba)](LICENSE)
 
-[Website](https://fixmap.aryam.me) · [Use cases](https://fixmap.aryam.me/use-cases) · [Live demo](https://fixmap.aryam.me/demo) · [Documentation](https://fixmap.aryam.me/docs) · [Evidence](https://fixmap.aryam.me/evidence) · [Changelog](CHANGELOG.md)
+[Website](https://fixmap.aryam.me) · [Live demo](https://fixmap.aryam.me/#conversation) · [Documentation](https://fixmap.aryam.me/docs) · [Evidence](https://fixmap.aryam.me/evidence) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -266,7 +266,7 @@ contract, decision, test-association, reviewer, and architecture evidence.
 
 ## Complete feature catalog
 
-> **Preview features.** These work and are tested, but their output and options may still change: reviewer suggestions (`reviewers`), product areas (`capability`, `capabilities`), multiple repositories (`workspace`), questions about a plan (`ask`), migration plans (`migrate`), plan comparison (`alternatives`), docs drafted from code (`reverse-docs`), runtime evidence (`runtime`), the test sandbox (`sandbox`), outcomes and change dossiers (`outcome`, `dossier`), imported evidence (`--evidence`), sensitive-data flows (`--sensitive-data`), and meaning-based search (`--semantic-model`), with their MCP tools. A feature leaves preview only after passing a test on projects it has never seen; [how we test](docs/HOW-WE-TEST.md) explains the process. `fixmap features` always lists the current previews.
+> **Preview features.** These work and are tested, but their output and options may still change: reviewer suggestions (`reviewers`), product areas (`capability`, `capabilities`), questions about a plan (`ask`), migration plans (`migrate`), plan comparison (`alternatives`), docs drafted from code (`reverse-docs`), runtime evidence (`runtime`), the test sandbox (`sandbox`), outcomes (`outcome`), imported evidence (`--evidence`), sensitive-data flows (`--sensitive-data`), and meaning-based search (`--semantic-model`), with their MCP tools. A feature leaves preview only after passing a test on projects it has never seen; [how we test](docs/HOW-WE-TEST.md) explains the process. `fixmap features` always lists the current previews.
 
 ### Inputs and repository mapping
 
@@ -478,7 +478,7 @@ Example client configuration:
 }
 ```
 
-See the [MCP setup guide](https://fixmap.aryam.me/get-started#mcp) for client-specific instructions.
+See the [MCP setup guide](https://fixmap.aryam.me/docs#mcp) for client-specific instructions.
 
 ## GitHub Action
 

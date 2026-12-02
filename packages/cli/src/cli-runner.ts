@@ -152,15 +152,15 @@ Commands:
   capabilities        Preview: List persistent product capabilities declared by the repository
   context             Package the highest-value source ranges within a token budget
   graph               Export the evidence-backed Impact Graph as Mermaid or JSON
-  workspace           Preview: Map package dependencies and impact across local repositories
+  workspace           Map package dependencies and impact across local repositories
   ask                 Preview: Answer structural questions from a saved report with citations
   migrate             Preview: Build a dependency-ordered, review-only migration plan
   alternatives        Preview: Compare alternative plans side by side without picking a winner
   reverse-docs        Preview: Draft review-only documentation from exact structural evidence
-  history             Preview: Compare architecture at two committed Git refs without checkout
+  history             Compare architecture at two committed Git refs without checkout
   contracts           List API/schema contracts or diff them across Git refs without checkout
   supply-chain        Import osv-scanner, CycloneDX, or normalized scanner and SBOM evidence
-  policy              Preview: Write, check, and explain the architecture policy (.fixmap/policy.json)
+  policy              Write, check, and explain the architecture policy (.fixmap/policy.json)
   intent              Record, list, or release what an agent plans to edit (.fixmap/intents/)
   conflicts           Report files that more than one agent intent claims
   runtime             Preview: Map redaction-reviewed runtime evidence to exact files
@@ -187,7 +187,7 @@ Options:
   --evidence <file>   Attach another tool's findings: a SARIF log (CodeQL, Semgrep, ESLint, ...) or a
                       version-1 evidence bundle (repeatable; data only, never executed)
   --sensitive-data    Preview: Attach possible sensitive-data source-to-sink flows (locations and kinds only); with verify, flag flows the diff adds
-  --workspace <file>  Preview: With verify, name other checkouts in a workspace config that consume packages this diff changes
+  --workspace <file>  With verify, name other checkouts in a workspace config that consume packages this diff changes
   --supply-chain <file> Attach findings from an osv-scanner or CycloneDX report (or a normalized bundle) for the packages this plan concerns
   --repo <source>     Local path or public GitHub HTTPS URL (defaults to current directory)
   --ref <branch|tag>  Branch or tag to scan when --repo is a remote GitHub URL
