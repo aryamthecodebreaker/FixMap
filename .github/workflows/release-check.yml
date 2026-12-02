@@ -1,0 +1,65 @@
+# Checks a published release the way users meet it, on Linux, macOS and Windows: the npm package
+# (CLI and MCP server over stdio), the GitHub Action bundle at the tag, and the standalone download
+# for each platform against its published checksum. Run it after the publish and standalone
+# workflows for a tag have finished. Read-only: it publishes and changes nothing. A pull request that
+# changes the checker runs it against the version in package.json (the latest release on main).
+name: Release check
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to check (for example v0.9.25)
+        required: true
+  pull_request:
+    paths:
+      - scripts/check-release.mjs
+      - .github/workflows/release-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: fixmap-linux-x64
+          - os: ubuntu-24.04-arm
+            asset: fixmap-linux-arm64
+          - os: macos-latest
+            asset: fixmap-macos-arm64
+          - os: windows-latest
+            asset: fixmap-windows-x64.exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      # The checker comes from the branch this workflow runs on; the Action bundle from the tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Pick the release
+        if: env.TAG == ''
+        shell: bash
+        run: echo "TAG=v$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ env.TAG }}
+          path: release
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Check the published release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-release.mjs --version "${TAG#v}" --action-root release --asset "${{ matrix.asset }}" --repo "${{ github.repository }}"
+      - name: Check the MCP Registry lists this exact version
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://registry.modelcontextprotocol.io/v0/servers/io.github.aryamthecodebreaker%2Ffixmap/versions/${TAG#v}")
+          echo "MCP Registry: HTTP $code"
+          [ "$code" = 200 ]
