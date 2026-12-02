@@ -6,6 +6,27 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.23 - 2026-12-02
+
+Plans can now show findings from almost any code scanner (`--evidence` reads SARIF), MCP and the CLI now give the same supply-chain answers, and a critical dependency advisory is fixed.
+
+### Added
+
+- `fixmap plan --evidence` (and MCP `evidence`, Action `evidence`) accepts SARIF 2.1.0 logs as written by CodeQL, Semgrep, ESLint and most other scanners. Each result with a repository file becomes an evidence item on that file: error, warning and note map to high, medium and low confidence, rules tagged `security` or carrying a `security-severity` are security findings, and the rule, level and line are kept. Results with no file, or a path outside the checkout, are skipped. Nothing is fetched or run; the bundle digest covers the original SARIF bytes.
+
+### Fixed
+
+- MCP `fixmap_supply_chain` now accepts osv-scanner and CycloneDX reports, as the CLI already did; a new cross-interface test found the gap.
+- The lockfile pins `cross-spawn` 7.1.0 for a critical command-injection advisory on Windows (GHSA-ghv9-86vm-4v8m). npm installs already resolved the fixed version; this updates the container image and development installs.
+
+### Tests
+
+- A parity test runs plan, verify, ask, change scope, contracts, supply chain, product areas and workspace through the CLI and the MCP server (and plan through the GitHub Action) on one repository and requires identical JSON.
+
+### Notes
+
+- Evidence import stays in preview until it passes a real-world test.
+
 ## 0.9.22 - 2026-11-30
 
 Change dossiers leave preview, saved files from every release since 0.9.0 are proven readable, and cross-repository links now say whether a manifest declares them.
