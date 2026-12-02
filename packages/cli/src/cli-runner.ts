@@ -184,7 +184,8 @@ Options:
   --include-untracked With --working-tree, also include untracked files
   --no-cache          Bypass the exact git-state repository scan cache
   --semantic-model <dir> Use an existing local embedding model; never downloads or uploads source
-  --evidence <file>   Attach a version-1 evidence bundle from another tool (repeatable; data only, never executed)
+  --evidence <file>   Attach another tool's findings: a SARIF log (CodeQL, Semgrep, ESLint, ...) or a
+                      version-1 evidence bundle (repeatable; data only, never executed)
   --sensitive-data    Preview: Attach possible sensitive-data source-to-sink flows (locations and kinds only); with verify, flag flows the diff adds
   --workspace <file>  Preview: With verify, name other checkouts in a workspace config that consume packages this diff changes
   --supply-chain <file> Attach findings from an osv-scanner or CycloneDX report (or a normalized bundle) for the packages this plan concerns

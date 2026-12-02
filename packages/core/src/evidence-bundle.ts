@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { lstat, open } from "node:fs/promises";
 import { constants } from "node:fs";
 import { validateProviderResult, type EvidenceProvider } from "./evidence.js";
+import { evidenceBundleFromSarif, isSarifLog } from "./sarif.js";
 
 /** Fixed input bounds apply before parsing and before validating/cloning item arrays. */
 export const EVIDENCE_BUNDLE_MAX_BYTES = 1_048_576;
@@ -65,6 +66,8 @@ export function parseEvidenceProviderBundle(json: string): {
       for (const child of Object.values(value)) pending.push({ value: child, depth: depth + 1 });
     }
   }
+  // A SARIF log (CodeQL, Semgrep, ESLint, ...) is converted; the digest still covers the exact input bytes.
+  if (isSarifLog(parsed)) parsed = evidenceBundleFromSarif(parsed);
   if (!record(parsed) || !keys(parsed, ["bundleVersion", "provider", "result"]) ||
     parsed.bundleVersion !== 1 || !record(parsed.provider) ||
     !keys(parsed.provider, ["id", "version"]) ||

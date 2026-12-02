@@ -3,7 +3,7 @@
 The v0.10 candidate exports `collectEvidence` and its TypeScript types from
 `@aryam/fixmap-core`. This API collects evidence from **trusted in-process code**.
 It is not a plugin sandbox, subprocess runner, or automatic CLI plugin loader.
-Calling it directly does not attach output to a report. To attach evidence to a plan, pass data-only bundles: `fixmap plan --evidence <bundle.json>` (repeatable), the MCP `fixmap_plan` `evidence` argument, or `evidenceSources` on `buildFixMapAnalysis`. Items whose file, symbol, or contract subjects are among the report's ranked, impact, or changed paths appear under `evidence` and in the Markdown "External Evidence" section (at most 50); the rest are counted in `omittedItems`. Collection runs with no network or code-execution grants.
+Calling it directly does not attach output to a report. To attach evidence to a plan, pass data-only bundles or SARIF 2.1.0 logs: `fixmap plan --evidence <bundle.json|results.sarif>` (repeatable), the MCP `fixmap_plan` `evidence` argument, or `evidenceSources` on `buildFixMapAnalysis`. Items whose file, symbol, or contract subjects are among the report's ranked, impact, or changed paths appear under `evidence` and in the Markdown "External Evidence" section (at most 50); the rest are counted in `omittedItems`. Collection runs with no network or code-execution grants.
 
 ## Minimal local provider
 
@@ -77,6 +77,8 @@ or container boundary and a bounded serialized evidence protocol. That transport
 is not supplied by the in-process collector.
 
 ## Serialized data import
+
+SARIF logs (written by CodeQL, Semgrep, ESLint and most scanners) are converted on import: each result with a repository-relative file location becomes one item (error, warning and note map to high, medium and low confidence; rules tagged `security` or carrying a `security-severity` become `security` items; the rule id, level and start line go into metadata). Results with no file, or with an absolute path outside the checkout, are skipped. The bundle digest covers the original SARIF bytes.
 
 The Node Core export `parseEvidenceProviderBundle(json)` accepts a versioned
 JSON envelope: `{ "bundleVersion": 1, "provider": { "id": "tool", "version": "1" },
