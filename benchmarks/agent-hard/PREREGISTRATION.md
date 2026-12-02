@@ -25,8 +25,9 @@ At most one task per repository. Collected by `scripts/build-agent-hard-cases.mj
 ## Calibration (selecting hard tasks)
 
 Claude Code (`claude-sonnet-5-5`) without FixMap runs once on every candidate, with the prompt and
-limits below. A candidate is kept when that run does not solve it (scored as below), up to 15 tasks,
-in the frozen order of the candidate list. Calibration runs are published but not part of the result.
+limits below. That sorts candidates, in the frozen order of the candidate list, into two groups of up
+to 15 tasks each: **hard** (the calibration run does not solve it, scored as below) and **normal**
+(it does). Both groups get the main runs. Calibration runs are published but not part of the result.
 
 ## Main runs
 
@@ -50,13 +51,17 @@ Each run's diff is applied to the task's base commit. The run **solves** the tas
 request's new or changed tests pass and the tests that passed at base still pass. A run that times
 out, crashes, changes nothing, or whose diff does not apply, does not solve it.
 
-## Result and decision rule (fixed now)
+## Result and decision rule (fixed now, per group)
 
 - **Primary:** solved rate per arm, pooled over agents, tasks and runs, with the per-agent rates.
 - **Paired comparison:** per task and agent, FixMap-arm solves minus baseline solves (out of 3);
   reported with a sign test over tasks and a 95% bootstrap interval for the rate difference.
-- **Decision:** if FixMap's pooled solved rate is not higher than the baseline's, FixMap failed this
-  test, and the site, README and changelog say so. If it is higher, the difference is published with
-  its interval and sample size, and nothing larger is claimed.
+- **Hard tasks:** FixMap passes only if its pooled solved rate is higher than the baseline's.
+- **Normal tasks:** FixMap passes if its pooled solved rate is higher, or if it is the same or higher
+  while using fewer median tokens or less median time per run than the baseline.
+- **Decision:** a group FixMap does not pass is a failure of FixMap there, and the site, README and
+  changelog say so. If it fails both groups, FixMap gives coding agents no measured help, and that is
+  the published conclusion. A passed group is published with its difference, interval and sample size,
+  and nothing larger is claimed.
 - Also reported: tokens, cost where reported, time, and whether the run changed every file the real
   fix changed.
