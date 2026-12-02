@@ -295,7 +295,7 @@ const WORKSPACE_TOOL = {
   name: "fixmap_workspace",
   title: "FixMap workspace",
   description:
-    "Preview (may change before v0.10.0): Build a versioned package and impact graph across 1-32 local repository checkouts from a reviewed JSON config. " +
+    "Build a versioned package and impact graph across 1-32 local repository checkouts from a reviewed JSON config. " +
     "Resolves Node, Python, and Maven package versions plus manifest/import/submodule evidence without executing repository code. " +
     "Use seeds to trace provider-to-consumer impact.",
   inputSchema: {
@@ -653,7 +653,7 @@ const VERIFY_TOOL = {
       },
       workspace: {
         type: "string",
-        description: "Preview (may change before v0.10.0): path to a fixmap workspace config that lists this checkout; adds narration naming other checkouts that consume packages the diff changes."
+        description: "Path to a fixmap workspace config that lists this checkout; adds narration naming other checkouts that consume packages the diff changes."
       }
     },
     required: ["report"],

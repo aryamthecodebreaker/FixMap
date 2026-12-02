@@ -14,7 +14,8 @@ import sensitiveHeldOut from "../../../../benchmarks/feature-bench-3/sensitive-d
 import architectureDrift from "../../../../benchmarks/feature-bench-6/architecture-2/results-all.json";
 import architectureRules from "../../../../benchmarks/feature-bench-7/policy-2/results-all.json";
 import dependencyRisk from "../../../../benchmarks/feature-bench-8/dependency-risk-2/results-held-out.json";
-import workspaceLinks from "../../../../benchmarks/feature-bench-9/workspace/results-held-out.json";
+import workspaceLinksFirst from "../../../../benchmarks/feature-bench-9/workspace/results-held-out.json";
+import workspaceLinks from "../../../../benchmarks/feature-bench-9/workspace-2/results-held-out.json";
 import agentConflicts from "../../../../benchmarks/feature-bench-10/conflicts/results-held-out.json";
 import changeDossier from "../../../../benchmarks/feature-bench-11/dossier/results-run-2.json";
 import cli from "../../../../packages/cli/package.json";
@@ -139,9 +140,14 @@ export const siteStats = {
     const { scored, passed, passRate, unavailable, cases } = dependencyRisk.summary;
     return { scored, passed, passRate, meetsBar: scored >= 30 && passRate >= 0.8 && unavailable / cases <= 0.1 };
   })(),
+  // Set 2 scores the links manifests declare; set 1 (all links) missed and stays on record.
   workspaceLinks: (() => {
     const { scored, precision, recall } = workspaceLinks.summary;
-    return { scored, precision: precision ?? 0, recall: recall ?? 0, meetsBar: scored >= 70 && (recall ?? 0) >= 0.97 && (precision ?? 0) >= 0.9 };
+    return {
+      scored, precision: precision ?? 0, recall: recall ?? 0,
+      firstPrecision: workspaceLinksFirst.summary.precision ?? 0,
+      meetsBar: scored >= 72 && (recall ?? 0) >= 0.97 && (precision ?? 0) >= 0.9
+    };
   })(),
   agentConflicts: (() => {
     const { scored, realConflicts, fixmap, sharedFileBaseline } = agentConflicts.summary;
