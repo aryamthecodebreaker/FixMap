@@ -149,11 +149,12 @@ for (const task of tasks) {
   if (env.Path && arm === "fixmap") env.Path = env.PATH;
 
   console.error(`[${id}] running`);
-  const before = run("git", ["status", "--porcelain"], process.cwd());
-  if (before.trim()) throw new Error("The pilot's own repository has uncommitted changes; commit or clean them before running.");
+  // An agent must only ever change its own checkout: this repository (apart from the pilot's own
+  // results folder) must be clean before the run and unchanged after it.
+  const outside = () => run("git", ["status", "--porcelain"], process.cwd()).split(/\r?\n/).filter((line) => line && !line.includes("benchmarks/agent-pilot/"));
+  if (outside().length) throw new Error("The pilot's own repository has uncommitted changes; commit or clean them before running.");
   const result = await runAgent(arm === "fixmap" ? FIXMAP_PROMPT : BASE_PROMPT, repo, env);
-  // An agent must only ever change its own checkout. Stop the pilot if this repository was touched.
-  const touched = run("git", ["status", "--porcelain"], process.cwd()).split(/\r?\n/).filter((line) => line && !line.includes("benchmarks/agent-pilot/"));
+  const touched = outside();
   if (touched.length) throw new Error(`${id} changed files outside its checkout: ${touched.join(", ")}`);
   const changed = run("git", ["status", "--porcelain", "--untracked-files=all"], repo).split(/\r?\n/).filter(Boolean)
     .map((line) => line.slice(3).replace(/^"|"$/g, "").replace(/\\/g, "/")).filter((path) => !OWN_FILES.has(path));
