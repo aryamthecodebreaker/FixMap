@@ -36,9 +36,41 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "0.9.24",
+    version: "0.9.25",
     date: "December 2, 2026",
     label: "Latest release",
+    summary: "The site leads with the tests FixMap passed on unseen projects, plans accept real-size scanner logs, and every release is now checked on Linux, macOS and Windows.",
+    groups: [
+      {
+        label: "Added",
+        items: [
+          "A release check after every release: npm install, MCP server, GitHub Action and standalone downloads on Linux, macOS and Windows."
+        ]
+      },
+      {
+        label: "Improved",
+        items: [
+          "The homepage and Evidence page lead with the tests passed on unseen projects; what is still being measured comes last.",
+          "--evidence accepts scanner logs up to 16 MiB, and the findings a change is about come first when a plan is full."
+        ]
+      },
+      {
+        label: "Fixed",
+        items: [
+          "Rates such as 99.5% no longer round up to 100% on the Evidence page."
+        ]
+      },
+      {
+        label: "Evidence",
+        items: [
+          "Evidence import missed its real-world test (27 of 31 pull requests, bar every one) and stays in preview."
+        ]
+      }
+    ]
+  },
+  {
+    version: "0.9.24",
+    date: "December 2, 2026",
     summary: "Multiple repositories leave preview after a fresh test on 89 unseen repositories, and the CLI, MCP server and GitHub Action are checked to give the same answer for every Action feature.",
     groups: [
       {
