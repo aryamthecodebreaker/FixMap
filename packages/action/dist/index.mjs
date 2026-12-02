@@ -9681,7 +9681,7 @@ async function attachReportEvidence(report, repo, sources, context) {
   const collected = await collectEvidence(sources.map((source) => source.provider), { repo, issueText: context.issueText, diffText: repo.diffText ?? "" }, { allowNetwork: false, allowCodeExecution: false, ...context.now ? { now: context.now } : {} });
   const paths2 = reportPaths(report);
   const relevant = collected.items.filter((item2) => item2.subjects.some((subject) => (subject.kind === "file" || subject.kind === "symbol" || subject.kind === "contract") && "path" in subject && typeof subject.path === "string" && paths2.has(subject.path)));
-  const items = relevant.slice(0, MAX_REPORT_EVIDENCE_ITEMS);
+  const items = prioritizeEvidence(relevant, new Set(report.changedFiles)).slice(0, MAX_REPORT_EVIDENCE_ITEMS);
   return {
     evidenceVersion: 1,
     collectedAt: collected.collectedAt,
@@ -9694,6 +9694,26 @@ async function attachReportEvidence(report, repo, sources, context) {
     omittedItems: collected.items.length - items.length,
     diagnostics: collected.diagnostics
   };
+}
+var CONFIDENCE_RANK = { high: 0, medium: 1, low: 2 };
+var subjectPath = (item2) => {
+  for (const subject of item2.subjects)
+    if ("path" in subject && typeof subject.path === "string")
+      return subject.path;
+  return "";
+};
+function prioritizeEvidence(items, changed) {
+  const ordered = items.map((item2, index) => ({ item: item2, index })).sort((a, b) => Number(!changed.has(subjectPath(a.item))) - Number(!changed.has(subjectPath(b.item))) || (CONFIDENCE_RANK[a.item.confidence] ?? 3) - (CONFIDENCE_RANK[b.item.confidence] ?? 3) || a.index - b.index);
+  const seen = /* @__PURE__ */ new Set();
+  const firsts = [];
+  const repeats = [];
+  for (const { item: item2 } of ordered) {
+    const rule = typeof item2.metadata?.ruleId === "string" ? item2.metadata.ruleId : item2.kind;
+    const key2 = `${rule}\0${subjectPath(item2)}`;
+    (seen.has(key2) ? repeats : firsts).push(item2);
+    seen.add(key2);
+  }
+  return [...firsts, ...repeats];
 }
 function reportPaths(report) {
   return /* @__PURE__ */ new Set([
@@ -13555,7 +13575,7 @@ function isRecord15(value) {
 }
 
 // packages/core/dist/evidence-bundle.js
-var EVIDENCE_BUNDLE_MAX_BYTES = 1048576;
+var EVIDENCE_BUNDLE_MAX_BYTES = 16 * 1024 * 1024;
 async function readEvidenceProviderBundle(path) {
   let handle;
   try {
@@ -13584,7 +13604,7 @@ async function readEvidenceProviderBundle(path) {
     const json = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes.subarray(0, length));
     return parseEvidenceProviderBundle(json);
   } catch {
-    throw new Error("Cannot import evidence bundle: provide a regular UTF-8 JSON file of at most 1 MiB with a valid version-1 envelope.");
+    throw new Error("Cannot import evidence bundle: provide a regular UTF-8 JSON file of at most 16 MiB with a valid version-1 envelope.");
   } finally {
     await handle?.close();
   }
@@ -13594,7 +13614,7 @@ function parseEvidenceProviderBundle(json) {
     throw new Error("Invalid evidence provider bundle.");
   };
   if (typeof json !== "string" || json.length > EVIDENCE_BUNDLE_MAX_BYTES || Buffer.byteLength(json, "utf8") > EVIDENCE_BUNDLE_MAX_BYTES) {
-    throw new Error("Evidence provider bundle exceeds the 1 MiB UTF-8 input limit.");
+    throw new Error("Evidence provider bundle exceeds the 16 MiB UTF-8 input limit.");
   }
   let parsed2;
   try {

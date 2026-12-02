@@ -79,7 +79,7 @@ describe("serialized evidence boundary", () => {
       await writeFile(path, Buffer.from([0xff, 0xfe, 0x7b, 0]));
       await expect(readEvidenceProviderBundle(path)).rejects.toThrow("regular UTF-8 JSON file");
       await writeFile(path, Buffer.alloc(EVIDENCE_BUNDLE_MAX_BYTES + 1));
-      await expect(readEvidenceProviderBundle(path)).rejects.toThrow("at most 1 MiB");
+      await expect(readEvidenceProviderBundle(path)).rejects.toThrow("at most 16 MiB");
       await expect(readEvidenceProviderBundle(join(root, "missing-private-file"))).rejects.toThrow("Cannot import evidence bundle");
     } finally {
       await rm(root, { recursive: true, force: true });
@@ -114,8 +114,8 @@ describe("serialized evidence boundary", () => {
   });
 
   it("enforces UTF-8 bytes and item limits before result cloning", () => {
-    expect(() => parseEvidenceProviderBundle(" ".repeat(EVIDENCE_BUNDLE_MAX_BYTES + 1))).toThrow("1 MiB");
-    expect(() => parseEvidenceProviderBundle("😀".repeat(300_000))).toThrow("1 MiB");
+    expect(() => parseEvidenceProviderBundle(" ".repeat(EVIDENCE_BUNDLE_MAX_BYTES + 1))).toThrow("16 MiB");
+    expect(() => parseEvidenceProviderBundle("😀".repeat(5_000_000))).toThrow("16 MiB");
     const source = bundle();
     expect(() => parseEvidenceProviderBundle(JSON.stringify({ ...source, result: { items: Array(5_001).fill(null) } }))).toThrow("Invalid evidence provider bundle.");
     expect(() => parseEvidenceProviderBundle(JSON.stringify({ ...source, result: { items: [], relationships: Array(10_001).fill(null) } }))).toThrow("Invalid evidence provider bundle.");

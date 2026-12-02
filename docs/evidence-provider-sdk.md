@@ -87,7 +87,7 @@ not executable provider code. It returns `{ provider, documentSha256 }`; retain
 the digest with the collected evidence to identify the exact supplied document.
 The producer ID/version are claims, not authenticated signatures.
 
-Input is capped at 1 MiB of UTF-8 before JSON parsing, with at most 5,000 items
+Input is capped at 16 MiB of UTF-8 before JSON parsing, with at most 5,000 items
 and 10,000 relationships before validation/cloning. Invalid envelopes, unsafe
 subject paths, duplicate identities and dangling relationships fail closed.
 Top-level and provider fields are allowlisted. Returned provider capabilities
