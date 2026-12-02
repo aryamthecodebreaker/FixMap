@@ -8,7 +8,10 @@
 // pull request resolved. At most two cases per repository; 120 cases. Splits are assigned by a hash
 // of repo#number, so search order does not decide which cases are held out.
 //
-// Usage: node scripts/build-evidence-cases.mjs [--max 120]
+// The file is rewritten after every accepted case, and collection stops at --deadline-minutes
+// (default 240), so a slow search or a job timeout keeps every case found so far.
+//
+// Usage: node scripts/build-evidence-cases.mjs [--max 120] [--deadline-minutes 240]
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -18,6 +21,8 @@ import { SCANNED_EXTENSIONS, changedFiles, findings, git, scan } from "./lib/sem
 
 const args = process.argv.slice(2);
 const max = Number(args.includes("--max") ? args[args.indexOf("--max") + 1] : "120");
+const deadline = Date.now() + 60_000 * Number(args.includes("--deadline-minutes") ? args[args.indexOf("--deadline-minutes") + 1] : "240");
+const pastDeadline = () => Date.now() > deadline;
 const QUERIES = ["semgrep in:title is:pr is:merged is:public", "semgrep in:body is:pr is:merged is:public"];
 const out = resolve("benchmarks/feature-bench-12/evidence/cases.json");
 
@@ -26,12 +31,12 @@ const perRepo = new Map();
 const cases = [];
 let visited = 0;
 for (const q of QUERIES) {
-  for (let page = 1; page <= 10 && cases.length < max; page++) {
+  for (let page = 1; page <= 10 && cases.length < max && !pastDeadline(); page++) {
     const found = gh("search/issues", { q, per_page: 100, page, sort: "created", order: "desc" });
     const items = found?.items ?? [];
     if (items.length === 0) break;
     for (const item of items) {
-      if (cases.length >= max) break;
+      if (cases.length >= max || pastDeadline()) break;
       const repo = item.repository_url.replace("https://api.github.com/repos/", "");
       const key = `${repo}#${item.number}`;
       if (seen.has(key) || (perRepo.get(repo) ?? 0) >= 2) continue;
@@ -42,23 +47,31 @@ for (const q of QUERIES) {
       cases.push(row);
       perRepo.set(repo, (perRepo.get(repo) ?? 0) + 1);
       console.error(`${key}: ${row.resolved.length} resolved, ${row.baseFindings} base findings, ${cases.length} total (${visited} visited)`);
+      save();
     }
   }
 }
 
-const hash = (row) => createHash("sha256").update(`${row.repo}#${row.pullRequest}`).digest("hex");
-const ordered = [...cases].sort((a, b) => (hash(a) < hash(b) ? -1 : 1));
-ordered.forEach((row, index) => { row.split = index % 2 === 0 ? "development" : "held-out"; });
-mkdirSync(resolve("benchmarks/feature-bench-12/evidence"), { recursive: true });
-writeFileSync(out, `${JSON.stringify({
-  benchmark: "feature-bench-12/evidence",
-  builtAt: new Date().toISOString(),
-  scanner: { tool: "semgrep", version: process.env.SEMGREP_VERSION ?? "unknown", rules: `semgrep/semgrep-rules@${process.env.SEMGREP_RULES_SHA ?? "unknown"}` },
-  queries: QUERIES,
-  visited,
-  cases: ordered
-}, null, 2)}\n`);
-console.log(`${ordered.length} cases (${visited} pull requests visited) -> ${out}`);
+save();
+console.log(`${cases.length} cases (${visited} pull requests visited${pastDeadline() ? ", stopped at the deadline" : ""}) -> ${out}`);
+
+/** Writes every case so far, with splits assigned by hash so the order found never decides them. */
+function save() {
+  const hash = (row) => createHash("sha256").update(`${row.repo}#${row.pullRequest}`).digest("hex");
+  const ordered = [...cases].sort((a, b) => (hash(a) < hash(b) ? -1 : 1));
+  ordered.forEach((row, index) => { row.split = index % 2 === 0 ? "development" : "held-out"; });
+  mkdirSync(resolve("benchmarks/feature-bench-12/evidence"), { recursive: true });
+  writeFileSync(out, `${JSON.stringify({
+    benchmark: "feature-bench-12/evidence",
+    builtAt: new Date().toISOString(),
+    scanner: { tool: "semgrep", version: process.env.SEMGREP_VERSION ?? "unknown", rules: `semgrep/semgrep-rules@${process.env.SEMGREP_RULES_SHA ?? "unknown"}` },
+    queries: QUERIES,
+    visited,
+    stoppedAtDeadline: pastDeadline(),
+    cases: ordered
+  }, null, 2)}
+`);
+}
 
 function tryCase(repo, number, title) {
   const pull = gh(`repos/${repo}/pulls/${number}`);
