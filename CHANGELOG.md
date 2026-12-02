@@ -6,6 +6,28 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.25 - 2026-12-02
+
+The website now leads with the tests FixMap passed on projects it had never seen, scanner logs of any realistic size can be attached to a plan, and every release is checked on Linux, macOS and Windows the way users install it.
+
+### Added
+
+- A release check (`release-check.yml`) runs after every release on Linux x64 and arm64, macOS and Windows: a fresh npm install (plan, workspace and verify on a two-repository fixture), the MCP server over stdio, the GitHub Action bundle at the tag, each standalone download against its published checksum, and the MCP Registry entry. It passed on all four platforms against 0.9.24.
+
+### Changed
+
+- The homepage opens with the strongest measured results (each from a test on unseen projects, with its bar written down before the run), lists every test that passed, and moves what is still being measured to the end. The Evidence page leads the same way and keeps every miss. A line shows the road to v0.10.0, computed from the feature list.
+- `--evidence` accepts scanner logs up to 16 MiB (was 1 MiB); real Semgrep and CodeQL logs often exceed 1 MiB.
+- When a plan has more evidence than it can hold (50 items), findings on changed files and higher-confidence findings come first, with one finding per rule per file before any repeat, so one noisy rule cannot crowd out the finding a change is about.
+
+### Fixed
+
+- The Evidence page rounded rates such as 99.5% up to "100%"; a rate short of 100% now never displays as 100%.
+
+### Evidence
+
+- Evidence import's real-world test (feature bench 12: merged pull requests that fixed a pinned-Semgrep finding) missed its bar: every finding converted correctly and was accounted for in all 31 held-out cases, but the plan listed the fixed findings in 27 of 31 (bar: every case). Evidence import stays in preview; the misses are written up in `benchmarks/feature-bench-12/evidence/RESULTS.md`.
+
 ## 0.9.24 - 2026-12-02
 
 Multiple repositories leave preview after passing a fresh test on 89 unseen repositories, and the CLI, MCP server and GitHub Action are now checked to give the same answer for every feature the Action offers.

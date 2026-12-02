@@ -45,7 +45,7 @@ jobs:
             echo "kind=conflicts" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" == "dossier" ]]; then
             echo "kind=dossier" >> "$GITHUB_OUTPUT"
-          elif [[ "$suite" =~ ^evidence-(collect|development|held-out)$ ]]; then
+          elif [[ "$suite" =~ ^evidence-(collect|rebuild|development|held-out)$ ]]; then
             echo "kind=evidence" >> "$GITHUB_OUTPUT"
           elif [[ "$suite" =~ ^feature-bench(-[0-9]+)?$ ]] && [[ -f "benchmarks/feature-bench/PREREGISTRATION${suite#feature-bench}.md" ]]; then
             echo "kind=features" >> "$GITHUB_OUTPUT"
@@ -126,6 +126,9 @@ jobs:
             suite="${GITHUB_REF_NAME#eval/evidence-}"
             if [[ "$suite" == "collect" ]]; then
               node scripts/build-evidence-cases.mjs --max 120 2>&1 | tee evaluation.log
+            elif [[ "$suite" == "rebuild" ]]; then
+              # Rechecks the 63 cases the first collection accepted before the job limit cut it off.
+              node scripts/build-evidence-cases.mjs --from-list benchmarks/feature-bench-12/evidence/accepted-run-46831399283.txt 2>&1 | tee evaluation.log
             else
               node scripts/evaluate-evidence.mjs --split "$suite" 2>&1 | tee evaluation.log
             fi

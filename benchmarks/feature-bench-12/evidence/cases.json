@@ -1,0 +1,2105 @@
+{
+  "benchmark": "feature-bench-12/evidence",
+  "builtAt": "2026-12-02T13:31:55.413Z",
+  "scanner": {
+    "tool": "semgrep",
+    "version": "1.185.0",
+    "rules": "semgrep/semgrep-rules@a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2"
+  },
+  "rebuiltFrom": "benchmarks/feature-bench-12/evidence/accepted-run-46831399283.txt",
+  "visited": 63,
+  "stoppedAtDeadline": false,
+  "cases": [
+    {
+      "repo": "Gabytoski77/certpath",
+      "pullRequest": 122,
+      "title": "v2.132: Code Lab finishes Python (Functions, files and logs, failed-login report project)",
+      "base": "87bcc65252c78d5ffae9ce9ad98051fa6a076de3",
+      "head": "05249a98183a15e2c0f3e09c224c31305bac6028",
+      "changedFiles": 7,
+      "baseFindings": 7,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.maintainability.return-not-in-function",
+          "path": "tests/codelab_trace.py",
+          "startLine": 39
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "une-app-par-mois/kila-appel",
+      "pullRequest": 64,
+      "title": "Sécurité : alertes Semgrep et CodeQL de la PR du jalon (ticket 019)",
+      "base": "1fad2ad81a33f7c750f4830d20e4ce7e16f6fcc1",
+      "head": "776947ee316b3e7f981e6d49217afe1e1e9a2509",
+      "changedFiles": 5,
+      "baseFindings": 7,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-regexp",
+          "path": "src/appTests/purge.test.tsx",
+          "startLine": 175
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "George-C-Odes/Observability-Benchmarking",
+      "pullRequest": 591,
+      "title": "fix semgrep findings",
+      "base": "b1d361a30bb394b0d15d009d8f0ceabbe1aceab2",
+      "head": "4819238d736723a95fab74bde1f4cd25916e5d2c",
+      "changedFiles": 33,
+      "baseFindings": 76,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-regexp",
+          "path": "scripts/ci/workflow-scope.mjs",
+          "startLine": 30
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-formatstring",
+          "path": "utils/nextjs-dash/lib/serverLogger.ts",
+          "startLine": 76
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-formatstring",
+          "path": "utils/nextjs-dash/lib/serverLogger.ts",
+          "startLine": 79
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-formatstring",
+          "path": "utils/nextjs-dash/lib/serverLogger.ts",
+          "startLine": 82
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-formatstring",
+          "path": "utils/nextjs-dash/lib/serverLogger.ts",
+          "startLine": 85
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "MrBoyd23/Brandon_Resume",
+      "pullRequest": 19,
+      "title": "feat: add resume backend with server-held API keys",
+      "base": "208488868b9ac526bced28dd4e531dc1149b7cfd",
+      "head": "3e4e774db3b1d2edf9cec3e6088fd4d392f52eeb",
+      "changedFiles": 26,
+      "baseFindings": 2,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.express.security.audit.express-check-csurf-middleware-usage",
+          "path": "server/server.js",
+          "startLine": 25
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.puppeteer.security.audit.puppeteer-setcontent-injection",
+          "path": "server/server.js",
+          "startLine": 109
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Quantum-L9/Cursor-Governance",
+      "pullRequest": 1307,
+      "title": "fix(g33): resolve the three error-severity Semgrep findings in product code (supersedes #1274)",
+      "base": "b37d5e2982bc5a2b9b4bbd413d13f9a7b7bfe025",
+      "head": "2eea21b647f52c21d9efb3ab6e90289418628eca",
+      "changedFiles": 4,
+      "baseFindings": 7,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.command.subprocess-injection",
+          "path": "environment/agents/generated-data/invalidation/repository_event_bridge.py",
+          "startLine": 279
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args",
+          "path": "environment/program-execution/scripts/pe_worker.py",
+          "startLine": 205
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args",
+          "path": "ops/scripts/reconcile_llm_skill_adapters.py",
+          "startLine": 275
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "firestoned/banlieue",
+      "pullRequest": 278,
+      "title": "test: exclusive temp files instead of std::env::temp_dir (Semgrep)",
+      "base": "a63df4e348e57ffc01e44f41d1f53807a22d9992",
+      "head": "e05c8a4b268afb9284758b1edd622038f5bc049f",
+      "changedFiles": 8,
+      "baseFindings": 6,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.rust.lang.security.temp-dir",
+          "path": "crates/banlieue-azure/src/assertion_tests.rs",
+          "startLine": 30
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.rust.lang.security.temp-dir",
+          "path": "crates/banlieue-azure/src/auth_tests.rs",
+          "startLine": 26
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.rust.lang.security.temp-dir",
+          "path": "crates/banlieue-azure/src/auth_tests.rs",
+          "startLine": 128
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.rust.lang.security.temp-dir",
+          "path": "crates/banlieue-azure/src/dev_token_tests.rs",
+          "startLine": 18
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.rust.lang.security.temp-dir",
+          "path": "crates/banlieue-imagebuilder/src/file_digest_tests.rs",
+          "startLine": 50
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.rust.lang.security.temp-dir",
+          "path": "crates/banlieue-provider-azure/src/publish_tests.rs",
+          "startLine": 750
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "hello1101n/insight",
+      "pullRequest": 170,
+      "title": "fix(ci): field parity over empty bronze; semgrep in tests",
+      "base": "1a54ccc929b02c7517a843824080cfc4aac6060a",
+      "head": "b9829c9f793b7aa14f9408afb0c53398a547bb86",
+      "changedFiles": 6,
+      "baseFindings": 12,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "src/ingestion/dbt/tests/absent_bronze/test_absent_bronze.py",
+          "startLine": 48
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "src/ingestion/dbt/tests/absent_bronze/test_absent_bronze.py",
+          "startLine": 119
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "src/ingestion/dbt/tests/absent_bronze/test_absent_bronze.py",
+          "startLine": 165
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "src/ingestion/dbt/tests/absent_bronze/test_absent_bronze.py",
+          "startLine": 191
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "src/ingestion/scripts/tests/test_tenant_migration_clickhouse.py",
+          "startLine": 282
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "src/ingestion/scripts/tests/test_tenant_migration_clickhouse.py",
+          "startLine": 282
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "src/ingestion/scripts/tests/test_tenant_migration_clickhouse.py",
+          "startLine": 283
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "src/ingestion/scripts/tests/test_tenant_migration_clickhouse.py",
+          "startLine": 283
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "st0w/sbx-omnigent-launcher",
+      "pullRequest": 260,
+      "title": "feat: each run boots its own pipeline image; the server no longer starts with --pipeline",
+      "base": "a615b29e931dff746c60dc0b306089071e7f9088",
+      "head": "5acec7c2486daf23440cd3491394009a7c6f2c09",
+      "changedFiles": 24,
+      "baseFindings": 27,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.best-practice.arbitrary-sleep",
+          "path": "sbx_omnigent/image.py",
+          "startLine": 297
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ka-suratcha/7021SCN-task-c",
+      "pullRequest": 1,
+      "title": "Fix Semgrep findings so the SAST build passes",
+      "base": "9b95b501834c0c62a1dc950ed5d757065461ff41",
+      "head": "1c39c15c15bb40be20c077ce1099ecff1e8540dc",
+      "changedFiles": 6,
+      "baseFindings": 91,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 15
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "app.py",
+          "startLine": 21
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.audit.directly-returned-format-string",
+          "path": "app.py",
+          "startLine": 70
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 93
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 94
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "app.py",
+          "startLine": 98
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 136
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 137
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "app.py",
+          "startLine": 140
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 184
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "app.py",
+          "startLine": 192
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 215
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 215
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "app.py",
+          "startLine": 221
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 229
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 230
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 231
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "app.py",
+          "startLine": 233
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "app.py",
+          "startLine": 264
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "app.py",
+          "startLine": 270
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "lfragoso93-web/sig-v2",
+      "pullRequest": 627,
+      "title": "security: remediate all 100 CodeQL/Semgrep alerts and add OCI Phase 2 hardening",
+      "base": "52805302da59d31e5df14164529cc741006d074b",
+      "head": "9c96e498b7da8885875d4a7c2fa4aa5718173d02",
+      "changedFiles": 48,
+      "baseFindings": 38,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/003_asset_dividends_refactor.py",
+          "startLine": 74
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/003_asset_dividends_refactor.py",
+          "startLine": 143
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/006_refactor_transactions_ticker_based.py",
+          "startLine": 121
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/006_refactor_transactions_ticker_based.py",
+          "startLine": 142
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/006_refactor_transactions_ticker_based.py",
+          "startLine": 147
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260731_drop_legacy_dividend_tables.py",
+          "startLine": 27
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260806_drop_irpf_losses.py",
+          "startLine": 29
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260806_drop_irpf_records.py",
+          "startLine": 28
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260807_config_fixed_income_timestamps_not_null.py",
+          "startLine": 23
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260807_positions_snapshots_timestamps_not_null.py",
+          "startLine": 24
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260807_users_portfolios_timestamps_not_null.py",
+          "startLine": 23
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260903_drop_fixed_income_legacy.py",
+          "startLine": 30
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20260903_drop_fixed_income_legacy.py",
+          "startLine": 48
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20261021_contract_legacy_corp_event_columns.py",
+          "startLine": 25
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/alembic/versions/20261021_contract_legacy_corp_event_columns.py",
+          "startLine": 113
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.logging.python-logger-credential-disclosure",
+          "path": "backend/app/core/token_blacklist.py",
+          "startLine": 56
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/app/services/asset_last_price_refresh_service.py",
+          "startLine": 31
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.logging.python-logger-credential-disclosure",
+          "path": "backend/app/services/auth_service.py",
+          "startLine": 487
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.logging.python-logger-credential-disclosure",
+          "path": "backend/app/services/email_service.py",
+          "startLine": 161
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "backend/app/services/portfolio_delete_service.py",
+          "startLine": 65
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "guillaumeboileaupro/Forge-my-Project",
+      "pullRequest": 38,
+      "title": "feat(e10): Semgrep and container image scanning",
+      "base": "31694284afdf72326f3d9a68bd62490939dc7ff0",
+      "head": "f248571b8c666e6da3f05dc01a1fe4dc8322a9bc",
+      "changedFiles": 26,
+      "baseFindings": 1,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/smoke_generated.py",
+          "startLine": 127
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Independent-Control-Assurance-source/Test-vulnerabilities",
+      "pullRequest": 26,
+      "title": "[VulnTrek] Fix: Semgrep Finding: ajinabraham.njsscan.eval.eval_node.eval_nodejs",
+      "base": "f6538c5d31a3cf466ec29aea57eb7f26b26797f0",
+      "head": "97784b5dfec5f83395ef0f4c31078e1281dd3297",
+      "changedFiles": 1,
+      "baseFindings": 3,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.browser.security.eval-detected",
+          "path": "src/cnl-proof-20261115/eval-proof.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.code-string-concat",
+          "path": "src/cnl-proof-20261115/eval-proof.js",
+          "startLine": 8
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "rentspire-bspain/ai-gateway-site",
+      "pullRequest": 780,
+      "title": "E02: CI security scanning (gitleaks + semgrep)",
+      "base": "3e30da054a5d911eb0af0e7bfd0ee9c413675f28",
+      "head": "a1b9cb7d4e44cf79d5be9a7cbe296b811781fbbd",
+      "changedFiles": 3,
+      "baseFindings": 1,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.typescript.react.security.react-insecure-request",
+          "path": "supabase/functions/admin-console/index.ts",
+          "startLine": 154
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "lusoris/SnatchArr",
+      "pullRequest": 1363,
+      "title": "fix(ci): start Semgrep scan processes from literal docker and git",
+      "base": "c079c26bd10d4e380fbdef1ab28fd502485f3531",
+      "head": "c39a5df592316293a4fe864d8c2c3a95c5f13890",
+      "changedFiles": 5,
+      "baseFindings": 1,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tools/ci/semgrep_scan.py",
+          "startLine": 42
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "hutsebautvictor-star/reservasalud",
+      "pullRequest": 12,
+      "title": "fix(seguridad): consulta parametrizada en el historial de pacientes",
+      "base": "fbca5ae9f6fe7653eefbef531169c2801ca8e25d",
+      "head": "0f37434acd51eb33f1fc639c3704456bb2a68f6b",
+      "changedFiles": 4,
+      "baseFindings": 1,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "src/citas_api/servicio_citas.py",
+          "startLine": 180
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "une-app-par-mois/kila-appel",
+      "pullRequest": 89,
+      "title": "Outillage : alertes Semgrep et CodeQL, audit allowBackup (SEC-02)",
+      "base": "ae7fb99cbcebdb33ad1a64cca7259cb1bb51e475",
+      "head": "8f33a9808a71676d79f9967f906622edfae5a88d",
+      "changedFiles": 5,
+      "baseFindings": 6,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-regexp",
+          "path": "scripts/audit-apk.js",
+          "startLine": 48
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-regexp",
+          "path": "src/data/expoNotificationsPermission.test.ts",
+          "startLine": 76
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "nold-ai/specfact-cli",
+      "pullRequest": 799,
+      "title": "fix(security): retire Semgrep and freeze the reviewed parser wheel",
+      "base": "afae348be2989350ac7c56e5a0e1c7c2c8b283a2",
+      "head": "e90a4b57da3ea0a8bc98ad259327c63ad732e2bb",
+      "changedFiles": 72,
+      "baseFindings": 38,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/unit/analyzers/test_code_analyzer.py",
+          "startLine": 76
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/unit/scripts/test_semgrep_sast_gate.py",
+          "startLine": 67
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "MirzaMorales/GestoPago",
+      "pullRequest": 17,
+      "title": "Pipeline de Jenkins con SonarQube y Semgrep, y corrección de XXE",
+      "base": "f7f1febfe3213a7a5396240a86a498392fe15411",
+      "head": "48d695be1fe0bf897fd5cebb04bd469ebd39595c",
+      "changedFiles": 10,
+      "baseFindings": 2,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing",
+          "path": "src/main/java/com/proyecto/servicios/service/Impl/ProductoServiceImpl.java",
+          "startLine": 115
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "lx-software-ltd/lx-software",
+      "pullRequest": 712,
+      "title": "Clear the open Semgrep alerts",
+      "base": "c2f022716bdfa47f10577302b252aacc2b45e733",
+      "head": "ad6c47d073ac17862eaa2adf105d41613da4de2a",
+      "changedFiles": 8,
+      "baseFindings": 8,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.logging.python-logger-credential-disclosure",
+          "path": "backend/lambda/admin/openrouter_usage_pull.py",
+          "startLine": 310
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Quantum-L9/Cognitive.Engine.Graphs",
+      "pullRequest": 638,
+      "title": "test(l-semgrep-ceg): clear 29 blocking Semgrep findings in tests",
+      "base": "cbe1f95c0c0244cf9f11a93f46e47bf2f9275635",
+      "head": "73bce660f124e7068f4f64bd86b0c51b5c7e32d1",
+      "changedFiles": 14,
+      "baseFindings": 36,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 90
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 90
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 102
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 102
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 191
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 191
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 197
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 197
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 198
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 198
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 243
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 243
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 253
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "tests/integration/test_packet_store_pg.py",
+          "startLine": 253
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "mirandaguillaume/pim-community-dev",
+      "pullRequest": 543,
+      "title": "ci(security): make Semgrep reach the Security tab again, for PHP only, and scope workflow tokens",
+      "base": "fcfe7a71b1a59a30eb02079d80115e965b677d0c",
+      "head": "e489de26d0d2b76b6b82c4d9f5be8134f4d61e9c",
+      "changedFiles": 12,
+      "baseFindings": 4,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.detect-child-process",
+          "path": "front-packages/akeneo-design-system/.github/workflows/bump-version.js",
+          "startLine": 50
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.detect-child-process",
+          "path": "front-packages/akeneo-design-system/.github/workflows/cleanup-staging.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-fs-filename",
+          "path": "front-packages/akeneo-design-system/.github/workflows/cleanup-staging.js",
+          "startLine": 27
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.detect-child-process",
+          "path": "front-packages/akeneo-design-system/.github/workflows/cleanup-staging.js",
+          "startLine": 28
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "t0ggl/andvari",
+      "pullRequest": 9,
+      "title": "ci: add defensive Semgrep OSS SAST",
+      "base": "b6a7c1595912a104df60da2eb631c79ca03d6498",
+      "head": "d4692b9671f8a280b2ad74117e81b836abf3d26e",
+      "changedFiles": 11,
+      "baseFindings": 31,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.audit.net.cookie-missing-httponly",
+          "path": "internal/api/handlers.go",
+          "startLine": 556
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 223
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 253
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 274
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 303
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 323
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 343
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 364
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/manager.go",
+          "startLine": 394
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/proxy.go",
+          "startLine": 26
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/proxy.go",
+          "startLine": 52
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/proxy.go",
+          "startLine": 76
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/proxy.go",
+          "startLine": 92
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/proxy.go",
+          "startLine": 118
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.reverseproxy-director",
+          "path": "internal/worker/proxy.go",
+          "startLine": 133
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "yurikayel/vox",
+      "pullRequest": 551,
+      "title": "chore(nightly): calibrate Semgrep FP, cargo-deny pin, Fairplay WAIT_MS",
+      "base": "5ebc6af8aa49941c1bab10931c1c751b9af6ec0c",
+      "head": "16aebe7778f0e608e00eaf6eeb60536501893fd9",
+      "changedFiles": 8,
+      "baseFindings": 5,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.detect-insecure-websocket",
+          "path": "client/js/nostr-signaling.js",
+          "startLine": 17
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "ewjllc/ewjllc.com",
+      "pullRequest": 3,
+      "title": "Add CI scaffold: lint, format, tests and Dependabot",
+      "base": "9f7483c0371b95e6dd0a8f96d4dc061e89944305",
+      "head": "5a042d38693dc4032583905625192495676aeccb",
+      "changedFiles": 27,
+      "baseFindings": 77,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.eqeq-is-bad",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 8
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.browser.security.insecure-document-method",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.browser.security.insecure-innerhtml",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.browser.security.insecure-document-method",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.browser.security.insecure-innerhtml",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.eqeq-is-bad",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.useless-assignment",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-dynamic-method",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-dynamic-method",
+          "path": "docs/assets/index-SGv51V12.js",
+          "startLine": 9
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "nishanthn99/queueflux",
+      "pullRequest": 59,
+      "title": "fix(security): address Semgrep findings",
+      "base": "3a8a6a1dcf6f16b1bba52f496c85b11ad2d19305",
+      "head": "9826f7a8d43ba0f572dce68a85457961a9492a39",
+      "changedFiles": 4,
+      "baseFindings": 1,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.ajv.security.audit.ajv-allerrors-true",
+          "path": "cli/src/validate.js",
+          "startLine": 4
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Robbes/Ownpace",
+      "pullRequest": 2230,
+      "title": "fix(web): the print sheet links only a web page, and Semgrep's two spots to read are read (0163)",
+      "base": "5c634bde8ac547c071928b402954db7ffabcef5a",
+      "head": "3b77cd9dfdec03ddb6de50b681a760aa5fb668cb",
+      "changedFiles": 9,
+      "baseFindings": 52,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.typescript.react.security.audit.react-href-var",
+          "path": "apps/web/src/components/MappingLinksPanel.tsx",
+          "startLine": 542
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "sonic-net/sonic-platform-common",
+      "pullRequest": 820,
+      "title": "[sonic_y_cable] clear the Semgrep findings that fail every PR",
+      "base": "fc8f3ea88b56a51553787e18e32f9ac9cb9f6590",
+      "head": "613986fd0904d50512a983d756f5316eab5c1da0",
+      "changedFiles": 2,
+      "baseFindings": 52,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "sonic_y_cable/microsoft/y_cable_simulated.py",
+          "startLine": 99
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "sonic_y_cable/microsoft/y_cable_simulated.py",
+          "startLine": 156
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "fnyaker/Neezer",
+      "pullRequest": 382,
+      "title": "fix(share): la page publique échappe par construction (0 finding Semgrep), avec un test XSS dédié",
+      "base": "8ac015a2ad2a9f5165987e321d0c2a9d1f715684",
+      "head": "80de71f6065bdbb3cb0921dab5233d53c25a5a17",
+      "changedFiles": 2,
+      "baseFindings": 21,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 963
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 963
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.correctness.common-mistakes.string-concat-in-list",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 981
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.correctness.common-mistakes.string-concat-in-list",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 983
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.correctness.common-mistakes.string-concat-in-list",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 994
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.correctness.common-mistakes.string-concat-in-list",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1000
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1057
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1057
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1058
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1058
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1065
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1065
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1075
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1075
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.correctness.common-mistakes.string-concat-in-list",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1077
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1086
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.raw-html-format",
+          "path": "neezer/webui/trackshare.py",
+          "startLine": 1086
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "sdl06/devops_g2",
+      "pullRequest": 23,
+      "title": "ci: add semgrep SAST and pip-audit SCA",
+      "base": "68779e3c260c48fab07c50c9cd0306759bf93c06",
+      "head": "81e613d97e0efcc2c67eb8f4ce5b51e77b7391f1",
+      "changedFiles": 4,
+      "baseFindings": 3,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+          "path": "services/bill_service/wait_for_db.py",
+          "startLine": 34
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "services/split_service/split_app/bill_service.py",
+          "startLine": 17
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Quantum-L9/l9-ci-core",
+      "pullRequest": 343,
+      "title": "Semgrep leaves the required check and runs nightly (operator decision, supersedes row 23 for Semgrep)",
+      "base": "a2f28ce861d64f4c73ff967d966d70e11acf3478",
+      "head": "8973a12298d63c6a0dd1e4258e8d04ec76953d0d",
+      "changedFiles": 38,
+      "baseFindings": 24,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/workflows/test_org_ci_central_diff_baseline.py",
+          "startLine": 102
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/workflows/test_org_ci_central_diff_baseline.py",
+          "startLine": 183
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/workflows/test_org_ci_required_instances.py",
+          "startLine": 116
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/workflows/test_org_ci_required_instances.py",
+          "startLine": 152
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/workflows/test_org_ci_required_instances.py",
+          "startLine": 165
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "tests/workflows/test_org_ci_scan_tree.py",
+          "startLine": 75
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ferrynl/ha-bandwidth",
+      "pullRequest": 18,
+      "title": "Semgrep-bevindingen oplossen",
+      "base": "2867f20e7a99122f08a57bec7a9c992d39b0ff27",
+      "head": "3fd3713e8aba7bd23f52a047325ece19c4b1e447",
+      "changedFiles": 14,
+      "baseFindings": 31,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "ha_bandwidth/test_budget_settings.py",
+          "startLine": 97
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "ha_bandwidth/test_calibration_backup_cards.py",
+          "startLine": 160
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "ha_bandwidth/test_retention_export_layout.py",
+          "startLine": 291
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "wilsonliu123/ai-engineering-workflow-skills",
+      "pullRequest": 22,
+      "title": "fix(security): remediate Semgrep SAST findings in jira_sync.py (Fixes #21)",
+      "base": "fa048e222a889dbce261e02a1449549319e3fbae",
+      "head": "874d168aa44b261e5bf5c51f1fa46756eff38c71",
+      "changedFiles": 9,
+      "baseFindings": 660,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml",
+          "path": "skills/team-dev/scripts/jira_sync.py",
+          "startLine": 42
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-dev/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-dev/scripts/jira_sync.py",
+          "startLine": 2682
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-dev/scripts/jira_sync.py",
+          "startLine": 2786
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-dev/scripts/jira_sync.py",
+          "startLine": 2958
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml-parse",
+          "path": "skills/team-dev/scripts/jira_sync.py",
+          "startLine": 8838
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml",
+          "path": "skills/team-init/scripts/jira_sync.py",
+          "startLine": 42
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-init/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-init/scripts/jira_sync.py",
+          "startLine": 2682
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-init/scripts/jira_sync.py",
+          "startLine": 2786
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-init/scripts/jira_sync.py",
+          "startLine": 2958
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml-parse",
+          "path": "skills/team-init/scripts/jira_sync.py",
+          "startLine": 8838
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml",
+          "path": "skills/team-next-step/scripts/jira_sync.py",
+          "startLine": 42
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-next-step/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-next-step/scripts/jira_sync.py",
+          "startLine": 2682
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-next-step/scripts/jira_sync.py",
+          "startLine": 2786
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-next-step/scripts/jira_sync.py",
+          "startLine": 2958
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml-parse",
+          "path": "skills/team-next-step/scripts/jira_sync.py",
+          "startLine": 8838
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml",
+          "path": "skills/team-plan/scripts/jira_sync.py",
+          "startLine": 42
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "skills/team-plan/scripts/jira_sync.py",
+          "startLine": 1955
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "jean-emmvnuel/on-bad-web",
+      "pullRequest": 1,
+      "title": "CI : contrôles de sécurité (Gitleaks, npm audit, Trivy, Semgrep)",
+      "base": "56f5bdc5a33e56b8158e613ac390eaf65a80af48",
+      "head": "e68dc77081722e32c0920151aa0e62340e317a82",
+      "changedFiles": 7,
+      "baseFindings": 7,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-regexp",
+          "path": "api/_lib/serve.js",
+          "startLine": 36
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "GabrielVergara/MasterSafeAuthenticator",
+      "pullRequest": 53,
+      "title": "Fix the Semgrep findings; CodeQL also checks the workflows",
+      "base": "d614643a2426d35b015c2fe39d9d1a382cf5b94f",
+      "head": "ef7c0637501eea13e8d649e75918ca49d0e2c45a",
+      "changedFiles": 10,
+      "baseFindings": 6,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dynamic-urllib-use-detected",
+          "path": "scripts/announce.py",
+          "startLine": 29
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "aarakhnianskyifitm23/secure-sdlc-demo",
+      "pullRequest": 5,
+      "title": "fix: reflected XSS in /echo and security headers (Closes #2)",
+      "base": "362189cef18142431b637a82786968a49e9a8bcd",
+      "head": "3bf56c618a981ae191227bd7f14b99ead2289fbd",
+      "changedFiles": 2,
+      "baseFindings": 5,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.audit.directly-returned-format-string",
+          "path": "src/app.py",
+          "startLine": 24
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.raw-html-format",
+          "path": "src/app.py",
+          "startLine": 24
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.raw-html-format",
+          "path": "src/app.py",
+          "startLine": 24
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "rokbattles/rokbattles",
+      "pullRequest": 1228,
+      "title": "fix(ci): address Semgrep findings in Rust tests",
+      "base": "851ea44a0880ebc73efc20a72b7cdb37718775ce",
+      "head": "4a92c5bcc70a7add0108f67779314a1f29a98f94",
+      "changedFiles": 7,
+      "baseFindings": 17,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.rust.lang.security.temp-dir",
+          "path": "crates/common/rokbattles-gateway-protocol/src/artifact.rs",
+          "startLine": 505
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "wilsonliu123/ai-engineering-workflow-skills",
+      "pullRequest": 24,
+      "title": "fix(security): eliminate Semgrep CWE-295 warning via pure-stdlib _VerifiedTLSConnection (Refs #23)",
+      "base": "874d168aa44b261e5bf5c51f1fa46756eff38c71",
+      "head": "7495ae0a59d4aac9685a5633a0ef06e3b55201d2",
+      "changedFiles": 9,
+      "baseFindings": 620,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-dev/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-init/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-next-step/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-plan/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-qa/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-release/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-review/scripts/jira_sync.py",
+          "startLine": 1955
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.httpsconnection-detected",
+          "path": "skills/team-spec/scripts/jira_sync.py",
+          "startLine": 1955
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "mcorona/genai-engineering-lab",
+      "pullRequest": 410,
+      "title": "Suppress the reviewed semgrep and gitleaks false positives, each with its reason",
+      "base": "b1d2dc682cb6039eea8eacc0a1f3dfe7a92612f4",
+      "head": "d742f77af1550c14ecf1c9fcad3d727594f9fbc3",
+      "changedFiles": 78,
+      "baseFindings": 220,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.eval-detected",
+          "path": "semana-15/eval/spikes.py",
+          "startLine": 36
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "piyyy314/Shadow313-Nexus",
+      "pullRequest": 177,
+      "title": "ci(security): add Semgrep OSS fallback and harden JUnit XML",
+      "base": "6b3f7eeee547bea7330affefe2b24e00bcf4d46e",
+      "head": "3e738289252347b664e0271f6571fee419236b62",
+      "changedFiles": 8,
+      "baseFindings": 1,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml",
+          "path": "shadow313/modules/cicd/junit_builder.py",
+          "startLine": 16
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "omidkh68/security-guardian",
+      "pullRequest": 170,
+      "title": "feat(semantic): SSR v6, Python v14, DOM v5, bounded Semgrep and external evidence (#34)",
+      "base": "817d0d1cc2484d61673d880f4b088af287b88e71",
+      "head": "fb6e6ca04fb481471c38d541982ca0273150cb62",
+      "changedFiles": 23,
+      "baseFindings": 4,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "plugins/security-guardian/skills/security-guardian/tests/test_semgrep_contract.py",
+          "startLine": 87
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "draugr-dev/draugr",
+      "pullRequest": 2512,
+      "title": "Pin Semgrep's install for every Python from 3.10 to 3.14",
+      "base": "dc8c12f476f8c781b665ecbaa5873b4e38b3ab43",
+      "head": "1020ecb73fb9cd2235515d25c91dd357855be255",
+      "changedFiles": 11,
+      "baseFindings": 33,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args",
+          "path": "internal/tools/pythonpins/generate.py",
+          "startLine": 41
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "zerotheory-labs/marlowe-ci",
+      "pullRequest": 3,
+      "title": "Replay Semgrep coverage across pull request configurations",
+      "base": "858782613ff16ab21a632b8eebdbd8cd39277966",
+      "head": "f58223e6ef6abb0257dbedc5a70f3f820c3c4f1e",
+      "changedFiles": 11,
+      "baseFindings": 28,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.missing-template-string-indicator",
+          "path": "src/github-push.cjs",
+          "startLine": 14
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.missing-template-string-indicator",
+          "path": "src/github-push.cjs",
+          "startLine": 14
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Quantum-L9/Cursor-Governance",
+      "pullRequest": 1313,
+      "title": "fix(tests): G-SEMGREP remove formatted SQL from PEC tests",
+      "base": "dcaa5f966ddc27946c67914123c2a009bc53b477",
+      "head": "5142243f7e0e82fb9e1f972a2d7e77c0e64e9369",
+      "changedFiles": 4,
+      "baseFindings": 7,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "environment/program-execution/core/program-execution-controller-template/scripts/tests/test_recovery_authority.py",
+          "startLine": 41
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "environment/program-execution/core/program-execution-controller-template/scripts/tests/test_recovery_authority.py",
+          "startLine": 41
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "environment/program-execution/core/program-execution-controller-template/scripts/tests/test_terminal_authority.py",
+          "startLine": 26
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "environment/program-execution/core/program-execution-controller-template/scripts/tests/test_terminal_authority.py",
+          "startLine": 26
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "environment/program-execution/scripts/tests/test_execution_completeness.py",
+          "startLine": 752
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "environment/program-execution/scripts/tests/test_execution_completeness.py",
+          "startLine": 752
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Duncan-Haywood/oss-monorepo",
+      "pullRequest": 19952,
+      "title": "security: shell commands built from values become argument arrays (semgrep, part 1) [work:scan-repo-baseline]",
+      "base": "6300a7f347974dd36897a450db1663ff1b70c0ed",
+      "head": "937f5c14d1e50ae90d64b90639431fb628c0619b",
+      "changedFiles": 13,
+      "baseFindings": 32,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-formatstring",
+          "path": "platform/ci/check_blank_inputs.js",
+          "startLine": 33
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-formatstring",
+          "path": "platform/ci/check_page_runtime.js",
+          "startLine": 19
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-system-call-audit",
+          "path": "research/verified-dse/experiments/rc_corner/run.py",
+          "startLine": 125
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-system-call-tainted-env-args",
+          "path": "research/verified-dse/experiments/rc_corner/run.py",
+          "startLine": 125
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Franca-Language-Learning/Franca",
+      "pullRequest": 66,
+      "title": "Semgrep gate, release review rule, pipefail, start-up file and base-guard checks",
+      "base": "f57efdb55a61f34de5cd7bf3db77a1f55c895b6e",
+      "head": "152447b33744c9165187146a90f6551b38239eea",
+      "changedFiles": 46,
+      "baseFindings": 34,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "contracts/db/build_schema.py",
+          "startLine": 92
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "contracts/db/build_schema.py",
+          "startLine": 92
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "contracts/db/build_schema.py",
+          "startLine": 100
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "contracts/db/build_schema.py",
+          "startLine": 100
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "contracts/db/build_schema.py",
+          "startLine": 139
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "contracts/db/build_schema.py",
+          "startLine": 139
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "contracts/db/gen_docs.py",
+          "startLine": 98
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "contracts/db/gen_docs.py",
+          "startLine": 98
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "contracts/db/gen_docs.py",
+          "startLine": 100
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "contracts/db/gen_docs.py",
+          "startLine": 100
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "infra/backup/franca_backup.py",
+          "startLine": 200
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "infra/backup/franca_backup.py",
+          "startLine": 200
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "lx-software-ltd/findingalpha",
+      "pullRequest": 117,
+      "title": "Clear the open Semgrep alerts",
+      "base": "bf585ddd4e298776bde2ecbb7b27eb060198546c",
+      "head": "b2907d59d1f39f7474bd9087705b7c5e0e8453ad",
+      "changedFiles": 5,
+      "baseFindings": 2,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.logging.python-logger-credential-disclosure",
+          "path": "backend/lambda/engine/secrets_read.py",
+          "startLine": 56
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "aakabia/Triage-Gate",
+      "pullRequest": 7,
+      "title": "Feature/apply fixes",
+      "base": "b56295f1c3763f1ba1646cc44febe22dbc10ac46",
+      "head": "1ac63390dfa89f9c4fac74e73a98819e54c56082",
+      "changedFiles": 6,
+      "baseFindings": 13,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.subprocess-injection",
+          "path": "target_app/app.py",
+          "startLine": 32
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "target_app/app.py",
+          "startLine": 32
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.dangerous-subprocess-use",
+          "path": "target_app/app.py",
+          "startLine": 32
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.subprocess-shell-true",
+          "path": "target_app/app.py",
+          "startLine": 32
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.insecure-deserialization",
+          "path": "target_app/app.py",
+          "startLine": 39
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.deserialization.avoid-pyyaml-load",
+          "path": "target_app/app.py",
+          "startLine": 39
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.insecure-hash-algorithm-md5",
+          "path": "target_app/app.py",
+          "startLine": 47
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.md5-used-as-password",
+          "path": "target_app/app.py",
+          "startLine": 47
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.audit.debug-enabled",
+          "path": "target_app/app.py",
+          "startLine": 52
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "Ciberseguridad-Proyecto-2026/WebGoat-VulnerableLessonApp-Forked",
+      "pullRequest": 33,
+      "title": "fix(webwolf): Path traversal en la subida de archivos (Semgrep tainted-file-path)",
+      "base": "9b2c9bd3018988f8cb68116a40dc68b637036dd1",
+      "head": "f4f086885469918af2dc40610106f3a98f37b73e",
+      "changedFiles": 5,
+      "baseFindings": 2,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.java.spring.security.injection.tainted-file-path",
+          "path": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+          "startLine": 95
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "perfectory-inc/perfectory-public",
+      "pullRequest": 1845,
+      "title": "feat(dagster): AWS 레인은 Dagster Pipes 로 발행기를 띄우고 발행기는 결과를 Pipes 로 보고한다 — 끊긴 run 도 상태를 올린다 (root ADR-0630 덧붙임, W119c)",
+      "base": "cc27998035ab7bc1860fad65ac9df1192e445375",
+      "head": "31a1f6ab3b33abfaa6f7af50fcc7bed1757cb7e8",
+      "changedFiles": 36,
+      "baseFindings": 17,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.compatibility.python36-compatibility-Popen1",
+          "path": "platforms/foundation-platform/orchestration/dagster/aws/collect_lane.py",
+          "startLine": 529
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.compatibility.python36-compatibility-Popen2",
+          "path": "platforms/foundation-platform/orchestration/dagster/aws/collect_lane.py",
+          "startLine": 529
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "sochub/soc-hub",
+      "pullRequest": 179,
+      "title": "fix(security): resolve open Semgrep and Dependabot alerts",
+      "base": "88d0513e9d9b3a52dc418258e7d8cfeab4aaaaea",
+      "head": "23ef9a7456886069623232c640882f83bf486e18",
+      "changedFiles": 9,
+      "baseFindings": 21,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.jwt.security.unverified-jwt-decode",
+          "path": "backend/app/mcp/server.py",
+          "startLine": 83
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "aarakhnianskyifitm23/secure-sdlc-demo",
+      "pullRequest": 4,
+      "title": "fix: SQL injection in /search (Closes #1)",
+      "base": "bdd38df43279c890334cc1bae084be63fdc15cf9",
+      "head": "362189cef18142431b637a82786968a49e9a8bcd",
+      "changedFiles": 2,
+      "baseFindings": 10,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.sql.sql-injection-db-cursor-execute",
+          "path": "src/app.py",
+          "startLine": 28
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.django.security.injection.tainted-sql-string",
+          "path": "src/app.py",
+          "startLine": 32
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.flask.security.injection.tainted-sql-string",
+          "path": "src/app.py",
+          "startLine": 32
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.formatted-sql-query",
+          "path": "src/app.py",
+          "startLine": 33
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query",
+          "path": "src/app.py",
+          "startLine": 33
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "syd-omega-91717/sydomega-live",
+      "pullRequest": 1604,
+      "title": "Clear the Semgrep path-join finding left on main in verify-family-canvases.js",
+      "base": "d88803e24da5af57ddc1017c4e118d3552479634",
+      "head": "5e2b165e6abdad5abb42639a83ab612032f28bd5",
+      "changedFiles": 2,
+      "baseFindings": 3,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal",
+          "path": "scripts/verify-family-canvases.js",
+          "startLine": 25
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "maratech-fr/amateo",
+      "pullRequest": 1532,
+      "title": "(IA Claude) Semgrep : trois alertes nées du lot (format du journal PDF, utilisateur de l'image e2e)",
+      "base": "bb0676e1d1a6db31aa0a2b97846820634dfd170a",
+      "head": "27c5ba968b82ef608bbe6e1101192c533cddbcc3",
+      "changedFiles": 2,
+      "baseFindings": 5,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.unsafe-formatstring",
+          "path": "frontend/worker.js",
+          "startLine": 226
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "nigeldixon/calibre-web",
+      "pullRequest": 9,
+      "title": "Share Semgrep PR diff-line scoping across report paths",
+      "base": "0e00eb37d46330eda2d6790cf5999d34076e47ce",
+      "head": "391f38561da7520b2558e2866a1b636a61e53bdb",
+      "changedFiles": 4,
+      "baseFindings": 1,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": ".github/scripts/diff_scope.py",
+          "startLine": 86
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "Independent-Control-Assurance-source/Test-vulnerabilities",
+      "pullRequest": 28,
+      "title": "[VulnTrek] Fix: Semgrep Finding: javascript.lang.security.detect-child-process.detect-child-process",
+      "base": "f3fa3f8b8e3b9a10b093b4fae56de6fde74745e0",
+      "head": "087ab0e8fb0a53ca4bddd01c787984bf922b81fa",
+      "changedFiles": 1,
+      "baseFindings": 4,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.detect-child-process",
+          "path": "src/server.js",
+          "startLine": 41
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "RonaldMontgomery/nodegoat-devsecops",
+      "pullRequest": 17,
+      "title": "Fix A10 open redirect; clear the last Semgrep findings",
+      "base": "36a3844dc54e8af2cdef7d6ea82732c1fb4f274c",
+      "head": "298732c156b8e2397e20c7459bf5cedf385dd8ef",
+      "changedFiles": 6,
+      "baseFindings": 2,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.express.security.audit.express-open-redirect",
+          "path": "app/routes/index.js",
+          "startLine": 72
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "hedgerow-garden/hedgerow",
+      "pullRequest": 375,
+      "title": "Quality gates in the pipeline: changed-lines coverage, stricter lint, faster tests",
+      "base": "b7dba5d44049053807be6eb426b5e47951951392",
+      "head": "19a77b583807e6afab329e74810f22a4dd01bc7d",
+      "changedFiles": 58,
+      "baseFindings": 32,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.typescript.lang.correctness.useless-ternary",
+          "path": "apps/web/src/app/gardens/garden-calendar.page.ts",
+          "startLine": 298
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "splunk/splunk-platform-automator",
+      "pullRequest": 190,
+      "title": "Get PR CI under ~3 minutes and add Semgrep (#189, #184)",
+      "base": "41f4eb60a6c38a53310767f739e8a5207b91e27c",
+      "head": "6d6d903803fe5c755be6cc16f990289f58866582",
+      "changedFiles": 60,
+      "baseFindings": 55,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.use-defused-xml",
+          "path": "lib/spa/splunkbase.py",
+          "startLine": 19
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "t0ggl/kube-vpn",
+      "pullRequest": 6,
+      "title": "ci: add Semgrep OSS SAST",
+      "base": "b8c5d62bad5b10c9e6c965908375b4d8be5edaeb",
+      "head": "7459ff83a295d85d9ae47e211e59b61378ee7fcc",
+      "changedFiles": 4,
+      "baseFindings": 2,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.audit.xss.no-fprintf-to-responsewriter",
+          "path": "internal/health/server.go",
+          "startLine": 115
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.go.lang.security.audit.xss.no-fprintf-to-responsewriter",
+          "path": "internal/health/server.go",
+          "startLine": 130
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "counterfact-labs/claude-plugins",
+      "pullRequest": 35,
+      "title": "Add Semgrep and publish a GitHub release for each plugin version",
+      "base": "14440bd4493d3057e833066a2def2df2a2b88746",
+      "head": "5e42978a43c9f9b093a9cb5aacfbc7d989105767",
+      "changedFiles": 12,
+      "baseFindings": 20,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.security.audit.detect-non-literal-regexp",
+          "path": "scripts/live-agent-workflow.test.mjs",
+          "startLine": 460
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "RetireGolden/RetireGolden",
+      "pullRequest": 881,
+      "title": "Temporarily allow CI authorize for #880's size-only partial review",
+      "base": "d3371671ec1eb7bc71169dda6a84c2d20e5bd2d2",
+      "head": "2e0955c0ec77d6df743cd5262bd1e23251f36308",
+      "changedFiles": 7,
+      "baseFindings": 2,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.missing-template-string-indicator",
+          "path": "app/src/ciAcceleration.test.ts",
+          "startLine": 361
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.javascript.lang.correctness.missing-template-string-indicator",
+          "path": "app/src/ciAcceleration.test.ts",
+          "startLine": 361
+        }
+      ],
+      "split": "development"
+    },
+    {
+      "repo": "ybori/AEGIS_Loop",
+      "pullRequest": 22,
+      "title": "AL-066: 時間切れ・例外時に実行中のコンテナを確実に止める",
+      "base": "40b8dc53df7b7608696c0cfe241d268210ad70c0",
+      "head": "f7263b54be4b8a9f52d755aae2de212d56286ef2",
+      "changedFiles": 13,
+      "baseFindings": 23,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "apps/api/src/aegis_api/active_netns.py",
+          "startLine": 135
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "apps/api/src/aegis_api/test_runner.py",
+          "startLine": 395
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "packages/adapters/src/aegis_adapters/bandit.py",
+          "startLine": 177
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "packages/adapters/src/aegis_adapters/gitleaks.py",
+          "startLine": 125
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "packages/adapters/src/aegis_adapters/opengrep.py",
+          "startLine": 169
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "packages/adapters/src/aegis_adapters/semgrep.py",
+          "startLine": 217
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "packages/adapters/src/aegis_adapters/trivy.py",
+          "startLine": 208
+        },
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+          "path": "packages/adapters/src/aegis_adapters/trivy.py",
+          "startLine": 236
+        }
+      ],
+      "split": "held-out"
+    },
+    {
+      "repo": "ParaLogicTech/erpnext",
+      "pullRequest": 651,
+      "title": "fix: close file traversal and permission gaps flagged by Semgrep",
+      "base": "7e435e082a6e5850b23bd058f0973094e4a85215",
+      "head": "82514d57f51a2ec1e3caa7730c0e2425d0b688ee",
+      "changedFiles": 23,
+      "baseFindings": 36,
+      "resolved": [
+        {
+          "ruleId": "home.runner.work._temp.semgrep-rules.python.lang.best-practice.unspecified-open-encoding",
+          "path": "erpnext/regional/italy/utils.py",
+          "startLine": 349
+        }
+      ],
+      "split": "development"
+    }
+  ]
+}
