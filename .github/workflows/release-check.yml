@@ -2,7 +2,8 @@
 # (CLI and MCP server over stdio), the GitHub Action bundle at the tag, and the standalone download
 # for each platform against its published checksum. Run it after the publish and standalone
 # workflows for a tag have finished. Read-only: it publishes and changes nothing. A pull request that
-# changes the checker runs it against the version in package.json (the latest release on main).
+# changes the checker runs it against the latest version on npm (a release pull request has already
+# bumped package.json to a version that is not published yet).
 name: Release check
 
 on:
@@ -43,7 +44,7 @@ jobs:
       - name: Pick the release
         if: env.TAG == ''
         shell: bash
-        run: echo "TAG=v$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+        run: echo "TAG=v$(npm view @aryam/fixmap version)" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ env.TAG }}
