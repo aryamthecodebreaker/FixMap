@@ -22,7 +22,6 @@ import { Review } from "./demo";
 export const revalidate = 300;
 
 const topWins = wins.slice(0, 4);
-const { proven, total } = siteStats.roadmap;
 
 export default async function Home() {
   const usage = await loadUsageStats().catch(() => null);
@@ -58,10 +57,6 @@ export default async function Home() {
             ))}
           </span>
         </a>
-        <p className="roadmap">
-          <span className="roadmap-bar" aria-hidden><span style={{ width: `${Math.round((proven / total) * 100)}%` }} /></span>
-          <span><strong>Road to v0.10.0:</strong> {proven} of {total} features finished. The other {total - proven} are previews, and each must pass a test on projects it has never seen before v0.10.0 ships. <Link href="/changelog">Follow the releases</Link></span>
-        </p>
       </div>
 
       <PrTabs checks={wins.length} />

@@ -42,6 +42,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Script id="fixmap-theme-init" strategy="beforeInteractive">{`try{const t=localStorage.getItem("fixmap-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}`}</Script>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <SiteHeader />
+        <p className="site-notice" role="note">
+          <strong>FixMap is no longer maintained.</strong> 0.9.26 is the final release: it keeps working and stays open source, with no further updates.{" "}
+          <a href="/changelog">Read why</a>
+        </p>
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />
       </body>

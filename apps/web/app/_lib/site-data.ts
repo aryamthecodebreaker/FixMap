@@ -21,7 +21,6 @@ import changeDossier from "../../../../benchmarks/feature-bench-11/dossier/resul
 import evidenceImport from "../../../../benchmarks/feature-bench-12/evidence/results-held-out.json";
 import agentPilot from "../../../../benchmarks/agent-pilot/summary.json";
 import cli from "../../../../packages/cli/package.json";
-import { FIXMAP_FEATURES } from "@aryam/fixmap-core";
 
 type EvaluationCase = {
   top1Hit: boolean;
@@ -165,8 +164,6 @@ export const siteStats = {
   agentPilot: agentPilot.rows,
   evidenceImport: { scored: evidenceImport.summary.scored, passed: evidenceImport.summary.passed, meetsBar: evidenceImport.summary.meetsBar },
   version: cli.version,
-  /** The road to v0.10.0: it ships when no feature is left in preview (each must pass a test on unseen projects). */
-  roadmap: { proven: FIXMAP_FEATURES.filter((feature) => !feature.preview).length, total: FIXMAP_FEATURES.length },
   medianSeconds: (savings.performance.medianScanAndRankMs / 1000).toFixed(2),
   confidenceCalibration,
   heldout: {
