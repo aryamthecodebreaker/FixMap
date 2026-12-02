@@ -1,4 +1,5 @@
 import { standaloneVersion } from "./standalone.js";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { loadVerifyWorkspace } from "./workspace-command.js";
 import { ANNOTATION_TOOL, runAnnotationTool } from "./annotation-tool.js";
@@ -38,6 +39,7 @@ import {
   validateFixMapReport,
   verifyPlan,
   contractBaselineOrError,
+  supplyChainBundleFromReport,
   type FixMapReport,
   type MappedRuntimeEvidence
 } from "@aryam/fixmap-core";
@@ -50,7 +52,7 @@ import { renderAskMarkdown } from "./ask-command.js";
 import { parseMigrationInput, renderMigrationPlanMarkdown } from "./migration-command.js";
 import { parseReverseDocsInput, renderReverseDocsMarkdown } from "./reverse-docs-command.js";
 import { renderHistoryMarkdown } from "./history-command.js";
-import { buildSupplyChainReport, renderSupplyChainMarkdown } from "./supply-chain-command.js";
+import { buildSupplyChainReport, readSupplyChainBundleFile, renderSupplyChainMarkdown } from "./supply-chain-command.js";
 import { parseRuntimeInput, renderRuntimeMarkdown } from "./runtime-command.js";
 import { runWorkspaceCommand } from "./workspace-command.js";
 import { runChangeScopeCommand } from "./change-scope-command.js";
@@ -1093,8 +1095,15 @@ export function createFixMapMcpServer(
       const format = normalizeFormat(record.format);
       if (!format.success) return { isError: true, content: [{ type: "text", text: `Invalid arguments: ${format.message}` }] };
       try {
-        const raw: unknown = typeof record.input === "string" ? JSON.parse(readDecodedTextFile(record.input)) : record.input;
-        const report = await buildSupplyChainReport(raw);
+        // The same conversion as the CLI: osv-scanner JSON, CycloneDX, or a FixMap bundle.
+        const bundle = typeof record.input === "string"
+          ? readSupplyChainBundleFile(record.input).bundle
+          : supplyChainBundleFromReport(record.input, {
+            documentFingerprint: `sha256:${createHash("sha256").update(JSON.stringify(record.input)).digest("hex")}`,
+            generatedAt: new Date().toISOString(),
+            pathBase: process.cwd()
+          });
+        const report = await buildSupplyChainReport(bundle);
         return { content: [{ type: "text", text: format.value === "json" ? `${JSON.stringify(report, null, 2)}\n` : renderSupplyChainMarkdown(report) }] };
       } catch (error) {
         const message = typeof record.input === "string"
