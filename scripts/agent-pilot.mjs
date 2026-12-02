@@ -116,7 +116,8 @@ function runAgent(prompt, repo, env) {
   const { file, args: commandArgs } = command(prompt, repo);
   return new Promise((done) => {
     const started = Date.now();
-    const child = spawn(file, commandArgs, { cwd: repo, env, windowsHide: true });
+    // stdin closed: opencode (and claude -p) wait for piped input while stdin is an open pipe.
+    const child = spawn(file, commandArgs, { cwd: repo, env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
     let stdout = "", stderr = "";
     child.stdout.on("data", (chunk) => { stdout += chunk; });
     child.stderr.on("data", (chunk) => { stderr += chunk; });
