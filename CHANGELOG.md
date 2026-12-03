@@ -6,6 +6,33 @@ Accuracy figures inside a released entry are the numbers measured **at that rele
 left as written. The current numbers live on the [evidence page](https://fixmap.aryam.me/evidence),
 which is generated from the recorded results rather than transcribed by hand.
 
+## 0.9.26 - 2026-12-02
+
+**The final release. FixMap is no longer maintained.** It keeps working and stays open source under
+the MIT license, but there will be no further updates or fixes.
+
+### Why development stops
+
+FixMap was built to tell AI coding tools which files to check first. A pilot with the rules written
+down first gave Claude Code and Codex six real issues, with and without FixMap: Claude Code found the
+right file in 6 of 6 without it and 5 of 6 with it, Codex in 5 of 6 either way, and both used more
+tokens with FixMap. Today's agents already do that job well, and on file finding FixMap has been about
+even with plain keyword search. Its other checks did pass on projects they had never seen (agent
+merge conflicts, API breaks, cross-repository links, import drift), and they stay in the package as
+they are. The data is in `benchmarks/agent-pilot` and on the evidence page.
+
+### Fixed
+
+- A path in a task that matches several files (a reporter's own `src/App.vue` in a repository with two
+  template `App.vue` files) is treated as ambiguous: a smaller nudge, no "explicitly named" reason, no
+  high confidence and no exemption from template penalties. In the pilot this mistake sent Claude Code
+  to the wrong file. Held-out, external, adversarial and internal suites: hit rates unchanged.
+
+### Changed
+
+- The website makes no claim that FixMap makes AI agents faster, cheaper or more successful, shows the
+  agent pilot, and says FixMap is no longer maintained.
+
 ## 0.9.25 - 2026-12-02
 
 The website now leads with the tests FixMap passed on projects it had never seen, scanner logs of any realistic size can be attached to a plan, and every release is checked on Linux, macOS and Windows the way users install it.

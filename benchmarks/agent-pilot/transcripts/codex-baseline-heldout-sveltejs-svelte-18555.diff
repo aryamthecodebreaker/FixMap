@@ -1,0 +1,87 @@
+diff --git a/packages/svelte/src/internal/client/dom/blocks/boundary.js b/packages/svelte/src/internal/client/dom/blocks/boundary.js
+index 0c0903f..960f97f 100644
+--- a/packages/svelte/src/internal/client/dom/blocks/boundary.js
++++ b/packages/svelte/src/internal/client/dom/blocks/boundary.js
+@@ -200,12 +200,13 @@ export class Boundary {
+ 	#hydrate_failed_content(error) {
+ 		const failed = this.#props.failed;
+ 		if (!failed) return;
++		const reset = this.#create_reset();
+ 
+ 		this.#failed_effect = branch(() => {
+ 			failed(
+ 				this.#anchor,
+ 				() => error,
+-				() => () => {}
++				() => reset
+ 			);
+ 		});
+ 	}
+@@ -383,6 +384,34 @@ export class Boundary {
+ 		return get(/** @type {Source<number>} */ (this.#effect_pending));
+ 	}
+ 
++	/** @param {() => boolean} [calling_on_error] */
++	#create_reset(calling_on_error = () => false) {
++		var did_reset = false;
++
++		return () => {
++			if (did_reset) {
++				w.svelte_boundary_reset_noop();
++				return;
++			}
++
++			did_reset = true;
++
++			if (calling_on_error()) {
++				e.svelte_boundary_reset_onerror();
++			}
++
++			if (this.#failed_effect !== null) {
++				pause_effect(this.#failed_effect, () => {
++					this.#failed_effect = null;
++				});
++			}
++
++			this.#run(() => {
++				this.#render();
++			});
++		};
++	}
++
+ 	/** @param {unknown} error */
+ 	error(error) {
+ 		// If we have nothing to capture the error, or if we hit an error while
+@@ -431,31 +460,8 @@ export class Boundary {
+ 
+ 		var onerror = this.#props.onerror;
+ 		let failed = this.#props.failed;
+-		var did_reset = false;
+ 		var calling_on_error = false;
+-
+-		const reset = () => {
+-			if (did_reset) {
+-				w.svelte_boundary_reset_noop();
+-				return;
+-			}
+-
+-			did_reset = true;
+-
+-			if (calling_on_error) {
+-				e.svelte_boundary_reset_onerror();
+-			}
+-
+-			if (this.#failed_effect !== null) {
+-				pause_effect(this.#failed_effect, () => {
+-					this.#failed_effect = null;
+-				});
+-			}
+-
+-			this.#run(() => {
+-				this.#render();
+-			});
+-		};
++		const reset = this.#create_reset(() => calling_on_error);
+ 
+ 		/** @param {unknown} transformed_error */
+ 		const handle_error_result = (transformed_error) => {

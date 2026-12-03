@@ -60,9 +60,9 @@ export const wins: Win[] = ([
 ] as Array<[boolean, Win]>).filter(([met]) => met).map(([, win]) => win);
 
 /** What is not proven yet, shown after the results: an even comparison and the unmeasured claim. */
-export const stillMeasuring = [
+export const stillMeasuring: Array<{ id: string; status: "neutral" | "skip"; title: string; detail: string }> = [
   ...(checkStatus.keyword === "pass" ? [] : [{ id: "keyword", status: "neutral" as const, title: "Beats plain keyword search at finding the file", detail: `About even so far: ${fixmapHits} against ${keywordHits} in the top 5, not a significant difference (p = ${fresh.top5PValue}).` }]),
-  { id: "agents", status: "skip" as const, title: "Saves your AI tool time, tokens or money", detail: "Not measured yet. The study is written down; until real runs are done, we make no claim." }
+  { id: "agents", status: "neutral" as const, title: "Makes AI coding agents fix bugs better", detail: "Not on easy tasks yet: in a 6-task pilot, Claude Code and Codex found the right file as often without FixMap, and used fewer tokens. A harder test is next." }
 ];
 
 const keywordWin = checkStatus.keyword === "pass" ? 1 : 0;
@@ -73,11 +73,11 @@ export const checkCounts = {
   total: wins.length + keywordWin + stillMeasuring.length
 };
 
-/** For example "2 passed · 1 about even · 1 not run yet". */
+/** For example "2 passed · 1 about even · 1 no claim". */
 export function checkSummary(separator = " · "): string {
   return [
     checkCounts.pass ? `${checkCounts.pass} passed` : "",
     checkCounts.neutral ? `${checkCounts.neutral} about even` : "",
-    checkCounts.skip ? `${checkCounts.skip} not run yet` : ""
+    checkCounts.skip ? `${checkCounts.skip} no claim` : ""
   ].filter(Boolean).join(separator);
 }

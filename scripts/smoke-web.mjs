@@ -68,9 +68,6 @@ async function assertProseMatchesNumbers() {
   const rows = (homeHtml.match(/class="check pass"/g) ?? []).length;
   if (!claimed) problems.push("homepage proof headline not found");
   else if (Number(claimed[1]) !== rows) problems.push(`homepage says ${claimed[1]} tests passed but lists ${rows}`);
-  const road = home.match(/(\d+) of (\d+) features finished\. The other (\d+) are previews/);
-  if (!road) problems.push("homepage road to v0.10.0 not found");
-  else if (Number(road[1]) + Number(road[3]) !== Number(road[2])) problems.push(`road to v0.10.0 does not add up: ${road[0]}`);
   const unsure = home.match(/stayed low-confidence (every time|in \d+ of them).*?(\d+)\/(\d+)/);
   if (unsure && unsure[1] === "every time" && unsure[2] !== unsure[3]) problems.push(`homepage says "every time" but shows ${unsure[2]}/${unsure[3]}`);
   if (problems.length) throw new Error(`Web prose contradicts its numbers:\n- ${problems.join("\n- ")}`);

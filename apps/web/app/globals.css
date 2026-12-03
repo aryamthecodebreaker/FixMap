@@ -440,10 +440,8 @@ pre.block { margin: 0; padding: 14px 16px; border: 1px solid var(--line-strong);
 .proof-item + .proof-item { border-left: 1px solid var(--green-line); }
 .proof-item b { font-family: var(--font-mono), monospace; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
 .proof-item span { font-size: 14px; line-height: 1.35; color: var(--text-soft); }
-.roadmap { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 14.5px; color: var(--text-soft); max-width: 90ch; }
-.roadmap strong { color: var(--text); font-weight: 600; }
-.roadmap-bar { flex: none; width: 96px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
-.roadmap-bar > span { display: block; height: 100%; background: var(--green); }
+.site-notice { margin: 0; padding: 10px 16px; text-align: center; font-size: 14.5px; color: var(--text); background: var(--surface-2); border-bottom: 1px solid var(--line-strong); }
+.site-notice a { color: var(--text); }
 @media (max-width: 860px) {
   .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof-item:nth-child(3) { border-left: 0; }
@@ -451,5 +449,4 @@ pre.block { margin: 0; padding: 14px 16px; border: 1px solid var(--line-strong);
 }
 @media (max-width: 640px) {
   .proof-item b { font-size: 24px; }
-  .roadmap { align-items: flex-start; flex-direction: column; gap: 8px; }
 }

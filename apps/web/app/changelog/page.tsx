@@ -36,9 +36,28 @@ type Release = {
 
 const releases: Release[] = [
   {
+    version: "0.9.26",
+    date: "December 2, 2026",
+    label: "Final release",
+    summary: "FixMap is no longer maintained. In a pilot, Claude Code and Codex found the right files as often without FixMap, so its main job is not needed by today's agents. This release fixes the ranking mistake the pilot found and keeps working as it is.",
+    groups: [
+      {
+        label: "Fixed",
+        items: [
+          "A task path that matches several files no longer counts as explicitly named or high confidence; in the pilot it sent Claude Code to the wrong file."
+        ]
+      },
+      {
+        label: "Evidence",
+        items: [
+          "The agent pilot: Claude Code 6/6 without FixMap and 5/6 with it, Codex 5/6 either way, both using more tokens with FixMap."
+        ]
+      }
+    ]
+  },
+  {
     version: "0.9.25",
     date: "December 2, 2026",
-    label: "Latest release",
     summary: "The site leads with the tests FixMap passed on unseen projects, plans accept real-size scanner logs, and every release is now checked on Linux, macOS and Windows.",
     groups: [
       {

@@ -4338,6 +4338,7 @@ var BUNDLE_MARKERS = [
   /\/\/# sourceMappingURL=/
 ];
 var EXPLICIT_PATH_BOOST = 60;
+var AMBIGUOUS_PATH_BOOST = 20;
 var EXACT_LITERAL_BOOST = 8;
 var MEMBER_MENTION_BOOST = 8;
 var WIDESPREAD_TOKEN_SHARE = 0.85;
@@ -4474,7 +4475,9 @@ function rankContextFilesDetailed(repo, input, limit = DEFAULT_CONTEXT_FILE_LIMI
     diffText: input.diffText ?? "",
     changedFiles: repo.changedFiles
   });
-  const mentionedPaths = matchMentionedPaths(signals.fileMentions, repo.files.map((file) => file.path), repo.root);
+  const mentionCounts = matchMentionedPaths(signals.fileMentions, repo.files.map((file) => file.path), repo.root);
+  const mentionedPaths = new Set(mentionCounts.keys());
+  const explicitPaths = new Set([...mentionCounts].filter(([, count3]) => count3 === 1).map(([path]) => path));
   const scannable = repo.files.filter((file) => !exclude.excludes(file.path) && (mentionedPaths.has(file.path) || file.isSource && !file.isTest && !LOCKFILE_NAMES.has(file.path.split("/").pop() ?? "")));
   const maintainedStems = new Set(scannable.filter((file) => !isGeneratedPath(file.path) && !isBackupPath(file.path)).map((file) => moduleStem(file.path)));
   const candidateFiles = scannable.filter((file) => !isRecordedEvaluationOutput(file.path) && !isFixMapArtifact(file) && (mentionedPaths.has(file.path) || signals.changedFiles.has(file.path) || !isGeneratedPath(file.path) || !maintainedStems.has(moduleStem(file.path))));
@@ -4506,9 +4509,12 @@ function rankContextFilesDetailed(repo, input, limit = DEFAULT_CONTEXT_FILE_LIMI
       score += 20;
       reasons.push("changed file");
     }
-    if (mentionedPaths.has(file.path)) {
+    if (explicitPaths.has(file.path)) {
       score += EXPLICIT_PATH_BOOST;
       reasons.push("explicitly named in the task");
+    } else if (mentionedPaths.has(file.path)) {
+      score += AMBIGUOUS_PATH_BOOST;
+      reasons.push(`path in the task matches ${mentionCounts.get(file.path)} files`);
     }
     if (isGeneratedPath(file.path) && maintainedStems.has(moduleStem(file.path))) {
       score -= GENERATED_TWIN_PENALTY;
@@ -4594,7 +4600,7 @@ function rankContextFilesDetailed(repo, input, limit = DEFAULT_CONTEXT_FILE_LIMI
       score += 5;
       reasons.push("root configuration for a deployment-related task");
     }
-    if (file.kind === "code" && isAuxiliaryCodePath(file.path) && !taskTargetsExamples && !taskTargetsPresentation && !isChanged && !mentionedPaths.has(file.path)) {
+    if (file.kind === "code" && isAuxiliaryCodePath(file.path) && !taskTargetsExamples && !taskTargetsPresentation && !isChanged && !explicitPaths.has(file.path)) {
       score -= EXAMPLE_CODE_PENALTY;
       reasons.push("example or demo code deprioritized for an implementation task");
       if (exactLiteral && definedIdentifiers.length > 0) {
@@ -4610,12 +4616,12 @@ function rankContextFilesDetailed(repo, input, limit = DEFAULT_CONTEXT_FILE_LIMI
           score += INTERACTIVE_PRESENTATION_BOOST;
           reasons.push("interactive presentation surface matches the requested user flow");
         }
-      } else if (!taskTargetsExamples && !isChanged && !mentionedPaths.has(file.path)) {
+      } else if (!taskTargetsExamples && !isChanged && !explicitPaths.has(file.path)) {
         score -= PRESENTATION_CODE_PENALTY;
         reasons.push("presentation or demo surface deprioritized for a non-UI implementation task");
       }
     }
-    if (isTypeDeclarationPath(file.path) && !taskTargetsTypeDeclarations && !isChanged && !mentionedPaths.has(file.path)) {
+    if (isTypeDeclarationPath(file.path) && !taskTargetsTypeDeclarations && !isChanged && !explicitPaths.has(file.path)) {
       score -= TYPE_DECLARATION_PENALTY;
       reasons.push("type declaration deprioritized for a runtime task");
       if (definedIdentifiers.length > 0) {
@@ -4626,15 +4632,15 @@ function rankContextFilesDetailed(repo, input, limit = DEFAULT_CONTEXT_FILE_LIMI
       score += TYPE_DECLARATION_PENALTY;
       reasons.push("type declaration matches a type-focused task");
     }
-    if (isBackupPath(file.path) && !isChanged && !mentionedPaths.has(file.path)) {
+    if (isBackupPath(file.path) && !isChanged && !explicitPaths.has(file.path)) {
       score -= BACKUP_COPY_PENALTY;
       reasons.push("backup or archived copy deprioritized");
     }
-    if (isBundledOutput(file.textSample, file.path) && !isChanged && !mentionedPaths.has(file.path)) {
+    if (isBundledOutput(file.textSample, file.path) && !isChanged && !explicitPaths.has(file.path)) {
       score -= BUNDLED_OUTPUT_PENALTY;
       reasons.push("machine-generated bundle deprioritized");
     }
-    if (isGoGeneratedSource(file) && !isChanged && !mentionedPaths.has(file.path)) {
+    if (isGoGeneratedSource(file) && !isChanged && !explicitPaths.has(file.path)) {
       score -= BUNDLED_OUTPUT_PENALTY;
       reasons.push("generated Go code (DO NOT EDIT header) deprioritized; edit its generator instead");
     }
@@ -4777,7 +4783,8 @@ function hasAnyNormalized(tokens, rawText, values) {
   });
 }
 function matchMentionedPaths(mentions, repoPaths, repoRoot) {
-  const matched = /* @__PURE__ */ new Set();
+  const matched = /* @__PURE__ */ new Map();
+  const add2 = (path, count3) => matched.set(path, Math.min(count3, matched.get(path) ?? count3));
   for (const rawMention of mentions) {
     const mention = repositoryRelativeMention(rawMention, repoRoot);
     if (!mention)
@@ -4786,7 +4793,7 @@ function matchMentionedPaths(mentions, repoPaths, repoRoot) {
     if (exactMatches.length > 0) {
       if (exactMatches.length <= MAX_FILES_PER_MENTION) {
         for (const path of exactMatches) {
-          matched.add(path);
+          add2(path, exactMatches.length);
         }
       }
       continue;
@@ -4795,7 +4802,7 @@ function matchMentionedPaths(mentions, repoPaths, repoRoot) {
     const fallbackMatches = repoPaths.filter((path) => fallbackVariants.some((variant) => pathMatchesMention(path, variant)));
     if (fallbackMatches.length > 0 && fallbackMatches.length <= MAX_FILES_PER_MENTION) {
       for (const path of fallbackMatches) {
-        matched.add(path);
+        add2(path, fallbackMatches.length);
       }
     }
   }

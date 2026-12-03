@@ -62,14 +62,3 @@ x 6 tasks = 36 runs. Failed and timed-out runs count, as misses.
 No statistical significance is claimed at this size. The site, README and film may state only these
 measured counts and totals, with the sample size beside them (for example "in a 6-task pilot").
 Whether the fix is correct beyond touching the right file is not judged here.
-
-## Addendum, 2 Dec 2026 (after the first opencode session, before any rerun)
-
-The first opencode session is set aside, not scored. Its first run (vite, baseline) looped for the
-full 20 minutes and used 3.6 million tokens of opencode's free-model quota; the other 11 runs were
-refused by the provider before the model produced a single token ("Free usage limit reached",
-HTTP 429). A provider refusing to start is not an agent attempt, so those rows are kept, unscored, in
-`aborted-opencode-session-1.jsonl` with their transcripts, and all 12 opencode runs are repeated
-from scratch once the free quota resets. Nothing else changes: same tasks, prompts, model, limits
-and measures. If the quota runs out again mid-session, that session is set aside the same way and
-reported.

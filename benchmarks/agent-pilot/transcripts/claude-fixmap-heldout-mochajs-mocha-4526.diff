@@ -1,0 +1,20 @@
+diff --git a/lib/reporters/xunit.js b/lib/reporters/xunit.js
+index 4842890..fa875bb 100644
+--- a/lib/reporters/xunit.js
++++ b/lib/reporters/xunit.js
+@@ -24,7 +24,14 @@ var EVENT_TEST_FAIL = constants.EVENT_TEST_FAIL;
+ var EVENT_RUN_END = constants.EVENT_RUN_END;
+ var EVENT_TEST_PENDING = constants.EVENT_TEST_PENDING;
+ var STATE_FAILED = Runnable.constants.STATE_FAILED;
+-var escape = utils.escape;
++var ANSI_REGEX =
++  // eslint-disable-next-line no-control-regex
++  /[\u001b\u009b][[\]()#;?]*(?:(?:(?:[a-zA-Z\d]*(?:;[-a-zA-Z\d/#&.:=?%@~_]*)*)?\u0007)|(?:(?:\d{1,4}(?:;\d{0,4})*)?[\dA-PR-TZcf-ntqry=><~]))/g;
++
++// strip ANSI escape sequences, which are invalid in XML
++var escape = function (str) {
++  return utils.escape(String(str).replace(ANSI_REGEX, ""));
++};
+ 
+ /**
+  * Save timer references to avoid Sinon interfering (see GH-237).

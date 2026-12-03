@@ -79,6 +79,12 @@ const BUNDLE_MARKERS = [
   /\/\/# sourceMappingURL=/
 ] as const;
 const EXPLICIT_PATH_BOOST = 60;
+/**
+ * A path in the task that matches several repository files (the reporter's own `src/App.vue` in a
+ * repository with two template `App.vue` files) names none of them for certain: a smaller nudge,
+ * not the explicit boost, and no exemption from example or template penalties.
+ */
+const AMBIGUOUS_PATH_BOOST = 20;
 const EXACT_LITERAL_BOOST = 8;
 const MEMBER_MENTION_BOOST = 8;
 // A term counts as repository-wide boilerplate only when nearly every file carries it.
@@ -325,7 +331,10 @@ export function rankContextFilesDetailed(
     changedFiles: repo.changedFiles
   });
 
-  const mentionedPaths = matchMentionedPaths(signals.fileMentions, repo.files.map((file) => file.path), repo.root);
+  const mentionCounts = matchMentionedPaths(signals.fileMentions, repo.files.map((file) => file.path), repo.root);
+  // Every matched file stays a candidate; only a path the task names uniquely counts as explicit.
+  const mentionedPaths = new Set(mentionCounts.keys());
+  const explicitPaths = new Set([...mentionCounts].filter(([, count]) => count === 1).map(([path]) => path));
   // Excluded before anything else reads the candidate set. The boilerplate threshold below
   // is a share of that set, so removing files later would leave scoring computed against a
   // population that no longer exists.
@@ -395,9 +404,12 @@ export function rankContextFilesDetailed(
         reasons.push("changed file");
       }
 
-      if (mentionedPaths.has(file.path)) {
+      if (explicitPaths.has(file.path)) {
         score += EXPLICIT_PATH_BOOST;
         reasons.push("explicitly named in the task");
+      } else if (mentionedPaths.has(file.path)) {
+        score += AMBIGUOUS_PATH_BOOST;
+        reasons.push(`path in the task matches ${mentionCounts.get(file.path)} files`);
       }
 
       if (isGeneratedPath(file.path) && maintainedStems.has(moduleStem(file.path))) {
@@ -532,7 +544,7 @@ export function rankContextFilesDetailed(
         !taskTargetsExamples &&
         !taskTargetsPresentation &&
         !isChanged &&
-        !mentionedPaths.has(file.path)
+        !explicitPaths.has(file.path)
       ) {
         score -= EXAMPLE_CODE_PENALTY;
         reasons.push("example or demo code deprioritized for an implementation task");
@@ -550,7 +562,7 @@ export function rankContextFilesDetailed(
             score += INTERACTIVE_PRESENTATION_BOOST;
             reasons.push("interactive presentation surface matches the requested user flow");
           }
-        } else if (!taskTargetsExamples && !isChanged && !mentionedPaths.has(file.path)) {
+        } else if (!taskTargetsExamples && !isChanged && !explicitPaths.has(file.path)) {
           score -= PRESENTATION_CODE_PENALTY;
           reasons.push("presentation or demo surface deprioritized for a non-UI implementation task");
         }
@@ -560,7 +572,7 @@ export function rankContextFilesDetailed(
         isTypeDeclarationPath(file.path) &&
         !taskTargetsTypeDeclarations &&
         !isChanged &&
-        !mentionedPaths.has(file.path)
+        !explicitPaths.has(file.path)
       ) {
         score -= TYPE_DECLARATION_PENALTY;
         reasons.push("type declaration deprioritized for a runtime task");
@@ -577,19 +589,19 @@ export function rankContextFilesDetailed(
         reasons.push("type declaration matches a type-focused task");
       }
 
-      if (isBackupPath(file.path) && !isChanged && !mentionedPaths.has(file.path)) {
+      if (isBackupPath(file.path) && !isChanged && !explicitPaths.has(file.path)) {
         score -= BACKUP_COPY_PENALTY;
         reasons.push("backup or archived copy deprioritized");
       }
 
-      if (isBundledOutput(file.textSample, file.path) && !isChanged && !mentionedPaths.has(file.path)) {
+      if (isBundledOutput(file.textSample, file.path) && !isChanged && !explicitPaths.has(file.path)) {
         score -= BUNDLED_OUTPUT_PENALTY;
         reasons.push("machine-generated bundle deprioritized");
       }
 
       // `// Code generated ... DO NOT EDIT.` files are rewritten by their generator; the
       // fix belongs in the generator or its input. A task that names the file still sees it.
-      if (isGoGeneratedSource(file) && !isChanged && !mentionedPaths.has(file.path)) {
+      if (isGoGeneratedSource(file) && !isChanged && !explicitPaths.has(file.path)) {
         score -= BUNDLED_OUTPUT_PENALTY;
         reasons.push("generated Go code (DO NOT EDIT header) deprioritized; edit its generator instead");
       }
@@ -811,8 +823,10 @@ function hasAnyNormalized(tokens: Set<string>, rawText: string, values: string[]
   });
 }
 
-function matchMentionedPaths(mentions: Set<string>, repoPaths: string[], repoRoot: string): Set<string> {
-  const matched = new Set<string>();
+/** Each matched path with the fewest files any mention of it matched (1 = named uniquely). */
+function matchMentionedPaths(mentions: Set<string>, repoPaths: string[], repoRoot: string): Map<string, number> {
+  const matched = new Map<string, number>();
+  const add = (path: string, count: number) => matched.set(path, Math.min(count, matched.get(path) ?? count));
 
   for (const rawMention of mentions) {
     const mention = repositoryRelativeMention(rawMention, repoRoot);
@@ -821,7 +835,7 @@ function matchMentionedPaths(mentions: Set<string>, repoPaths: string[], repoRoo
     if (exactMatches.length > 0) {
       if (exactMatches.length <= MAX_FILES_PER_MENTION) {
         for (const path of exactMatches) {
-          matched.add(path);
+          add(path, exactMatches.length);
         }
       }
       continue;
@@ -833,7 +847,7 @@ function matchMentionedPaths(mentions: Set<string>, repoPaths: string[], repoRoo
     );
     if (fallbackMatches.length > 0 && fallbackMatches.length <= MAX_FILES_PER_MENTION) {
       for (const path of fallbackMatches) {
-        matched.add(path);
+        add(path, fallbackMatches.length);
       }
     }
   }

@@ -1,0 +1,38 @@
+diff --git a/packages/jest-mock/src/index.ts b/packages/jest-mock/src/index.ts
+index ecdaf8a..dc6dd7a 100644
+--- a/packages/jest-mock/src/index.ts
++++ b/packages/jest-mock/src/index.ts
+@@ -131,11 +131,30 @@ export interface Mock<T extends FunctionLike = UnknownFunction>
+   (...args: Parameters<T>): ReturnType<T>;
+ }
+ 
++// `ReturnType` only sees the last overload, so collect the return types of up
++// to four overloads to find promise-returning ones.
++type OverloadReturnTypes<T extends FunctionLike> = T extends {
++  (...args: any): infer R1;
++  (...args: any): infer R2;
++  (...args: any): infer R3;
++  (...args: any): infer R4;
++}
++  ? R1 | R2 | R3 | R4
++  : ReturnType<T>;
++
++type PromiseReturnTypes<T extends FunctionLike> = Extract<
++  OverloadReturnTypes<T>,
++  PromiseLike<any>
++>;
++
+ type ResolveType<T extends FunctionLike> =
+-  ReturnType<T> extends PromiseLike<infer U> ? U : never;
++  PromiseReturnTypes<T> extends PromiseLike<infer U> ? U : never;
+ 
+-type RejectType<T extends FunctionLike> =
+-  ReturnType<T> extends PromiseLike<any> ? unknown : never;
++type RejectType<T extends FunctionLike> = [PromiseReturnTypes<T>] extends [
++  never,
++]
++  ? never
++  : unknown;
+ 
+ export interface MockInstance<
+   T extends FunctionLike = UnknownFunction,

@@ -2,6 +2,10 @@
 
 # FixMap
 
+> **No longer maintained.** 0.9.26 (December 2026) is the final release. It keeps working and stays
+> open source under the MIT license, but there will be no further updates or fixes.
+> [Why](CHANGELOG.md#0926---2026-12-02)
+
 Tell AI coding tools which files to check first.
 
 Describe what is broken. FixMap checks the project and gives tools like Codex, Claude Code, and Cursor a short list of files to open, tests to run, and other code to review. It includes reasons and says when it is unsure, without an account, API key, or model call.
@@ -498,7 +502,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aryamthecodebreaker/FixMap@v0.9.25
+      - uses: aryamthecodebreaker/FixMap@v0.9.26
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 ```

@@ -22,7 +22,6 @@ import { Review } from "./demo";
 export const revalidate = 300;
 
 const topWins = wins.slice(0, 4);
-const { proven, total } = siteStats.roadmap;
 
 export default async function Home() {
   const usage = await loadUsageStats().catch(() => null);
@@ -58,10 +57,6 @@ export default async function Home() {
             ))}
           </span>
         </a>
-        <p className="roadmap">
-          <span className="roadmap-bar" aria-hidden><span style={{ width: `${Math.round((proven / total) * 100)}%` }} /></span>
-          <span><strong>Road to v0.10.0:</strong> {proven} of {total} features finished. The other {total - proven} are previews, and each must pass a test on projects it has never seen before v0.10.0 ships. <Link href="/changelog">Follow the releases</Link></span>
-        </p>
       </div>
 
       <PrTabs checks={wins.length} />
@@ -78,7 +73,7 @@ export default async function Home() {
             <a className="side-checks" href="#checks">
               {checkCounts.pass ? <span><CheckCircle className="pass" weight="fill" aria-hidden /> {checkCounts.pass} passed</span> : null}
               {checkCounts.neutral ? <span><MinusCircle className="neutral" weight="fill" aria-hidden /> {checkCounts.neutral} about even</span> : null}
-              {checkCounts.skip ? <span><CircleDashed className="skip" weight="bold" aria-hidden /> {checkCounts.skip} not run yet</span> : null}
+              {checkCounts.skip ? <span><CircleDashed className="skip" weight="bold" aria-hidden /> {checkCounts.skip} no claim</span> : null}
             </a>
           </div>
           <div className="side-block">
@@ -198,7 +193,7 @@ export default async function Home() {
         <div>
         <div className="section-head">
           <h2 id="measuring-heading">Still being measured</h2>
-          <p>Claims we do not make yet, and why.</p>
+          <p>Claims we do not make.</p>
         </div>
         <div className="checks">
           {stillMeasuring.map((item) => (
@@ -208,7 +203,7 @@ export default async function Home() {
                 <strong>{item.title}</strong>
                 <p>{item.detail}</p>
               </div>
-              <span className="result">{item.status === "neutral" ? "about even" : "not run yet"}</span>
+              <span className="result">{item.id === "agents" ? "no gain yet" : item.status === "neutral" ? "about even" : "no claim"}</span>
             </div>
           ))}
         </div>

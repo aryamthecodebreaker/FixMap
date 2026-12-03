@@ -1,0 +1,56 @@
+diff --git a/packages/svelte/src/internal/client/dom/blocks/boundary.js b/packages/svelte/src/internal/client/dom/blocks/boundary.js
+index 0c0903f..741025a 100644
+--- a/packages/svelte/src/internal/client/dom/blocks/boundary.js
++++ b/packages/svelte/src/internal/client/dom/blocks/boundary.js
+@@ -198,14 +198,50 @@ export class Boundary {
+ 	 * @param {unknown} error The deserialized error from the server's hydration comment
+ 	 */
+ 	#hydrate_failed_content(error) {
++		const onerror = this.#props.onerror;
+ 		const failed = this.#props.failed;
++
++		var did_reset = false;
++		var calling_on_error = false;
++
++		const reset = () => {
++			if (did_reset) {
++				w.svelte_boundary_reset_noop();
++				return;
++			}
++
++			did_reset = true;
++
++			if (calling_on_error) {
++				e.svelte_boundary_reset_onerror();
++			}
++
++			if (this.#failed_effect !== null) {
++				pause_effect(this.#failed_effect, () => {
++					this.#failed_effect = null;
++				});
++			}
++
++			this.#run(() => {
++				this.#render();
++			});
++		};
++
++		try {
++			calling_on_error = true;
++			onerror?.(error, reset);
++			calling_on_error = false;
++		} catch (err) {
++			invoke_error_boundary(err, this.#effect && this.#effect.parent);
++		}
++
+ 		if (!failed) return;
+ 
+ 		this.#failed_effect = branch(() => {
+ 			failed(
+ 				this.#anchor,
+ 				() => error,
+-				() => () => {}
++				() => reset
+ 			);
+ 		});
+ 	}
